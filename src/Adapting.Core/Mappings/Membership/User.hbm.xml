@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.2" assembly="Adapting.Core" namespace="Adapting.Core.Membership">
+  <class name="User" table="Users">
+    <id name="Id" column="id">
+      <generator class="native" />
+    </id>
+    <property name="FirstName" column="firstName" not-null="true" />
+    <property name="LastName" column="lastName" />
+    <property name="UserName" column="username" not-null="true" />
+    <property name="Password" column="password" not-null="true" length="28" />
+    <property name="Salt" column="salt" not-null="true" length="12" />
+    <property name="Email" column="email" not-null="true" />
+    <property name="UrlPhoto" column="urlPhoto" />
+    <property name="DefaultLanguage" column="defaultLanguage" length="5" />
+    <property name="Hidden" column="hidden" not-null="true" />
+    <property name="Enabled" column="enabled" not-null="true" />
+    <property name="DateCreated" column="dateCreated" not-null="true" />
+    <property name="DateModified" column="dateModified" not-null="true" />
+    <property name="LastLogOnDate" column="lastLogOnDate" />
+    <property name="LogOnExpirationDate" column="logOnExpirationDate" />
+    
+    <many-to-one name="UserType" column="userType" class="UserType" />
+    
+    <!-- Se pone lazy a false porque sino falla al comprobar los perfiles del usuario actual -->
+    <bag name="Roles" table="RolesUsers" inverse="false" lazy="false">
+      <key column="userId" />
+      <many-to-many column="roleId" class="Role" />
+    </bag>
+    <bag name="Organizations" table="UsersOrganizations" inverse="false">
+      <key column="userId" />
+      <many-to-many column="organizationId" class="Organization" />
+    </bag>
+    <bag name="UserGroups" table="UsersUserGroups" inverse="false" >
+      <key column="userId" />
+      <many-to-many column="groupId" class="UserGroup" />
+    </bag>
+
+    <many-to-one name="Content" class="UserContent" column="contentId" unique="true" cascade="all" />
+    
+    <!--<bag name="FieldValues" inverse="false">
+      <key column="userId" />
+      <one-to-many class="Adapting.Network.Core.CustomFields.FieldValue, Adapting.Network.Core" />
+    </bag>-->
+  </class>
+</hibernate-mapping>

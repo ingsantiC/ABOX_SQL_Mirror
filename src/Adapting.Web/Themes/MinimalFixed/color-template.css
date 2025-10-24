@@ -1,0 +1,3274 @@
+/*--------- INDICE --------------------------------------
+	=1: Modificadores generales		
+---------------------------------------------------------
+	=2: Etiquetas basicas
+---------------------------------------------------------
+	=3: Estructura externa general
+		=ENCABEZADO
+		=CUERPO	
+		=PIE			
+---------------------------------------------------------
+	=4: Contenidos generales 
+		=BUSQUEDA
+		=LISTADO
+		=FICHA
+		=POPUPS
+		=TOOLTIP
+		=AJAX INDICATOR
+		=ACTUALIZACION OTRAS CSS
+---------------------------------------------------------
+	=5: Contenidos CORE
+		=HOME
+		=ASIGNACION PERMISOS
+		=ENTRADAS MENU
+---------------------------------------------------------
+	=6: Contenidos DOCUMENT
+		=HOME
+		=FICHA DOCUMENT
+		=FICHA WORKFLOW
+		=EXPLORADOR DOCUMENT
+		=EXPLORADOR EXPEDIENTES
+		=LISTADO JERARQUICO
+		=LISTADO ESTRUCTURA
+		=DICCIONARIO
+--------------------------------------------------------*/
+
+/* =1: Modificadores generales */
+:root {
+	--base-color: {gradient1};
+}
+
+* {
+	
+}
+
+html {
+	
+	
+	
+	
+}
+
+body {	
+	
+}
+
+html, body {
+	
+	color: {gradient1};	
+	 
+}
+
+/* =2: Etiquetas basicas */
+
+b {
+	color: {gradient1};	
+	
+}
+
+caption {
+	
+	color: {gradient1};	
+	background:{gradient8} url(images/caption_fondo.png) repeat-x scroll left top;
+	border: {gradient8} 1px solid ;
+	
+	
+}
+
+h1 {
+
+}
+
+h2 {
+
+}
+
+h3 {
+	color:{gradient1};
+	
+}
+
+h4 {
+	
+}
+
+h5 {
+	
+}
+
+h6 {
+	
+}
+
+hr {
+	
+	border-top: 1px solid {gradient2};
+	
+}
+
+
+img {
+	
+}
+
+input {	
+	
+	color: {gradient3};
+	
+}
+
+input.iboton1, input[type="submit"], input[type="button"], button[type="button"], button[type="submit"] {	
+	
+	background: url("images/ui-bg_glass_85_dfeffc_1x400.png") repeat-x scroll 50% 50% {gradient6};
+	border: 1px solid {gradient3};
+	color:{gradient1};
+		
+}
+
+input.iboton1:hover, input[type="submit"]:hover, input[type="button"]:hover, button[type="button"]:hover, button[type="submit"]:hover {
+	border: 1px solid {gradient3};
+	background: {gradient1} url(images/ui-bg_glass_75_d0e5f5_1x400.png) 50% 50% repeat-x;  
+	color: {gradient1}; 
+}
+
+input[type="text"], input[type="password"], input[type="file"] {
+		border: 1px solid {gradient3};
+}
+
+input.iradio1 {
+	
+}
+
+input.icheckbox1 {
+	
+}
+
+li {
+	
+}
+
+ol {
+	
+}
+
+p {
+	color: {gradient1};
+}
+
+pre {
+	background-color:{gradient2};
+	border-color:{gradient1};	
+}
+
+select {	
+	
+	color: {gradient3};
+}
+
+strong {
+	color: {gradient1};
+	
+}
+
+table {
+	
+}
+
+table.grid {
+	border-color: {gradient6};
+	
+	
+}
+table.grid#tblcriterions {
+	
+border-color: {gradient8};
+	 
+	
+}
+
+fieldset table.grid{
+}
+
+
+
+thead {
+}
+
+thead tr th {
+	background: {gradient4} url(images/thead_th_fondo.png) repeat-x scroll left bottom;
+	
+}
+
+thead tr th a:link {
+}
+thead tr th a:visited {
+	
+}
+thead tr th a:hover {		
+	
+}
+
+thead tr th img {
+	
+}
+
+tbody {
+	
+	}
+
+tr.gridrow {
+	background-color: #ffffff;	
+	
+}
+
+tr.gridrow_alternate {	
+background-color: {gradient9} ;
+	
+}
+
+tr.gridrow_error {	
+	
+}
+
+tr.gridrow_updated {
+	
+}
+
+tr.gridrow_selected {
+	background-color: {gradient7}; !important
+}
+
+tr.gridrow td {
+	
+	
+}
+
+tr.gridrow_alternate td {
+	
+	
+}
+
+tr.gridrow_error td {
+	
+}
+
+tbody tr th {
+	
+	
+}
+
+tbody tr th a:link, tbody tr th a:visited {	
+	
+}
+
+tbody tr th a:hover {	
+	
+}
+
+tbody tr td a:link, tbody tr td a:visited {	
+	
+}
+
+tbody tr td a:hover {	
+	
+}
+
+tbody tr td {
+	
+}
+
+.tcolumnapeq {
+	
+}
+
+.tcolumnamed {
+	
+}
+
+.tcolumnagran {
+	
+}
+
+td.tcolumna1 {
+	
+	
+	
+}
+
+td.tcolumna1 strong {
+	color: {gradient1};	
+}
+
+td.tcolumna2 {
+	background-color: #dfdfdff0;	
+}
+
+td.tcolumna2 strong {
+	color: {gradient1};	
+}
+
+span.tdempty {
+	
+}
+
+textarea {
+	border-color:{gradient1};
+	color: {gradient1};
+	
+}
+
+a:link {
+	color: {gradient1};	
+	
+}
+
+a:visited {
+	color: {gradient1};	
+	
+}
+
+a:hover {
+	color: {gradient1};
+	
+}
+
+a:active {
+	color: #000;	
+	
+}
+
+
+/* =3: Estructura externa general:
+CONTIENE LOS 3 BLOQUES PRINCIPALES DE LA PAGINA: ENCABEZADO, CUERPO Y PIE   */
+#envoltorio {
+	
+}
+
+/* BLOQUE 1: ENCABEZADO */
+/* Todo lo que vaya en este bloque empieza por E */
+#encabezado {
+	
+		background: {gradient1};
+
+	
+}
+
+/* zona corporativa con el nombre de aplicacion y logos */
+
+#Econtenido {	 
+	
+	}
+	
+#Elogo {
+	
+}
+
+#Elogo a {
+	
+}
+
+#Elogo a:hover {
+	
+}
+
+
+/* zona que contiene: menu principal del encabezado,iconos,busqueda y acceso*/
+#Emenu {		 
+	
+	
+	
+}
+
+
+/* menu principal del encabezado */
+
+#Eselector {
+	/*position: relative;*/
+	
+	
+	
+
+}
+
+#Eselector ul {	
+	
+	
+	
+}
+
+#Eselector ul li {
+	
+	
+}
+
+#Eselector ul li a {
+	
+	background: {gradient1} url(images/Eselector_ulli_fondo.png) left top repeat-x;
+	
+	
+}
+
+#Eselector ul li a:hover {
+	
+	
+} 
+
+#Eselector ul li.liactivo {
+	
+}
+
+#Eselector ul li.liactivo a {
+	color: {gradient1};	
+	
+}
+
+#Eselector ul li.liactivo a:link, #Eselector ul li.liactivo a:visited, #Eselector ul li.liactivo a:hover {
+	color: {gradient1};
+} 
+
+#Eselector ul li a span.Eselectorico {
+	
+}
+
+#Eselector ul li a span.Eselectorico, #Eselector ul li a:visited span.Eselectorico {
+	
+}
+
+#Eselector ul li a:hover span.Eselectorico {
+	
+}
+
+#Eselector ul li.liactivo a span.Eselectorico, #Eselector ul li.liactivo a:visited span.Eselectorico {
+	
+}
+
+#Eselector ul li.liactivo a:hover span.Eselectorico {
+	
+}
+
+
+#Epowered {
+	
+}
+
+#Epowered img {
+	
+}
+
+/* si hay: zona busqueda, con su input texto y link */
+#Ebusqueda {
+	
+	
+}
+
+#Ebusqueda select {
+	
+}
+
+#Ebusqueda input[type="submit"], #Ebusqueda input[type="button"], #Ebusqueda button[type="button"], #Ebusqueda button[type="submit"] {
+	
+}
+
+
+#Ebusqueda input[type="text"] {
+	
+}
+
+#vermasEbusqueda{			
+	
+}
+
+#vermasEbusqueda a.vermas, #vermasEbusqueda a.vermas:visited {
+	
+}
+
+#vermasEbusqueda a.vermas:hover, #vermasEbusqueda a.vermenos:hover { 
+	
+}
+
+/* fecha servidor */
+
+#Efecha {		 
+	
+}
+
+/* si lo hay: menu personal cuando el usuario ya se ha identificado */
+
+#Epersonal {	
+	
+}
+
+#Edatos {
+	
+	border-right:1px solid #{gradient1};
+}
+
+#Edatos ul {	
+	
+}
+
+#Edatos ul li a:link, #Edatos ul li a:visited {	
+	
+	color: {gradient1};			
+	
+}
+
+#Edatos ul li a:hover {
+	
+}
+
+#Epersonal ol {	
+	
+}
+	
+	
+#Epersonal ol li {		
+			
+}
+
+#Epersonal ol li a {	
+	
+}
+
+#Epersonal ol li a:hover {	
+	
+}
+
+
+
+/* BLOQUE 2: CUERPO */
+/* Las zonas principales de este bloque empiezan por C */
+#cuerpo {
+	
+}
+
+#cuerpo.login {
+	
+}
+
+
+/* menus del cuerpo */
+
+/* menu principal del cuerpo */
+#Cmenu {
+	
+	
+}
+
+
+/* selector principal del menu principal del cuerpo */
+#Cselector {
+	border-bottom: 1px solid {gradient8};
+	
+	
+}
+
+#Cselector ul {
+	
+}
+
+#Cselector ul li {	
+background: {gradient7} url(images/Cselector_li_fondo.png) no-repeat left top;	
+	
+}
+
+#Cselector ul li a, #Cselector ul li a:visited {	
+	color: {gradient1};
+	background: {gradient6} url(images/Cselector_liactivo_fondo.png) left top repeat-x;	
+	
+}
+
+#Cselector ul li a:hover {
+background:  {gradient6} url(images/Cselector_liactivo_fondo.png) left top repeat-x;	
+		
+	
+}
+
+
+/* si hay uno seleccionado */
+
+#Cselector ul li.liactivo {
+background: {gradient6} url(images/Cselector_liactivo_fondo.png) left top repeat-x;	
+color:{gradient1};
+	
+}
+
+#Cselector ul li.liactivo a, #Cselector ul li.liactivo a:visited {	
+background: {gradient2} url(images/Cselector_liactivo_fondo.png) left top repeat-x;	
+color:{gradient1};
+	
+	
+}
+
+#Cselector ul li.liactivo a:hover {
+	
+	background: {gradient6} url(images/Cselector_liactivo_fondo.png) left top repeat-x;
+	color:{gradient1};
+	
+		
+}
+
+#Cselector ul li a.despliega, #Cselector ul li a.despliega:visited {
+background: {gradient6} url(images/Cselector_li_despliega_fondo.png) right top no-repeat;
+	
+}
+
+#Cselector ul li a.despliega:hover {
+background: {gradient6} url(images/Cselector_li_despliega_hover_fondo.png) right top no-repeat;
+	
+}
+
+#Cselector ul li.liactivo a.despliega, #Cselector ul li.liactivo a.despliega:visited,  #Cselector ul li.liactivo a.despliega:hover  {
+background: {gradient6} url(images/Cselector_liactivo_despliega_fondo.png) right top no-repeat;
+	
+}
+
+#Cselector ul li.liactivo a.despliega:hover  {
+background: {gradient6} url(images/Cselector_liactivo_despliega_fondo.png) right top no-repeat;
+	
+}
+
+#Cselector ul li a.nodespliega, #Cselector ul li a.nodespliega:visited,  #Cselector ul li a.nodespliega:hover, #Cselector ul li.liactivo a.nodespliega, #Cselector ul li.liactivo a.nodespliega:visited,  #Cselector ul li.liactivo a.nodespliega:hover  {
+	
+}
+
+/* 2� nivel de subopciones */
+#Cselector ul li.liactivo ul {
+			
+}
+
+#Cselector ul li.liactivo ul li {
+	
+}
+
+#Cselector ul li.liactivo ul li a, #Cselector ul li.liactivo ul li a:visited {
+	
+	color:{gradient1};
+	background:#fff url(images/Cselector_li_li_fondo.png) repeat-y left top;
+	
+}
+
+#Cselector ul li.liactivo ul li a:hover {
+background: {gradient1} url(images/Cselector_li_liactivo_fondo.png) no-repeat left top;	
+	
+}
+
+/* si hay uno seleccionado del 2� nivel de subopciones */
+#Cselector ul li.liactivo ul li.liactivo {
+		
+}
+
+#Cselector ul li.liactivo ul li.liactivo a, #Cselector ul li.liactivo ul li.liactivo a:visited {
+	background:  url(images/Cselector_li_liactivo_fondo.png) no-repeat left top;
+	background: {gradient1} url(images/Cselector_li_liactivo_fondo.png) no-repeat left top;
+	
+}
+
+#Cselector ul li.liactivo ul li.liactivo a:hover {
+	background:  url(images/Cselector_li_liactivo_fondo.png) no-repeat left top;	
+	background: {gradient1} url(images/Cselector_li_liactivo_fondo.png) no-repeat left top;	
+	
+}
+
+#Cselector ul li.liactivo ul li:last-child {
+	
+}
+
+/* 3er nivel de subopciones */
+#Cselector ul li.liactivo ul li ul, #Cselector ul li.liactivo ul li.liactivo ul {
+	
+}
+
+#Cselector ul li.liactivo ul li ul li, #Cselector ul li.liactivo ul li.liactivo ul li {
+	background:{gradient1} url(images/Cselector_li_li_li_fondo.png) repeat-y left top
+	color:#fff;
+	
+}
+
+#Cselector ul li.liactivo ul li ul li a, #Cselector ul li.liactivo ul li.liactivo ul li a, #Cselector ul li.liactivo ul li ul li a:visited, #Cselector ul li.liactivo ul li.liactivo ul li a:visited {
+
+	background:#fff url(images/Cselector_li_li_li_fondo.png) repeat-y left top;
+	color:{gradient1};
+	
+}
+
+#Cselector ul li.liactivo ul li ul li a:hover, #Cselector ul li.liactivo ul li.liactivo ul li a:hover {
+	background: {gradient1} url(images/Cselector_li_li_liactivo_fondo.png) no-repeat left top;	
+	
+}
+
+/* si hay uno seleccionado del 3er nivel de subopciones */
+#Cselector ul li.liactivo ul li ul li.liactivo
+#Cselector ul li.liactivo ul li.liactivo ul li.liactivo {
+	
+}
+
+#Cselector ul li.liactivo ul li ul li.liactivo a, 
+#Cselector ul li.liactivo ul li.liactivo ul li.liactivo a, #Cselector ul li.liactivo ul li ul li.liactivo a:visited,  #Cselector ul li.liactivo ul li.liactivo ul li.liactivo a:visited {
+
+	background: {gradient1} url(images/Cselector_li_li_liactivo_fondo.png) no-repeat left top;	
+	
+}
+
+#Cselector ul li.liactivo ul li ul li.liactivo a:hover, #Cselector ul li.liactivo ul li.liactivo ul li.liactivo a:hover {
+	background: {gradient1} url(images/Cselector_li_li_liactivo_fondo.png) no-repeat left top;	
+	
+}
+
+/* menu personal cuando el usuario ya se ha identificado */
+
+#Cpersonal {
+	
+	border-bottom: 1px solid {gradient1};
+}
+
+#Cpersonal ul {
+		
+}
+
+#Cpersonal ul li {	
+background:{gradient6} url(images/Cpersonal_li_li_fondo.png) repeat-y left top;
+	
+}
+
+#Cpersonal ul li a, #Cpersonal ul li a:visited {	
+	color: {gradient1};
+	background: {gradient6} url(images/Cselector_li_fondo.png) left top repeat-y;	
+	
+}
+
+#Cpersonal ul li a:hover {
+	background: transparent url(images/Cselector_liactivo_fondo.png) left top repeat-x;	
+		
+}
+
+
+/* si hay uno seleccionado */
+
+#Cpersonal ul li.liactivo {
+	background: {gradient1} url(images/Cselector_liactivo_fondo.png) left top repeat-x;	
+	background: {gradient1} url(images/Cselector_liactivo_fondo.png) left repeat;
+	
+}
+
+#Cpersonal ul li.liactivo a, #Cpersonal ul li.liactivo a:visited {	
+
+	
+	
+}
+
+#Cpersonal ul li.liactivo a:hover {
+	
+	background: {gradient4} url(images/Cselector_liactivo_hover_fondo.png) left top repeat-x;
+	
+		
+}
+
+#Cpersonal ul li a.despliega, #Cpersonal ul li a.despliega:visited {
+background: {gradient4} url(images/Cselector_li_despliega_fondo.png) right top no-repeat;
+	
+}
+
+#Cpersonal ul li a.despliega:hover {
+background: {gradient4} url(images/Cselector_li_despliega_hover_fondo.png) right top no-repeat;
+	
+}
+
+#Cpersonal ul li.liactivo a.despliega, #Cpersonal ul li.liactivo a.despliega:visited,  #Cpersonal ul li.liactivo a.despliega:hover  {
+background:{gradient4} url(images/Cselector_liactivo_despliega_fondo.png) right top no-repeat;
+	
+}
+
+#Cpersonal ul li.liactivo a.despliega:hover  {
+background: {gradient2} url(images/Cselector_liactivo_despliega_fondo.png) right top no-repeat;
+	
+}
+
+#Cpersonal ul li a.nodespliega, #Cpersonal ul li a.nodespliega:visited,  #Cpersonal ul li a.nodespliega:hover, #Cpersonal ul li.liactivo a.nodespliega, #Cpersonal ul li.liactivo a.nodespliega:visited,  #Cpersonal ul li.liactivo a.nodespliega:hover  {
+	
+}
+
+/* 2� nivel de subopciones */
+#Cpersonal ul li.liactivo ul {
+		
+}
+
+#Cpersonal ul li.liactivo ul li {
+	
+}
+
+#Cpersonal ul li.liactivo ul li a, #Cpersonal ul li.liactivo ul li a:visited {
+	
+	color:{gradient1};
+	background:{gradient6} url(images/Cpersonal_li_li_fondo.png) repeat-y left top;
+	
+}
+
+#Cpersonal ul li.liactivo ul li a:hover {
+background: {gradient4} url(images/Cselector_li_liactivo_fondo.png) no-repeat left top;	
+	
+}
+
+/* si hay uno seleccionado del 2� nivel de subopciones */
+#Cpersonal ul li.liactivo ul li.liactivo {
+	
+}
+
+#Cpersonal ul li.liactivo ul li.liactivo a, #Cpersonal ul li.liactivo ul li.liactivo a:visited {
+	
+	background: {gradient4} url(images/Cselector_li_liactivo_fondo.pngf) no-repeat left top;
+	
+}
+
+#Cpersonal ul li.liactivo ul li.liactivo a:hover {
+	
+	background: {gradient4} url(images/Cselector_li_liactivo_fondo.png) no-repeat left top;		
+	
+}
+
+#Cpersonal ul li.liactivo ul li:last-child {
+	
+}
+
+/* 3er nivel de subopciones */
+#Cpersonal ul li.liactivo ul li ul, #Cpersonal ul li.liactivo ul li.liactivo ul {
+	
+}
+
+#Cpersonal ul li.liactivo ul li ul li, #Cpersonal ul li.liactivo ul li.liactivo ul li {
+	
+}
+
+#Cpersonal ul li.liactivo ul li ul li a, #Cpersonal ul li.liactivo ul li.liactivo ul li a, #Cpersonal ul li.liactivo ul li ul li a:visited, #Cpersonal ul li.liactivo ul li.liactivo ul li a:visited {
+	
+	color:{gradient1};
+	background:transparent url(images/Cselector_li_li_liactivo_fondo.png) repeat-y left top;
+	
+}
+
+#Cpersonal ul li.liactivo ul li ul li a:hover, #Cpersonal ul li.liactivo ul li.liactivo ul li a:hover {
+background: transparent url(images/Cselector_li_li_liactivo_fondo.png) no-repeat left top;	
+	
+}
+
+/* si hay uno seleccionado del 3er nivel de subopciones */
+#Cpersonal ul li.liactivo ul li ul li.liactivo
+#Cpersonal ul li.liactivo ul li.liactivo ul li.liactivo {
+	
+}
+
+#Cpersonal ul li.liactivo ul li ul li.liactivo a, 
+#Cpersonal ul li.liactivo ul li.liactivo ul li.liactivo a, #Cpersonal ul li.liactivo ul li ul li.liactivo a:visited,  #Cpersonal ul li.liactivo ul li.liactivo ul li.liactivo a:visited {
+	background: transparent url(images/Cselector_li_li_liactivo_fondo.png) no-repeat left top;	
+	
+}
+
+#Cpersonal ul li.liactivo ul li ul li.liactivo a:hover, #Cpersonal ul li.liactivo ul li.liactivo ul li.liactivo a:hover {
+background: transparent url(images/Cselector_li_li_liactivo_fondo.png) no-repeat left top;	
+	
+}
+
+
+/* menu partner */
+
+#Cpartner {
+	
+	border-bottom: 1px solid #888888;	
+}
+
+#Cpartner ul {
+	
+}
+
+#Cpartner ul li {	
+
+	
+}
+
+#Cpartner ul li a, #Cpartner ul li a:visited {	
+	color: {gradient1};
+	
+}
+
+#Cpartner ul li a:hover {
+		
+}
+
+
+/* si hay uno seleccionado */
+
+#Cpartner ul li.liactivo {
+	
+}
+
+#Cpartner ul li.liactivo a, #Cpartner ul li.liactivo a:visited {
+		
+	
+}
+
+#Cpartner ul li.liactivo a:hover {
+	
+	
+	
+		
+}
+
+#Cpartner ul li a.despliega, #Cpartner ul li a.despliega:visited {
+	
+}
+
+#Cpartner ul li a.despliega:hover {
+	
+}
+
+#Cpartner ul li.liactivo a.despliega, #Cpartner ul li.liactivo a.despliega:visited,  #Cpartner ul li.liactivo a.despliega:hover  {
+	
+}
+
+#Cpartner ul li.liactivo a.despliega:hover  {
+	
+}
+
+#Cpartner ul li a.nodespliega, #Cpartner ul li a.nodespliega:visited,  #Cpartner ul li a.nodespliega:hover, #Cpartner ul li.liactivo a.nodespliega, #Cpartner ul li.liactivo a.nodespliega:visited,  #Cpartner ul li.liactivo a.nodespliega:hover  {
+	
+}
+
+/* 2� nivel de subopciones */
+#Cpartner ul li.liactivo ul {
+		
+}
+
+#Cpartner ul li.liactivo ul li {
+	
+}
+
+#Cpartner ul li.liactivo ul li a, #Cpartner ul li.liactivo ul li a:visited {
+	
+	color:{gradient3} background: transparent url(images/Cpartner_li_li_li_fondo.png) left top repeat-x;
+	color: {gradient1};
+	
+}
+
+#Cpartner ul li.liactivo ul li a:hover {
+	
+}
+
+/* si hay uno seleccionado del 2� nivel de subopciones */
+#Cpartner ul li.liactivo ul li.liactivo {
+		
+}
+
+#Cpartner ul li.liactivo ul li.liactivo a, #Cpartner ul li.liactivo ul li.liactivo a:visited {
+	
+}
+
+#Cpartner ul li.liactivo ul li.liactivo a:hover {
+	
+}
+
+#Cpartner ul li.liactivo ul li:last-child {
+	
+}
+
+/* 3er nivel de subopciones */
+#Cpartner ul li.liactivo ul li ul, #Cpartner ul li.liactivo ul li.liactivo ul {
+	
+}
+
+#Cpartner ul li.liactivo ul li ul li, #Cpartner ul li.liactivo ul li.liactivo ul li {
+	background-image:url(Images/Cselector_li_li_li_fondo.png)
+	
+}
+
+#Cpartner ul li.liactivo ul li ul li a, #Cpartner ul li.liactivo ul li.liactivo ul li a, #Cpartner ul li.liactivo ul li ul li a:visited, #Cpartner ul li.liactivo ul li.liactivo ul li a:visited {
+	
+	color:{gradient1};
+	
+}
+
+#Cpartner ul li.liactivo ul li ul li a:hover, #Cpartner ul li.liactivo ul li.liactivo ul li a:hover {
+	
+}
+
+/* si hay uno seleccionado del 3er nivel de subopciones */
+#Cpartner ul li.liactivo ul li ul li.liactivo
+#Cpartner ul li.liactivo ul li.liactivo ul li.liactivo {
+	
+}
+
+#Cpartner ul li.liactivo ul li ul li.liactivo a, 
+#Cpartner ul li.liactivo ul li.liactivo ul li.liactivo a, #Cpartner ul li.liactivo ul li ul li.liactivo a:visited,  #Cpartner ul li.liactivo ul li.liactivo ul li.liactivo a:visited {
+	
+}
+
+#Cpartner ul li.liactivo ul li ul li.liactivo a:hover, #Cpartner ul li.liactivo ul li.liactivo ul li.liactivo a:hover {
+	
+}
+
+
+/* menu secundario del cuerpo */
+#Cmenu1 {			
+		
+}
+
+
+/* selector principal del menu secundario del cuerpo */
+.Cacciones {
+	
+	border-bottom: 1px solid {gradient8};
+	background: {gradient6} url(images/Cacciones_fondo.png) left top no-repeat;	
+}
+
+.Cacciones span {
+	
+	color: {gradient1};
+}
+
+.Cacciones span.Caccionesico {
+	
+}
+
+.Cacciones a span.Caccionesico, .Cacciones a:visited span.Caccionesico {
+	
+}
+
+.Cacciones a:hover span.Caccionesico {
+	
+}
+
+.Cacciones ul {
+	
+}
+
+.Cacciones ul li {	
+	background-color: white;
+	border: solid {gradient5} 1px;
+}
+.Cacciones ul li#relatedAction-Publish  {
+}
+.Cacciones ul li#relatedAction-Publish a, .Cacciones ul li a:visited {
+
+	background: {gradient5} url(images/Cacciones_li_publicar_fondo.png) left top repeat-y;
+	
+}
+
+.Cacciones span#Cacciones-workflow a.workflow-arrow, #Cselector ul li a.workflow-arrow:visited {
+float:right;
+padding-right:4px;
+	
+}
+
+.Cacciones span#Cacciones-workflow a.workflow-arrow:hover {
+float:right;
+padding-right:4px;
+	
+}
+
+.Cacciones span#Cacciones-workflow a.workflow-arrow, #Cselector ul li.liactivo a.workflow-arrow:visited,  #Cselector ul li.liactivo a.workflow-arrow:hover  {
+float:right;
+padding-right:4px;
+	
+}
+
+.Cacciones span#Cacciones-workflow a.workflow-arrow:hover  {
+float:right;
+padding-right:4px;
+	
+}
+
+.Cacciones span #Cacciones-workflow ul li a.nodespliega, #Cselector ul li a.nodespliega:visited,  #Cselector ul li a.nodespliega:hover, #Cselector ul li.liactivo a.nodespliega, #Cselector ul li.liactivo a.nodespliega:visited,  #Cselector ul li.liactivo a.nodespliega:hover  {
+	
+}
+
+
+.Cacciones ul li a, .Cacciones ul li a:visited {	
+	/*background: {gradient8} url(images/Cacciones_li_fondo.png) left top repeat-y;	*/
+	color: {gradient1}!important;
+	
+}
+
+.Cacciones ul li a:hover {
+	color: {gradient1};
+	background: transparent url(images/Cacciones_li_fondo.png) left top repeat-y;	
+	
+}
+
+.Cacciones ul li.deshabilitada {
+	
+}
+
+.Cacciones ul li.deshabilitada a, .Cacciones ul li.deshabilitada a:visited {	
+	color: {gradient1};
+	background: transparent url(images/Cacciones_li_fondo.png) left top repeat-y;	
+	
+}
+
+.Cacciones ul li.deshabilitada a:hover {
+	color: {gradient1};
+	background: transparent url(images/Cacciones_li_fondo.png) left top repeat-y;	
+	
+}
+/* contiene todo el contenido */
+#Ccontenido {	
+			
+}
+
+
+#Cencabezadocontenido {	
+	
+}
+
+#Cencabezadocontenido span.Cencabezadocontenidoico {
+	
+}
+
+#Cencabezadocontenido h1 {
+	color: {gradient1};
+	
+}
+
+#Crastrodemigas {	
+	
+}
+
+#Crastrodemigas a:link, #Crastrodemigas a:visited {
+	
+}
+
+#Crastrodemigas a:hover {
+	
+}
+
+#Ccontenidocontenido2columnas {	
+	
+		
+}
+
+#Ccontenidocontenido3columnas {	
+	
+}
+
+#Ccontenidocontenido1columna {
+	
+}
+
+#Ctextocontenido {	
+	
+}
+
+#Ctextocontenido h2 {
+	
+	color:{gradient1};
+	
+}
+
+#Ctextocontenido h2 img {
+	
+}
+
+#Ctextocontenido h2 span {
+	color: {gradient1};
+	
+}
+
+#Ctextocontenido h2 a {
+	color: {gradient1};	
+}
+
+#Ctextocontenido ul {
+	
+}
+
+#Ctextocontenido li {
+	
+}
+
+a.vermas, a.vermas:visited, a.vermenos, a.vermenos:visited {
+	
+	color: {gradient1};
+	
+}
+
+a.vermas:hover, a.vermenos:hover { 
+	
+}
+
+a.vermas {
+	
+}
+
+a.vermenos {
+	
+}
+
+
+/* BLOQUE 3: PIE */
+
+/* Si hay alguna subzona en este bloque empieza por P */
+
+#pie {
+	border-top: 3px solid {gradient1};
+	
+}
+
+#pie span {
+	
+	
+}
+
+#pie img {
+	
+}
+
+#pie a {
+	
+}
+
+#pie a:visited {
+	
+}
+
+#pie a:hover {
+	
+}
+
+#pie a:active {
+}
+
+
+
+/* 4= Contenidos generales
+	  =BUSQUEDA */
+
+/* Cajetin Busqueda */
+
+#Busqueda {
+	
+}
+
+#Ccontenidocontenido2columnas #Ctextocontenido #Busqueda {
+	
+}
+
+#Ccontenidocontenido2columnas #Ctextocontenido.explorador #Busqueda {
+	
+}
+
+
+#Busqueda label {
+	
+}
+
+#Busqueda select {
+	
+}
+
+
+#Busqueda input[type="submit"], #Busqueda input[type="button"], #Busqueda button[type="button"], #Busqueda button[type="submit"] {
+	color: {gradient3};
+	
+}
+
+#Busqueda input[type="text"], #Busqueda input[type="password"] {
+		
+}
+
+#vermasbusqueda{
+	
+}
+
+@media screen and (-webkit-min-device-pixel-ratio:0) {
+  #vermasbusqueda{  
+	 }
+}
+
+#vermasbusqueda a.vermas, #vermasbusqueda a.vermas:visited {
+	
+	color: {gradient1};
+	
+}
+
+#vermasbusqueda a.vermas:hover, #vermasbusqueda a.vermenos:hover { 
+	
+}
+
+/* Busqueda avanzada */
+
+#Busquedaavanzada {	
+	
+}
+
+#Busquedaavanzada p {	
+	
+	color: {gradient1};
+}
+
+
+/* Resultados busqueda */
+
+#Criteriosbusqueda {
+	
+}
+
+#Criteriosbusqueda span {
+	
+	background: {gradient2};
+	color: {gradient1};
+	
+}
+
+#Encontradosbusqueda {
+	
+}
+
+#Resultadosbusqueda {
+	
+
+	
+}
+
+#Resultadosbusqueda span {
+	
+
+	color: {gradient1};
+	
+}
+
+#Resultadosbusqueda ol li{	
+	
+	color: {gradient1};
+	border: {gradient8} 1px solid  ;
+	
+}
+
+#Resultadosbusqueda ol li a, #Resultadosbusqueda ol li a:visited, #Resultadosbusqueda ol li a:hover {	
+	
+}
+
+#Resultadosbusqueda ol li p{
+	
+}	
+
+/* LISTADO */
+
+/* Filtros */
+#BusquedaAvanzadaFiltros {
+
+	
+	
+}
+
+#Filtros, .Filtros {
+	
+}
+
+#Filtros legend, .Filtros legend {	
+		
+	color: {gradient1};
+	
+		
+}
+
+@media screen and (-webkit-min-device-pixel-ratio:0) {
+#Filtros legend, .Filtros legend { 
+	 }
+}
+
+#Filtros fieldset, .Filtros fieldset {
+
+	border: 1px solid {gradient6};
+	
+}
+#BusquedaAvanzadaFiltros fieldset {
+
+	border: 1px solid {gradient8};
+	
+}
+
+
+#Filtros fieldset table.dosfields, .Filtros fieldset table.dosfields {
+	
+}
+
+#Filtros input[type="text"], #Filtros input[type="password"], .Filtros input[type="text"], .Filtros input[type="password"] {
+	
+}
+
+
+#Filtros input[type="submit"], #Filtros input[type="button"], #Filtros button, #Filtros button[type="submit"], .Filtros input[type="submit"], .Filtros input[type="button"], .Filtros button, .Filtros button[type="submit"] {	
+	
+}
+
+#Filtros .tcolumnafiltro, .Filtros .tcolumnafiltro {
+		
+}
+
+#Filtros .tcolumnafiltro select, .Filtros .tcolumnafiltro select {
+	
+	
+}
+
+/* Botones Acciones */
+
+.Caccioneslistado {	
+	
+}
+
+.Caccioneslistado input {
+	
+}
+
+.Caccioneslistado select {	
+	
+}
+
+
+.Caccionesmultiples {
+	background: {gradient6} ;
+	
+	
+	
+}
+
+.Caccionesmultiples select {
+	
+}
+
+.Caccionesindependientes {	
+	
+}
+
+.Caccioneslistado input[type="submit"], input[type="button"], button[type="button"], button[type="submit"] {	
+	
+}
+
+
+/* Paginador */
+
+.pagination {	
+	
+}
+
+.pagination span {
+	
+}
+
+.pagination a {
+	
+}
+
+.pagination b {
+	}
+
+.pagination p {
+	
+}
+
+/* FICHA */
+
+/* Pesta�as */
+
+.tabs {
+	background:{gradient2} none repeat scroll 0 0;
+	border-bottom: 1px solid {gradient9};
+		
+}
+
+.tabs ul {
+	
+}
+
+#Ccontenidocontenido2columnas .tabs ul {
+	
+}
+
+.tabs>ul {  } 
+
+.tabs ul li {
+	border-left: 1px solid  {gradient8};
+	border-right: 1px solid  {gradient8};
+	border-top: 1px solid  {gradient8};
+	border-bottom: none;
+	
+	
+}
+
+.tabs ul li a{
+	
+
+	
+	background-color: {gradient6};
+	
+	
+}
+
+.tabs ul li a:hover {
+	background-color: {gradient4};
+	color:#333;
+}
+
+.tabs ul li a.selected {
+	
+	
+	
+}
+
+.tabs ul li a.selected:hover {
+	
+}
+
+.tabs ul li a.tabgrande:link, a.tabgrande:visited, a.tabgrande:hover {
+	
+	
+}
+
+/* Otro tipo de Pesta�as */
+
+.tabs1 {
+	background:{gradient2} none repeat scroll 0 0;
+	
+}
+
+.tabs1 ul {
+
+}
+
+#Ccontenidocontenido2columnas .tabs1 ul {
+	
+}
+
+.tabs1>ul {  } 
+
+.tabs1 ul li {
+	
+}
+
+.tabs1 ul li a{
+	
+	
+	border-bottom: 1px solid {gradient1};	
+	background-color: {gradient2};
+	
+}
+
+.tabs1 ul li a:hover {
+	background-color: {gradient2};
+	color: {gradient1};
+}
+
+.tabs1 ul li a.tab1diferente {
+	background-color: {gradient1};
+	border-bottom: 1px solid {gradient1};
+	
+}
+
+.tabs1 ul li a.tab1diferente:hover {
+	background-color: {gradient1};
+	
+}
+
+.tabs1 ul li a.selected {
+	
+	border: 1px solid {gradient1};
+	color:{gradient1};
+}
+.tabs1 ul li a.selected:hover {
+	
+	
+	color:{gradient1};
+}
+	
+.tabs1 ul li a.tab1diferente_selected {
+	background-color: {gradient1};
+	border-bottom: 1px solid {gradient8};
+	
+}
+
+.tabs1 ul li a.tabgrande:link, a.tabgrande:visited, a.tabgrande:hover {	
+	
+}
+
+/* Contenido Pesta�as */
+
+.tab-content {
+	border-left: 1px solid {gradient8};
+	border-right: 1px solid {gradient8};
+	border-top: none;
+	border-bottom: 1px solid {gradient8};
+	
+	
+}
+
+.tab-content .grid, .tab-content table {		
+	
+}
+
+.listadoentabs {
+	
+}
+
+.listadoentabs table.grid {
+	
+	border:{gradient8};	
+	
+}
+
+#grid1 {
+	
+}
+
+#grid2 {
+	
+}
+
+.tab-content .grid caption {
+	
+	
+
+	border:1px solid  {gradient6} ;
+}
+
+.tab-content .grid caption a.despliega, .tab-content .grid caption a.despliega:visited {
+background: {gradient6} url(images/Cselector_liactivo_despliega_fondo.png) 1px top no-repeat;
+	
+}
+
+.tab-content .grid caption a.despliega:hover {
+background: {gradient6} url(images/Cselector_li_despliega_fondo.png) 1px top no-repeat;
+	
+}
+
+.tab-content .grid caption a.desplegado, .tab-content .grid caption a.desplegado:visited, .tab-content .grid caption a.desplegado:hover {
+	background: {gradient6} url(images//Cselector_li_despliega_fondo.png) 1px top no-repeat;
+	
+}
+
+ul#Menuanclas {
+	border-bottom: 1px solid {gradient2};
+	
+}
+
+#Menuanclas li {
+	border-right: 1px solid {gradient1}E;
+	
+}
+
+#Menuanclas li a {
+	
+}
+
+#Menuanclas li a:hover {
+	
+}
+
+#Previsualizar {
+	
+}
+
+#Caccionesficha {
+	
+}
+
+#Caccionesficha input, #Caccionesficha input[type="button"], #Caccionesficha button, #Caccionesficha button[type="button"],  #Caccionesficha button[type="submit"] {
+	
+}
+
+#Caccionesficha select {
+	
+}
+
+#Caccionesficha a, #Caccionesficha a:visited, #Caccionesficha a:hover {
+	
+}
+
+.Ayuda {
+	
+}
+
+/* POPUPS */
+
+
+.row {
+	border-bottom:1px solid {gradient2};
+	border-bottom:0px solid {gradient2};
+	
+}
+
+.rowList {
+	
+} 
+
+.picker-target-list {
+	border:1px solid {gradient9};
+	
+}
+
+.picker-target-list .row {
+		
+	border-left: 3px solid {gradient2};
+	border-bottom:1px solid {gradient2};
+	
+}
+
+.picker-target-list .row:hover {
+	
+	background-color:{gradient2};	
+	border-left: 3px solid {gradient2};
+	border-bottom:1px solid {gradient2};	
+}
+
+.popup {
+	
+	background-color: {gradient2};
+}
+
+
+#Ccontenidocontenidopopup {
+	
+}
+
+#popupbrowser {
+	
+}
+
+#Ccontenidocontenidopopup #Busqueda {
+	
+}
+
+
+
+#Ccontenidocontenidopopup #Busqueda input[type="text"] {	
+	
+}
+
+#Ccontenidocontenidopopup #Ctextocontenido {
+	
+}
+
+#Ccontenidocontenidopopup #Ctextocontenido.explorador {
+	
+	
+}
+
+#Ccontenidocontenido1columna #Ctextocontenido {
+	
+}
+
+#Cvistaanexo {
+	
+}
+
+#Ccontenidocontenido1columna #Ctextocontenido .Cmessage {
+	
+}
+
+
+#Ccontenidocontenidopopup #Ctextocontenido .Cmessage {
+	
+}
+
+#Popuplistado {
+	
+}
+
+#Popupseleccionados {
+		
+	border: 1px solid {gradient1};		
+	
+}
+
+#Ccontenidocontenidopopup input[type="submit"], #Ccontenidocontenidopopup input[type="button"], #Ccontenidocontenidopopup button[type="button"], #Ccontenidocontenidopopup button[type="submit"] {
+	
+}
+
+
+#Ccontenidocontenidopopup #Ctextocontenido.explorador input[type="submit"], #Ccontenidocontenidopopup #Ctextocontenido.explorador input[type="button"], #Ccontenidocontenidopopup #Ctextocontenido.explorador button[type="button"], #Ccontenidocontenidopopup #Ctextocontenido.explorador button[type="submit"] {
+	
+}
+
+#Ccontenidocontenidopopup #Busqueda input[type="submit"], #Ccontenidocontenidopopup #Busqueda input[type="button"], #Ccontenidocontenidopopup #Busqueda button[type="button"], #Ccontenidocontenidopopup #Busqueda button[type="submit"] {
+	
+}
+
+#direction {
+	
+}
+
+/* TOOLTIP     jquery.tooltip.css */
+ 
+#tooltip {
+	
+	background-color: {gradient1};
+	border: 1px solid {gradient2};
+	padding:4px 10px 6px 10px;
+	-moz-border-radius: 6px;
+-webkit-border-radius: 6px;
+border-radius: 6px;
+/*IE 7 AND 8 DO NOT SUPPORT BORDER RADIUS*/
+-moz-box-shadow: 0px 0px 6px {gradient2};
+-webkit-box-shadow: 0px 0px 6px {gradient2};
+box-shadow: 0px 0px 6px {gradient2};
+/*IE 7 AND 8 DO NOT SUPPORT BLUR PROPERTY OF SHADOWS*/
+filter: progid: DXImageTransform.Microsoft.gradient(startColorstr = '{gradient8}', endColorstr = '{gradient4}');
+/*INNER ELEMENTS MUST NOT BREAK THIS ELEMENTS BOUNDARIES*/
+/*Element must have a height (not auto)*/
+/*All filters must be placed together*/
+-ms-filter: "progid: DXImageTransform.Microsoft.gradient(startColorstr = '{gradient1}', endColorstr = '{gradient4}')";
+/*Element must have a height (not auto)*/
+/*All filters must be placed together*/
+background-image: -moz-linear-gradient(top, {gradient1}, {gradient4});
+background-image: -ms-linear-gradient(top, {gradient1}, {gradient4});
+background-image: -o-linear-gradient(top, {gradient1}, {gradient4});
+background-image: -webkit-gradient(linear, center top, center bottom, from({gradient1}), to({gradient4}));
+background-image: -webkit-linear-gradient(top, {gradient1}, {gradient4});
+background-image: linear-gradient(top, {gradient1}, {gradient4});
+-moz-background-clip: padding;
+-webkit-background-clip: padding-box;
+background-clip: padding-box;
+/*Use "background-clip: padding-box" when using rounded corners to avoid the gradient bleeding through the corners*/
+/*--IE9 WILL PLACE THE FILTER ON TOP OF THE ROUNDED CORNERS--*/
+
+	
+}
+
+/* AJAX INDICATOR */
+
+#ajax-indicator {
+	 /* fixed not supported by IE */
+	
+}
+
+html>body #ajax-indicator {  }
+
+#ajax-indicator span {
+	
+}
+
+
+/* ACTUALIZACION OTRAS CSS */
+ 
+input[type="text"].input-selected, input[type="password"].input-selected, input[type="file"].input-selected {
+	border: {gradient1};
+	background-color: {gradient2};
+}
+
+input[type="text"].input-validation-error, input[type="password"].input-validation-error, input[type="file"].input-validation-error,
+input[type="text"].validation-summary-error, input[type="password"].validation-summary-error, input[type="file"].validation-summary-error,
+input[type="text"].field-validation-error, input[type="password"].field-validation-error, input[type="file"].field-validation-error,
+input[type="text"].text required error, input[type="password"].text required error, input[type="file"].text required error {
+	
+}
+input#password {
+	BORDER-RIGHT: {gradient1} 1px solid;
+	BORDER-TOP: {gradient1} 1px solid;
+	BORDER-LEFT: {gradient1} 1px solid;
+	BORDER-BOTTOM: {gradient1} 1px solid;
+	
+}
+input#UserName {
+	BORDER-RIGHT: {gradient1} 1px solid;
+	BORDER-TOP: {gradient1} 1px solid;
+	BORDER-LEFT: {gradient1} 1px solid;
+	BORDER-BOTTOM: {gradient1} 1px solid;
+}
+.login{
+	
+}
+.login table  {
+	
+	border: 1px dotted {gradient1};
+	
+}
+.login table th {
+}
+.login table td {
+
+}
+
+
+.Cmessage {
+	
+}
+ 
+.treeview .selected {
+	background-color:{gradient9};
+	padding:2px 2px 2px 2px;
+	
+}
+
+.ui-datepicker-trigger {
+	
+}
+
+.ui-dialog, .ui-datepicker {
+	
+	}
+
+/* 5= Contenidos CORE
+	  =HOME */
+	  
+#Cintroduccionhome {
+	
+	color:{gradient6};
+	background:{gradient8} url(images/caption_fondo.png) repeat-x scroll left top;
+	
+}
+
+#Cintroduccionhome h2 {
+	color: {gradient1};
+	
+}
+
+#Cintroduccionhome ul {
+	
+}
+
+#Cintroduccionhome ul li {
+	
+	
+}
+
+#Cintroduccionhome p {
+	color: {gradient1}E;
+	
+}
+
+#Cintroduccionhome p strong {
+	
+}
+
+#Cintroduccionhome p a, #Cintroduccionhome p a:visited, #Cintroduccionhome p a:hover {
+	color: {gradient1};
+}
+
+.Cintroduccionseccion {
+	
+}
+
+.imagenseccion {
+	
+}
+
+.imagenseccion a, .imagenseccion a:visited {
+	
+}
+
+.imagenseccion a:hover {
+	
+}
+
+.imagenseccion a span {
+	
+}
+
+.datosseccion {
+	
+}
+
+#Ctextocontenidohome {
+	
+}
+
+#Ctextocontenidohome #Busqueda {
+	
+}
+
+#Ctextocontenidohome #Busqueda input[type="text"], #Ctextocontenidohome #Busqueda input[type="password"] {
+	
+}
+
+#Ctextocontenidohome #vermasbusqueda{
+	
+}
+
+
+#Ctextocontenidohome .vermasacciones {
+	
+}
+
+#Ctextocontenidohome tr.gridrow td {
+	
+
+}
+
+#Ctextocontenidohome tr.gridrow_alternate td {
+
+
+}
+
+#Ctextocontenidohome .tcolumnapeq {
+	
+}
+
+#Ctextocontenidohome .tcolumnagran {
+	
+}
+
+
+/* Estadisticas */
+
+#Cestadisticas .tabs {
+	background:{gradient2} none repeat scroll 0 0;
+
+	
+}
+
+#Cestadisticas .tabs ul {
+	
+}
+
+#Cestadisticas .tabs>ul { } 
+
+#Cestadisticas .tabs ul li {
+	color:{gradient1};
+	background-color: {gradient6};
+	
+}
+
+#Cestadisticas .tabs ul li a{
+	
+
+	
+	background-color: {gradient6};
+	color:{gradient1};
+	
+}
+
+#Cestadisticas .tabs ul li a:hover {
+	background-color: {gradient7};
+	color:{gradient1};
+	
+}
+
+#Cestadisticas .tabs ul li a.selected {
+	
+	color:{gradient1};
+	background-color: {gradient6};
+	
+}
+
+#Cestadisticas .tabs ul li a.selected:hover {
+	
+}
+
+#Cestadisticas .tabs ul li a.tabgrande:link, #Cestadisticas .tabs ul li a.tabgrande:visited, #Cestadisticas .tabs ul li a.tabgrande:hover {
+	
+	
+}
+
+#Cestadisticas .tab-content {
+	border:{gradient8};	
+	
+}
+
+#Cestadisticas .tab-content .grid, #Cestadisticas .tab-content table {		
+	
+}
+
+#Cestadisticas .listadoentabs {
+	
+}
+
+#Cestadisticas .listadoentabs table.grid {
+	
+
+	
+}
+
+
+#Cestadisticas .listadoentabs thead tr th, #Cestadisticas .listadoentabs thead tr td  {
+
+	
+}
+
+#Cestadisticas .listadoentabs tbody tr th {
+	background:{gradient9};
+	
+	
+	
+}
+
+#Cestadisticas .listadoentabs tr.gridrow td {
+	
+	border:#fff;
+}
+
+#Cestadisticas .listadoentabs tr.gridrow_alternate td {
+	
+	border:#fff;
+}
+
+#Cestadisticas .listadoentabs tfoot tr th {
+	background:{gradient1} url(images/tfoot_th_fondo.png) repeat-x scroll left top;
+	border-bottom: 0px solid {gradient1};
+	border-top: 1px solid {gradient1};
+	
+}
+
+#Cestadisticas .listadoentabs tfoot tr th a:link {
+	
+}
+#Cestadisticas .listadoentabs tfoot tr th a:visited {
+	
+}
+#Cestadisticas .listadoentabs tfoot tr th a:hover {		
+	
+}
+
+#Cestadisticas .listadoentabs	tfoot tr td {
+	
+	background:{gradient1} url(images/tfoot_th_fondo.png) repeat-x scroll left top;
+	border-bottom: 0px solid {gradient1};
+	border-top: 1px solid {gradient1};
+}
+
+/* Informacion Adapting */
+
+#Cnovedades {
+	color: {gradient1};	
+	
+}
+
+#Cnovedades span {
+	color: {gradient1};
+	
+}
+
+#Cnovedades .noticia{
+	
+	}
+
+#Cnovedades .titularnoticia{
+	
+	}	
+	
+#Ctextocontenidohome #Cnovedades {
+	
+	}
+	
+	
+#Cnovedades  .titularnoticia a {	
+	
+}	
+
+#Cnovedades  .titularnoticia a:visited { 	
+	
+	}
+#Cnovedades  .titularnoticia a:hover { 
+	
+	}
+#Cnovedades  .titularnoticia a:active { 
+	
+	}	
+
+#Cnovedades .subtitulonoticia {
+	
+	}
+#Cnovedades .fechanoticia{
+	
+	}	
+#vermasinfo {
+	
+}
+
+/* ASIGNACION PERMISOS */
+
+#Criteriospermisos {
+		
+	border: 1px solid {gradient8};
+	
+}
+
+#Criteriospermisos span {
+	background-color: {gradient7};
+	
+}
+
+#Permisosseleccionados {
+	
+	
+	
+	}
+	
+#Cselectorpermisos {
+	
+}	
+	
+	
+.columnaselectorpermisos {
+	
+}
+
+#Cselectorpermisos a {
+	
+	color: {gradient1};
+	
+}
+
+#Cselectorpermisos a:hover { 
+	
+}
+
+#Cselectorpermisos a {
+	
+}
+
+#Asignacionpermisos {
+	
+}
+
+#Asignacionpermisos table.grid {
+	
+}
+
+#Asignacionpermisos .tcolumnacheck { 
+	
+}
+
+/* ENTRADAS MENU */
+
+#Entradasmenu ul {
+	
+	}
+
+.dragdroplist{
+	
+	}
+
+.dragdroplist .item {
+    background-color:{gradient9};
+	width: 75em;
+   
+   
+}
+
+.dragdroplist .item .header {	
+	background:{gradient1} url(images/Cselector_liactivo_fondo.png) repeat-x scroll left top;
+	
+}
+
+.dragdroplist .item .content {
+	
+}
+
+.dragdroplist .item .content ul{
+	
+}	
+
+.ui-sortable {
+	
+}
+
+.content li {
+	
+} 
+
+.entryleveltitle {	
+}
+
+.entrylevelactions {
+	
+}
+
+/* 6= Contenidos DOCUMENT
+	  =HOME */
+	  
+#Ccolumnacontenidohome {
+	
+}
+
+#Ccolumnacontenidohome #Cexplorador {
+	
+}
+
+#Ccolumnacontenidohome #Cexplorador #browser {
+	
+}
+
+/* Cnuevodocumento */
+
+#Cnuevodocumento {
+	
+	
+	background:#fff url(images/caption_fondo.png) repeat-x scroll left top;			
+}
+
+#Cnuevodocumento h2 {
+	color: {gradient1};
+	
+}
+
+#Cnuevodocumento table {
+	
+}
+
+#Cnuevodocumento span {
+	
+}	  
+
+#Ctextocontenido.Ctextocontenidohome {	
+	
+	
+}
+
+#Ctextocontenido.Ctextocontenidohome h2 {
+	
+	color:{gradient1};
+}
+
+#Cfotohome {	
+	
+}
+
+#Cfotohome img {
+	border: 1px solid {gradient1};
+	
+}
+
+.destacadodocument {
+	
+
+	background:{gradient6} url(images/caption_fondo.png) repeat-x scroll left top;	
+	border: 1px solid  {gradient8} ;			
+}
+
+.miespacio {
+	
+}
+
+.destacadodocument .grid caption {
+	
+}
+
+.destacadodocument .Cintroduccionlistado {	
+	
+}
+
+
+.destacadodocument .Cintroduccionlistado .Cintroduccionseccion {
+	
+}
+
+.destacadodocument .Cintroduccionlistado .Cintroduccionseccion  .imagenseccion {
+		
+}
+
+
+.destacadodocument .Cintroduccionlistado .Cintroduccionseccion  .imagenseccion img{
+	
+}	
+
+.destacadodocument .Cintroduccionlistado .Cintroduccionseccion  .imagenseccion a {		 
+	
+}	
+
+.destacadodocument .Cintroduccionlistado .Cintroduccionseccion  .imagenseccion a:hover {
+	
+}
+
+.destacadodocument .Cintroduccionlistado .Cintroduccionseccion .datosseccion {	
+	
+}
+
+.destacadodocument .Cintroduccionlistado .Cintroduccionseccion .nombreseccion {
+	
+}
+
+	
+
+.destacadodocument .Cintroduccionlistado .Cintroduccionseccion .nombreseccion img{
+	
+}
+
+
+
+.destacadodocument .Cintroduccionlistado .Cintroduccionseccion .nombreseccion a {	
+
+}	
+
+
+.destacadodocument .Cintroduccionlistado .Cintroduccionseccion .nombreseccion a:visited { 	
+	
+}
+
+.destacadodocument .Cintroduccionlistado .Cintroduccionseccion .nombreseccion a:hover {
+	
+}
+
+.destacadodocument .Cintroduccionlistado .Cintroduccionseccion .nombreseccion a:active { 
+	
+}	
+
+
+.destacadodocument .Cintroduccionlistado .Cintroduccionseccion .contenidoseccion {
+	
+}
+
+#Ctextocontenido.Ctextocontenidohome .pagination p {
+	
+}
+
+#Ctextocontenido.Ctextocontenidohome .destacadodocument h3 {
+	
+	color:{gradient1};
+}
+
+.destacadodocument .vermasacciones {
+	
+}
+
+
+/* FICHA DOCUMENT */
+
+/* Ubicacion */
+
+#Ubicacion {	
+	
+}
+
+#Ubicacion label {
+	
+}
+
+#Ubicacion ul {	
+
+
+border:none;
+	
+
+	
+}
+
+#Ubicacion ul li {
+	
+}
+
+#Ubicacion ul li a {
+	
+}
+
+#Ubicacion ul li a:visited {
+	
+}
+
+#Ubicacion ul li a:hover {
+	
+	background: {gradient8};
+}
+
+#Ubicacion ul li.liactivo {
+	background: transparent url(images/Ubicacion_ulliactivo_fondo.png) no-repeat scroll right top;
+	
+}
+
+#Ubicacion ul li.liactivo a {
+	color: {gradient1};
+	border-top: {gradient8} 1px solid  ;
+	border-bottom: {gradient8} 1px solid  ;
+	
+}
+
+#Ubicacion ul li.liactivo ul li a {
+	
+}
+
+#Ubicacion ul li.liactivo a:hover {
+	background: {gradient7};
+	
+}
+
+#Ubicacion ul li ul li a, #Ubicacion ul li ul li a:visited, #Ubicacion ul li ul li a:hover, #Ubicacion ul li.liactivo ul li a, #Ubicacion ul li.liactivo ul li a:visited {
+	
+	color: {gradient1};
+}
+
+#Ubicacion ul li ul li.liactivo a, #Ubicacion ul li ul li.liactivo a:visited, #Ubicacion ul li ul li.liactivo a:hover, #Ubicacion ul li.liactivo ul li.liactivo a, #Ubicacion ul li.liactivo ul li.liactivo a:visited {
+	
+}
+
+#Ubicacion ul li.liactivo ul li a:hover, #Ubicacion ul li.liactivo ul li.liactivo a:hover {
+	color: {gradient1};
+}
+
+#Ubicacion ul li a.despliega, #Ubicacion ul li a.despliega:visited {
+	background: transparent url(images/Ubicacion_li_despliega_fondo.png) right -1px no-repeat;
+	
+}
+
+#Ubicacion ul li a.despliega:hover {
+	background: transparent url(images/Ubicacion_li_despliega_hover_fondo.png) right -1px no-repeat;
+}
+
+#Ubicacion ul li.liactivo a.despliega, #Ubicacion ul li.liactivo a.despliega:visited,  #Ubicacion ul li.liactivo a.despliega:hover  {
+background: transparent url(images/bUbicacion_liactivo_despliega_fondo.png) right -1px no-repeat;
+	
+}
+
+#Ubicacion ul li.liactivo a.despliega:hover  {
+	background: transparent url(images/Ubicacion_liactivo_despliega_hover_fondo.png) right -1px no-repeat;
+	
+}
+
+#Ubicacion ul li ul {
+	
+}
+
+#Ubicacion ul li ul li, #Ctextocontenido #Ubicacion ul li ul li {
+
+}
+
+#Ubicacion ul li ul li a, #Ubicacion ul li ul li.liactivo a, #Ubicacion ul li.liactivo ul li a, #Ubicacion ul li.liactivo ul li.liactivo a, #Ubicacion ul li ul li a:visited, #Ubicacion ul li ul li.liactivo a:visited, #Ubicacion ul li.liactivo ul li a:visited, #Ubicacion ul li.liactivo ul li.liactivo a:visited {
+	border-left: 1px solid {gradient2};
+	
+}
+
+#Ubicacion ul li ul li a:hover, #Ubicacion ul li ul li.liactivo a:hover, #Ubicacion ul li.liactivo ul li a:hover, #Ubicacion ul li.liactivo ul li.liactivo a:hover {	
+	border-left: 1px solid {gradient2};
+	background: {gradient2} none repeat scroll 0 0;
+	
+}
+
+#Ubicacion ul li.liatras, #Ctextocontenido #Ubicacion ul li.liatras {
+	
+}
+
+
+#Ubicacion ul li.liatras a {
+	
+	color: {gradient1};
+}
+
+/*  */
+
+.menulist, .menulist * {
+
+}
+.menulist {
+	
+}
+.menulist ul {
+	
+}
+.menulist ul li,
+.menulist a {
+	
+}
+.menulist li {
+	
+}
+
+#Ubicacion .menulist li ul li {
+	
+}
+
+.menulist a {
+	
+}
+.menulist li:hover ul,
+ul.menulist li.sfHover ul {
+	
+}
+.menulist li:hover li ul,
+.menulist li.sfHover li ul {
+	
+}
+.menulist li li:hover ul,
+ul.menulist li li.sfHover ul {
+	
+}
+
+
+
+/* original skin */
+.menulist {
+	
+}
+.menulist li {
+	
+	
+}
+
+.menulist a {
+	color: {gradient1};		
+	
+}
+
+.menulist a:focus, .menulist a:hover, .menulist a:active {
+	color:{gradient1};
+	background:{gradient7} url(images/Ubicacion_ulliactivo_fondo.png) no-repeat scroll right top;
+	
+}
+
+.menulist li li.sfHover, .menulist li li a:focus, .menulist li li a:hover, .menulist li li a:active {	
+	
+}
+
+.menulist li li {
+	
+}
+
+
+
+/* Datos documento */	
+
+#Datosdocumento {
+	
+	border-bottom:0 solid {gradient1};
+	background-image: -moz-linear-gradient(top, #Fff, {gradient8});
+	background-image: -ms-linear-gradient(top, #Fff, {gradient8});
+	background-image: -o-linear-gradient(top, #Fff, {gradient8});
+	background-image: -webkit-linear-gradient(top, #Fff, {gradient8});
+	background-image: linear-gradient(top, #Fff, {gradient8});
+	background:{gradient8} url(images/document_background.png) repeat-x scroll left top;
+	
+	
+	
+}
+
+#imagendocumento {
+	
+	}
+	
+#imagendocumento img {
+	
+	}
+	
+#datodocumento1 {	
+	color:{gradient1};
+	
+	}
+	
+#datodocumento2 {
+	
+	color: {gradient1};
+	
+	}	
+	
+#datodocumento2 span {
+	
+}	
+	
+#datodocumento2 span img {
+	
+}
+
+#datodocumento3 {
+	
+}
+
+#datodocumento3 ul {
+	
+}
+
+#datodocumento3 ul li {
+	
+	
+}
+
+
+/* Datos casefolder */	
+
+#Datoscasefolder {
+	
+	border-bottom:0 solid {gradient1};
+	background-image: -moz-linear-gradient(top, #Fff, {gradient8});
+	background-image: -ms-linear-gradient(top, #Fff, {gradient8});
+	background-image: -o-linear-gradient(top, #Fff, {gradient8});
+	background-image: -webkit-linear-gradient(top, #Fff, {gradient8});
+	background-image: linear-gradient(top, #Fff, {gradient8});
+	background:{gradient8} url(../../Content/Css/images/casefolder_background.png) no-repeat scroll right -24px / 70% auto;
+	background-blend-mode: color-burn;
+	
+	
+}
+
+#imagencasefolder {
+	
+	}
+	
+#imagencasefolder img {
+	
+	}
+	
+#datocasefolder1 {	
+	color:{gradient1};
+	
+	}
+	
+#datocasefolder2 {
+	
+	color: {gradient1};
+	
+	}	
+	
+#datocasefolder2 span {
+	
+}	
+	
+#datocasefolder2 span img {
+	
+}
+
+#datocasefolder3 {
+	
+}
+
+#datocasefolder ul {
+	
+}
+
+#datocasefolder ul li {
+	
+	
+}
+
+
+/* menu secundario del cuerpo */
+#Cmenu1.Cmenu1fichadocument {			
+	
+}
+
+/* FICHA WORKFLOW */
+
+#Workflowestados {
+	
+}
+
+.columnaworkflowestados {
+	
+	background: {gradient6} url(images/columnaworkflowestados_fondo.png) left top no-repeat;	
+	border-bottom: {gradient8} 1px solid  ;
+		
+	
+}
+
+.columnaworkflowestado1 {
+	
+}
+
+.columnaworkflowestado2 {
+	
+}
+
+.columnaworkflowestado3 {
+	
+}
+
+.columnaworkflowestado4 {
+	
+}
+
+#Workflowestados span {
+	
+}
+
+#Workflowestados span.workflowfecha {
+	
+}
+
+#Workflowestados span.workflowpaso {
+	
+}
+
+#Workflowestados ul {
+	
+	
+}
+
+#Workflowestados ul li {		
+	
+}
+
+
+#Workflowestados ul li a, #Workflowestados ul li a:visited {	
+	
+	background: {gradient7} url(images/Cacciones_li_fondo.png) left top repeat-y;	
+	color: {gradient1};
+	
+}
+
+#Workflowestados ul li a:hover {
+	
+	background: {gradient7} url(images/Cacciones_li_fondo.png) left top repeat-y;	
+	color: {gradient1};
+	
+}
+
+#Workflowestados span.Caccionesico {
+	
+}
+
+#Workflowestados a span.Caccionesico, #Workflowestados a:visited span.Caccionesico {
+	
+}
+
+#Workflowestados a:hover span.Caccionesico {
+	
+}
+
+#Workflowestados ul li.deshabilitada {
+	
+	background: {gradient7} url(images/Cacciones_li_fondo.png) left top repeat-y;
+	color: {gradient1};	
+	
+}
+
+#Workflowestados ul li.deshabilitada a, #Workflowestados ul li.deshabilitada a:visited {	
+	color: {gradient1};
+	background: {gradient7} url(images/Cacciones_li_fondo.png) left top repeat-y;	
+	
+}
+
+#Workflowestados ul li.deshabilitada a:hover {
+	color: {gradient1};
+	background: {gradient6} url(images/Cacciones_li_fondo.png) left top repeat-y;	
+	
+}
+
+#Workflowestados ul li.nolink {
+	color: {gradient1};
+	background: {gradient7} url(images/Cacciones_li_fondo.png) left top repeat-y;	
+	
+}
+
+/* EXPLORADOR DOCUMENT */
+
+#Ctextocontenido.explorador {	
+	
+	background: {gradient9} url(images/Ctextocontenido-explorador_fondo.png) repeat-x scroll 0 -7px;	
+}
+
+#Cexplorador {
+	color: {gradient1};	
+	background:{gradient8} url(images/caption_fondo.png) repeat-x scroll left top;
+	border: {gradient9}  1px solid;
+
+	
+	
+	
+}
+#foldertreewrapper_browser{
+	
+	border: {gradient9}   ;
+
+	}
+
+#Cexplorador h2 {
+	color: {gradient1};
+	
+	
+	
+}
+
+#Cexplorador h2 span {
+	
+}
+
+
+#browser {
+background: {gradient1} url(images/browser_fondo.png) repeat-y scroll right top;
+	
+}
+
+#Ccontenidocontenido2columnas #Ubicacion {
+	
+}
+
+#Ctextocontenido.explorador #Ubicacion {
+	
+}
+
+#Ctextocontenido.explorador #Ubicacion ul {
+	border:1px solid {gradient8},
+	
+}
+
+
+#Ctextocontenido.explorador h3 {
+	
+	color:{gradient1};
+	
+}
+
+#Subcarpetas {	
+	
+}
+
+.Subcarpetasacciones {	
+	
+}
+
+.Subcarpetasacciones p{
+	
+}
+
+.Subcarpetasacciones input {
+	
+}
+
+.Subcarpetasacciones select {	
+	
+}
+
+.Subcarpetasaccionesmultiples {
+	border-left: 1px solid {gradient8};
+	border-right: 1px solid {gradient8};
+	border-top: 1px solid {gradient8};
+	border-bottom: 1px solid #fff;
+	
+	
+	
+		
+}
+
+.Subcarpetasaccionesindependientes {	
+	
+}
+
+#Subcarpetaslistado {
+	
+	border: {gradient8} 1px solid  ;
+	
+	
+	
+}
+
+#Subcarpetas .subcarpeta {
+	
+}
+
+#Subcarpetas .checksubcarpeta {	
+	
+		
+}
+
+#Subcarpetas .imagensubcarpeta {	
+		
+}
+
+
+#Subcarpetas .imagensubcarpeta img{
+	
+}	
+
+#Subcarpetas .imagensubcarpeta a {		 
+	
+}	
+
+
+#Subcarpetas .imagensubcarpeta a:visited { 	
+	
+}
+
+#Subcarpetas .imagensubcarpeta a:hover {
+	
+}
+
+#Subcarpetas .datossubcarpeta {	
+	
+}
+
+#Subcarpetas .nombresubcarpeta {
+	
+}
+
+	
+
+#Subcarpetas .nombresubcarpeta img{
+	
+}
+
+
+
+#Subcarpetas .nombresubcarpeta a {	
+	
+}	
+
+
+#Subcarpetas .nombresubcarpeta a:visited { 	
+ 
+}
+
+#Subcarpetas .nombresubcarpeta a:hover {
+	
+}
+
+#Subcarpetas .nombresubcarpeta a:active { 
+	
+}	
+
+
+#Subcarpetas .contenidosubcarpeta {
+	
+	
+}
+
+#Subcarpetas .pagination {
+	
+}
+
+#Subcarpetas .pagination p {
+	
+}
+
+
+
+
+/* EXPLORADOR EXPEDIENTES */
+
+span.nombrehueco {
+	
+}
+
+tr.vacia {	
+	background-color: {gradient9};
+}
+
+tr.vacia th, tr.vacia td {
+	border-bottom: 1px dashed {gradient1};
+	
+}
+
+tr.llena td img {
+	
+}
+
+/* LISTADO JER�RQUICO */
+
+#Ccontenidocontenido3columnas .Caccioneslistado {	
+	
+}
+
+/* LISTADO ESTRUCTURA */
+
+#Ccontenidocontenidotabs {
+	
+}
+
+#Ccontenidocontenidotabs #browser {
+	
+}
+
+#Ccontenidocontenidotabs #Ctextocontenido.explorador {
+	background:{gradient2} url(images/Ctextocontenido-explorador_fondo.png) repeat-x scroll 0 0px;	
+	
+}
+
+/* DICCIONARIO */
+
+.diccionario tbody tr th {
+	border-left: 1px solid {gradient1};	
+	background: {gradient2};
+	border-bottom: 1px solid {gradient2};
+}
+
+.filtrosdiccionario {
+	
+}
+/* AVISOS LEGALES */
+.clausula{
+	
+	}
+		/* CAPTURADORA */
+#Ecapture{
+	
+	
+	
+	}
+
+.ui-widget input, .ui-widget select, .ui-widget textarea, .ui-widget button { font-family: ; /*font-size: 1em;*/ }
+.ui-widget-content { border: 1px solid {gradient6};  color: {gradient1}; }
+
+.ui-widget-header { border: 1px solid {gradient6}; background: {gradient2} url(images/ui-bg_gloss-wave_55_5c9ccc_500x100.png) 50% 50% repeat-x; color: #ffffff; font-weight: bold; }
+
+.ui-state-default, .ui-widget-content .ui-state-default { border: 1px solid {gradient6}; background: {gradient9} url(images/ui-bg_glass_85_dfeffc_1x400.png) 50% 50% repeat-x; font-weight: bold; color: {gradient1}; outline: none; }
+
+.ui-state-hover, .ui-widget-content .ui-state-hover, .ui-state-focus, .ui-widget-content .ui-state-focus { border: 1px solid {gradient1}; background: {gradient9} url(images/ui-bg_glass_75_d0e5f5_1x400.png) 50% 50% repeat-x; font-weight: bold; color: {gradient1}; outline: none; }
+.ui-state-hover a, .ui-state-hover a:hover { color: {gradient1}; text-decoration: none; outline: none; }
+.ui-state-active, .ui-widget-content .ui-state-active { border: 1px solid {gradient1}; background: {gradient9} url(images/ui-bg_inset-hard_100_f5f8f9_1x100.png) 50% 50% repeat-x; font-weight: bold; color: #e17009; outline: none; }
+.ui-state-active a, .ui-state-active a:link, .ui-state-active a:visited { color: {gradient1}; outline: none; text-decoration: none; }
+.ui-widget :active { outline: none; }
+
+.pagination {
+    color: {gradient1};
+   
+}
+.pagination span {
+    color: {gradient1};
+   
+}
+.pagination a {
+    color:{gradient1};
+   
+}
+.pagination b {
+    border: 1px solid {gradient1};
+  
+    color:{gradient1};
+   
+}
+.pagination p {
+  
+}
+.pagination span {
+   
+  
+}
+.pagination a {
+  
+ 
+}
+.pagination a:hover, .pagination .current a {
+ 
+}
+.warningtools {
+ 
+
+	 background: url("Images/tools.png") no-repeat scroll left {gradient9};
+	border: 1px solid {gradient2};
+	-moz-border-radius: 6px;
+-webkit-border-radius: 6px;
+border-radius: 6px;
+/*IE 7 AND 8 DO NOT SUPPORT BORDER RADIUS*/
+-moz-box-shadow: 0px 0px 6px {gradient4};
+-webkit-box-shadow: 0px 0px 6px {gradient4};
+box-shadow: 0px 0px 6px {gradient4};
+/*IE 7 AND 8 DO NOT SUPPORT BLUR PROPERTY OF SHADOWS*/
+filter: progid: DXImageTransform.Microsoft.gradient(startColorstr = '{gradient10}', endColorstr = '{gradient8}');
+/*INNER ELEMENTS MUST NOT BREAK THIS ELEMENTS BOUNDARIES*/
+/*Element must have a height (not auto)*/
+/*All filters must be placed together*/
+-ms-filter: "progid: DXImageTransform.Microsoft.gradient(startColorstr = '{gradient10}', endColorstr = '{gradient8}')";
+/*Element must have a height (not auto)*/
+/*All filters must be placed together*/
+
+/*Use "background-clip: padding-box" when using rounded corners to avoid the gradient bleeding through the corners*/
+/*--IE9 WILL PLACE THE FILTER ON TOP OF THE ROUNDED CORNERS--*/
+	
+}
+.warningtools h1 {
+	
+	color:{gradient1};
+	}
+	.warning404 {
+ 
+
+	 background: url("Images/Web_Folder.png") no-repeat scroll left {gradient9};
+	border: 1px solid {gradient2};
+	-moz-border-radius: 6px;
+-webkit-border-radius: 6px;
+border-radius: 6px;
+/*IE 7 AND 8 DO NOT SUPPORT BORDER RADIUS*/
+-moz-box-shadow: 0px 0px 6px {gradient4};
+-webkit-box-shadow: 0px 0px 6px {gradient4};
+box-shadow: 0px 0px 6px {gradient4};
+/*IE 7 AND 8 DO NOT SUPPORT BLUR PROPERTY OF SHADOWS*/
+filter: progid: DXImageTransform.Microsoft.gradient(startColorstr = '{gradient10}', endColorstr = '{gradient8}');
+/*INNER ELEMENTS MUST NOT BREAK THIS ELEMENTS BOUNDARIES*/
+/*Element must have a height (not auto)*/
+/*All filters must be placed together*/
+-ms-filter: "progid: DXImageTransform.Microsoft.gradient(startColorstr = '{gradient10}', endColorstr = '{gradient8}')";
+/*Element must have a height (not auto)*/
+/*All filters must be placed together*/
+
+/*Use "background-clip: padding-box" when using rounded corners to avoid the gradient bleeding through the corners*/
+/*--IE9 WILL PLACE THE FILTER ON TOP OF THE ROUNDED CORNERS--*/
+	
+}
+.warning404 h1 {
+	
+	color:{gradient1};
+	}
+#divMoreFolders{
+
+	 background:  {gradient9};
+	border: 1px solid {gradient6};
+	-moz-border-radius: 6px;
+-webkit-border-radius: 6px;
+border-radius: 6px;
+/*IE 7 AND 8 DO NOT SUPPORT BORDER RADIUS*/
+-moz-box-shadow: 0px 0px 6px {gradient6};
+-webkit-box-shadow: 0px 0px 6px {gradient6};
+box-shadow: 0px 0px 6px {gradient6};
+/*IE 7 AND 8 DO NOT SUPPORT BLUR PROPERTY OF SHADOWS*/
+filter: progid: DXImageTransform.Microsoft.gradient(startColorstr = '{gradient10}', endColorstr = '{gradient8}');
+/*INNER ELEMENTS MUST NOT BREAK THIS ELEMENTS BOUNDARIES*/
+/*Element must have a height (not auto)*/
+/*All filters must be placed together*/
+-ms-filter: "progid: DXImageTransform.Microsoft.gradient(startColorstr = '{gradient10}', endColorstr = '{gradient8}')";
+/*Element must have a height (not auto)*/
+/*All filters must be placed together*/
+	
+	}
+
+
+/*Menú Syncfusion css*/
+
+#EselectorSfusion {
+
+}
+
+#EselectorSfusion ul li a span.Eselectorico {
+
+}
+
+#EselectorSfusion ul li a span.Eselectorico, #EselectorSfusion ul li a:visited span.Eselectorico {
+
+}
+
+#EselectorSfusion ul li a:hover span.Eselectorico {
+
+}
+
+#EselectorSfusion ul li.liactivo a span.Eselectorico, #EselectorSfusion ul li.liactivo a:visited span.Eselectorico {
+
+}
+
+#EselectorSfusion ul li.liactivo a:hover span.Eselectorico {
+
+}
+
+#EselectorSfusion > div > ul {
+
+ }
+
+ #EselectorSfusion > div > ul ul{
+
+ }
+
+ /*MENU PRINCIPAL Syncfusion*/
+
+#EselectorSfusion .e-menu,.e-menu.e-horizontal > ul {
+	background: {gradient1};
+}
+
+#EselectorSfusion .e-menu.e-horizontal > .e-list > a, #EselectorSfusion .e-menu > .e-list > a .e-icon, #EselectorSfusion .e-menu > .e-list > span > .e-icon {
+	color: white;
+}
+
+/*#EselectorSfusion .e-menu.e-horizontal .e-mhover > a, */
+#EselectorSfusion .e-menu.e-horizontal > .liactivo > a, #EselectorSfusion .e-menu.e-horizontal > .e-active > a, #EselectorSfusion .e-menu.e-horizontal > .e-mhover > a,
+#EselectorSfusion .e-menu > .liactivo > a .e-icon, #EselectorSfusion .e-menu > .e-active > a .e-icon, #EselectorSfusion .e-menu > .e-mhover > a .e-icon, 
+#EselectorSfusion .e-menu > .liactivo > span > .e-icon, #EselectorSfusion .e-menu > .e-mhover > span > .e-icon {    
+	color: {gradient1};
+        background: #eef2f5 none repeat scroll 0 0;
+}
+
+
+/*MENUS FLOTANTES*/
+#EselectorSfusion .e-list > ul {
+	
+}
+
+ #EselectorSfusion .e-list > a, .e-list > a .e-icon, .e-list > span > .e-icon {
+	color: {gradient1};
+}
+
+#EselectorSfusion .e-list .liactivo > a, #EselectorSfusion .e-list .e-active > a, #EselectorSfusion .e-list .e-mhover > a,
+#EselectorSfusion .e-list .liactivo > a .e-icon, #EselectorSfusion .e-list .e-active > a .e-icon, #EselectorSfusion .e-list .e-mhover > a .e-icon,
+#EselectorSfusion .e-list .liactivo > span > .e-icon, #EselectorSfusion .e-list .e-active > span > .e-icon, #EselectorSfusion .e-list .e-mhover > span > .e-icon {    
+	background: {gradient1} none repeat scroll 0 0;
+        color: white;
+}
+
+/*Fin Menú Syncfusion css*/

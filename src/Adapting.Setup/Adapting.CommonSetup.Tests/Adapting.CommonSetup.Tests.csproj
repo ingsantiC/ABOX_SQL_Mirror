@@ -1,0 +1,409 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{40150AA2-0713-470E-9355-F9900F6E5B61}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Adapting.CommonSetup.Tests</RootNamespace>
+    <AssemblyName>Adapting.CommonSetup.Tests</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+	<SonarQubeExclude>true</SonarQubeExclude>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <PlatformTarget>x64</PlatformTarget>
+    <OutputPath>bin\x64\Debug\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <PlatformTarget>x64</PlatformTarget>
+    <OutputPath>bin\x64\Release\</OutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.Build" />
+    <Reference Include="Microsoft.Build.Framework" />
+    <Reference Include="Microsoft.Build.Utilities.v4.0" />
+    <Reference Include="nunit.framework, Version=2.5.7.10213, Culture=neutral, PublicKeyToken=96d09a1eb7f44a77, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\lib\nunit\nunit.framework.dll</HintPath>
+    </Reference>
+    <Reference Include="Rhino.Mocks">
+      <HintPath>..\..\..\lib\Rhino.Mocks\Rhino.Mocks.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="UpdaterServiceFixture.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="..\Updater\AboxFormsUpdater\aboxFilesUpdater.xml">
+      <Link>TestItems\UpdaterInstallation\sourceInstallationFiles\aboxFilesUpdater.xml</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="..\Updater\AboxFormsUpdater\Scripts\aboxUpdater.sql">
+      <Link>TestItems\UpdaterInstallation\sourceInstallationFiles\Scripts\aboxUpdater.sql</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\Updater\AboxFormsUpdater\Scripts\aboxUpdaterUtils.sql">
+      <Link>TestItems\UpdaterInstallation\sourceInstallationFiles\Scripts\aboxUpdaterUtils.sql</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\ficherosModificados.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\installationTest1\htdocs\Areas\Document\Views\Documents\List.aspx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\installationTest1\htdocs\Areas\Document\Views\Documents\View.aspx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\installationTest1\htdocs\bin\Adapting.Core.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\installationTest1\htdocs\bin\Adapting.Extensions.dll" />
+    <Content Include="TestItems\UpdaterInstallation\installationTest1\htdocs\Content\Css\common.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\installationTest1\htdocs\Content\Images\sendmail.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\installationTest1\htdocs\Content\Javascript\PopupLib.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\installationTest1\htdocs\Content\Javascript\TabFunctions.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\installationTest1\htdocs\hibernate.cfg.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\installationTest1\htdocs\Views\Login\Login.aspx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\installationTest1\htdocs\Views\Login\RenewPassword.aspx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\installationTest1\htdocs\Views\Login\RequestPassword.aspx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\projectTest1\src\Adapting.Web\Adapting.Web.csproj">
+      <SubType>Designer</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\projectTest1\lib\abox\Adapting.Common.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\projectTest1\lib\abox\Adapting.Core.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\projectTest1\lib\Castle\Castle.Core.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\projectTest1\lib\Castle\Castle.Core.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\projectTest1\lib\Castle\Castle.Windsor.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\projectTest1\lib\Castle\Castle.Windsor.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\projectTest1\SpainRefund-document.sln">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\projectTest1\src\Adapting.Web\Areas\Document\Views\Documents\List.aspx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\projectTest1\src\Adapting.Web\Areas\Document\Views\Documents\View.aspx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\projectTest1\src\Adapting.Web\Content\Css\common.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\projectTest1\src\Adapting.Web\Content\Images\sendmail.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\projectTest1\src\Adapting.Web\Content\Javascript\PopupLib.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\projectTest1\src\Adapting.Web\Content\Javascript\TabFunctions.js">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\projectTest1\src\Adapting.Web\hibernate.cfg.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\projectTest1\src\Adapting.Web\Views\Login\Login.aspx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\projectTest1\src\Adapting.Web\Views\Login\RenewPassword.aspx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\projectTest1\src\Adapting.Web\Views\Login\RequestPassword.aspx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\aboxFilesUpdaterTest1.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\app_offline_.htm">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\Areas\Network\Views\Account\Edit.aspx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\Areas\Network\Views\Roles\Edit.aspx" />
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\Areas\Network\Views\Roles\List.aspx" />
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\Areas\Network\Views\Roles\ListFilter.ascx" />
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\Areas\Network\Views\Roles\PopupRoles.aspx" />
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\Areas\Network\Views\Roles\PopupRolesPermissions.aspx" />
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\Areas\Network\Views\Roles\PopupSingleRole.aspx" />
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\Areas\Network\Views\Roles\View.aspx" />
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\bin\Adapting.Common.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\bin\Adapting.Common.XmlRpc.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\bin\Adapting.Core.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\bin\Adapting.Core.Web.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\bin\Adapting.Document.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\bin\Adapting.Document.WebServices.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\bin\Adapting.Mailing.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\bin\Adapting.Network.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\bin\Adapting.Network.WebServices.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\bin\Adapting.News.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\bin\Adapting.Web.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\bin\MvcContrib.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\bin\NHibernate.Burrow.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\bin\System.Web.Helpers.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\Content\Css\common.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\Content\Css\print.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\Content\Css\templates.css">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\Content\Images\alert.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\Content\Images\app.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\Content\Images\approve.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\Content\Javascript\ListFunctions.js" />
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\Content\Javascript\PopupLib.js" />
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\Data\Network\ImageTypes\doctype.png" />
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\Data\Network\UserPhotos\usuariox.gif" />
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\Data\Templates\27D40C07-AF86-43C5-A7DC-0BBF9464A7D6_BasicNotificationTemplate.html" />
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\Data\Templates\3e877df7-d994-4922-bebe-29595dac45cf_MailingTemplate.html" />
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\Data\Templates\af475da2-4868-40f6-9618-d90050f1f6fb_CaseFolderPresentation.html" />
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\Data\Templates\b3f12073-105b-42a2-ad0d-40177715b9a2_DocumentPresentationTemplate.html" />
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\Data\Templates\d28dfae8-c649-435f-bcdd-e8647f94b523_newsPresentationTemplate.html" />
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\Data\Workflow\47D9E6F0-363F-418A-B75F-8FB50FEF6F0C_workflowNewsBase.xml" />
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\Data\Workflow\64da157d-7158-469f-ab1c-2faf422fddc5_workflowBase.xml" />
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\Data\Workflow\F19430D4-6B8E-4BA7-8C36-2E13C677D9EF_workflowExpedientes.xml" />
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\Default.aspx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\document-api.svc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\Global.asax">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\hibernate.cfg.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\network-api.svc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\robots.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\Scripts\Basic Data\B01-LoadBasicCoreData.sql" />
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\Scripts\Basic Data\B10-LoadBasicCMSData.sql" />
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\Scripts\Basic Data\B20-LoadBasicDocumentData.sql" />
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\Scripts\Basic Data\B30-LoadBasicMailingData.sql" />
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\Scripts\Create Tables\C01-SchemaNetwork.sql" />
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\Scripts\Create Tables\C02-SchemaCMS.sql" />
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\Scripts\Create Tables\C03-SchemaDocument.sql" />
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\Scripts\Create Tables\C04-SchemaMailing.sql" />
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\Scripts\createDb.sql" />
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\Scripts\createUserDb.sql" />
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\Scripts\Delete Tables\D01-SchemaNetwork.sql" />
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\Scripts\Delete Tables\D02-SchemaCMS.sql" />
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\Scripts\Delete Tables\D03-SchemaDocument.sql" />
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\Scripts\Delete Tables\D04-SchemaMailing.sql" />
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\Scripts\Example Data\E01-loadDataWithExamples.sql" />
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\Scripts\Example Data\E10-LoadCMSData.sql" />
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\Scripts\Example Data\E20-loadDocumentData.sql" />
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\Scripts\Example Data\E30-LoadMailingData.sql" />
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\Scripts\Example Data\E99-loadDataTest.sql" />
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\Views\AdvancedDialogs\AuthorizedUserListFilter.ascx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\Views\AdvancedDialogs\AuthorizedUsersPopup.aspx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\Views\Home\Index.aspx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="..\Updater\AboxFormsUpdater\aboxFilesUpdater.xsd">
+      <Link>TestItems\UpdaterInstallation\sourceInstallationFiles\aboxFilesUpdater.xsd</Link>
+      <SubType>Designer</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="TestItems\UpdaterInstallation\installationTest1\Data\" />
+    <Folder Include="TestItems\UpdaterInstallation\projectTest1\lib\Quartz\" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="TestItems\UpdaterInstallation\installationTest1\htdocs\App_GlobalResources\Core.es-CO.resx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="TestItems\UpdaterInstallation\installationTest1\htdocs\App_GlobalResources\Core.resx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="TestItems\UpdaterInstallation\projectTest1\src\Adapting.Web\App_GlobalResources\Core.es-CO.resx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="TestItems\UpdaterInstallation\projectTest1\src\Adapting.Web\App_GlobalResources\Core.resx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="TestItems\UpdaterInstallation\sourceInstallationFiles\App_GlobalResources\Configuration.en.resx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="TestItems\UpdaterInstallation\sourceInstallationFiles\App_GlobalResources\Configuration.es-CO.resx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="TestItems\UpdaterInstallation\sourceInstallationFiles\App_GlobalResources\Configuration.resx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="TestItems\UpdaterInstallation\sourceInstallationFiles\App_GlobalResources\Core.de.resx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="TestItems\UpdaterInstallation\sourceInstallationFiles\App_GlobalResources\Core.en.resx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="TestItems\UpdaterInstallation\sourceInstallationFiles\App_GlobalResources\Core.es-CO.resx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="TestItems\UpdaterInstallation\sourceInstallationFiles\App_GlobalResources\Core.fr.resx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="TestItems\UpdaterInstallation\sourceInstallationFiles\App_GlobalResources\Core.resx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="TestItems\UpdaterInstallation\sourceInstallationFiles\App_GlobalResources\Helps\Helps.de.resx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="TestItems\UpdaterInstallation\sourceInstallationFiles\App_GlobalResources\Helps\Helps.en.resx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="TestItems\UpdaterInstallation\sourceInstallationFiles\App_GlobalResources\Helps\Helps.es-CO.resx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="TestItems\UpdaterInstallation\sourceInstallationFiles\App_GlobalResources\Helps\Helps.fr.resx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="TestItems\UpdaterInstallation\sourceInstallationFiles\App_GlobalResources\Helps\Helps.resx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="TestItems\UpdaterInstallation\installationTest1\htdocs\Web.config">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\projectTest1\src\Adapting.Web\Web.config">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\Web.config">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="TestItems\UpdaterInstallation\sourceInstallationFiles\workflow.xsd">
+      <SubType>Designer</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\CommonSetup\Adapting.CommonSetup.csproj">
+      <Project>{41C605E7-0DDA-4242-97D3-482E25C9B3B6}</Project>
+      <Name>Adapting.CommonSetup</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

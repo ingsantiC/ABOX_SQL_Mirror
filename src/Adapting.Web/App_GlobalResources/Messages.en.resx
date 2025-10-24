@@ -1,0 +1,378 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ErrorSite" xml:space="preserve">
+    <value>Sorry, you have no permission to access the site</value>
+  </data>
+  <data name="UserTypeAlert" xml:space="preserve">
+    <value>Please, select a user type</value>
+  </data>
+  <data name="ItemsDeleted" xml:space="preserve">
+    <value>Items succesfully deleted</value>
+  </data>
+  <data name="DeleteOK" xml:space="preserve">
+    <value>Selected elements have been successfully deleted</value>
+  </data>
+  <data name="NoNullId" xml:space="preserve">
+    <value>Sorry, ID paramater cannot be null</value>
+  </data>
+  <data name="SelectTheme" xml:space="preserve">
+    <value>Sorry, you must select a theme</value>
+  </data>
+  <data name="WholeMinValue" xml:space="preserve">
+    <value>Sorry, the minimum value must be an integer </value>
+  </data>
+  <data name="ChooseTypeOrganization" xml:space="preserve">
+    <value>Please, select an organization type</value>
+  </data>
+  <data name="CodeEntity" xml:space="preserve">
+    <value>Sorry, code {0} already exists</value>
+  </data>
+  <data name="MinValueSmallerMaxValue" xml:space="preserve">
+    <value>Sorry, the minimum value cannot be greater than the maximum</value>
+  </data>
+  <data name="EditOK" xml:space="preserve">
+    <value>Update successfully done</value>
+  </data>
+  <data name="MaxValueMoreThan0" xml:space="preserve">
+    <value>Sorry, the maximum value must be a number greater than 0</value>
+  </data>
+  <data name="DataDate" xml:space="preserve">
+    <value>Sorry, field value must be a date</value>
+  </data>
+  <data name="DateAlert" xml:space="preserve">
+    <value>Please, enter a date later than current date</value>
+  </data>
+  <data name="ValueInListValue" xml:space="preserve">
+    <value>Sorry, field value must be included in the list of possible values</value>
+  </data>
+  <data name="WrongDatas" xml:space="preserve">
+    <value>Sorry, the input data are not correct</value>
+  </data>
+  <data name="LockedDocuments" xml:space="preserve">
+    <value>Sorry, documents have been locked</value>
+  </data>
+  <data name="WrongDocumentType" xml:space="preserve">
+    <value>Wrong document type</value>
+  </data>
+  <data name="DecimalNumber" xml:space="preserve">
+    <value>Sorry, field value must be a decimal number</value>
+  </data>
+  <data name="DateMinLaterMax" xml:space="preserve">
+    <value>Sorry, the minimum date cannot be later than the maximum</value>
+  </data>
+  <data name="ValidEMail" xml:space="preserve">
+    <value>Please, enter a valid email address</value>
+  </data>
+  <data name="FoldersDeleted" xml:space="preserve">
+    <value>Selected folders have been successfully deleted</value>
+  </data>
+  <data name="DisableUser" xml:space="preserve">
+    <value>User disabled</value>
+  </data>
+  <data name="OKDelete" xml:space="preserve">
+    <value>Data successfully deleted</value>
+  </data>
+  <data name="UsersDeleted" xml:space="preserve">
+    <value>Selected users have been successfully deleted</value>
+  </data>
+  <data name="VersionsDeleted" xml:space="preserve">
+    <value>Selected versions have been succesfully deleted</value>
+  </data>
+  <data name="DeniedPermission" xml:space="preserve">
+    <value>Sorry, you do not have the permissions to perform this action</value>
+  </data>
+  <data name="ArchivedDocuments" xml:space="preserve">
+    <value>Documents have been archived</value>
+  </data>
+  <data name="WholeMaxValue" xml:space="preserve">
+    <value>Sorry, the maximum value must be an integer</value>
+  </data>
+  <data name="SelectEntity" xml:space="preserve">
+    <value>Please, you must select an entity</value>
+  </data>
+  <data name="SelectFormat" xml:space="preserve">
+    <value>Please, you must select a format</value>
+  </data>
+  <data name="DateMinWrongFormat" xml:space="preserve">
+    <value>Sorry, the minimum date does not have the correct format</value>
+  </data>
+  <data name="RelationsDeleted" xml:space="preserve">
+    <value>Selected relationships have been successfully deleted</value>
+  </data>
+  <data name="EnableUser" xml:space="preserve">
+    <value>User enabled</value>
+  </data>
+  <data name="EnableUsers" xml:space="preserve">
+    <value>Selected users have been successfully enabled</value>
+  </data>
+  <data name="WholeNumber" xml:space="preserve">
+    <value>Sorry, field value must be an integer</value>
+  </data>
+  <data name="DisableUsers" xml:space="preserve">
+    <value>Selected users have been successfully disabled</value>
+  </data>
+  <data name="SizeMax" xml:space="preserve">
+    <value>The maximum allowed size is {0} {1}.</value>
+  </data>
+  <data name="DecimalMinValue" xml:space="preserve">
+    <value>Sorry, the minimum value must be a decimal number</value>
+  </data>
+  <data name="MinValueMoreThan0" xml:space="preserve">
+    <value>Sorry, the minimum value must be a number greater than 0</value>
+  </data>
+  <data name="ValidFormat" xml:space="preserve">
+    <value>Valid formats are: {0}</value>
+  </data>
+  <data name="NewOK" xml:space="preserve">
+    <value>Item successfully added</value>
+  </data>
+  <data name="SelectContent" xml:space="preserve">
+    <value>Sorry, in order to assign parameters yo must select a content first</value>
+  </data>
+  <data name="InvalidDocumentTarget" xml:space="preserve">
+    <value>Sorry, selected document is not valid to be related to this document</value>
+  </data>
+  <data name="ValidURL" xml:space="preserve">
+    <value>Please, enter a valid URL address</value>
+  </data>
+  <data name="FieldAddOKToSection" xml:space="preserve">
+    <value>The field has been succesfully added to section {0}</value>
+  </data>
+  <data name="CantDeleteTypeOrganization" xml:space="preserve">
+    <value>Sorry, you cannot delete the {0} type as long as it has organizations assigned </value>
+  </data>
+  <data name="Logout" xml:space="preserve">
+    <value>Sorry, your session has expired. Please, login again</value>
+  </data>
+  <data name="DateMaxWrongFormat" xml:space="preserve">
+    <value>Sorry, the deadline must have a correct format</value>
+  </data>
+  <data name="NoValidUser" xml:space="preserve">
+    <value>Invalid username</value>
+  </data>
+  <data name="CodeRol" xml:space="preserve">
+    <value>Sorry, role code already exists</value>
+  </data>
+  <data name="AnnexesDelete" xml:space="preserve">
+    <value>Selected annexes have been succesfully deleted</value>
+  </data>
+  <data name="SelectList" xml:space="preserve">
+    <value>Please, you must select a list</value>
+  </data>
+  <data name="FilterError" xml:space="preserve">
+    <value>Sorry, invalid search filter data</value>
+  </data>
+  <data name="MoveOK" xml:space="preserve">
+    <value>Data successfully moved</value>
+  </data>
+  <data name="MustSelectSiteView" xml:space="preserve">
+    <value>Please, you must select a site view</value>
+  </data>
+  <data name="DecimalMaxValue" xml:space="preserve">
+    <value>Sorry, the maximum value must be a decimal number</value>
+  </data>
+  <data name="DataBool" xml:space="preserve">
+    <value>Sorry, the field value must be a boolean</value>
+  </data>
+  <data name="SelectSection" xml:space="preserve">
+    <value>Please, you must select a section</value>
+  </data>
+  <data name="SelectType" xml:space="preserve">
+    <value>Plase, you must select a type</value>
+  </data>
+  <data name="DeleteUsers" xml:space="preserve">
+    <value>Selected users have been successfully deleted</value>
+  </data>
+  <data name="WholeMaxValue1" xml:space="preserve">
+    <value>Sorry, the minimum value must be an integer</value>
+  </data>
+  <data name="DeleteUser" xml:space="preserve">
+    <value>The user has been successfully deleted</value>
+  </data>
+  <data name="InvalidDestinationFolder" xml:space="preserve">
+    <value>Sorry, it is not possible to {0} &lt;b&gt;{1}&lt;/b&gt;, because it is a subfolder of &lt;b&gt;{2}&lt;/b&gt;</value>
+  </data>
+  <data name="ContactAdmin" xml:space="preserve">
+    <value>Please, contact the administrator (&lt;a href=\"mailto:{0}\"&gt;{0}&lt;/a&gt;)</value>
+  </data>
+  <data name="PasswordExpired" xml:space="preserve">
+    <value>Sorry, your password has expired</value>
+  </data>
+  <data name="TryAgain" xml:space="preserve">
+    <value>Please, try again</value>
+  </data>
+  <data name="UserDisabled" xml:space="preserve">
+    <value>User disabled</value>
+  </data>
+  <data name="WrongUserOrPassword" xml:space="preserve">
+    <value>Sorry, wrong user or password</value>
+  </data>
+  <data name="HasNotSiteViewPermission" xml:space="preserve">
+    <value>Sorry, you do not belong to a role with the permissions to access this website</value>
+  </data>
+  <data name="NotifyError" xml:space="preserve">
+    <value>Error while sending notification</value>
+  </data>
+  <data name="DeleteMenus" xml:space="preserve">
+    <value>Selected menus have been successfully deleted</value>
+  </data>
+  <data name="CopyOK" xml:space="preserve">
+    <value>The copy has been done successfully </value>
+  </data>
+  <data name="DeleteSearchEntries" xml:space="preserve">
+    <value>The selected searches have been successfully deleted</value>
+  </data>
+  <data name="AreYouSureChangeUserType" xml:space="preserve">
+    <value>Are you sure to change the type of user? Remember that you will loose all his metadata and role information.</value>
+  </data>
+  <data name="ChangeUserTypeError" xml:space="preserve">
+    <value>Please, select another type of user </value>
+  </data>
+  <data name="ChangeUserTypeOK" xml:space="preserve">
+    <value>The change of user type has been done successfully</value>
+  </data>
+  <data name="ChangeUserTypeWarning" xml:space="preserve">
+    <value>Caution! If you change the user type, you will loose all his metadata and role information.</value>
+  </data>
+  <data name="FiscalClosureWarning" xml:space="preserve">
+    <value>Please, review carefully the selected parameters in order to proceed with the closure. This action cannot be undone. </value>
+  </data>
+  <data name="NewCaseFolderElement" xml:space="preserve">
+    <value>The new expected document will be inserted in new case folders of the actual type, but already existent case folders will not experience changes</value>
+  </data>
+  <data name="SelectFolder" xml:space="preserve">
+    <value>You must select a folder</value>
+  </data>
+  <data name="SchemaDeleted" xml:space="preserve">
+    <value>Selected schemas have benn deleted from the actual type</value>
+  </data>
+  <data name="ChooseTemplateType" xml:space="preserve">
+    <value>Please, select a template type</value>
+  </data>
+  <data name="SendErrorMessage" xml:space="preserve">
+    <value>An error has occurred while sending. Please review the configuration or contact the webmaster</value>
+  </data>
+  <data name="CodeGroup" xml:space="preserve">
+    <value>Sorry, this group code already exists</value>
+  </data>
+  <data name="UnauthorizedContent" xml:space="preserve">
+    <value>You don't have permissions to access to this content, please login with another user or contact with your system administrator</value>
+  </data>
+</root>

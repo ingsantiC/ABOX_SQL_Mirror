@@ -1,0 +1,232 @@
+﻿@{
+    Layout = "~/Views/Shared/_TwoColumn.cshtml";
+}
+<style>
+    .overflow {
+        height: 500px;
+        overflow: scroll;
+        padding: 20px;
+    }
+</style>
+@using Adapting.Common.Util
+@using Adapting.Core.Web.Extensions
+@using Adapting.Network.Web.Helpers
+@using Adapting.Document.Helpers
+@using Adapting.Document.Domain
+@using System.Data.Linq
+@using Microsoft.Web.Mvc
+@model Adapting.Document.Models.CompressViewModel
+@{
+
+    int docCount = 1;
+    var AuthorizationService = Model.AuthorizationService;
+    string Descent = "abox-compress";
+    var pageDocCompress = Model.PageItemsCompres;
+    var pageFoldersCompress = Model.PageFolderCompress;
+    string messageDocCompress = Model.MessageDocCompress ;
+    string messageFolderCompress = Model.MessageFolderCompress;
+    var totalDocCompress = pageDocCompress != null ? pageDocCompress.TotalItems : 0;
+    var totalFolderCompress = pageFoldersCompress != null ? pageFoldersCompress.TotalItems : 0;
+    string colorDocCompress = totalDocCompress   == 0 ? "red" : "";
+    string colorFolderCompress = totalFolderCompress == 0 ? "red" : "";
+    }
+    <div style="padding:20px">
+        @using (Html.BeginForm("SearchCompress", "Compress", FormMethod.Get))
+            {
+        @Html.Hidden("entityselect",Model.Entity )
+        @Html.Label("Codigo a buscar",new { @style="font-weight:bold"})
+        @Html.TextBox("search")
+        @Html.Button("Search","Buscar",HtmlButtonType.Submit )
+            }
+
+    </div>
+   
+    <div>
+        @if (Model.Entity.ToLower().Contains("document"))
+        {
+            <table id="gridHistory" class="grid">
+                <thead>
+                    <tr>
+                        <th class="tcolumnagran" scope="col"></th>
+                        <th scope="col"></th>
+                        <th class="tcolumnagran" scope="col">Título</th>
+                        <th class="tcolumnagran" scope="col">Nivel de Riesgo</th>
+                        <th class="tcolumnagran" scope="col">Código</th>
+                        <th class="tcolumnagran" scope="col">Tipo documental</th>
+                        <th class="tcolumnagran" scope="col">Versión</th>
+                        <th class="tcolumnagran" scope="col">Autor</th>
+                        <th class="tcolumnagran" scope="col">Fecha alta</th>
+                        @if (Model.showFolderColumn)
+                        {
+                            <th class="tcolumnagran" scope="col">Carpeta</th>
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (pageDocCompress != null)
+                    {
+
+                        foreach (var document in pageDocCompress)
+                        {
+                            var levelrisk = AuthorizationService.GetLevelRiskAssign("Document", document.LevelRisk);
+                            var colorrisk = AuthorizationService.GetAssignPermissionsColor(document.LevelRisk, "Document");
+                            var FilePath = !document.DocumentFilePath.IsNullOrEmpty() ? document.DocumentFilePath : string.Empty;
+                            var entity = document.DocumentTypeCompressed != null ? document.DocumentTypeCompressed.Name + "[" + document.DocumentTypeCompressed.Code + "]" : document.Trd != null ? document.Trd.Name + "[" + document.Trd.Name + "]" : "";
+                            <tr documentCode="@document.Code" class="@Descent  @(docCount % 2 == 0 ? "gridrow_alternate ui-draggable dz-clickable" : "gridrow ui-draggable dz-clickable")">
+                                <td style="padding-right: 0">@Html.Image("~/Content/Images/rightarrow.png", new { @class = "pointer-left", style = "display: none; margin-bottom: -2px" })</td>
+                                <td class="gridrow tcolumnapeq">
+                                    @if (!document.MimeType.IsNullOrEmpty())
+                                    {
+                                        if (document.MimeType == "image/tiff")
+                                        {
+                                            @Html.ImageActionLink("~/Content/Images/tif.png", "", "GetViewCompress", "Compress", "", new { path = FilePath, fileRootPath = "", descent = Descent, mainFileId = "" }, new { id = "documenthistory" })
+                                        }
+                                        else
+                                        {
+                                            @Html.ImageActionLink(MimeHelper.MimeTypeImageSource(document.MimeType, true), "", "GetViewCompress", "Compress", "", new { path = "", fileRootPath = "", descent = Descent, mainFileId = "" }, new { id = "documenthistory" })
+                                        }
+                                        if (docCount == 1 && !Model.showGridRelations)
+                                        {
+                                            var firstDocFileLink = Url.Action("GetViewCompress", "Compress", new { path = "", fileRootPath = "", descent = Descent, mainFileId = "" });
+                                            <input id="firstDocLink" type="hidden" value="@firstDocFileLink" />
+                                        }
+                                    }
+                                </td>
+                                <td>@document.Name  </td>
+                                <td style="color:@colorrisk">@levelrisk  </td>
+                                <td class="gridrow tcolumnagran">
+                                    @Html.ActionLink(document.Code, "ShowCompress", "Compress", new { Id = document.Id }, new { target = "_blank" })
+                                    <img class="compressIcon" alt="documento inactivo" title="Compactado" src="~/Content/Images/Compress.png">
+                                </td>
+                                <td>@entity  </td>
+                                <td class="gridrow tcolumnagran">@document.VersionLabel</td>
+                                <td class="gridrow tcolumnagran">@document.Author</td>
+                                <td class="gridrow tcolumnagran">
+                                    @if (document.DateCreated != null)
+                                    {
+                                        @document.DateCreated.ToString("dd/MM/yyyy HH:mm:ss")
+                                    }
+                                </td>
+                            </tr>
+                            docCount++;
+                        }
+                    }
+                </tbody>
+            </table>
+            <br />
+            <div style="padding :20px">
+                <h2 style="color : @colorDocCompress"> @messageDocCompress   </h2>
+            </div>
+        }
+        @if (Model.Entity.ToLower().Contains("folder"))
+        {
+            <table id="Folder" class="grid">
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th class="tcolumnagran" scope="col">Código </th>
+                                <th class="tcolumnagran" scope="col">Título</th>
+                                <th class="tcolumnagran" scope="col">Autor </th>
+                                <th class="tcolumnagran" scope="col">Tipo</th>
+                                <th class="tcolumnagran" scope="col">Fecha de creación </th>
+                                <th class="tcolumnagran" scope="col">Carpeta o expediente padre</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (pageFoldersCompress != null)
+                            {
+
+                                foreach (var folder in pageFoldersCompress)
+                                {
+                                    var NameType = folder.FolderTypeCompressed == null ? "" : folder.FolderTypeCompressed.Name;
+                                    var Entity = folder.FolderTypeCompressed == null ? "" : folder.FolderTypeCompressed.Entity;
+                                    var FolderTypeCode = folder.FolderTypeCompressed == null ? "" : folder.FolderTypeCompressed.Code;
+
+                                    var ParentId = folder.ParentCompressed == null ? Guid.Empty : folder.ParentCompressed.Id;
+                                    var ParentTitle = folder.ParentCompressed == null ? "" : folder.ParentCompressed.Name;
+                                    var ParentCode = folder.ParentCompressed == null ? "" : folder.ParentCompressed.Code;
+                                    <tr>
+                                        <td>
+                                            @if (NameType.ToLower().Contains("expediente"))
+                                            {
+                                                <img class="compressIcon" title="@NameType" src="~/Content/Images/Casefolder.png">
+                                            }
+                                            else
+                                            {
+                                                <img class="compressIcon" title="@NameType " src="~/Content/Images/folder.png">
+                                            }
+                                        </td>
+                                        <td>  @Html.ActionLink(folder.Code, "ShowFolderCompress", "Compress", new { Id = folder.Id }, new { target = "_blank" })</td>
+                                        <td>@folder.Name    </td>
+                                        <td>@folder.Author</td>
+                                        <td>@NameType</td>
+                                        <td>@folder.DateCreated  </td>
+                                        <td>@ParentTitle</td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                    <br />
+                    <div>
+                            <h2 style="color : @colorFolderCompress">@messageFolderCompress   </h2>
+            
+                    </div>
+
+        }
+    </div>
+
+<script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
+<link href="https://cdn.datatables.net/1.12.1/css/jquery.dataTables.min.css" />
+<script type="text/javascript">
+    const table = $("#gridHistory").DataTable({
+        "language": {
+            "url": "//cdn.datatables.net/plug-ins/1.10.16/i18n/Spanish.json"
+        }
+    });
+    const table2 = $("#Folder").DataTable({
+        "language": {
+            "url": "//cdn.datatables.net/plug-ins/1.10.16/i18n/Spanish.json"
+        }
+    });
+    @*$("#gridHistory").DataTable({
+                                    "language": {
+                                        "url": "//cdn.datatables.net/plug-ins/1.10.16/i18n/Spanish.json"
+                               },
+            processing: true,
+            serverSide: false,
+            //responsive: true,
+            scrollY: '50vh',
+            scrollCollapse: true,
+            //scrollX: '100vh',
+            "sScrollX": "100%",
+            colReorder: true,
+            "order": [],
+            dom: "<'row'<'col-sm-6'B><'col-sm-6'f>>rtip",
+            paging: false,
+            buttons: [
+                { extend: 'copy', title: '@ViewData["Title"]', footer: true, text: "Copiar" },
+                { extend: 'excel', title: '@ViewData["Title"]', footer: true,
+                  exportOptions: {
+                                        columns: ':visible',
+                      format: {
+                                            body: function(data, row, column, node) {
+                                                    data = $('<p>' + data + '</p>').text();
+                                                    return $.isNumeric(data.replace(',', '.')) ? data.replace(',', '.') : data;
+                                                }
+                                            }
+                                        }
+                                    },
+                { extend: 'pdf', title: '@ViewData["Title"]', footer: true },
+            ],
+            initComplete: function (settings, json) {
+                                        const tableApi = settings.oInstance.api();
+                load_filters(tableApi, $("#gridHistory"));
+                                        //tableApi.responsive.recalc();
+                                    }
+                                });
+                                //console.log(table.buttons().container());
+                                table.buttons().container()
+       .appendTo( $('.col-md-6:eq(0)>div', table.table().container() ) ).addClass("float-left mr-3");*@
+
+</script>

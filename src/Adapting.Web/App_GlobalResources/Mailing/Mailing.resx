@@ -1,0 +1,297 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Criterias" xml:space="preserve">
+    <value>Criterios</value>
+  </data>
+  <data name="GotoBasicData" xml:space="preserve">
+    <value>Ir a datos básicos</value>
+  </data>
+  <data name="GotoMailList" xml:space="preserve">
+    <value>Ir al listado de mails</value>
+  </data>
+  <data name="GotoSendConfirmation" xml:space="preserve">
+    <value>Ir a confirmación</value>
+  </data>
+  <data name="Mailings" xml:space="preserve">
+    <value>Mailings</value>
+  </data>
+  <data name="MailList" xml:space="preserve">
+    <value>Criterios listado de correos</value>
+  </data>
+  <data name="MailListResult" xml:space="preserve">
+    <value>Correos enviados</value>
+  </data>
+  <data name="NotRegisteredUsers" xml:space="preserve">
+    <value>Usuarios no registrados</value>
+  </data>
+  <data name="OpenPreview" xml:space="preserve">
+    <value>Abrir vista previa</value>
+  </data>
+  <data name="Preview" xml:space="preserve">
+    <value>Vista previa</value>
+  </data>
+  <data name="SaveAndPreview" xml:space="preserve">
+    <value>Guardar y previsualizar</value>
+  </data>
+  <data name="SelectTemplate" xml:space="preserve">
+    <value>Elija una plantilla</value>
+  </data>
+  <data name="SendConfirmation" xml:space="preserve">
+    <value>Enviar confirmación</value>
+  </data>
+  <data name="SendConfirmationSummary" xml:space="preserve">
+    <value>Resumen del envio</value>
+  </data>
+  <data name="SendMailing" xml:space="preserve">
+    <value>Envio del mailing</value>
+  </data>
+  <data name="Subject" xml:space="preserve">
+    <value>Asunto</value>
+  </data>
+  <data name="CreateCopy" xml:space="preserve">
+    <value>Crear copia</value>
+  </data>
+  <data name="List" xml:space="preserve">
+    <value>Listado</value>
+  </data>
+  <data name="LOPD" xml:space="preserve">
+    <value>LOPD</value>
+  </data>
+  <data name="SendDate" xml:space="preserve">
+    <value>Fecha de envio</value>
+  </data>
+  <data name="Sent" xml:space="preserve">
+    <value>Enviado</value>
+  </data>
+  <data name="MailingSentSuccessfully" xml:space="preserve">
+    <value>Se envió el mailing correctamente a {0} direcciones de correo. Para más información  &lt;a href="{1}"&gt;pulse aquí &lt;/a&gt;</value>
+  </data>
+  <data name="SendMailWarning" xml:space="preserve">
+    <value>Atención, se va a enviar el mailing. ¿Está seguro de realizar esta acción?</value>
+  </data>
+  <data name="ShowMailList" xml:space="preserve">
+    <value>Listado de mails</value>
+  </data>
+  <data name="AttachFile" xml:space="preserve">
+    <value>Fichero adjunto</value>
+  </data>
+  <data name="ToLargeAttachFile" xml:space="preserve">
+    <value>En fichero de adjunto es más grande de lo permitido. El tamaño máximo es {0}</value>
+  </data>
+  <data name="Restart" xml:space="preserve">
+    <value>Deshacer cambios</value>
+  </data>
+  <data name="EndSendDate" xml:space="preserve">
+    <value>Fin fecha de envio</value>
+  </data>
+  <data name="FilterString" xml:space="preserve">
+    <value>Contenido</value>
+  </data>
+  <data name="InitSendDate" xml:space="preserve">
+    <value>Inicio fecha de envio</value>
+  </data>
+  <data name="ShowContents" xml:space="preserve">
+    <value>Contenidos relacionados</value>
+  </data>
+  <data name="ContentsAddedSuccessfull" xml:space="preserve">
+    <value>Los contenidos se han relacionado correctamente</value>
+  </data>
+  <data name="ContentsRemovedSuccessfull" xml:space="preserve">
+    <value>Se han quitado correctamente los contenidos seleccionados.</value>
+  </data>
+  <data name="GotoShowContents" xml:space="preserve">
+    <value>Ir a Contenidos relacionados</value>
+  </data>
+  <data name="RemoveContent" xml:space="preserve">
+    <value>Quitar</value>
+  </data>
+  <data name="RemoveContentMessage" xml:space="preserve">
+    <value>¿Está seguro de eliminar la relación de los contenidos seleccionados?</value>
+  </data>
+  <data name="SingularMailing" xml:space="preserve">
+    <value>Mailing</value>
+  </data>
+  <data name="Addresses" xml:space="preserve">
+    <value>Direcciones</value>
+  </data>
+  <data name="DragandDropContents" xml:space="preserve">
+    <value>Contenidos de la zona. Para añadir más contenidos arrástrelos de otra zona.</value>
+  </data>
+  <data name="HasntRelatedContentsInfo" xml:space="preserve">
+    <value>No hay ningún contenido seleccionado, para agregar contenidos al mailing pulse  "Agregar contenidos"</value>
+  </data>
+  <data name="MailingContentsSummary" xml:space="preserve">
+    <value>A continuación se muestran los contenidos ordenados por zonas. Si quiere añadir mas contenidos haga click  &lt;a href='{0}'&gt;Añadir contenidos&lt;/a&gt;</value>
+  </data>
+  <data name="NoneContents" xml:space="preserve">
+    <value>Estos son los contenidos que no están asociados a una zona, arrástrelos a la zona donde quiere que se muestren</value>
+  </data>
+  <data name="mailing" xml:space="preserve">
+    <value>Mailing</value>
+  </data>
+  <data name="Not_Sent" xml:space="preserve">
+    <value>Sin enviar</value>
+  </data>
+  <data name="CantEditSentMailing" xml:space="preserve">
+    <value>Los boletines enviados no pueden ser editados</value>
+  </data>
+  <data name="InvalidMails" xml:space="preserve">
+    <value>Las siguientes direcciones de correo no pasaron la validación.</value>
+  </data>
+  <data name="MailingSentWarning" xml:space="preserve">
+    <value>El mailing se envió correctamente a {0} direcciones de correo y no se ha podido enviar a {1} direcciones de correo. &lt;br/&gt; Para más información  &lt;a href="{2}"&gt;pulse aquí &lt;/a&gt;</value>
+  </data>
+  <data name="MailListResultMessage" xml:space="preserve">
+    <value>A continuación el listado de direcciones de correo a las que fue enviado el mailing.</value>
+  </data>
+  <data name="AreaDescriptionContents1" xml:space="preserve">
+    <value>Zona de contenidos 1 (Contents1)</value>
+  </data>
+  <data name="AreaDescriptionContents2" xml:space="preserve">
+    <value>Zona de contenidos 2 (Contents2)</value>
+  </data>
+  <data name="AreaDescriptionHighlights" xml:space="preserve">
+    <value>Contenidos destacados (Highlights)</value>
+  </data>
+  <data name="AreaDescriptionNone" xml:space="preserve">
+    <value>Contenidos que no se muestran en el mailing.</value>
+  </data>
+  <data name="HtlmResultMessage" xml:space="preserve">
+    <value>Mensaje enviado al listado de correos seleccionado.</value>
+  </data>
+  <data name="ResultHtml" xml:space="preserve">
+    <value>Mensaje enviado</value>
+  </data>
+  <data name="CancelSuscriptionOK" xml:space="preserve">
+    <value>Se ha realizado correctamente la cancelación de la suscripción al mailing.</value>
+  </data>
+  <data name="BodyMissing" xml:space="preserve">
+    <value>No ha introducido nada en el cuerpo del mailing</value>
+  </data>
+  <data name="SenderEmail" xml:space="preserve">
+    <value>Email del remitente</value>
+  </data>
+  <data name="SenderName" xml:space="preserve">
+    <value>Nombre del remitente</value>
+  </data>
+  <data name="Sender" xml:space="preserve">
+    <value>Remitente</value>
+  </data>
+</root>

@@ -1,0 +1,326 @@
+Document: 
+
+* #4945 No traduce los estados en el plugin de "CreateChecklistForHolder" (Resuelta) Soporte:http://planificacion.adapting.com:81/redmine/issues/20705 
+
+* #4951 Error de desbordamiento en filtro de expedientes y documentos por query poco precisa (Resuelta) Soporte:20693 
+
+* #4955 Se ha dañado la búsqueda de documentos por tipo documental, folder/expediente y palabras claves en el webservice "SearchDocuments" (Resuelta)  
+
+* #4952 Añadir enlace de MOVER A EXPTE junto al botón de BORRAR en la vista de Contenidos del expediente (Resuelta)  
+
+* #4957 Los links de huecos en expedientes de almacenamiento no deben crear huecos (Testeada) Soporte:2918 
+
+* #4960 Optimizar mover a expediente desde expedientes de almacenamiento (Resuelta)  
+
+* #4961 El webservice "CreateCompressDocument" debe compactar el tipo documental, el folder y el metadato si esta en Abox. (Resuelta)  
+
+* #4962 Revisar función de FormDocument por tema de rendimiento (Resuelta)  
+
+* #4944 Ampliación de la funcionalidad de RELACIONAR contenidos con tipo de relación, incluyendo cambio en tablas de BD y vistas de la pestaña Relaciones (Resuelta)  
+
+* #4963 Mostrar en los visores de PDF cuando un documento tenga el formato estándar PDF/A (como hace Adobe) (Testeada)  
+
+* #4817 Ocultar el botón de Borrar (anexo sec.) cuando el usuario no tenga los permisos para hacerlo (pestaña Anexos secundarios) (Resuelta)  
+
+* #4970 Actualizar tablas de archivo inactivo según requerimientos. (Resuelta)  
+
+* #4972 Actualizar el servicio que duplicar documentos con lo último de tipo de relaciones (Resuelta)  
+
+* #4973 Implementar el generador de código de histórico para el webservice "CreateCompressDocument" (Resuelta)  
+
+* #4974 Error al tratar de descargar tipos documentales con menú lateral de acciones (Resuelta)  
+
+* #4966 Exportar a CSV desde carpeta el nombre del anexo principal correctamente y cambiar el orden de la columna Code (Testeada)  
+
+* #4876 Mejoras varias en ficha de edición del documento esperado (holder) del expediente y orden de holders (Resuelta)  
+
+* #4977 Error de permisos en pestaña de RELACIONES (documentos y expedientes) (Resuelta)  
+
+* #4980 Modificar vista de Anexos secundarios para bloquear modificación de anexos externos cuando el documento esté bloqueado.  (Resuelta)  
+
+* #4633 No elimina todas las versiones del documento al BORRAR documento (sin papelera) y problemas con el ALTA de nuevas versiones (Testeada)  
+
+* #4969 Mejoras en el visor combinado de inactivos y activos. (Resuelta)  
+
+* #4978 Error de permisos en la pestaña de ANEXOS SECUNDARIOS (sólo documentos) (Testeada)  
+
+* #4982 Añadir nuevo método en DocumentService que no duplique las relaciones al crear una copia de documento (Resuelta) Soporte:http://planificacion.adapting.com:81/redmine/issues/20822#note-8 
+
+* #4983 Error grave de validación de la ficha del documento en modo RECORD al faltarle campos o metadatos obligatorios (Testeada)  
+
+* #4984 Ajustar los redirects y/o enlaces del documento al expediente padre (pestaña Contents) en varios casos (Resuelta)  
+
+* #4994 Permitir que el servicio 'SetMode' en el webservice de Document pueda cambiar a modo normal (Resuelta)  
+
+* #4991 Crear ficha de documento inactivo (Resuelta)  
+
+* #4996 Revisar servicio "CreateDocument" en el webservice de Document (Resuelta)  
+
+* #4998 Sale error al crear una versión del documento sin anexo principal (Resuelta)  
+
+* #4992 Icono al lado del nombre del expediente para detectar cuando un expediente tenga documentos inactivos (Resuelta)  
+
+* #4993 Mejorar grid de resultados del visor combinado (Resuelta)  
+
+* #5003 Al importar documentos no se están ejecutando los eventos suscribibles. (Resuelta)  
+
+* #4986 Generar reporte de tareas del contenido en formato CSV desde pestaña de Workflow (Resuelta) Soporte:http://planificacion.adapting.com:81/redmine/issues/20872 
+
+* #5007 Aparecen expedientes en el árbol de carpetas + problemas con la selección en el popup de documentos/expedientes relacionados (Resuelta)  
+
+* #5011 Crear servicio web para busquedas de expedientes (Resuelta)  
+
+* #5008 Optimizaciones del visor combinado para uso masivo de consulta  (Resuelta)  
+
+* #5010 Descarga de ficheros por webservice para documentos inactivos (Resuelta)  
+
+* #5013 No muestra iconos de cerrado y archivado de subexpedientes en la vista de contenidos del expediente (Resuelta)  
+
+* #4988 Añadir a la ficha de la serie documental la ubicación de los holders (antes o después de los documentos) (Resuelta) Soporte:http://planificacion.adapting.com:81/redmine/issues/20872 
+
+* #5015 Error al crear una carpeta (Bandeja) con el tipo de carpeta seleccionado  (Resuelta)  
+
+* #5017 Problema de pérdida y descuadre de menú izquierdo para usuarios pasivos (Resuelta)  
+
+* #5016 Al relacionar/eliminar relación de un contenido NO registra información suficiente y la segunda vez no registra NADA en EventLog (Resuelta)  
+
+* #5031 Error en el servicio de GetFileStream: "Requested value 'Download' was not found." (Resuelta)  
+
+* #5032 Ocultar/visualizar el enlace al explorador de anexos externos (ElFinder) con el PATH que hay en appSettings.config (Resuelta) Soporte:http://planificacion.adapting.com:81/redmine/issues/21027 
+
+* #5030 Errores en hiperenlaces en la vista de contenidos del expediente (cuadro de subexpedientes) + ajuste posición iconos (Resuelta)  
+
+* #5035 Implementar validación de metadatos en webservice de 'UpdateMetadaValues' (Resuelta) Soporte:21049 
+
+* #5040 Fallo de ViewAndEditPdf cuando el documento no tiene Anexo principal (Resuelta)  
+
+* #5038 Versionar documentos tipos pdf con contraseña (Resuelta) Soporte:21110 
+
+* #5044 Se requiere la posibilidad de reutilizar holder cuando el documento a mover sea el mismo que contenga el holder (Resuelta) Soporte:http://planificacion.adapting.com:81/redmine/issues/2918 
+
+* #5039 Error al filtrar dentro de un expediente con el filtro de ARCHIVADO (Resuelta)  
+
+* #5045 No convierte a record los anexos que se cargan por drag&drop en un documento borrador con tipo documental "record" (Resuelta)  
+
+* #5042 Error al descargar el XML de exportación de metadatos desde el listado de CAMPOS de metadatos + misma prueba con ESQUEMAS (Cerrada)  
+
+* #5043 Da error al cambiar el TIPO DOCUMENTAL cuando el documento tiene un título largo de >=257 caracteres (Resuelta)  
+
+* #5025 Optimización de la funcionalidad de generación de anexos con plantillas + creación fichas documento vacías + tests realistas (Resuelta)  
+
+* #5041 Ocultar documentos dentro de un expediente que están ARCHIVADOS y fuera del holder  (Resuelta)  
+
+* #5047 Ampliar el filtro del listado de expedientes con un igual/contiene sobre la serie documental, similar al buscador avanzado (Resuelta)  
+
+* #4483 No genera correctamente el ZIP de descarga de contenidos desde una carpeta raíz - CBOX (Resuelta)  
+
+* #5055 Controlar el número de documentos del check-list del expediente (vista Contenidos) (Resuelta)  
+
+* #5063 Visualizar los anexos externos en la pestaña de anexos para mejora de "solicitud de copia" (Resuelta) Soporte:http://planificacion.adapting.com:81/redmine/issues/21285 
+
+* #5064 Error al mover un documento que está dentro de un sub expediente desde la vista del expediente principal (Resuelta) Soporte:21372 
+
+* #4802 Hacer robusta la visualización de excel, power points, etc... (Resuelta)  
+
+* #5077 Firma no reconocida por el sistema (Resuelta)  
+
+* #5078 Se necesita mostrar la validez de las firmas sin necesidad de entrar en el detalle de "Ver firma" (Resuelta)  
+
+* #4873 Posibilidad de versionamiento de TRDs diferenciando Series documentales, Tipos documentales y Valores iniciales (fichero TRD) (Comentarios)  
+
+* #5085 Crear servicio para mover documentos entre repositorios y usarlo en la creación de documentos (Resuelta)  
+
+* #4841 Impedir la edición/cambio de la carpeta padre desde la ficha de edición del Documento, Expediente y Carpeta para usuarios diferente a Partner y Super (Resuelta)  
+
+* #4387 Ocultar botones de ALTA EXPEDIENTE/ ALTA DOCUMENTO/ ALTA CARPETA cuando los metadatos de la carpeta padre NO permiten ninguna creación (Resuelta)  
+
+* #5093 Abox no es capaz de generar un reporte CSV con el listado de documentos de una bandeja con muchos documentos (Resuelta)  
+
+* #5115 Permitir zonas condicionadas en formularios de Word que se omitan al renderizar el formulario (Reasignada)  
+
+* #5116 Permitir especificar los campos a mostrar dentro de los metadatos de formato Organization (plantillas de formularios) (Reasignada)  
+
+Workflow: 
+
+* #4586 Filtrar el iJob de notificación de tareas cercanas al vencimiento por categorías de tareas (Resuelta) Soporte:2367 
+
+* #4985 Ajustes en funcionalidad de alta de tareas manuales para cualquier categoría (Resuelta) Soporte:http://planificacion.adapting.com:81/redmine/issues/20872 
+
+* #5023 Incluir el marco de acciones de tarea (vista VER) también en la ficha de EDICIÓN de la tarea (Resuelta)  
+
+* #4703 Cambiar tipo de desplegable de categorías por uno más usable de selección múltiple (si es necesario también los 2 de arriba de estado) (Cerrada)  
+
+* #4682 Implementar guardas encadenadas en compuertas al transformar de BPMN a Workflow (Resuelta)  
+
+* #5061 En la vista de "Mi Calendario" actualizar las cajas de los filtros "Estado" y "Prioridad" de checks por combos de selección múltiple  (Resuelta)  
+
+* #5092 Ocultar botón de GUARDAR tarea, cuando el usuario no tiene permiso + añadir link a ficha Ver (desde Edición)  (Resuelta)  
+
+* #5102 Nuevo botón (comando) de TAREA que permite cancelar tareas solamente al AUTOR (categoría default) (Resuelta)  
+
+Core: 
+
+* #4949 Ampliar y documentar guarda CompareMetadataValue que permite relacionar varias expresiones mediante operador global AND/OR (Resuelta) Soporte:20853 
+
+* #4943 Corregir y mejorar Job de reindexación automática de los documentos del día (Rechazada) Soporte:20760 
+
+* #4924 Los elementos de los metadatos de tipo LISTADO (List) deben incorporar un código (Resuelta)  
+
+* #4950 Generar opción de mantenimiento para detectar y recalcular permisos perdidos en contenidos (Resuelta)  
+
+* #4948 Añadir a la acción AssignPermissions la posibilidad de eliminar los permisos específicos de un rol/organización/usuario al propio contenido (Resuelta)  
+
+* #4965 Permitir la importación del tag "NewCode" en documentos y expedientes que modifica el código del contenido (verificando su no repetición) (Resuelta)  
+
+* #4964 Permite crear organizaciones en el metadato OrgDatabaseLink a usuarios sin permiso de crear organizaciones (Resuelta) Soporte:20797 
+
+* #4975 AdvancedSearch no detecta que los Metadatos buscables  tipo fecha sean de formato simple o avanzado  (Resuelta)  
+
+* #4954 Importador de documentos del archivo inactivo como nueva entidad del Importador (Resuelta)  
+
+* #4106 En las búsquedas por metadatos que NO tengan hora, ocultar las horas en los controles de fecha del buscador  (Resuelta)  
+
+* #3388 Error en el orden de los términos de búsqueda avanzada en expedientes y carpetas (Resuelta)  
+
+* #4976 Eliminar u ocultar del cambo de búsqueda avanzada (TODOS LOS CONTENIDOS) los esquemas que NO tengan metadatos buscables (Resuelta)  
+
+* #4979 Implementar permisos por cualquier tipo de rol en Busquedas guardadas (Resuelta) Soporte:20851 
+
+* #4981 La entidad Organización no trabaja correctamente con el GenericXMLCodeGenerator: no le asigna nuevos números automáticamente (Testeada)  
+
+* #4891 Se requiere añadir la ruta y el nombre exacto de anexo principal en el exportador de documentos + Revisar lentitud (Resuelta)  
+
+* #4674 Mejorar búsqueda e información en listados de metadatos (Testeada)  
+
+* #5002 Al importar documentos y expedientes con metadatos de formato Usuarios, Organizaciones ó RoleLinks no admite códigos de usuario, rol y organización (sólo GUIDs) (Resuelta)  
+
+* #5001 Facilitar consultar de ficha y modificación de permisos en una carpeta que contiene multitud de expedientes (Resuelta)  
+
+* #5005 El webservice UpdateMetadataValues no coge bien los valores de los metadatos de tipo Listado y de tipo Boolean (Resuelta)  
+
+* #4987 Ajuste funcionalidad de desactivación de usuarios con nueva fecha de vencimiento (Resuelta) Soporte:http://planificacion.adapting.com:81/redmine/issues/20872 
+
+* #5006 Agregar un campo Boolean para controlar la vigencia de los elementos de listas maestras + modificar las vistas necesarias (Resuelta)  
+
+* #5014 El metadato MasterList no está completo mientras existan listas relacionadas de niveles inferiores sin diligenciar (validación de obligatorio) (Resuelta)  
+
+* #4997 No deja crear usuarios pasivos al rol ADMIN, aunque haya licencias de pasivos suficientes (Resuelta) Soporte:20880 
+
+* #4989 Desarrollo vista informativa en auditoría en 9 metadatos, roles, usuarios y contenidos  (Resuelta) Soporte:http://planificacion.adapting.com:81/redmine/issues/20872 
+
+* #5020 Se interrumpe la importación y da error (bucle infinito) cuando uno de los ficheros que se importan presenta errores  (Resuelta)  
+
+* #4789 No permite relacionar expedientes entre sí con el importador de expedientes (tag <Relations>) (Resuelta)  
+
+* #5004 Optimización del recálculo de permisos desde contenido raíz hacia hijos (Resuelta)  
+
+* #5024 El metadato Organización debe reconocer organizaciones por código tambien y no solo por su GUID (Resuelta)  
+
+* #5021 No carga las imágenes del formulario de informes en la carpeta donde se consultan para montar los documentos con los reportes (Resuelta)  
+
+* #5029 Permitir búsqueda por varios elementos en el OrgDatabaseLink al seleccionar opción de ALGUNO (Resuelta)  
+
+* #5022 Ampliar la función "AssignPermissions" con opción de dar un permiso a todas las organizaciones de un tipo de organización dado (Resuelta)  
+
+* #5034 Ajustar las búsquedas para que cuando se pasen campos vacíos con CONTIENE omita esos campos al realizar la consulta + resolver error fechas (Resuelta)  
+
+* #5036 Implementar caducidad automática de contraseñas por intervalo de tiempo y no por fecha absoluta (Resuelta)  
+
+* #5046 Mejoras y revisión de la implementación del Memebership (Cerrada) Soporte:20892 
+
+* #5049 Añadir enlaces para facilitar la gestión de las listas maestras (Resuelta)  
+
+* #5050 Error en el value de los elementos de lista maestras en los metadatos buscables  (Resuelta)  
+
+* #4911 La auditoría anota doble log al cambiar el TIPO documental de un documento + no deja cambiar de SERIE al expediente (Resuelta)  
+
+* #4793 Añadir un nuevo tag "Comments" para poder incluir las observaciones de la tarea y poder utilizar los tags del cuerpo también en el asunto (Resuelta)  
+
+* #4999 Se acumulan búsquedas temporales (asociadas a informes) en el listado de búsquedas guardadas (Resuelta)  
+
+* #5051 Prevención de ataques de XSS en páginas de Login, Configuración y Parametrización (Resuelta)  
+
+* #5037 Visualizar gráficamente la evolución del archivo histórico (comprimido) (Resuelta)  
+
+* #5048 Crear una nueva opción para consultar y filtrar los logs de mensajes (MessageLogs) (Resuelta)  
+
+* #5053 Problemas con los permisos de VER en tipos de carpeta, tipos documentales y series documentales (Resuelta)  
+
+* #5056 Mejorar consulta del EventLog para optimizar carga (Resuelta)  
+
+* #5062 Implementar parametrización del Membership openLDAP (Resuelta) Soporte:21346 
+
+* #5065 Integrar la funcionalidad de automatismos de carpetas/expedientes dentro de Abox (Resuelta) Soporte:21192 
+
+* #5057 Ampliación del metadato Role-Link para controlar entidades a cargar y qué usuarios se pueden cargar (Resuelta)  
+
+* #5058 Los popups de selección de usuarios deben incorporar una columna con un metadato del usuario (tipo OrganizationLink) + marcar inactivos (Resuelta)  
+
+* #5059 Ajuste de la vista de todos las ventanas emergentes para ubicarlas en la parte superior-centradas y redimensionarlas a un porcentaje de página (Resuelta)  
+
+* #5073 Ajustar funcionalidades básicas de Abox a un nuevo metadato customizado de tipo "orgDatabaseLink" (Resuelta)  
+
+* #5070 Al mover expedientes con el tag "Parent" en el importador de expedientes NO deben recalcularse permisos de documentos (Resuelta)  
+
+* #4103 Permitir la importación desde el navegador Chrome (Resuelta)  
+
+* #5067 El webservice UpdateMetadataValues no admite pasar ficheros por formato Base 64  (Testeada)  
+
+* #5071 Al exportar Organizaciones (Usuarios) (que tienen metadatos de tipo RoleLink (UserLink/OrganizationLink) los GUIDs se deben convertir a códigos normales (Resuelta)  
+
+* #5060 Iconos faltantes en las acciones del listado de metadatos (Resuelta)  
+
+* #5074 Problemas en la importación de campos de metadatos (Resuelta)  
+
+* #5052 El listado de listas maestras debe mostrar el código y ordenarse por código (Resuelta)  
+
+* #2544 Mejorar seguridad en la solicitud del restablecimiento de contraseña (Resuelta)  
+
+* #4256 Incluir lectura por Jquery del metadato de "Lista maestra" en las BUSQUEDAS AVANZADAS (tomar código de la ficha de editar) (Testeada)  
+
+* #5075 Ajustar script de carga y crear página para gestionar los tipos de carpeta (Resuelta)  
+
+* #5076 Al deshabilitar a un usuario por número de intentos incorrectos de login ó vencimiento, se debe notificar al webmaster para que exista un control (Testeada)  
+
+* #5083 La utilidad de recálculo de permisos (mantenimiento) no culmina en algunas carpetas por algún problema con la estructura de los contenidos (Resuelta)  
+
+* #4763 Permitir que las listas maestras funcionen con JQuery (Definicion del metadato) (Resuelta)  
+
+* #5087 Generar ETIQUETA de organización en el metadato CustomOrganizationDataBaseLink en el alta de un contenido (Resuelta)  
+
+* #4843 Controlar el número máximo de usuarios que se pueden seleccionar en el metadato Role-Link  (Resuelta)  
+
+* #5084 Se permite una relación circular en base de datos catastrófica (tabla StaticContents) con la opción de Propiedades (Resuelta)  
+
+* #5091 Permitir el cambio de tipo de carpeta con el importador de carpetas (bandejas) sin restricciones (Resuelta)  
+
+* #5054 Se olvidó agregar el nuevo campo de "Sin permiso de creación" en el exportador e importador de HOLDERS (Resuelta)  
+
+* #5097 No funciona el selector del metadato "Lista maestra múltiple" por algún conflicto (Resuelta)  
+
+* #5103 Se requiere diferenciar los eventos de creación y de edición de tareas (opcional, diferenciar por tipo de entidad) (Resuelta)  
+
+* #5019 Los atributos de la clase FieldType en Adapting.Core deben volver a ser constantes (Rechazada)  
+
+* #5109 La opción "Más filtro"  del popup de usuarios y de organizaciones desde la vista "AdvancedSearch" en un metadato buscable de tipo rolelink, no se despliegan las opciones.    (Resuelta) Soporte:21722 
+
+AboxReport: 
+
+* #4971 Se requiere actualizar los campos de informes que muestran relaciones en Informes de Abox (Resuelta)  
+
+* #5012 Ajustar la vista HTML y el reporte en CSV para que se noten los saltos de línea en los campos de tipo TEXTO LARGO (Resuelta)  
+
+* #4667 Copiar metadatos del tipo de informe en el documento de resultado del informe (sólo primer documento seleccionado y sólo si tiene tipo documental asignado) (Resuelta) Soporte:2669 
+
+* #5108 Ocultar los campos del formulario de definición de INFORMES de abox que no aplican cuando los informes no se autogeneran (Testeada)  
+
+Archive: 
+
+* #5086 Revisión de importadores de CONTENEDORES ARCHIVO, DOCUMENTOS, EXPEDITENTES y ORGANIZ. para evitar códigos repetidos y referencias circulares (Resuelta)  
+
+* #5089 Procedimiento para comparar un XML de cierre certificado de expediente descargado VERSUS XML calculado en tiempo real (Resuelta)  
+
+FlowEditor: 
+
+* #5101 La simulación del workflow falla en algunos casos complejos: se va por otro camino y pierde las actividades siguientes (Resuelta)  
+

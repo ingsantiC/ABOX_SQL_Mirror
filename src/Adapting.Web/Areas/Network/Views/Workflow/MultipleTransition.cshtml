@@ -1,0 +1,288 @@
+﻿@model Adapting.Network.Models.MultipleTransitionModel
+@using Adapting.Core.Web.Extensions
+@using Microsoft.Web.Mvc
+@using Adapting.Core.Workflow
+
+@{
+    Layout = "~/Views/Shared/_ThreeColumn.cshtml";
+}
+
+@section Head{
+
+    @Html.Include().Scripts(new[] {"PopupLib.js", "ListFunctions.js", "ui.datepicker-es.js"}).Join().Compress().Render()
+
+    <script type="text/javascript">
+        
+        $(document).ready(function() {
+            $("#workflableEntity").live("change", function() {
+                $("#form").attr('action', '@Url.Action("MultipleTransition", "Workflow")');
+                $("#form").submit();
+            });
+
+            if ($("#hWorkflowId").val() != "" && $("#hWorkflowId").val() != "undefined" && $("#hWorkflowId").val() != null) {
+                $("#transitions").show();
+                fillDropDownTransitionsByWorkflow($("#hWorkflowId").val(), $("#hWorkflowState").val(), false);
+            }
+
+            $("#hWorkflowId").change(function() {
+                $("#divSelectWorkflowState").show();
+
+                $("#transitions").show();
+                fillDropDownTransitionsByWorkflow($("#hWorkflowId").val(), $("#workflowState").val(), true);
+            });
+
+            $("#workflowState").change(function() {
+                if ($('input[name=filterOption]:checked').val() == "Workflow") {
+                    fillDropDownTransitionsByWorkflow($("#hWorkflowId").val(), $("#workflowState").val(), false);
+                } else {
+                    fillDropDownTransitions($("#hDocumentTypeId").val(), $("#workflowState").val());
+                }
+            });
+        });
+
+        var transitionsURL = '@Url.Action("GetTransitions", "Workflow", new {area = "Network"})';
+        var workflowStatesURL = '@Url.Action("GetWorkflowStates", "Workflow", new {area = "Network"})';
+
+        function fillDropDownTransitions(entityTypeId) {
+            fillDropDownTransitions(entityTypeId, null);
+        }
+
+        function fillDropDownTransitions(entityTypeId, initialState) {
+            $("#divSelectWorkflowState").show();
+
+            if (initialState == "_SomeState_" || initialState == null) {
+                $.ajax({
+                    url: workflowStatesURL,
+                    type: 'post',
+                    dataType: "json",
+                    data: 'entityType=' + entityTypeId + "&initialState=" + initialState,
+                    success: function(data) {
+                        AddDropDownOptions("workflowState", data);
+                    }
+                });
+            }
+
+            $.ajax({
+                url: transitionsURL,
+                type: 'post',
+                dataType: "json",
+                data: 'entityType=' + entityTypeId + "&initialState=" + initialState,
+                success: function(data) {
+                    AddDropDownOptions("transition", data);
+                }
+            });
+        }
+
+        var transitionsURLByWorkflow = '@Url.Action("GetTransitionsByWorkflow", "Workflow", new {area = "Network"})';
+        var workflowStatesUrlByWorkflow = '@Url.Action("GetWorkflowStatesByWorkflow", "Workflow", new {area = "Network"})';
+
+        function fillDropDownTransitionsByWorkflow(workflowId) {
+
+            fillDropDownTransitionsByWorkflow(workflowId, "");
+        }
+
+        function fillDropDownTransitionsByWorkflow(workflowId, initialState, fillDropDownStates) {
+
+            if (fillDropDownStates || (initialState == "_SomeState_" || initialState == null)) {
+
+                // Rellenamos combo de estados
+                $.ajax({
+                    url: workflowStatesUrlByWorkflow,
+                    type: 'post',
+                    dataType: "json",
+                    data: 'workflowId=' + workflowId,
+                    success: function(data) {
+                        AddDropDownOptions("workflowState", data);
+                    }
+                });
+            }
+
+            // Rellenamos combo de transiciones
+            $.ajax({
+                url: transitionsURLByWorkflow,
+                type: 'post',
+                dataType: "json",
+                data: 'workflowId=' + workflowId + "&initialState=" + initialState,
+                success: function(data) {
+                    AddDropDownOptions("transition", data);
+                }
+            });
+        }
+
+        function ExecuteTransitions(isSelection) {
+
+            if ($('#workflowStateSelected').val() != "" && $('#workflowStateSelected').val() != $('#workflowState option:selected').val()) {
+                alert('Si ha pulsado "Ejecutar seleccionados" o "Ejecutar todos" y cambió el estado, debe realizar la busqueda nuevamente para que los estados coincidan.');
+                return;
+            }
+
+            if (isSelection == "true" && ($("#form input:checkbox").length == 0 || $("#form input:checkbox:checked").length == 0)) {
+                alert("No ha seleccionado ninguna entidad");
+                return;
+            }
+
+            if (isSelection == "false" && $("#form input:checkbox").length == 0) {
+                alert("No existen entidades con el filtro seleccionado");
+                return;
+            }
+
+            if (!confirm("Va a realizar un cambio de estado masivo, ¿Desea continuar?")) {
+                return;
+            }
+
+            $("#isSelection").val(isSelection);
+            $("#executeTransitions").val("true");
+
+            var url = '@Url.Action("MultipleTransitionSummary", "Workflow", new {area = "network"})';
+            $("#form").attr("action", url);
+            $("#form").submit();
+        }
+
+        function EvaluateGuardTransitions(isSelection) {
+            
+            if ($('#workflowStateSelected').val() != "" && $('#workflowStateSelected').val() != $('#workflowState option:selected').val()) {
+                alert('Si ha pulsado "Simular seleccionados" o "Simular todos" y cambió el estado, debe realizar la busqueda nuevamente para que los estados coincidan.');
+                return;
+            }
+
+            if (isSelection == "true" && ($("#form input:checkbox").length == 0 || $("#form input:checkbox:checked").length == 0)) {
+                alert("No ha seleccionado ninguna entidad");
+                return;
+            }
+
+            if (isSelection == "false" && $("#form input:checkbox").length == 0) {
+                alert("No existen entidades con el filtro seleccionado");
+                return;
+            }
+
+            $("#isSelection").val(isSelection);
+
+            $("#onlyCheckGuards").val("true");
+            $("#form").submit();
+        }
+
+        function AddDropDownOptions(inputId, data) {
+
+            $("#" + inputId + " >option").remove();
+
+            if (data != null) {
+                var myOptions = data.toString().split(';');
+                $.each(myOptions, function(i, text) {
+
+                    var key = text.toString().split(':')[0];
+                    var value = text.toString().split(':')[1];
+                    if (key == $("#" + inputId + "Selected").val()) {
+                        $("#" + inputId).append(
+                            $('<option selected="selected"></option').val(key).html(value));
+                    } else {
+                        $("#" + inputId).append(
+                            $('<option></option').val(key).html(value));
+                    }
+                });
+            }
+        }
+    </script>
+}
+@using (Html.BeginForm("MultipleTransitionList", "Workflow", new { filterOption = Model.MultipleTransitionFilterType }, FormMethod.Post, new { Id = "form" }))
+{
+    <div id="Filtros">
+        <fieldset id="Filtroscampos1">
+            <table id="filterTable" class="grid">
+                <tbody>
+                    <tr>
+                        <td class="tcolumna1">
+                            <label for="filterString">
+                                @Html.Resource("Core, Entity")
+                            </label>
+                        </td>
+                        <td class="tcolumna2">
+                            @Html.DropDownList("workflableEntity", Model.WorkflableEntities, Html.Resource("Core, SelectEntityF", Html.Resource("Core, Entity")))
+                            @Html.ValidationMessage("workflableEntity")
+                        </td>
+                    </tr>
+                    @if (Model.WorkfableEntity != null)
+                    {
+                        <tr>
+                            <td class="tcolumna1">
+                                @Html.Resource("Core, DateCreated")
+                            </td>
+                            <td class="tcolumna2">
+                                @Html.DateTimePicker("InitDate", Model.InitDate)
+                                @Html.Resource("Core, To")
+                                @Html.DateTimePicker("EndDate", Model.EndDate)
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td class="tcolumna1">
+                                @Html.Resource("Core, FilterWith")
+                            </td>
+                            <td class="tcolumna2">
+                                @Html.RadioButton("filterOption", MultipleTransitionFilterType.Type, Model.MultipleTransitionFilterType == MultipleTransitionFilterType.Type, new { onclick = "$(\"#divSelectType\").show();$(\"#divSelectWorkflow\").hide();$(\"#divSelectWorkflowState\").hide();$(\"#transitions\").hide()" })
+                                @Html.Resource("Core, Type") &nbsp;
+                                @Html.RadioButton("filterOption", MultipleTransitionFilterType.Workflow, Model.MultipleTransitionFilterType == MultipleTransitionFilterType.Workflow, new { onclick = "$(\"#divSelectType\").hide();$(\"#divSelectWorkflow\").show();$(\"#divSelectWorkflowState\").hide();$(\"#transitions\").hide()" })
+                                @Html.Resource("Core, Workflow")
+                            </td>
+                        </tr>
+                             
+                        Html.RenderPartial(string.Format("{0}Filter", Model.WorkfableEntity.Name), Model.FilterMultipleTransition);
+                        
+                        <tr id="divSelectWorkflow" @string.Format("style=display:{0}", Model.MultipleTransitionFilterType == MultipleTransitionFilterType.Workflow ? "table-row;" : "none")>
+                            <td class="tcolumna1">
+                                <label for="filterString">@Html.Resource("Core, Workflow") *</label>
+                            </td>
+                            <td class="tcolumna2">
+                                @Html.DropDownList("hWorkflowId", new SelectList(Model.AllWorkflows, "Id", "Name.SingleString", Model.Workflow), Html.Resource("Core, SelectWorkflow"))
+                            </td>
+                        </tr>
+
+                        <tr id="divSelectWorkflowState" @string.Format("style=display:{0}", Model.MultipleTransitionFilterType == MultipleTransitionFilterType.Workflow ? "table-row;" : "none")>
+                            <td class="tcolumna1">
+                                <label for="filterString">
+                                    @Html.Resource("Workflow, WorkflowState")</label>
+                            </td>
+                            <td class="tcolumna2">        
+                                <select name="workflowState" id="workflowState">
+                                    <option value="_SomeState_">@Html.Resource("Workflow, SomeState")</option>
+                                </select>
+                            </td>
+                        </tr>
+                                                
+                        @Html.Hidden("workflowStateSelected", Model.FilterMultipleTransition != null ? Model.WorkflowState : string.Empty)
+                    }
+                </tbody>
+            </table>
+            @if (Model.WorkfableEntity != null)
+            {
+                @Html.SubmitButton("SearchButton", Html.Resource("Core, Search"))
+            }
+        </fieldset>
+
+          <fieldset id="Filtroscampos2">
+                <table id="transitionTable" class="grid">
+                    <tbody>
+                        @(new MvcHtmlString(string.Format("<tr id=\"transitions\" style=\"display:{0}\">", Model.EntityType == null ? "none" : "block")))
+                        <td class="tcolumna1">
+                            <label for="filterString">@Html.Resource("Workflow, TransitionToExecute")</label>
+                        </td>
+                        <td class="tcolumna2">
+                            <select id="transition" name="transition">
+                            </select>
+                            @Html.Hidden("transitionSelected", Model.FilterMultipleTransition != null ? Model.FilterMultipleTransition.Transition : string.Empty)
+                            @Html.ValidationMessage("noItemSelected")
+                        </td>
+                        @(new MvcHtmlString(string.Format("</tr>")))
+                    </tbody>
+                </table>
+            </fieldset>
+    </div>
+    
+            if (Model.FilterMultipleTransition != null)
+            {
+                @Html.Hidden("isSelection")
+                @Html.Hidden("onlyCheckGuards")
+                @Html.Hidden("executeTransitions")
+
+                @Html.Partial(string.Format("{0}List", Model.WorkfableEntity.Name), Model)
+            }
+}

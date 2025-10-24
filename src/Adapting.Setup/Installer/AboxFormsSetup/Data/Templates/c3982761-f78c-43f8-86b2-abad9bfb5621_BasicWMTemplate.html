@@ -1,0 +1,76 @@
+<style type="text/css">
+    #leftcontent
+    {
+        float: left;
+        width: 66%;
+    }
+    
+    #rigthcontent
+    {
+        float: left;
+        width: 34%;
+    }
+    
+    #contentwrapper
+    {
+        float: left;
+        width: 100%;
+    }
+</style>
+<div id="fb-root">
+</div>
+<script>    (function (d, s, id) {
+        var js, fjs = d.getElementsByTagName(s)[0];
+        if (d.getElementById(id)) { return; }
+        js = d.createElement(s); js.id = id;
+        js.src = "//connect.facebook.net/es_ES/all.js#xfbml=1";
+        fjs.parentNode.insertBefore(js, fjs);
+    } (document, 'script', 'facebook-jssdk'));
+
+</script>
+<div id="Ccontenidocontenido">
+    <div id="contentwrapper">
+        <div id="leftcontent">
+            {body}
+            <div>
+                <div class="fb-like" data-href="{currentUrl}" data-send="true" data-width="450" data-show-faces="true">
+                </div>
+            </div>
+        </div>
+        <div id="rigthcontent">
+            <script src="http://widgets.twimg.com/j/2/widget.js"></script>
+            <script>
+                new TWTR.Widget({
+                    version: 2,
+                    type: 'profile',
+                    rpp: 4,
+                    interval: 30000,
+                    width: 250,
+                    height: 300,
+                    theme: {
+                        shell: {
+                            background: '#333333',
+                            color: '#ffffff'
+                        },
+                        tweets: {
+                            background: '#000000',
+                            color: '#ffffff',
+                            links: '#4aed05'
+                        }
+                    },
+                    features: {
+                        scrollbar: false,
+                        loop: false,
+                        live: false,
+                        behavior: 'all'
+                    }
+                }).render().setUser('{Twitter}').start();
+            </script>
+            <a href="http://twitter.com/{Twitter}">
+                <img src="http://www.twitterbuttons.com/upload/images/19ca38bec0nt1.png" title="By: TwitterButtons.com"
+                    alt="By: TwitterButtons.com" width="259" height="88" /></a>
+        </div>
+    </div>
+    <div class="fb-comments" data-href="{currentUrl}" data-num-posts="2" data-width="400">
+    </div>
+</div>

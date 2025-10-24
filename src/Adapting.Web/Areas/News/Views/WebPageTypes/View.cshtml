@@ -1,0 +1,88 @@
+﻿@model Adapting.News.Models.WebPageTypeFormViewModel
+
+@using Adapting.Core.Web.Extensions;
+@using Adapting.Network.Web.Helpers;
+@using Adapting.Core.Membership;
+@using Adapting.News.Domain;
+@using Adapting.News;
+@using Adapting.Core.Web.Helpers;
+@using Adapting.Core.Contents;
+
+@{    
+    Layout = "~/Views/Shared/_ThreeColumn.cshtml";
+}
+
+    @Html.Hidden("taskId", Model.Item.Id)
+    <div class="tabs">
+        <ul><li><a href="#tabBasicData" id="atabBasicData" class="tabgrande selected">@Html.Resource("Core,BasicData")</a></li></ul>
+    </div>    
+    
+    @Html.Tabs(Model.RigthTabsActions, "tabs1")
+
+    <div id="tabBasicData" class="tab-content">
+      <table>
+            <tr>
+                <td class="tcolumna1">@Html.Resource("Core, Name"):</td>
+                <td class="tcolumna2">@Model.Item.Name.SingleString</td>
+            </tr>
+            <tr>
+                <td class="tcolumna1">@Html.Resource("Core, Code"):</td>
+                <td class="tcolumna2">@Model.Item.Code</td>
+            </tr>
+            @if (User.IsInRole(Role.SuperUser) || User.IsInRole(Role.Partner))
+            {
+             <tr>
+                <td class="tcolumna1">@Html.Resource("Core, protected"):</td>
+                <td class="tcolumna2">@(Model.Item.IsProtected ? Html.Resource("Core, yes") : Html.Resource("Core, no"))</td>
+             </tr>
+            }
+            <tr>
+                <td class="tcolumna1">
+                    @Html.Resource("Core, state"):
+                </td>
+                <td class="tcolumna2">
+                    @(Model.Item.IsLocked ? Html.Resource("Document, Locked") : Html.Resource("Document, Unlocked"))
+                </td>
+            </tr> 
+            <tr>
+                <td class="tcolumna1">
+                    @Html.Resource("Document, Icon"):
+                </td>
+                <td class="tcolumna2">
+                    @Html.ShowImage(Model.Item.Image, FileRepository.ImageTypeRepository, Model.Item.Name.SingleString, new Guid(WebPageType.DefaultWebPageTypeImageId))
+                </td>
+            </tr>
+             <tr>
+                <td class="tcolumna1">@Html.Resource("News, Template"):</td>
+                <td class="tcolumna2">@(Model.Item.Template == null ? string.Format("{0} ({1})",Html.Resource("Core, Inherit"),Model.ShowTemplate) : Model.Item.Template.Name) </td>
+            </tr>
+            @if (NewsSettings.Current.HasWebPageWorkflow)
+            {
+                <tr>
+                    <td class="tcolumna1">@Html.Resource("Core, Workflow"):</td>
+                    <td class="tcolumna2">
+                         @if (Model.Item.AssociatedWorkflow != null && Model.Item.AssociatedWorkflow.WorkflowFile != null) {
+                            
+                             @Html.ActionLink(Model.Item.AssociatedWorkflow.WorkflowFile.Name, "Show", "Workflow", new { area = "Network", Id = Model.Item.AssociatedWorkflow.Id }, new { })
+
+                          } else { 
+                         
+                             @Html.Resource("Workflow, NoWorkflow")
+                          } 
+                     </td>
+                </tr>
+            }
+            <tr>
+                <td class="tcolumna1">@Html.Resource("Core, Description"):</td>
+                <td class="tcolumna2">@Model.Item.Description</td>
+            </tr>
+        </table>
+    </div>
+
+    @Html.Partial("ViewActions", Model)
+    
+
+    @section OtherActionsContent{
+      @Html.DrawRelatedActionBox(Model.RelatedActions)  
+    }
+

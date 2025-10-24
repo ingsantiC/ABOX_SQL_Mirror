@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.2" assembly="Adapting.Document" namespace="Adapting.Document.Domain">
+  <joined-subclass name="Volume" extends="Adapting.Core.Contents.StaticContent, Adapting.Core" table="Volumes">
+    <key column="volumeId" />
+    
+    <property name="Name" column="name" />
+    
+    <property name="Opened" column="opened" />
+
+    <!--<many-to-one class="Folder" name="Folder" column="folderId" />-->
+    
+    <!--<bag name="Documents" inverse="false">
+      <key column="volumeId" />
+      <one-to-many class="Document" />
+    </bag>-->
+
+    <bag name="Records" inverse="false">
+      <key column="volumeId" />
+      <one-to-many class="Record" />
+    </bag>
+    
+  </joined-subclass>
+</hibernate-mapping>

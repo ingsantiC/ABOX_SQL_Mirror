@@ -1,0 +1,45 @@
+﻿@using Adapting.Common.Util
+@using Adapting.Core.Web.Extensions
+@using Adapting.Network.Web.Helpers
+@using Microsoft.Web.Mvc
+@model Adapting.Document.Models.CompressViewModel
+~/Views/Shared/ViewAndEdit.Master
+
+
+@{
+    if (!Model.ShowTrdTree)
+    {
+        Layout = "~/Areas/Document/Views/Shared/ViewCompressHeader.cshtml";
+    }
+    else
+    {
+        Layout = "~/Areas/Document/Views/Shared/ViewCompressWithTrdHeader.cshtml";
+    }
+}
+
+
+
+@section MasterHead
+{
+  
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('#folderNotFound').val("@Model.TitleVisor");
+           
+        });
+
+    </script>
+    <style type="text/css">
+        .folderNotFound {
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            padding-top: 10%;
+        }
+    </style>
+}
+@section TitleDocument
+{
+   <div id="folderNotFound" class="folderNotFound">@Model.TitleVisor </div>
+}
+

@@ -1,0 +1,66 @@
+﻿@using Syncfusion.MVC.EJ
+@using Syncfusion.JavaScript
+@using Adapting.Document.Models
+@using Adapting.Core.Web.Extensions
+@model Adapting.Document.Models.DocumentStatisticsListViewModel
+
+@{
+    Layout = "~/Areas/Document/Views/DocumentStatistics/_Layout.cshtml";
+}
+@section MasterHead {
+    <style>
+        .container_options {
+            display: flex;
+        }
+
+        .row {
+            margin-right: 10px;
+        }
+
+        .e-grid .e-pager .e-pagercontainer {
+            border-width: 0px;
+            overflow: visible;
+        }
+    </style>
+}
+
+@section MainContent
+{
+    <div class="container">
+        <div class="container_table">
+            @(Html.EJ().Grid<GridType>("ViewDataActiveGrid")
+                .Datasource(datasource => datasource.URL("UrlDataGridViewInactive").Adaptor(AdaptorType.UrlAdaptor))
+                .AllowFiltering()
+                .FilterSettings(filter => { filter.FilterType(FilterType.Excel); })
+                .AllowPaging()
+                .AllowSorting()
+                .AllowMultiSorting()
+                .AllowGrouping()
+                .AllowTextWrap()
+                .TextWrapSettings(wrap => { wrap.WrapMode(WrapMode.Both); })
+                .AllowResizeToFit()
+                .ShowColumnChooser()
+                .ToolbarSettings(toolbar =>
+                {
+                    toolbar.ShowToolbar().ToolbarItems(items =>
+                    {
+                        items.AddTool(ToolBarItems.ExcelExport);
+                        items.AddTool(ToolBarItems.Search);
+                    });
+                })
+                .Mappers(map => map.ExportToExcelAction("ExcelExportInactive"))
+                .GroupSettings(group => { group.ShowToggleButton(true); })
+                .Columns(col =>
+                {
+                    col.Field("EventMonth").Format("{0:yyyy-MM}").HeaderText(Html.Resource("Core, Month")).Add();
+                    col.Field("FolderName").HeaderText(string.Format("{0} {1}/{2}", Html.Resource("Core, Name"), Html.Resource("Core, Folder"), Html.Resource("Core, CaseFolder"))).Add();
+                    col.Field("FolderTypeName").HeaderText(string.Format("{0}/{1}", Html.Resource("Document, FolderTypes"), Html.Resource("Core, CaseFolder"))).Add();
+                    col.Field("ContentAuthor").HeaderText(Html.Resource("Core, Author")).Add();
+                    col.Field("EntityTypeName").HeaderText(Html.Resource("Document, DocumentType")).Add();
+                    col.Field("InsertedDocumentCount").HeaderText(string.Format("{0} {1}", Html.Resource("Core, Create"), Html.Resource("Document, Documents"))).Add();
+                })
+                .ClientSideEvents(eve => { eve.ActionBegin("beginHandler"); })
+            )
+        </div>
+    </div>
+}

@@ -1,0 +1,10 @@
+﻿@using Adapting.Network.Models.Contents
+@using Adapting.Core.Web.Extensions
+@using Adapting.Network
+@model DownloadFileFormModel
+@{
+    Layout = null;
+}
+@Html.FileImageActionLink(Model.Item, "GetFile", "File", new { id = Model.Item.Id, repository = NetworkModule.DownloadsRepository, area = "Network" })
+@Html.ActionLink(Model.Item.Title.SingleString, "GetFile", "File", new { id = Model.Item.Id, repository = NetworkModule.DownloadsRepository, area = "Network" }, new { })
+(@Model.Item.Size.ParseFileSize())

@@ -1,0 +1,220 @@
+﻿@model BaseViewModel
+@using Adapting.Core.Web.Models;
+@using Adapting.Network.Web.Helpers;
+@using Adapting.Core.Web.Extensions;
+@using Adapting.Core.Web.Settings
+@using Microsoft.Web.Mvc;
+@using MvcContrib.UI.Html;
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+    <head>
+        
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <title>@Model.PageInfo.Title :: abox</title>
+        <link rel="shortcut icon" href="@Html.Theming().Image("favicon.ico")" />
+        
+        <!-- css -->
+        @Html.Include().Css(new[] { "common.css" }).Render()
+        @Html.Theming().ThemeCSS()
+
+        <!-- atom - rss -->
+        <link rel="alternate" type="application/atom+xml" title="RSS" href="@Html.ResolveUrl("~/Articles/Feed")" />
+        
+        <!-- scripts -->
+        @Html.Include().Scripts(new[] { "jquery-1.7.0.min.js" }).Render()
+        @Html.Include().Scripts(new[] { "jquery-ui-1.8.20.custom.min.js" }).Render()
+        @Html.Include().Scripts(new[] { "jquery.validate.js", "jquery.tooltip.min.js", "jquery.metadata.js" }).Join().Render()
+        @Html.Include().Scripts(new[] { "MenuFunctions.js", "CookieFunctions.js" }).Join().Compress().Render()
+    
+        @Html.Include().Scripts(new[] { "ui.datepicker-es.js",
+                                        "EditFunctions.js",
+                                        "TabFunctions.js",
+                                        "PopupLib.js",
+                                        "ListFunctions.js",
+                                        "SwfUploadFunctions.js",
+                                        "PopupRebuildDocumentLib.js",
+
+                                        "PopupLinkLib.js",
+                                        "PopupSelectFolderLib.js",
+                                        "workflow-tooltip.js",
+                                        "CommentsFunctions.js"}).Join().Compress().Render()
+
+        @Html.Include().Scripts(new[] { "pdfobject.js" }).Render()
+
+        <script type="text/javascript" src="@Url.Content("~/Content/Javascript/jssocials/jssocials.min.js")"></script>
+        <link rel="stylesheet" href="@Url.Content("~/Content/Javascript/font-awesome/css/font-awesome.min.css")" type="text/css" />
+        <link rel="stylesheet" href="@Url.Content("~/Content/Javascript/jssocials/jssocials.css")" type="text/css" />
+        <link rel="stylesheet" href="@Url.Content("~/Content/Javascript/jssocials/jssocials-theme-flat.css")" type="text/css" />
+
+        <script type="text/javascript">
+
+            $(document).ready(function () {
+                $("#share").jsSocials({
+                    showLabel: false,
+                    showCount: false,
+                    text: "@Html.Resource("Core, ContentSocialShareText").Replace("_twitter_", GlobalSettings.Current.TwitterUser).Replace("_title_", "")%>",
+                shareIn: "popup",
+                shares: ["email",
+                {
+                    share: "twitter",           // name of share
+                    label: "Tweet"             // share button text (optional)
+                    //via: "artem_tabalin",       // custom twitter sharing param 'via' (optional)
+                    //hashtags: "jquery,plugin"   // custom twitter sharing param 'hashtags' (optional)
+                }, "facebook", "googleplus", "linkedin", "pinterest", "stumbleupon"/*, "whatsapp"*/]
+            });
+            });
+
+        </script>
+
+        <script type="text/javascript">
+            AppConfig = new Object();
+            AppConfig.baseUrl = '@{var u = Url.Content("~"); if (!u.EndsWith("/")) { u = u + "/"; }}@u';
+            AppConfig.currentTheme = '@Html.Theming().ThemeUrl()';
+
+            $(function () {
+                $("#ajax-indicator").ajaxStart(function () {
+                    $(this).show();
+                });
+                $("#ajax-indicator").ajaxStop(function () {
+                    $(this).hide();
+                });
+            });
+        </script>
+
+        <script type="text/javascript">
+            $(document).ready(function () {
+                $(".Cmessage").hide().fadeIn();
+                $("#ui-datepicker-div").hide();
+                $("#Ccontenidocontenido1columna").addClass("contenedor3columna");
+                $('#Cencabezadocontenido').css('margin-left', '178px');
+                $('#Cvistaanexo').css('width', '43%').addClass('box');
+                $('#Ctextocontenido').css('width', '43%').addClass('box');
+                $('#Cmenu1').css('padding-top', '0%').addClass('box');
+
+                $('#tabBasicData').css('overflow', 'scroll');
+                
+                //Generar etiquetas
+                var a = $('#Cmenu1>div[class=Cacciones]').find('a[href*="/Tags/CreateLabel/"]');
+                a.click(function (e) {
+                    e.preventDefault();
+                    $("#popupLabelOptions").dialog("open");
+                    document.getElementById('ui-dialog-title-popupLabelOptions').innerHTML = 'Etiqueta nuevo radicado';
+                });
+
+                //Seleccionar por defecto la pestaña de metadatos #4772
+                $("#atabMetadata").click();
+                
+            });        
+        </script>
+
+        @RenderSection("MasterHead", required: false)
+        @RenderSection("Head", required: false)
+    </head>
+
+    <body>
+        
+        <div id="envoltorio">
+            
+            <!-- Logo -->
+            <div id="encabezado">
+                <div id="Econtenido">
+                    <div id="Elogo">
+                        @Html.SiteViewLogo(Url)
+                    </div>
+                </div>
+                <div id="Emenu" style="display: inline-block;">
+                    <div id="Ebusqueda">
+                        @{ using (Html.BeginForm("Search", "Search", new { area = "Network" }, FormMethod.Get))
+                            {
+                                Html.RenderAction("LoadUserSearchBox", "Search", new { area = "Network", module = "Document", entity = "document" });
+                            }
+                        }
+                        <!--<span id="vermasEbusqueda">
+            @Html.ActionLink(Html.Resource("Core, GotoEntity", Html.Resource("Core, AdvancedSearch")), "AdvancedSearch", "Search", new { area = "Network", module = "Document", entity = "document" }, new { Class = "vermas", Title = Html.Resource("Core, GotoEntity", Html.Resource("Core, AdvancedSearch")) })
+        </span>-->
+                        <script type="text/javascript">
+                            var defaultText = '@Html.Resource("Core, SearchName")' + '"..."';
+                            $('#query').focus(function () { if ($(this).val() == defaultText) $(this).val(''); });
+                        </script>
+                    </div>
+                    <div id="Efecha">
+                        @DateTime.Now.ToLongDateString()&nbsp;&middot;&nbsp;@DateTime.Now.ToShortTimeString()
+                    </div>
+                    <br />
+                    <div id="Epersonal">
+                        @{
+                            if (Request.IsAuthenticated)
+                            {
+                                <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server" />
+                                Html.RenderAction("Show", "UserDataComponent", new { area = "" });
+                            }
+                            else
+                            {
+                                <div id="Edatos">
+                                    <asp:ContentPlaceHolder ID="ContentPlaceHolder2" runat="server" />
+                                    <ul>
+                                        <li>
+                                            @Html.ActionLink(Html.Resource("Core, Login"), "Index", "Login", new { area = "Network" }, null)
+                                        </li>
+                                    </ul>
+                                </div>
+                            }
+                        };
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Cuerpo -->
+            <div id="cuerpo">
+                <div id="Ccontenido">
+                    <div id="Cencabezadocontenido">
+                        @Html.MessageBox(TempData) 
+                        <!--@*<span class="Cencabezadocontenidoico" style="background-image: url(@Html.Theming().Image("Documents_logo.png"))">*@
+                        @Html.EntityLogo()
+                        @*</span>*@
+                        <div id="Crastrodemigas">&nbsp;</div>-->
+                        @RenderSection("TitleDocument",false)
+                    </div>
+                    <div id="Ccontenidocontenido1columna">
+                        <div id="Cvistaanexo">
+                            @RenderSection("Annex", false)
+                        </div>
+                        <div id="Ctextocontenido">
+                            @RenderSection("MainContent", false)
+                        </div>
+                        <div id="Cmenu1">
+                            @RenderSection("OtherActionsContent", false)
+                            @Html.Hidden("destinationFolder","")
+                            <div id="PopupHolderSelection" title="Seleccione un documento esperado"></div>
+                            <div id="PopupFolderSelection" title="Seleccione una carpeta"></div>
+                            <div id="PopupFolderSingleSelection" title="Buscar carpeta por codigo"></div>
+                            <div id="PopupRebuildDocument" title="@Html.Resource("Document, RebuildDocFromTemplate")"></div>
+                        </div> 
+                    </div>
+                    @Html.Hidden("toReference", Html.Resource("Core, ToReference"))
+                    @Html.Hidden("accept", Html.Resource("Core, Accept"))
+                    @Html.Hidden("cancel", Html.Resource("Core, Cancel"))
+                </div>
+            </div>
+
+            <!-- Pie -->
+            <div id="pie">
+                
+                <span id="footerVersion">&copy;&nbsp;@DateTime.Now.Year abox @Html.ShowVersion()</span>
+                <span>
+                    <a href="http://www.adapting.com">Powered by Adapting</a>
+                    <a href="http://www.adapting.com">@Html.Image(Html.Theming().Image("Ppowered.png"),"Powered by Adapting")</a>
+                </span>
+
+                <span>@Html.DialogMessage("LegalAdvice", Resources.Core.LegalAdvice, Resources.Core.LegalAdvice, Url.Action("ShowLegalAdvice", "Dialogs"))</span>
+                <span>@Html.DialogMessage("Contact", Resources.Core.Contact, Resources.Core.Contact, Url.Action("ShowContactForm", "Dialogs"))</span>
+
+            </div>
+        </div>
+
+        @(MvcHtmlString.Create(new  ScriptContainer(Html.ViewContext.HttpContext).ToString()))
+
+    </body>
+
+</html>

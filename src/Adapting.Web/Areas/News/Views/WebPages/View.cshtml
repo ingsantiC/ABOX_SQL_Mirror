@@ -1,0 +1,89 @@
+﻿@model Adapting.News.Models.WebPageFormViewModel
+
+@using Adapting.Core.Web.Extensions;
+@using Adapting.Network.Web.Helpers;
+@using Adapting.News.Domain;
+@using Adapting.News;
+@using Adapting.Core.Web.Helpers;
+@using Adapting.Core.Contents;
+@using Adapting.Network.Helpers
+@using Adapting.Document.Helpers;
+
+
+@{    
+    Layout = "~/Views/Shared/_ThreeColumn.cshtml";
+}
+
+@section Head{
+    @Html.Include().Scripts(new[] { "Tabfunctions.js", "workflow-tooltip.js" }).Join().Compress().Render()
+}
+
+@section LocationWrapper{
+    @{Html.RenderPartial("News", "WebPageHeader", Model.Item);}
+}
+
+
+   @Html.EntityTabs(Model.Item.EntityType, Model.Item, false, "BasicData", "Metadata", "SeoData")
+    
+    @Html.Tabs(Model.RigthTabsActions,"tabs1")
+    
+    <div id="tabBasicData" class="tab-content">
+      <table>
+          @if (NewsSettings.Current.HasWebPageTypes)
+          {
+                <tr>
+                    <td class="tcolumna1">
+                        @Html.Resource("News, WebPageType"):
+                    </td>
+                    <td class="tcolumna2">
+                        @Html.ShowImage(Model.Item.EntityType.Image, FileRepository.ImageTypeRepository, Model.Item.EntityType.Name.SingleString, new Guid(WebPageType.DefaultWebPageTypeImageId))
+                        @Model.Item.EntityType.Name.SingleString
+                    </td>
+                </tr>
+          }
+            <tr>
+                <td class="tcolumna1">@Html.Resource("News, Alias"):</td>
+                <td class="tcolumna2">@Model.Item.Code @Html.IdentificationInformationExpander("additionalIdentificationInformation", Model.Item.Id)</td>
+            </tr>
+            <tr>
+                <td class="tcolumna1">@Html.Resource("News, Category"):</td>
+                <td class="tcolumna2">@((Model.Item.Parent as StaticContentCategory).Title.SingleString)</td>
+            </tr>
+            <tr>
+                <td class="tcolumna1">@Html.Resource("News, Title"):</td>
+                <td class="tcolumna2">@Model.Item.Title.SingleString</td>
+            </tr>
+             <tr>
+                <td class="tcolumna1">
+                    @Html.Resource("News, Banner"):
+                </td>
+                <td class="tcolumna2">
+                    @if (Model.Item.Banner != null)
+                        {
+                            @Html.Image(Model.Item.Banner.Id, NewsModule.WebPageBannersRepository).Titled(Model.Item.Code).MaxDimensions(200).Render()
+                        }
+                </td>
+            </tr>
+            <tr>
+                <td class="tcolumna1">@Html.Resource("News, PageWebBody"):</td>
+                <td class="tcolumna2">@MvcHtmlString.Create(HttpUtility.HtmlDecode(Model.Item.Body.SingleString))</td>
+            </tr>           
+        </table>
+        @Html.CustomFeaturedFields(Model.Item.EntityType, Model.Item, false)
+        
+               
+    </div>
+
+
+    
+    @Html.DrawEntityFields(Model.Item, false);
+
+    @Html.Partial("ViewActions", Model)
+    
+
+    @section OtherActionsContent {
+
+      @Html.DrawRelatedActionBox(Model.RelatedActions)
+    } 
+
+

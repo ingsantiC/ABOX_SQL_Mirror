@@ -1,0 +1,1159 @@
+<xml>
+  <entities>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>03</Parent>
+      <Name>Presupuestos</Name>
+      <Code>03.02</Code>
+      <Language>es-ES</Language>
+      <Parent>03</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>01/12/2009 0:00:00</DateCreated>
+      <DateModified>01/12/2009 0:00:00</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent />
+      <Name>Abox</Name>
+      <Code>RootFolder</Code>
+      <Language>es-ES</Language>
+      <Parent />
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:45</DateCreated>
+      <DateModified>03/02/2012 9:52:45</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent />
+      <Name>Bandeja de entrada</Name>
+      <Code>Inbox</Code>
+      <Language>es-ES</Language>
+      <Parent />
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:45</DateCreated>
+      <DateModified>03/02/2012 9:52:45</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>Inbox</Parent>
+      <Name>abox document</Name>
+      <Code>InboxDocument</Code>
+      <Language>es-ES</Language>
+      <Parent>Inbox</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>RootFolder</Parent>
+      <Name>Finanzas</Name>
+      <Code>01</Code>
+      <Language>es-ES</Language>
+      <Parent>RootFolder</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>01</Parent>
+      <Name>Contabilidad</Name>
+      <Code>01.01</Code>
+      <Language>es-ES</Language>
+      <Parent>01</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent />
+      <Name>Invoice</Name>
+      <Code>inv</Code>
+      <Language>es-es</Language>
+      <Parent />
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>Inbox</Parent>
+      <Name>abox invoice</Name>
+      <Code>InboxInvoice</Code>
+      <Language>es-ES</Language>
+      <Parent>Inbox</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>RootFolder</Parent>
+      <Name>Compras</Name>
+      <Code>02</Code>
+      <Language>es-ES</Language>
+      <Parent>RootFolder</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>02</Parent>
+      <Name>Suministros</Name>
+      <Code>02.01</Code>
+      <Language>es-ES</Language>
+      <Parent>02</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>02</Parent>
+      <Name>Repuestos</Name>
+      <Code>02.02</Code>
+      <Language>es-ES</Language>
+      <Parent>02</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>02</Parent>
+      <Name>Material de oficina</Name>
+      <Code>02.03</Code>
+      <Language>es-ES</Language>
+      <Parent>02</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>RootFolder</Parent>
+      <Name>Mantenimiento</Name>
+      <Code>03</Code>
+      <Language>es-ES</Language>
+      <Parent>RootFolder</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>RootFolder</Parent>
+      <Name>Comercial</Name>
+      <Code>04</Code>
+      <Language>es-ES</Language>
+      <Parent>RootFolder</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>RootFolder</Parent>
+      <Name>Taller mecánico</Name>
+      <Code>05</Code>
+      <Language>es-ES</Language>
+      <Parent>RootFolder</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>03</Parent>
+      <Name>Piezas</Name>
+      <Code>03.01</Code>
+      <Language>es-ES</Language>
+      <Parent>03</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>04</Parent>
+      <Name>Marketing</Name>
+      <Code>04.01</Code>
+      <Language>es-ES</Language>
+      <Parent>04</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>04</Parent>
+      <Name>Promociones</Name>
+      <Code>04.02</Code>
+      <Language>es-ES</Language>
+      <Parent>04</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>04</Parent>
+      <Name>Ventas</Name>
+      <Code>04.03</Code>
+      <Language>es-ES</Language>
+      <Parent>04</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>04.03</Parent>
+      <Name>Nacionales</Name>
+      <Code>04.03.01</Code>
+      <Language>es-ES</Language>
+      <Parent>04.03</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>04.03</Parent>
+      <Name>Internacionales</Name>
+      <Code>04.03.02</Code>
+      <Language>es-ES</Language>
+      <Parent>04.03</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>05</Parent>
+      <Name>Procedimientos</Name>
+      <Code>05.01</Code>
+      <Language>es-ES</Language>
+      <Parent>05</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>05</Parent>
+      <Name>Calidad</Name>
+      <Code>05.02</Code>
+      <Language>es-ES</Language>
+      <Parent>05</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>05</Parent>
+      <Name>Equipamiento</Name>
+      <Code>05.03</Code>
+      <Language>es-ES</Language>
+      <Parent>05</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>05</Parent>
+      <Name>Incidencias</Name>
+      <Code>05.04</Code>
+      <Language>es-ES</Language>
+      <Parent>05</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>01.01</Parent>
+      <Name>Facturas ventas</Name>
+      <Code>01.01.01</Code>
+      <Language>es-ES</Language>
+      <Parent>01.01</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>01.01</Parent>
+      <Name>Facturas compras</Name>
+      <Code>01.01.02</Code>
+      <Language>es-ES</Language>
+      <Parent>01.01</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>01.01.01</Parent>
+      <Name>Año 2008</Name>
+      <Code>01.01.01.01</Code>
+      <Language>es-ES</Language>
+      <Parent>01.01.01</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>01.01.01</Parent>
+      <Name>Año 2009</Name>
+      <Code>01.01.01.02</Code>
+      <Language>es-ES</Language>
+      <Parent>01.01.01</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>01.01.02</Parent>
+      <Name>Año 2008</Name>
+      <Code>01.01.02.01</Code>
+      <Language>es-ES</Language>
+      <Parent>01.01.02</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>01.01.02</Parent>
+      <Name>Año 2009</Name>
+      <Code>01.01.02.02</Code>
+      <Language>es-ES</Language>
+      <Parent>01.01.02</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>01.01.01.02</Parent>
+      <Name>Enero</Name>
+      <Code>01.01.01.02.01</Code>
+      <Language>es-ES</Language>
+      <Parent>01.01.01.02</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>01.01.01.02</Parent>
+      <Name>Febrero</Name>
+      <Code>01.01.01.02.02</Code>
+      <Language>es-ES</Language>
+      <Parent>01.01.01.02</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>01.01.01.02</Parent>
+      <Name>Marzo</Name>
+      <Code>01.01.01.02.03</Code>
+      <Language>es-ES</Language>
+      <Parent>01.01.01.02</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>01.01.01.02</Parent>
+      <Name>Abril</Name>
+      <Code>01.01.01.02.04</Code>
+      <Language>es-ES</Language>
+      <Parent>01.01.01.02</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>01.01.01.02</Parent>
+      <Name>Mayo</Name>
+      <Code>01.01.01.02.05</Code>
+      <Language>es-ES</Language>
+      <Parent>01.01.01.02</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>01.01.01.02</Parent>
+      <Name>Junio</Name>
+      <Code>01.01.01.02.06</Code>
+      <Language>es-ES</Language>
+      <Parent>01.01.01.02</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>01.01.01.02</Parent>
+      <Name>Julio</Name>
+      <Code>01.01.01.02.07</Code>
+      <Language>es-ES</Language>
+      <Parent>01.01.01.02</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>01.01.01.02</Parent>
+      <Name>Agosto</Name>
+      <Code>01.01.01.02.08</Code>
+      <Language>es-ES</Language>
+      <Parent>01.01.01.02</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>01.01.01.02</Parent>
+      <Name>Septiembre</Name>
+      <Code>01.01.01.02.09</Code>
+      <Language>es-ES</Language>
+      <Parent>01.01.01.02</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>01.01.01.02</Parent>
+      <Name>Octubre</Name>
+      <Code>01.01.01.02.10</Code>
+      <Language>es-ES</Language>
+      <Parent>01.01.01.02</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>01.01.01.02</Parent>
+      <Name>Noviembre</Name>
+      <Code>01.01.01.02.11</Code>
+      <Language>es-ES</Language>
+      <Parent>01.01.01.02</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>01.01.01.02</Parent>
+      <Name>Diciembre</Name>
+      <Code>01.01.01.02.12</Code>
+      <Language>es-ES</Language>
+      <Parent>01.01.01.02</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>01.01.02.02</Parent>
+      <Name>Enero</Name>
+      <Code>01.01.02.02.01</Code>
+      <Language>es-ES</Language>
+      <Parent>01.01.02.02</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>01.01.02.02</Parent>
+      <Name>Febrero</Name>
+      <Code>01.01.02.02.02</Code>
+      <Language>es-ES</Language>
+      <Parent>01.01.02.02</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>01.01.02.02</Parent>
+      <Name>Marzo</Name>
+      <Code>01.01.02.02.03</Code>
+      <Language>es-ES</Language>
+      <Parent>01.01.02.02</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>01.01.02.02</Parent>
+      <Name>Abril</Name>
+      <Code>01.01.02.02.04</Code>
+      <Language>es-ES</Language>
+      <Parent>01.01.02.02</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>01.01.02.02</Parent>
+      <Name>Mayo</Name>
+      <Code>01.01.02.02.05</Code>
+      <Language>es-ES</Language>
+      <Parent>01.01.02.02</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>01.01.02.02</Parent>
+      <Name>Junio</Name>
+      <Code>01.01.02.02.06</Code>
+      <Language>es-ES</Language>
+      <Parent>01.01.02.02</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>01.01.02.02</Parent>
+      <Name>Julio</Name>
+      <Code>01.01.02.02.07</Code>
+      <Language>es-ES</Language>
+      <Parent>01.01.02.02</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>01.01.02.02</Parent>
+      <Name>Agosto</Name>
+      <Code>01.01.02.02.08</Code>
+      <Language>es-ES</Language>
+      <Parent>01.01.02.02</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>01.01.02.02</Parent>
+      <Name>Septiembre</Name>
+      <Code>01.01.02.02.09</Code>
+      <Language>es-ES</Language>
+      <Parent>01.01.02.02</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>01.01.02.02</Parent>
+      <Name>Octubre</Name>
+      <Code>01.01.02.02.10</Code>
+      <Language>es-ES</Language>
+      <Parent>01.01.02.02</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>01.01.02.02</Parent>
+      <Name>Noviembre</Name>
+      <Code>01.01.02.02.11</Code>
+      <Language>es-ES</Language>
+      <Parent>01.01.02.02</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>01.01.02.02</Parent>
+      <Name>Diciembre</Name>
+      <Code>01.01.02.02.12</Code>
+      <Language>es-ES</Language>
+      <Parent>01.01.02.02</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>ce</Parent>
+      <Name>2010</Name>
+      <Code>ce2010</Code>
+      <Language />
+      <Parent>ce</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>ce2010</Parent>
+      <Name>Enero</Name>
+      <Code>ce2010.01</Code>
+      <Language />
+      <Parent>ce2010</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>ce2010</Parent>
+      <Name>Febrero</Name>
+      <Code>ce2010.02</Code>
+      <Language />
+      <Parent>ce2010</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>ce2010</Parent>
+      <Name>Marzo</Name>
+      <Code>ce2010.03</Code>
+      <Language />
+      <Parent>ce2010</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>ce2010</Parent>
+      <Name>Abril</Name>
+      <Code>ce2010.04</Code>
+      <Language />
+      <Parent>ce2010</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>ce2010</Parent>
+      <Name>Mayo</Name>
+      <Code>ce2010.05</Code>
+      <Language />
+      <Parent>ce2010</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>ce2010</Parent>
+      <Name>Junio</Name>
+      <Code>ce2010.06</Code>
+      <Language />
+      <Parent>ce2010</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>ce2010</Parent>
+      <Name>Julio</Name>
+      <Code>ce2010.07</Code>
+      <Language />
+      <Parent>ce2010</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>ce2010</Parent>
+      <Name>Agosto</Name>
+      <Code>ce2010.08</Code>
+      <Language />
+      <Parent>ce2010</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>ce2010</Parent>
+      <Name>Septiembre</Name>
+      <Code>ce2010.09</Code>
+      <Language />
+      <Parent>ce2010</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>ce2010</Parent>
+      <Name>Octubre</Name>
+      <Code>ce2010.10</Code>
+      <Language />
+      <Parent>ce2010</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>ce2010</Parent>
+      <Name>Noviembre</Name>
+      <Code>ce2010.11</Code>
+      <Language />
+      <Parent>ce2010</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>ce2010</Parent>
+      <Name>Diciembre</Name>
+      <Code>ce2010.12</Code>
+      <Language />
+      <Parent>ce2010</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>inv</Parent>
+      <Name>Facturas digitalizadas</Name>
+      <Code>ce</Code>
+      <Language />
+      <Parent>inv</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>inv</Parent>
+      <Name>Facturación electrónica</Name>
+      <Code>fe</Code>
+      <Language />
+      <Parent>inv</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>fe</Parent>
+      <Name>Facturae emitidas</Name>
+      <Code>fe.fp</Code>
+      <Language />
+      <Parent>fe</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>fe</Parent>
+      <Name>Facturae recibidas</Name>
+      <Code>fe.cl</Code>
+      <Language />
+      <Parent>fe</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>inv</Parent>
+      <Name>Cierres fiscales</Name>
+      <Code>ci</Code>
+      <Language />
+      <Parent>inv</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>01</Parent>
+      <Name>Empleados</Name>
+      <Code>01.02</Code>
+      <Language>es-ES</Language>
+      <Parent>01</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>01</Parent>
+      <Name>Administración</Name>
+      <Code>01.03</Code>
+      <Language>es-ES</Language>
+      <Parent>01</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Parent>01.03</Parent>
+      <Name>Mails</Name>
+      <Code>01.03.01</Code>
+      <Language>es-ES</Language>
+      <Parent>01.03</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:52:47</DateCreated>
+      <DateModified>03/02/2012 9:52:47</DateModified>
+    </folder>
+    <folder>
+      <EntityType />
+      <Author>super</Author>
+      <Description>Documentos de super</Description>
+      <Parent />
+      <Name>Mis documentos (super)</Name>
+      <Code>_mydocs-super</Code>
+      <Language />
+      <Parent />
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>03/02/2012 9:53:08</DateCreated>
+      <DateModified>03/02/2012 9:53:08</DateModified>
+    </folder>
+  </entities>
+</xml>

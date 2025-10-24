@@ -1,0 +1,125 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="Adapting.Core.Contents.AclCacheEntry">
+    <Position X="3.5" Y="1" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAoCAAAAAEAAAAAAAAAQAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Contents\AclCacheEntry.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Adapting.Core.Contents.AclCacheHierarchy">
+    <Position X="1.25" Y="5.25" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>AAACAAAAAAAAAIAAAAAAQAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Contents\AclCacheHierarchy.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Property Name="Parent" />
+      <Property Name="Child" />
+    </ShowAsAssociation>
+  </Class>
+  <Class Name="Adapting.Core.Contents.ContentPermission" BaseTypeListCollapsed="true">
+    <Position X="1.25" Y="2.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAICAAAAAEAAAAAAAAAQAAAAAAAAAAAAAAAg=</HashCode>
+      <FileName>Contents\ContentPermission.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Property Name="StaticContent" />
+      <Property Name="Role" />
+    </ShowAsAssociation>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="Adapting.Core.Contents.StaticContent" BaseTypeListCollapsed="true">
+    <Position X="5.25" Y="2.75" Width="1.75" />
+    <Compartments>
+      <Compartment Name="Methods" Collapsed="true" />
+    </Compartments>
+    <TypeIdentifier>
+      <HashCode>FAAAAAggCAAAAAQEAAAkQAyAQAEAAAAAICjAAABHoAA=</HashCode>
+      <FileName>Contents\StaticContent.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Property Name="Parent" />
+    </ShowAsAssociation>
+    <ShowAsCollectionAssociation>
+      <Property Name="FieldValues" />
+      <Property Name="AclEntries" />
+    </ShowAsCollectionAssociation>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="Adapting.Core.Contents.File" Collapsed="true">
+    <Position X="0.75" Y="9" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAACAAAIggAYEAAAAAAAAAAAABCAAAABAAAAAABA=</HashCode>
+      <FileName>Contents\File.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="Adapting.Core.Contents.StaticContentCategory" Collapsed="true">
+    <Position X="3" Y="9" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>EAAQAAiAQAAgAEQAgAAEQAAAAAAAAAAAAABAIAAAAAA=</HashCode>
+      <FileName>Contents\StaticContentCategory.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="Adapting.Core.Membership.Contact" Collapsed="true">
+    <Position X="5.25" Y="9" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAECIACAAAAAAAAIAAAAAAIIBAAACAAAAIgAAIAg=</HashCode>
+      <FileName>Membership\Contact.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Adapting.Core.Membership.OrganizationContent" Collapsed="true">
+    <Position X="7.5" Y="9" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAA=</HashCode>
+      <FileName>Membership\OrganizationContent.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Adapting.Core.Membership.UserContent" Collapsed="true">
+    <Position X="9.75" Y="9" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAABAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Membership\UserContent.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Adapting.Core.Metadata.FieldValue">
+    <Position X="8.25" Y="4.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>ABAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAgAAAAgBA=</HashCode>
+      <FileName>Metadata\FieldValue.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="Adapting.Core.Contents.BaseContent" Collapsed="true">
+    <Position X="8" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>EAAAAACAAAAAAAAAAAAgAAQAAAEAAAAAAABUAAAAAAA=</HashCode>
+      <FileName>Contents\BaseContent.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="Adapting.Common.PersistentObjectWithTypedId&lt;TId&gt;" Collapsed="true">
+    <Position X="9" Y="0.75" Width="1.5" />
+    <TypeIdentifier />
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="Adapting.Core.Membership.Role" Collapsed="true">
+    <Position X="1.25" Y="1.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>gAIQACAAAAAgAAZEEAQgEQwAAAAACAgAAIAMAAAEAAg=</HashCode>
+      <FileName>Membership\Role.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.1" />
+  </Class>
+  <Interface Name="Adapting.Core.Contents.INode" Collapsed="true">
+    <Position X="10" Y="2.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAACgAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAA=</HashCode>
+      <FileName>Contents\INode.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

@@ -1,0 +1,58 @@
+﻿@using Adapting.Core.Web.Extensions
+@using Microsoft.Web.Mvc
+@using MvcContrib
+@using MvcContrib.UI.Grid
+@model Adapting.AboxReport.Models.AboxReportManagement
+
+@{
+    Layout = "~/Views/Shared/_ThreeColumn.cshtml";
+}
+
+@{
+    Html.Grid(Model.Items).Columns(column =>
+    {
+        column.For(p => p.AboxReport.Name).Named(Html.Resource("Core, Name"));
+        column.For(p => p.Author).Named(Html.Resource("AboxReport, Author"));
+        column.For(p => p.AboxReport.Code).Named(Html.Resource("Core, Code"));
+        column.For(p => p.Automatic ? Html.Resource("AboxReport, Automatic") : Html.Resource("AboxReport, Manual")).Named(Html.Resource("AboxReport, Generated"));
+        column.For(p => p.AboxReport.Description).Named(Html.Resource("Core, Description"));
+        column.For(p => p.GetStateText()).Named(Html.Resource("Core, State"));
+        column.For(p => p.WorkTotal).Named(Html.Resource("Core, Total"));
+        column.For(p => p.IsExecuting ? Html.Image(Url.Content("~/Content/Images/loading_g.gif"), Html.Resource("AboxReport, Generating")) : Html.ImageActionLink(p.IsInMemory ? Url.Content("~/Content/Images/Paper_accept.png") : Url.Content("~/Content/Images/DeliverLoan.png"),
+                                                       p.IsInMemory ? Html.Resource("AboxReport, View") : Html.Resource("AboxReport, Generate"),
+                                                       "ReportPreview",
+                                                       "AboxReports", "",
+                                                       new { p.AboxReport.Id, area = "AboxReport", goToPreview = true, author = p.Author }, new { target = "_blank" }))
+                                                       .HeaderAttributes(new Hash(Class => "tcolumnapeq"));
+        /*column.For(p => p.IsInMemory ? Html.ImageActionLink(Url.Content("~/Content/Images/exportpdf.png"),
+                                                       "Exportar a pdf",
+                                                       "ExportReport",
+                                                       "AboxReports", "",
+                                                       new { p.AboxReport.Id, area = "AboxReport", exportType = "pdf", reportCode = p.AboxReport.Code }, new { target = "_blank" }) : MvcHtmlString.Empty)
+                                                       .HeaderAttributes(new Hash(Class => "tcolumnapeq"));
+        column.For(p => p.IsInMemory ? Html.ImageActionLink(Url.Content("~/Content/Images/exportcsv.png"),
+                                                       "Exportar a csv",
+                                                       "ExportReport",
+                                                       "AboxReports", "",
+                                                       new { p.AboxReport.Id, area = "AboxReport", exportType = "csv", reportCode = p.AboxReport.Code }, new { target = "_blank" }) : MvcHtmlString.Empty)
+                                                       .HeaderAttributes(new Hash(Class => "tcolumnapeq"));*/
+        column.For(p => p.IsInMemory ? !p.IsExecuting ? Html.ImageActionLink(Url.Content("~/Content/Images/Paper_reject.png"),
+                                                       Html.Resource("AboxReport, Delete"),
+                                                       "DeleteReportFromMemory",
+                                                       "AboxReports",
+                                                       new { p.AboxReport.Id, area = "AboxReport", reportCode = p.AboxReport.Code, author = p.Author }) : Html.ImageActionLink(Url.Content("~/Content/Images/error.png"),
+                                                       Html.Resource("Core, Cancel"),
+                                                       "DeleteCurrentReportFromMemory",
+                                                       "AboxReports",
+                                                       new { p.AboxReport.Id, area = "AboxReport", reportCode = p.AboxReport.Code, author = p.Author }) : MvcHtmlString.Empty)
+                                                       .HeaderAttributes(new Hash(Class => "tcolumnapeq"));
+    }).Render();
+}
+<script type="text/javascript">
+               
+        $(document).ready(function () {
+             $("#pie").css("margin-top", "30%");
+        });       
+</script>
+<meta http-equiv="refresh" content="30">
+

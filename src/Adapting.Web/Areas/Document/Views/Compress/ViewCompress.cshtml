@@ -1,0 +1,923 @@
+﻿@using Adapting.Common.Util
+@using Adapting.Core.Web.Extensions
+@using Adapting.Network.Web.Helpers
+@using Adapting.Document.Helpers
+@using Adapting.Document.Domain
+
+@using Microsoft.Web.Mvc
+@model Adapting.Document.Models.CompressViewModel
+~/Views/Shared/ViewAndEdit.Master
+
+@{
+    if (!Model.ShowTrdTree)
+    {
+        Layout = "~/Areas/Document/Views/Shared/ViewCompressHeader.cshtml";
+    }
+    else
+    {
+        Layout = "~/Areas/Document/Views/Shared/ViewCompressWithTrdHeader.cshtml";
+    }
+}
+
+@section MasterHead
+{
+    @Html.Include().Scripts(new[] { "jquery.scrollTableBody-1.0.0.js" }).Join().Compress().Render()
+
+    <script type="text/javascript">
+        $(function () {
+            $('a[id^=documenthistory]').click(function () {
+                $('#downLink').show();
+                var downloadLink = $(this).parents('tr').find($('input[name ="imageLinkDoc"]')).val();
+                var a = $(this).parents('tr').find('td').find('a')[1];
+                if (a != undefined) {
+                    console.log(a.innerHTML);
+                    $('#DocCode').html("[" + a.innerHTML + "]");
+                }
+
+                $('#downLink').attr("href", downloadLink);
+                $('#titleDocument').html($(this).parents('tr').find($('input[name ="linkDocTitle"]')).val());
+                $('#sizeFile').html($(this).parents('tr').find($('input[name ="sizeImageTitle"]')).val());
+                var annexesDoc = $(this).parents('tr').find($('input[name ="annexesDoc"]')).val();
+                var annexesDownload = $(this).parents('tr').find($('input[name ="annexesDocDownload"]')).val();
+
+                if (annexesDoc) {
+                    if (this.href) {
+                        annexesDoc = this.href + '|' + annexesDoc;
+                        annexesDownload = downloadLink + '|' + annexesDownload;
+                    }
+                    $('#annexesBrowserLinks').val(annexesDoc);
+                    $('#browserDownloadLinks').val(annexesDownload);
+                    annexesDoc = annexesDoc.split('|');
+                    var annexesDocDownload = annexesDownload.split('|');
+                    showAnnexesBrowser(annexesDoc, 0, annexesDocDownload);
+                    $('#currentAnnex').val(0);
+                    $('#annexesBrowsercont').show();
+                } else {
+                    $('#annexesBrowsercont').hide();
+                }
+                $('#fileviewHistory').load(this.href);
+                var currentRow = $(this).parents('tr');
+                $("#gridHistory .dz-clickable").removeClass("highlight");
+                $("#gridRelation .dz-clickable").removeClass("highlight");
+                $(currentRow).addClass("highlight");
+                $("#gridHistory .pointer-left").hide();
+                $("#gridRelation .pointer-left").hide();
+                $(currentRow).find($('.pointer-left')).show();
+                return false;
+            });
+
+            $('#nextAnnex').click(function () {
+                $('#downLink').show();
+                var currentAnnex = $('#currentAnnex').val();
+                var nextAnnex = parseInt(currentAnnex) + 1;
+                var annexesPaths = $('#annexesBrowserLinks').val();
+                var annexesDocPaths = annexesPaths.split('|');
+                var annexesDownloadLinks = $('#browserDownloadLinks').val();
+                var DocDownloadLinks = annexesDownloadLinks.split('|');
+                showAnnexesBrowser(annexesDocPaths, nextAnnex, DocDownloadLinks);
+                $('#currentAnnex').val(nextAnnex);
+                $('#fileviewHistory').load(this.href);
+                return false;
+            });
+            $('#prevAnnex').click(function () {
+                $('#downLink').show();
+                var currentAnnex = $('#currentAnnex').val();
+                var prevAnnex = parseInt(currentAnnex) - 1;
+                var annexesFilePath = $('#annexesBrowserLinks').val();
+                var annexesPaths = annexesFilePath.split('|');
+                var annexesDownloadLinks = $('#browserDownloadLinks').val();
+                var annexesDownload = annexesDownloadLinks.split('|');
+                showAnnexesBrowser(annexesPaths, prevAnnex, annexesDownload);
+                $('#currentAnnex').val(prevAnnex);
+                $('#fileviewHistory').load(this.href);
+                return false;
+            });
+
+            $("#checkFilterCompressed").click(function () {
+                if (this.checked) {
+                    $('.abox').hide("fast");
+                } else {
+                    $('.abox').show("fast");
+                }
+            });
+
+            $('img[id^=documentRelations]').click(function () {
+                $('#docRelationCode').val($(this).parents('tr').attr('documentCode'));
+                $('#relatedDocs').val($(this).parents('tr').find($('input[name ="relatedIdDocs"]')).val());
+                $("#relationsForm").submit();
+            });
+
+            $('img[id^=downloadZip]').click(function () {
+                var id = $(this).parents('td').find($('input[name="idDocZip"]')).val();
+                console.log(AppConfig.baseUrl);
+                $.ajax({
+                    url: AppConfig.baseUrl + "Document/Compress/CheckZipFiles?id=" + id,
+                    data: "id=" + id,
+                    type: "post",
+                    success: function (data) {
+                        console.log(data.exist);
+                        if (data.exist) {
+                            window.location.href = AppConfig.baseUrl + "Document/Compress/CreateDocumentCompressedZip/" + id;
+                        }else {
+                            alert("No se encontraron ficheros para este documento.");
+                        }
+                    }
+                });
+            });
+
+        });
+
+        $(document).ready(function () {
+            loadFirstDoc($('#firstDocLink').val());
+            if ($('#buildCsv').val() == "true") {
+                $('#buildCsv').val("false");
+                window.location.href = AppConfig.baseUrl + "Document/Compress/DownloadCsv";
+            }
+            $("#downloadCsvLink").click(function () {
+                $("#buildCsv").val("true");
+                $("#searchForm").submit();
+            });
+        });
+
+        function loadFirstDoc(src) {
+            var downloadLink = "";
+            var annexesDoc = null;
+            var annexesDownload = null;
+            if ($('#gridRelation').length) {
+                if ($('#gridRelation tr:nth-child(1)').find($('input[name ="imageLinkDoc"]')).val() || $('#gridRelation tr:nth-child(1)').find($('input[name ="annexesDoc"]')).val()) {
+                    $('#downLink').show();
+                    downloadLink = $('#gridRelation tr:nth-child(1)').find($('input[name ="imageLinkDoc"]')).val();
+                    $('#downLink').attr("href", downloadLink);
+                } else {
+                    $('#downLink').hide();
+                }
+                $('#titleDocument').html($('#gridRelation tr:nth-child(1)').find($('input[name ="linkDocTitle"]')).val());
+                if ($('#gridRelation tr:nth-child(1)').find($('input[name ="sizeImageTitle"]')).val()) {
+                    $('#sizeFile').html($('#gridRelation tr:nth-child(1)').find($('input[name ="sizeImageTitle"]')).val());
+                }
+                annexesDoc = $('#gridRelation .dz-clickable').first().find($('input[name ="annexesDoc"]')).val();
+                annexesDownload = $('#gridRelation .dz-clickable').first().find($('input[name ="annexesDocDownload"]')).val();
+                var currentRow = $('#gridRelation tr:nth-child(1)');
+                $(currentRow).addClass("highlight");
+                $(currentRow).find($('.pointer-left')).show();
+            } else {
+                if ($('#gridHistory tr:nth-child(1)').find($('input[name ="imageLinkDoc"]')).val() || $('#gridHistory tr:nth-child(1)').find($('input[name ="annexesDoc"]')).val()) {
+                    $('#downLink').show();
+                    downloadLink = $('#gridHistory tr:nth-child(1)').find($('input[name ="imageLinkDoc"]')).val();
+                    $('#downLink').attr("href", downloadLink);
+                } else {
+                    $('#downLink').hide();
+                }
+                var a= $('#gridHistory tr:nth-child(1)').find('td').find('a')[1];
+                
+                if (a != undefined) {
+                    $('#DocCode').html("[" + a.innerHTML + "]");
+                }
+
+                
+                $('#titleDocument').html($('#gridHistory tr:nth-child(1)').find($('input[name ="c"]')).val());
+                if ($('#gridHistory tr:nth-child(1)').find($('input[name ="sizeImageTitle"]')).val()) {
+                    $('#sizeFile').html($('#gridHistory tr:nth-child(1)').find($('input[name ="sizeImageTitle"]')).val());
+                }
+
+                annexesDoc = $('#gridHistory .dz-clickable').first().find($('input[name ="annexesDoc"]')).val();
+                annexesDownload = $('#gridHistory .dz-clickable').find($('input[name ="annexesDocDownload"]')).val();
+
+                var rowHigh = $('#gridHistory tr:nth-child(1)')[2];
+                $(rowHigh).addClass("highlight");
+                $(rowHigh).find($('.pointer-left')).show();
+            }
+            if (annexesDoc) {
+                $('#countAnnexes').show();
+                if (src) {
+                    annexesDoc = src + '|' + annexesDoc;
+                    annexesDownload = downloadLink + '|' + annexesDownload;
+                }
+                var annexesPaths = annexesDoc.split('|');
+                var annexesDocDownload = annexesDownload.split('|');
+                showAnnexesBrowser(annexesPaths, 0, annexesDocDownload);
+                $('#currentAnnex').val(0);
+                src = annexesPaths[0];
+                $('#annexesBrowserLinks').val(annexesDoc);
+                $('#browserDownloadLinks').val(annexesDownload);
+                $('#currentAnnex').val(0);
+            } else {
+                $('#countAnnexes').hide();
+            }
+
+            $('#fileviewHistory').load(src);
+        }
+
+        function back() {
+            history.go(-1);
+        }
+
+        function doSearch() {
+            $("tbody").show();
+            var tableReg = document.getElementById('gridHistory');
+            var searchText = document.getElementById('searchTable').value.toLowerCase();
+            var cellsOfRow = "";
+            var found = false;
+            var compareWith = "";
+            // Recorremos todas las filas con contenido de la tabla
+            for (var i = 1; i < tableReg.rows.length; i++) {
+                cellsOfRow = tableReg.rows[i].getElementsByTagName('td');
+                found = false;
+                // Recorremos todas las celdas
+                for (var j = 0; j < cellsOfRow.length && !found; j++) {
+                    compareWith = cellsOfRow[j].innerHTML.toLowerCase();
+                    // Buscamos el texto en el contenido de la celda
+                    if (searchText.length == 0 || (compareWith.indexOf(searchText) > -1)) {
+                        found = true;
+                    }
+                }
+                if (found) {
+                    tableReg.rows[i].style.display = '';
+                } else {
+                    // si no ha encontrado ninguna coincidencia, esconde la
+                    // fila de la tabla
+                    tableReg.rows[i].style.display = 'none';
+                }
+            }
+
+            $(".group-header").show();
+            $(".container-icon>img").attr("src","@Url.Content("~/Content/Images/minus-32.png")");
+
+        }
+
+        function showAnnexesBrowser(annexesPaths, currentAnnex, downloadLinks) {
+            if (annexesPaths) {
+                $('#countAnnexes').show();
+                for (var i = 0; i < annexesPaths.length; i++) {
+
+                    if (i == currentAnnex) //significa que es el item actual
+                    {
+                        if (i - 1 >= 0) {
+                            $('#prevAnnex').attr("href", annexesPaths[i]);
+                            $('#prevAnnex').show();
+                        } else {
+                            $('#prevAnnex').attr("href", annexesPaths[i]);
+                            $('#prevAnnex').hide();
+                        }
+                        $('#countAnnexes').text("(" + (i + 1) + "/" + annexesPaths.length + ")");
+                        if (i + 1 < annexesPaths.length) {
+                            $('#nextAnnex').show();
+                            $('#nextAnnex').attr("href", annexesPaths[i]);
+                        } else {
+                            $('#nextAnnex').attr("href", annexesPaths[i]);
+                            $('#nextAnnex').hide();
+                        }
+                        $('#downLink').attr("href", downloadLinks[i]);
+                        break;
+                    }
+                }
+            } else {
+                $('#countAnnexes').hide();
+            }
+        }
+
+    </script>
+    <style type="text/css">
+        tbody.scrollContent {
+            display: block; /*obligado*/
+            height: 262px; /*la que necesites*/
+            overflow: auto; /*obligado*/
+            width: 100%;
+        }
+
+        .compressIcon {
+            width: 14px;
+            vertical-align: middle;
+        }
+
+        .gridrow_alternate td {
+            vertical-align: middle !important;
+        }
+
+        .gridrow td {
+            vertical-align: middle !important;
+        }
+
+        .annexesBrowser {
+            display: none;
+            cursor: pointer;
+        }
+
+        .annexesBrowsercont {
+            padding-right: 5px;
+            display: inline-flex;
+            margin-top: 3px;
+        }
+
+        .countAnnexes {
+            padding-right: 4px;
+            padding-left: 4px;
+        }
+
+        .titleDocument {
+            padding-left: 4px;
+            padding-right: 4px;
+        }
+
+        .titleTable {
+            margin-left: 0;
+        }
+
+        .tcolumnagran {
+            width: auto;
+        }
+
+        tr.group-header {
+            cursor: pointer;
+        }
+
+        .h4 {
+            font-weight: bold;
+            line-height: 1.1;
+            font-size: .8rem;
+        }
+
+        tr.group-header td {
+            padding: 8px;
+            vertical-align: top;
+            line-height: 1.428571429;
+        }
+
+        .tbody_header {
+            background: #3f42b9;
+        }
+
+        .container-icon {
+            /*border: 1px solid;
+            width: 9px;
+            height: 8px;
+            margin-right: .3rem;*/
+        }
+
+            .container-icon > p {
+                /*padding: 0;
+            margin: 0;
+            text-align: center;
+            font-size: 7px;*/
+            }
+
+        .div-line {
+            border: 1px;
+            border-style: none none solid;
+            margin-left: 1.5rem;
+        }
+
+        .text-header {
+            padding-top: .5rem;
+        }
+
+        #GlobalCollapseHide, #GlobalCollapseShow {
+            padding: 0;
+            margin: 0;
+        }
+
+        .msgRelations {
+            font-size: 12px;
+            padding: 5px 0 5px 5px;
+        }
+
+        .highlight {
+            background-color: #E7D069 !important;
+        }
+    </style>
+
+}
+
+@section TitleDocument
+{
+    <div>
+        @if (!string.IsNullOrEmpty(@Model.FolderCode))
+        {
+
+            <table class="titleTable">
+                <tr>
+                    <td align="justify">
+                        <h1 style="padding: 0; font-size: 17px;">
+                            @if (new string[] { "casefolder", "casefoldertype" }.Contains(Model.FolderType.ToLower()))
+                            {
+                                if (Model.HasAboxIdFolder)
+                                {
+                                    @Html.ActionLink(string.Format("{0} [{1}]", Model.TitleVisor, Model.FolderCode), "Contents", "CaseFolders", new { Id = @Model.FolderCode, area = "Document" }, new { })
+                                }
+                                else
+                                {
+                                    @Html.ActionLink(string.Format("{0} [{1}]", Model.TitleVisor, Model.FolderCode), "showFolderCompress", "Compress", new { Id = @Model.FolderId, area = "Document" }, new { })
+                                }
+                            }
+                            else
+                            {
+                                if (Model.FolderType.ToLower() == "folder")
+                                {
+                                    if (!Model.HideSearchForm)
+                                    {
+                                        @Html.ActionLink(string.Format("{0} [{1}]", Model.TitleVisor, Model.FolderCode), "Explore", "Browser", new { Id = @Model.FolderCode, area = "Document" }, new { })
+                                    }
+                                    else
+                                    {
+                                        @Html.ActionLink(string.Format("{0} [{1}]", Model.TitleVisor, Model.FolderCode), "showFolderCompress", "Compress", new { Id = @Model.FolderId, area = "Document" }, new { })
+                                    }
+                                }
+                            }
+
+                        </h1>
+                    </td>
+                    <td class="tcolumna2" moredetails="true">
+                        @{ string href = Model.ExistsRiskLevelCheckCompressed ? "#" : Url.Action("ShowFolderCompress", "Compress", new{Id = Model.FolderId});
+                            string title =Model.ExistsRiskLevelCheckCompressed ? "Acceso denegado" : Model.folderCompressed != null ? Model.folderCompressed.Name : ""; }
+                        @if (Model.folderCompressed != null)
+                    {
+                        <a href="@href">
+                            <img alt="Información del expediente" src="/Content/Images/folder_info_big.png" title="@title">
+                        </a>
+                    }
+                    </td>
+                </tr>
+            </table>
+        }
+        <div style="display: flex; justify-content: space-between">
+                <div style="display: flex">
+                    <h1 style="font-weight: normal; font-size: 17px; padding-left: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                        @if (Model.Listado != null && Model.Listado.Any())
+                        {
+                            if (Model.showGridRelations)
+                            {
+                                <span>Documentos relacionados:</span>
+                            }
+                            else
+                            {
+                                <span>Documento:</span>
+                            }
+                        }
+                        <span id="titleDocument" class="titleDocument"></span>
+                        <span id="DocCode"> </span>
+                        <a id="downLink" href=""><img src="@Url.Content("~/Content/Images/downloadv.png")" title="Descargar anexo"></a> <span id="sizeFile"></span>
+                    </h1>
+
+                    <div style="margin-left: 8px">
+                        <span id="annexesBrowsercont" class="annexesBrowsercont">
+                            <a id="prevAnnex" name="changeAnnexes" class="annexesBrowser"><img id="imgPrevAnnex" border="0" alt="@Html.Resource("Document, back")" title="@Html.Resource("Document, back")" src="@Url.Content("~/Content/Images/back.png")"></a>
+                            <span id="countAnnexes" class="countAnnexes"></span>
+                            <a id="nextAnnex" name="changeAnnexes" class="annexesBrowser"><img id="imgNextAnnex" border="0" alt="@Html.Resource("Document, forward")" title="@Html.Resource("Document, forward")" src="@Url.Content("~/Content/Images/forward.png")"></a>
+                        </span>
+                    </div>
+
+                    @Html.Hidden("annexesBrowserLinks", "")
+                    @Html.Hidden("browserDownloadLinks", "")
+                    @Html.Hidden("currentAnnex", 0)
+                </div>
+                <div style="display: flex; margin-right: 1em;">
+                    <div style="display: flex; align-items: center; margin-right: 1em;">
+                        <label for="searchTable">@Html.Resource("Core, Search"):</label>
+                        @Html.TextBox("searchTable", string.Empty, new { onkeyup = "doSearch()" })
+                    </div>
+                    <div style="display: flex; margin-right: 1em; align-items: center;">
+                        Núm. Docs:
+                        @if (Model.Listado != null)
+                        {<span style="font-weight: bold;">@string.Format("{0}", Model.Listado.Count)</span>}
+                    </div>
+                    <div style="display: flex; align-items: center;">
+                        @if (Model.Listado != null && Model.Listado.Count(x => x.Descent == "abox-compressed") > 0)
+                        {
+                            <span>Ver inactivos</span><span>@string.Format("({0})", Model.Listado.Count(x => x.Descent == "abox-compressed")): </span>
+                            @Html.CheckBox("filterCompressed", false, new { id = "checkFilterCompressed" })
+                        }
+                    </div>
+
+                </div>
+            </div>
+    </div>
+}
+@section Annex
+{
+    <div>
+        <div id="fileviewHistory">
+            <br />
+        </div>
+    </div>
+}
+
+@section MainContent
+{
+    @if (Model.showGridRelations)
+    {
+        <table id="gridRelation" class="grid">
+            <thead>
+                <tr>
+                    <th class="tcolumnagran" scope="col"></th>
+                    <th class="tcolumnagran" scope="col"></th>
+                    <th class="tcolumnagran" scope="col"></th>
+                    <th class="tcolumnagran" scope="col">Título</th>
+                    <th class="tcolumnagran" scope="col"></th>
+                    <th class="tcolumnagran" scope="col"></th>
+                    <th class="tcolumnagran" scope="col">Código</th>
+                    <th class="tcolumnagran" scope="col">Tipo documental</th>
+                    <th class="tcolumnagran" scope="col">Versión</th>
+                    <th class="tcolumnagran" scope="col">Autor</th>
+                    <th class="tcolumnagran" scope="col">Fecha alta</th>
+                    @if (Model.showFolderColumn)
+                    {
+                        <th class="tcolumnagran" scope="col">Carpeta</th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+
+                @if (Model.Listado != null)
+                {
+                    var docCount = 1;
+                    var prevType = "";
+                    var document = Model.Listado.Where(x => x.RelationsSource).FirstOrDefault();
+                    <tr documentCode="@document.Code" class="@document.Descent  @(docCount % 2 == 0 ? "gridrow_alternate ui-draggable dz-clickable" : "gridrow ui-draggable dz-clickable")">
+
+                        <td style="padding-right: 0">@Html.Image("~/Content/Images/rightarrow.png", new { @class = "pointer-left", style = "display: none; margin-bottom: -2px" })</td>
+                        <td class="gridrow tcolumnapeq">
+                            @if (!document.MimeType.IsNullOrEmpty())
+                            {
+                                if (document.MimeType == "image/tiff")
+                                {
+                                    @Html.ImageActionLink(Url.Content("~/Content/Images/tif.png"), "", "GetViewCompress", "Compress", "", new { path = document.FilePath, fileRootPath = document.FileRootPath, descent = document.Descent, mainFileId = document.MainFileId }, new { id = "documenthistory" })
+                                }
+                                else
+                                {
+                                    @Html.ImageActionLink(MimeHelper.MimeTypeImageSource(document.MimeType, true), "", "GetViewCompress", "Compress", "", new { path = document.FilePath, fileRootPath = document.FileRootPath, descent = document.Descent, mainFileId = document.MainFileId }, new { id = "documenthistory" })
+                                }
+                                var firstDocFileLink = Url.Action("GetViewCompress", "Compress", new { path = document.FilePath, fileRootPath = document.FileRootPath, descent = document.Descent, mainFileId = document.MainFileId });
+                                <input id="firstDocLink" type="hidden" value="@firstDocFileLink" />
+                            }
+                        </td>
+                        <td></td>
+                        <td>@document.Title</td>
+                        <td>
+                            @if (!document.DocumentRelations.IsNullOrEmpty())
+                            {
+                                @Html.Image("~/Content/Images/documentlink.png", new { id = "documentRelations", title = "Relaciones", alt = "Relaciones", style = "cursor:pointer" });
+                                @Html.Hidden("relatedIdDocs", @document.DocumentRelations);
+                            }
+                        </td>
+                        <td>
+                            @if (document.ExistZipRoutes)
+                            {
+                                @Html.Image("~/Content/Images/download.png", new { id = "downloadZip", title = "Descargar ZIP", alt = "Relaciones", style = "cursor:pointer" });
+                                @Html.Hidden("idDocZip", @document.Id);
+                            }
+                        </td>
+                        <td class="gridrow tcolumnagran">
+                            @Html.ActionLink(document.Code, "ShowCompress", "Compress", new { Id = document.Id }, new { target = "_blank" })
+                            <img class="compressIcon" title="Compactado" src="~/Content/Images/Compress.png">
+                        </td>
+                        @if (@document.NameType == @prevType)
+                        {
+                            <td class="gridrow tcolumnagran">@document.NameType (@document.DocumentTypeCode)</td>
+                        }
+                        else
+                        {
+                            <td class="gridrow tcolumnagran" style="font-weight: bold">@document.NameType (@document.DocumentTypeCode)</td>
+                        }
+                        <td class="gridrow tcolumnagran">@document.VersionLabel</td>
+                        <td class="gridrow tcolumnagran">@document.Author</td>
+                        <td class="gridrow tcolumnagran">
+                            @if (document.DateRad != null)
+                            {
+                                @document.DateRad.Value.ToString("dd/MM/yyyy HH:mm:ss")
+                            }
+                        </td>
+                        @if (Model.showFolderColumn)
+                        {
+                            <td>
+                                @if (document.ExistFolder)
+                                {
+                                    if (document.FolderType != "")
+                                    {
+                                        if (document.FolderType.ToLower() == "casefolder")
+                                        {
+                                            @Html.ActionLink(document.FolderCode, "SearchFromCasefolder", "Compress", new { code = document.FolderCode, area = "Document" }, new { })
+                                            <a href="@Url.Action("Contents", "CaseFolders", new { id = document.FolderId, area = "Document" })" target="_blank">
+                                                <img class="compressIcon" title="@document.FolderTitle" src="~/Content/Images/Casefolder.png">
+                                            </a>
+                                        }
+                                        else
+                                        {
+                                            if (document.FolderType.ToLower() == "folder")
+                                            {
+                                                @Html.ActionLink(document.FolderCode, "SearchFromCasefolder", "Compress", new { code = document.FolderCode, area = "Document" }, new { })
+                                                <a href="@Url.Action("Explore", "Browser", new { id = document.FolderId, area = "Document" })" target="_blank">
+                                                    <img class="compressIcon" title="@document.FolderTitle" src="~/Content/Images/folder.png">
+                                                </a>
+                                            }
+                                        }
+                                    }
+                                    else
+                                    {
+                                        @Html.ActionLink(document.FolderCode, "SearchFromCasefolder", "Compress", new { code = document.FolderCode, area = "Document" }, new { })
+                                    }
+                                }
+                                else
+                                {
+                                    @Html.Raw(document.FolderTitle);
+                                }
+                            </td>
+                        }
+                        @Html.Hidden("imageLinkDoc", @document.DownloadLink)
+                        @Html.Hidden("linkDocTitle", @document.Title)
+                        @Html.Hidden("sizeImageTitle", @document.FileSize)
+
+                        @if (!string.IsNullOrEmpty(document.AnnexesFilePath))
+                        {
+                            @Html.Hidden("annexesDoc", @document.AnnexesFilePath);
+                            @Html.Hidden("annexesDocDownload", @document.DownloadLinkAnnexes);
+                        }
+                    </tr>
+                    prevType = document.NameType;
+                    docCount++;
+
+                }
+            </tbody>
+        </table>
+        <h2 style="padding-left: 3px; padding-top: 10px;">Documentos relacionados</h2>
+    }
+    <table id="gridHistory" class="grid">
+        <thead>
+            <tr>
+                <th class="tcolumnagran" scope="col">
+                    <div style="display: flex; width: 0; margin-left: 0.3em;">
+                        <div id="collapseshow" style="width: 2em; display: flex; justify-content: center;">
+                            @Html.Image(Url.Content("~/Content/Images/mas-32.png"), "show All", new { id = "GlobalCollapseShow" })
+                        </div>
+                        <div id="collapsehide" style="width: 2em; display: flex; justify-content: center;">
+                            @Html.Image(Url.Content("~/Content/Images/minus-32.png"), "hide All", new { id = "GlobalCollapseHide" })
+                        </div>
+                    </div>
+                </th>
+                <th scope="col"></th>
+                <th scope="col"></th>
+                <th class="tcolumnagran" scope="col">Título</th>
+                <th class="tcolumnagran" scope="col"></th>
+                <th class="tcolumnagran" scope="col"></th>
+                <th class="tcolumnagran" scope="col">Nivel de Riesgo</th>
+                <th class="tcolumnagran" scope="col">Código</th>
+                <th class="tcolumnagran" scope="col">Tipo documental</th>
+                <th class="tcolumnagran" scope="col">Versión</th>
+                <th class="tcolumnagran" scope="col">Autor</th>
+                <th class="tcolumnagran" scope="col">Fecha alta</th>
+                @if (Model.showFolderColumn)
+                {
+                    <th class="tcolumnagran" scope="col">Carpeta</th>
+                }
+            </tr>
+        </thead>
+
+        @if (Model.Listado != null)
+        {
+            var docCount = 1;
+            var prevType = "";
+            foreach (var group in Model.Listado.Where(x => !x.RelationsSource).OrderBy(x => x.DocumentTypeCode).GroupBy(x => string.Format("{0} [{1}]", x.NameType, x.DocumentTypeCode)))
+            {
+                <tbody>
+                    <tr class="group-header" nameType="@group.Key">
+                        <th colspan="12" class="content-header">
+                            <div style="display: flex;">
+                                <div class="container-icon">
+                                    @Html.Image(Url.Content("~/Content/Images/minus-32.png"))
+                                </div>
+                                <div class="text-header">
+                                    <span class="h4">@group.Key - (@group.Count() docs.)</span>
+                                </div>
+                            </div>
+                            <div class="div-line"></div>
+                        </th>
+                    </tr>
+                </tbody>
+                <tbody nameType="@group.Key">
+                    @foreach (var document in group.OrderBy(x => x.NameType).ThenBy((p => p.DateRad)))
+                    {
+                    <tr documentCode="@document.Code" class="@document.Descent  @(docCount % 2 == 0 ? "gridrow_alternate ui-draggable dz-clickable" : "gridrow ui-draggable dz-clickable")">
+
+                        <td style="padding-right: 0">@Html.Image("~/Content/Images/rightarrow.png", new { @class = "pointer-left", style = "display: none; margin-bottom: -2px" })</td>
+                        <td class="gridrow tcolumnapeq">
+                            @if (!document.MimeType.IsNullOrEmpty())
+                            {
+                                if (document.MimeType == "image/tiff")
+                                {
+                                    @Html.ImageActionLink("~/Content/Images/tif.png", "", "GetViewCompress", "Compress", "", new { Code = document.Code, path = document.FilePath, fileRootPath = document.FileRootPath, descent = document.Descent, mainFileId = document.MainFileId }, new { id = "documenthistory" })
+                                }
+                                else
+                                {
+                                    @Html.ImageActionLink(MimeHelper.MimeTypeImageSource(document.MimeType, true), "", "GetViewCompress", "Compress", "", new { Code = document.Code, path = document.FilePath, fileRootPath = document.FileRootPath, descent = document.Descent, mainFileId = document.MainFileId }, new { id = "documenthistory" })
+                                }
+
+                                if (docCount == 1 && !Model.showGridRelations)
+                                {
+                                    var firstDocFileLink = Url.Action("GetViewCompress", "Compress", new { Code = document.Code, path = document.FilePath, fileRootPath = document.FileRootPath, descent = document.Descent, mainFileId = document.MainFileId });
+                                    <input id="firstDocLink" type="hidden" value="@firstDocFileLink" />
+                                }
+                            }
+                        </td>
+                        <td></td>
+                        <td>@document.Title</td>
+                        <td>
+                            @if (!document.DocumentRelations.IsNullOrEmpty())
+                            {
+                                @Html.Image("~/Content/Images/documentlink.png", new { id = "documentRelations", title = "Relaciones", alt = "Relaciones", style = "cursor:pointer" });
+                                @Html.Hidden("relatedIdDocs", @document.DocumentRelations);
+                            }
+                        </td>
+                        <td>
+                            @if (document.Descent.Equals("abox-compressed"))
+                            {
+                                if (document.ExistZipRoutes)
+                                {
+                                    @Html.Image("~/Content/Images/download.png", new { id = "downloadZip", title = "Descargar ZIP", alt = "Relaciones", style = "cursor:pointer" });
+                                    @Html.Hidden("idDocZip", @document.Id);
+                                }
+                            }
+                        </td>
+                        <td style="color:@document.ColorRisk" >@document.LevelRisk</td>
+
+                        <td class="gridrow tcolumnagran">
+                            @if (document.Descent.Equals("abox-compressed"))
+                            {
+                                <img class="compressIcon" alt="documento inactivo" title="Compactado" src="~/Content/Images/Compress.png">
+                            }
+                            @if (document.Descent.Equals("abox"))
+                            {
+                                @Html.ActionLink(document.Code, "Show", "Documents", new { Id = document.Id, area = "Document", selectedTab = "tabMetadata" }, new { target = "_blank" })
+                            }
+                            else
+                            {
+                                if (!document.Code.IsNullOrEmpty())
+                                {
+                                    @Html.ActionLink(document.Code, "ShowCompress", "Compress", new { Id = document.Id }, new { target = "_blank" })
+                                }
+                            }
+
+                        </td>
+                        <td>@document.NameType [@document.DocumentTypeCode]</td>
+                        @if (@document.NameType == @prevType)
+                        {
+                            <td class="gridrow tcolumnagran" style="display: none;">@document.NameType (@document.DocumentTypeCode)</td>
+                        }
+                        else
+                        {
+                            <td class="gridrow tcolumnagran" style="display: none; font-weight: bold">@document.NameType (@document.DocumentTypeCode)</td>
+                        }
+                        <td class="gridrow tcolumnagran">@document.VersionLabel</td>
+                        <td class="gridrow tcolumnagran">@document.Author</td>
+                        <td class="gridrow tcolumnagran">
+                            @if (document.DateRad != null)
+                            {
+                                @document.DateRad.Value.ToString("dd/MM/yyyy HH:mm:ss")
+                            }
+                        </td>
+                        @if (Model.showFolderColumn)
+                        {
+                            <td>
+                                @switch (document.Descent.ToLower())
+                                {
+                                    case "abox":
+                                        if (document.FolderType.ToLower() == "casefolder")
+                                        {
+                                            @Html.ActionLink(document.FolderCode, "SearchFromCasefolder", "Compress", new { code = document.FolderCode, area = "Document" }, new { })
+                                            <a href="@Url.Action("Contents", "CaseFolders", new { id = document.FolderId, area = "Document" })" target="_blank">
+                                                <img class="compressIcon" title="@document.FolderTitle" src="~/Content/Images/Casefolder.png">
+                                            </a>
+                                        }
+                                        else
+                                        {
+                                            if (document.FolderType.ToLower() == "folder")
+                                            {
+                                                //@Html.ActionLink(document.FolderCode, "Explore", "Browser", new { id = document.FolderId, area = "Document" }, new { })
+                                                @Html.ActionLink(document.FolderCode, "SearchFromCasefolder", "Compress", new { code = document.FolderCode, area = "Document" }, new { })
+                                                <a href="@Url.Action("Explore", "Browser", new { id = document.FolderId, area = "Document" })" target="_blank">
+                                                    <img class="compressIcon" title="@document.FolderTitle" src="~/Content/Images/folder.png">
+                                                </a>
+                                            }
+                                        }
+                                        break;
+                                    case "abox-compressed":
+                                        if (document.ExistFolder)
+                                        {
+                                            if (document.FolderType != "")
+                                            {
+                                                if (document.FolderType.ToLower() == "casefolder")
+                                                {
+                                                    @Html.ActionLink(document.FolderCode, "SearchFromCasefolder", "Compress", new { code = document.FolderCode, area = "Document" }, new { })
+                                                    <a href="@Url.Action("Contents", "CaseFolders", new { id = document.FolderId, area = "Document" })" target="_blank">
+                                                        <img class="compressIcon" title="@document.FolderTitle" src="~/Content/Images/Casefolder.png">
+                                                    </a>
+                                                }
+                                                else
+                                                {
+                                                    if (document.FolderType.ToLower() == "folder")
+                                                    {
+                                                        @Html.ActionLink(document.FolderCode, "SearchFromCasefolder", "Compress", new { code = document.FolderCode, area = "Document" }, new { })
+                                                        <a href="@Url.Action("Explore", "Browser", new { id = document.FolderId, area = "Document" })" target="_blank">
+                                                            <img class="compressIcon" title="@document.FolderTitle" src="~/Content/Images/folder.png">
+                                                        </a>
+                                                    }
+                                                }
+                                            }
+                                            else
+                                            {
+                                                @Html.ActionLink(document.FolderCode, "SearchFromCasefolder", "Compress", new { code = document.FolderCode, area = "Document" }, new { })
+                                            }
+                                        }
+                                        else
+                                        {
+                                            @Html.Raw(document.FolderTitle);
+                                        }
+                                        break;
+                                }
+                            </td>
+                        }
+
+                        @switch (document.Descent.ToLower())
+                        {
+                            case "abox":
+                                @Html.Hidden("imageLinkDoc", @document.DownloadLink);
+                                @Html.Hidden("linkDocTitle", @Html.ActionLink(document.Title, "Show", "Documents", new { Id = document.Code, area = "Document" }, new { target = "_blank" }));
+                                break;
+                            case "abox-compressed":
+                                @Html.Hidden("imageLinkDoc", @document.DownloadLink);
+                                @Html.Hidden("linkDocTitle", @document.Title);
+                                break;
+                        }
+                        @Html.Hidden("sizeImageTitle", @document.FileSize)
+
+                        @if (!string.IsNullOrEmpty(document.AnnexesFilePath))
+                        {
+                            @Html.Hidden("annexesDoc", @document.AnnexesFilePath);
+                            @Html.Hidden("annexesDocDownload", @document.DownloadLinkAnnexes);
+                        }
+                    </tr>
+                        prevType = document.NameType;
+                        docCount++;
+                    }
+                </tbody>
+            }
+        }
+        @if (!Model.searchModel.ResultMsgRelations.IsNullOrEmpty())
+        {
+            <tr><td class="msgRelations"> @Model.searchModel.ResultMsgRelations</td></tr>
+        }
+    </table>    
+    <script type="text/javascript">
+            $(function () {
+                $(".group-header").click(function () {
+                    var nameType = $(this).attr("nameType");
+
+                    var th = $(this).children()[0];
+                    var div = $(th).children()[0];
+                    var divIcon = $(div).children()[0];
+                    var spanIcon = $(divIcon).children()[0];
+
+                    if ($("tbody[nameType=\"" + nameType + "\"]").is(":visible")) {
+                        $("tbody[nameType=\"" + nameType + "\"]").hide();
+                         $(spanIcon).attr("src","@Url.Content("~/Content/Images/mas-32.png")");
+                    } else {
+                        $("tbody[nameType=\"" + nameType + "\"]").show();
+                        $(spanIcon).attr("src","@Url.Content("~/Content/Images/minus-32.png")");
+                    }
+
+                })
+
+                $("#GlobalCollapseHide").click(function () {
+                    var groupHeader = $(".group-header");
+
+                    $.each(groupHeader, function (index, item) {
+                        var nameType = item.attributes["nameType"].value;
+
+                        var th = $(item).children()[0];
+                        var div = $(th).children()[0];
+                        var divIcon = $(div).children()[0];
+                        var spanIcon = $(divIcon).children()[0];
+
+                        $("tbody[nameType=\"" + nameType + "\"]").hide();
+                        $(spanIcon).attr("src","@Url.Content("~/Content/Images/mas-32.png")");
+
+                    })
+                });
+
+                $("#GlobalCollapseShow").click(function () {
+                    var groupHeader = $(".group-header");
+
+                    $.each(groupHeader, function (index, item) {
+                        var nameType = item.attributes["nameType"].value;
+
+                        var th = $(item).children()[0];
+                        var div = $(th).children()[0];
+                        var divIcon = $(div).children()[0];
+                        var spanIcon = $(divIcon).children()[0];
+
+                        $("tbody[nameType=\"" + nameType + "\"]").show();
+                        $(spanIcon).attr("src","@Url.Content("~/Content/Images/minus-32.png")");
+
+                    })
+                });
+            })
+    </script>
+}

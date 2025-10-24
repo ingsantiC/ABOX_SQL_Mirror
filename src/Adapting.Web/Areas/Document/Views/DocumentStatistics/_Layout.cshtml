@@ -1,0 +1,557 @@
+﻿@using Syncfusion.MVC.EJ
+@using Syncfusion.JavaScript
+@using Adapting.Core.Web.Extensions
+@model Adapting.Document.Models.DocumentStatisticsListViewModel
+@{
+    Layout = null;
+}
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv=”Content-Type” content=”text/html; charset=UTF-8″ />
+    @RenderSection("MasterHead", required: false)
+    <style>
+        .container_options {
+            display: flex;
+            margin-bottom: 7px;
+        }
+
+        .row {
+            margin-right: 10px;
+        }
+
+        .e-grid .e-pager .e-pagercontainer {
+            border-width: 0px;
+            overflow: visible;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <div id="resultstats">
+            <div class="container">
+                <div class="container_options" @(Model.OptionSelected == "dashboard" || Model.OptionSelected == "configuration" || Model.OptionSelected == "showalldata" || Model.OptionSelected == "showalldataInactive" ? "style=display:none" : "")>
+                    <div class="row">
+                        <div>
+                            @(
+                                Html.EJ()
+                                    .DropDownList("selectChartType")
+                                    .Width("100%")
+                                    .Datasource((IEnumerable<SelectListItem>)Model.ChartTypes)
+                                    .DropDownListFields(df => df.Text("Text").Value("Value"))
+                                    .SelectedIndex(0)
+                                    .WatermarkText(Html.Resource("Core, ChartType"))
+                            )
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div>
+                            @(
+                                Html.EJ()
+                                    .DropDownList("selectGroupBy")
+                                    .Width("100%")
+                                    .Datasource((IEnumerable<SelectListItem>)Model.GroupBy)
+                                    .DropDownListFields(df => df.Text("Text").Value("Value"))
+                                    .SelectedIndex(1)
+                                    .WatermarkText(Html.Resource("Core, GroupBy"))
+                            )
+                        </div>
+                    </div>
+                    <div class="row" id="containerConsolidate">
+                        <div>
+                            @(
+                                Html.EJ()
+                                    .DropDownList("selectConsolidateBy")
+                                    .Width("100%")
+                                    .Datasource((IEnumerable<SelectListItem>)Model.ConsolidateBy)
+                                    .DropDownListFields(df => df.Text("Text").Value("Value"))
+                                    .SelectedIndex(1)
+                                    .WatermarkText(Html.Resource("Core, ConsolidateBy"))
+                            )
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div>
+                            @(
+                                Html.EJ()
+                                    .DropDownList("selectDocumentType")
+                                    .Width("200px")
+                                    .Datasource((IEnumerable<SelectListItem>)Model.EntityTypes)
+                                    .DropDownListFields(df => df.Text("Text").Value("Value"))
+                                    .ShowCheckbox(true)
+                                    .EnableFilterSearch(true)
+                                    .FilterType(SearchFilterType.StartsWith)
+                                    .WatermarkText(Model.PlaceholderOptionSelected)
+                            )
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div>
+                            @(
+                                Html.EJ()
+                                    .DatePicker("startDateTime")
+                                    .DateFormat("yyyy-MM")
+                                    .StartLevel(Syncfusion.JavaScript.Period.Year)
+                                    .DepthLevel(Syncfusion.JavaScript.Period.Year)
+                                    .MinDate(Model.LastDateTime)
+                                    .MaxDate(DateTime.Now.ToLocalTime())
+                                    .Value(string.Format("{0}-{1}", (DateTime.Now.ToLocalTime().Year - 1), DateTime.Now.ToLocalTime().Month))
+                                    .WatermarkText(Html.Resource("Core, For"))
+                            )
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div>
+                            @(
+                                Html.EJ()
+                                    .DatePicker("endDateTime")
+                                    .DateFormat("yyyy-MM")
+                                    .StartLevel(Syncfusion.JavaScript.Period.Year)
+                                    .DepthLevel(Syncfusion.JavaScript.Period.Year)
+                                    .MinDate(Model.LastDateTime)
+                                    .Value(DateTime.Now.ToLocalTime())
+                                    .WatermarkText(Html.Resource("Core, To"))
+                            )
+                        </div>
+                    </div>
+                    <div class="row" @(Model.OptionSelected.EndsWith("Inactive") ? "style=display:none" : "")>
+                        <div>
+                            @(
+                                Html.EJ()
+                                    .DropDownList("selectStateContent")
+                                    .Datasource((IEnumerable<SelectListItem>)Model.StateContent)
+                                    .DropDownListFields(df => df.Text("Text").Value("Value"))
+                                    .SelectedIndex(0)
+                                    .FilterType(SearchFilterType.StartsWith)
+                                    .WatermarkText(Html.Resource("Core, State"))
+                            )
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div>
+                            @Html.EJ().Button("graficar").Text(Html.Resource("Core, Chart")).ShowRoundedCorner(true).Size(ButtonSize.Small).Type(ButtonType.Button)
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div>
+                            @Html.EJ().ToggleButton("btnchkunchk").DefaultText(Html.Resource("Core, Reset")).ShowRoundedCorner(true).Size(ButtonSize.Small).Type(ButtonType.Button).ClientSideEvents(e => e.Change("onCheckUncheckAll"))
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="chartTypes content-container-fluid">
+                <div class="row">
+                    <div class="cols-sample-area">
+                        <div id="chartTypesContainer">
+                            <div id="chartTypes"></div>
+                            <div id="scrollcontentchartTypes"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @RenderSection("MainContent", false)
+        </div>
+    </div>
+    @Html.EJ().ScriptManager()
+    @RenderSection("MasterFooter", required: false)
+<script>
+        let sourceView = "@Model.OptionSelected";
+
+    $(document).ready(function () {
+            if (sourceView !== 'dashboard' && sourceView !== 'configuration' && sourceView !== 'showalldata' && sourceView !== 'showalldataInactive') {
+                let date = new Date();
+
+                let stateStatic = sourceView === 'author' || 'container' ? 'contentCreatedDocument' : 'contentCreated';
+
+                let currentDate = date.getFullYear() + '-' + (date.getMonth() + 1);
+                let lastDate = (date.getFullYear() - 1) + '-'+ (date.getMonth() + 1);
+
+                graphicChart('ColumnChart', currentDate, lastDate, '', stateStatic, 'groupDate', 'consolidateMonth', '@Html.Resource("Core, Month")');
+            }
+        });
+
+        function onCheckUncheckAll(args) {
+            let target = $('#selectDocumentType').data("ejDropDownList");
+            target.unCheckAll();
+        }
+
+        let ins = $("#selectGroupBy").ejDropDownList({ change: "changeGroupBy" });
+
+
+        function changeGroupBy() {
+            if (this._hiddenValue.toLowerCase() === "groupdate") {
+                $("#containerConsolidate").show();
+            }
+            else {
+                $("#containerConsolidate").hide();
+            }
+        }
+
+        $("#graficar").click(function (e) {
+            e.preventDefault();
+
+            let primaryXName = "";
+
+            // Filtros
+            let chartType = $("#selectChartType").val();
+            let to = $("#endDateTime").val();
+            let from = $("#startDateTime").val();
+            let documentType = `${$("#selectDocumentType").val()}`;
+
+            let stateContent = $('#selectStateContent').val();
+
+            let groupBy = $("#selectGroupBy").val();
+
+            let consolidateBy = "";
+
+            if (groupBy == "groupDate") {
+                consolidateBy = $("#selectConsolidateBy").val();
+                if (consolidateBy === 'consolidateYear') {
+                    primaryXName = "@Html.Resource("Core, Year")";
+                    primaryXName = primaryXName.replace(/&#241;/, 'ñ');
+                }
+                else {
+                    primaryXName = "@Html.Resource("Core, Month")";
+                }
+            }
+
+            if (!to) {
+                to = Date.now()
+            }
+
+            if (!from) {
+                from = Date.now()
+            }
+
+            graphicChart(chartType, to, from, documentType, stateContent, groupBy, consolidateBy, primaryXName);
+        });
+
+        let yName = "";
+        let xName = "";
+        let data = [];
+
+        function graphicChart(chartType, to, from, documentType, stateContent, groupBy, consolidateBy, primaryXName) {
+
+            // Para reutilizar el div de graficas
+            //chartTypesContainer
+            $("#chartTypesContainer").html('<div id="chartTypes"></div><div id="scrollcontentchartTypes"></div>');
+
+            // Para el manejo de los datos
+
+            let dataManger = new ej.DataManager(
+                    {
+                          url: "@Url.Action("UrlDataChartActiveAndInactive","DocumentStatistics")", crossDomain: true, adaptor: new ej.UrlAdaptor()
+                    });
+            if (sourceView == "container" ) {
+                 dataManger = new ej.DataManager(
+                    {
+                         url: "@Url.Action("UrlDataChartActiveAndInactive","Containers")", crossDomain: true, adaptor: new ej.UrlAdaptor()
+
+                    });
+            }
+
+
+            $("#chartTypes").ejWaitingPopup()
+            $("#chartTypes").ejWaitingPopup("show");
+
+            // Parametros que se envian al metodo
+            let query = ej.Query()
+                .addParams("groupBy", groupBy)
+                .addParams("consolidateBy", consolidateBy)
+                .addParams("source", sourceView)
+                .addParams("to", to)
+                .addParams("from", from)
+                .addParams("typeCode", documentType);
+
+            // Ejecuta la consulta
+            dataManger.executeQuery(query)
+                .done(function (e) {
+
+                    data = e.actual.result;
+
+                    let type = "";
+                    let nameChart = "";
+                    let series = [];
+
+                    yName = "";
+                    let name = "";
+
+                    $("#chartTypes").ejWaitingPopup("hide");
+
+                    switch (chartType) {
+                        case "ColumnChart":
+                            type = "column";
+                            break;
+                        case "LineChart":
+                            type = "line";
+                            break;
+                        case "StackedColumnChart":
+                            type = "stackingColumn";
+                            break;
+                        case "BarChart":
+                            type = "bar";
+                            break;
+                        case "SplineChart":
+                            type = "spline";
+                            break;
+                        case "MultiplePieChart":
+                        case "PieChart":
+                            type = "pie";
+                            break;
+                        case "DoughnutChart":
+                            type = "doughnut";
+                            break;
+                        default:
+                            type = "column";
+                            break;
+                    }
+
+                    let isInactive = sourceView.endsWith('Inactive');
+                    switch (sourceView) {
+                        case "documentType":
+                        case "documentTypeInactive":
+
+                            if (groupBy !== "groupDate") {
+                                primaryXName = "@Html.Resource("Document, DocumentType")";
+                            }
+
+                            if (!stateContent || stateContent === 'contentCreated') {
+                                yName = "InsertedDocumentCount";
+                                name = "@Html.Resource("Core, DocumentsCreated")".toLocaleUpperCase();
+                            } else {
+                                yName = "DeletedDocumentCount";
+                                name = "@Html.Resource("Core, DocumentsDeleted")".toLocaleUpperCase();
+                            }
+                            nameChart = "@Html.Resource("Document, DocumentType")";
+
+                            break;
+                        case "caseforlderType":
+
+                            if (groupBy !== "groupDate") {
+                                primaryXName = "@Html.Resource("Core, CaseFolderType")";
+                            }
+                            if (!stateContent || stateContent === 'contentCreated') {
+                                yName = "InsertedCaseFolderCount";
+                                name = "@Html.Resource("Core, CaseFoldersCreated")".toLocaleUpperCase();
+                            } else {
+                                yName = "DeletedCaseFolderCount";
+                                name = "@Html.Resource("Core, CaseFoldersDeleted")".toLocaleUpperCase();
+                            }
+
+                            nameChart = "@Html.Resource("Core, CaseFolderType")";
+                            break;
+                        case "author":
+                        case "authorInactive":
+                            if (sourceView === 'authorInactive') {
+                                yName = "InsertedDocumentCount";
+                                name = "@Html.Resource("Core, DocumentsCreated")".toLocaleUpperCase();
+                            }
+                            if (groupBy !== "groupDate") {
+                                primaryXName = "@Html.Resource("Core, Author")";
+                            }
+                            if (!stateContent || stateContent === 'contentCreatedDocument') {
+                                yName = "InsertedDocumentCount";
+                                name = "@Html.Resource("Core, DocumentsCreated")".toLocaleUpperCase();
+                            }
+                            if (stateContent === 'contentDeletedDocument') {
+                                yName = "DeletedDocumentCount";
+                                name = "@Html.Resource("Core, DocumentsDeleted")".toLocaleUpperCase();
+                            }
+
+                            if (stateContent === 'contentCreatedCasefolder') {
+                                yName = "InsertedCaseFolderCount";
+                                name = "@Html.Resource("Core, CaseFoldersCreated")".toLocaleUpperCase();
+                            }
+
+                            if (stateContent === 'contentDeletedCasefolder') {
+                                yName = "DeletedCaseFolderCount";
+                                name = "@Html.Resource("Core, CaseFoldersDeleted")".toLocaleUpperCase();
+                            }
+
+                            nameChart = "@Html.Resource("Core, Author")";
+                            break;
+
+                        case "container":
+                            if (groupBy !== "groupDate") {
+                                primaryXName = "@Html.Resource("Core, Container")";
+                            }
+
+                            if (!stateContent || stateContent === 'contentCreatedDocument') {
+                                yName = "InsertedDocumentCount";
+                                name = "@Html.Resource("Core, DocumentsCreated")".toLocaleUpperCase();
+                            }
+                            if (stateContent === 'contentDeletedDocument') {
+                                yName = "DeletedDocumentCount";
+                                name = "@Html.Resource("Core, DocumentsDeleted")".toLocaleUpperCase();
+                            }
+
+                            if (stateContent === 'contentCreatedCasefolder') {
+                                yName = "InsertedCaseFolderCount";
+                                name = "@Html.Resource("Core, CaseFoldersCreated")".toLocaleUpperCase();
+                            }
+
+                            if (stateContent === 'contentDeletedCasefolder') {
+                                yName = "DeletedCaseFolderCount";
+                                name = "@Html.Resource("Core, CaseFoldersDeleted")".toLocaleUpperCase();
+                            }
+
+                            nameChart = "@Html.Resource("Core, Containers")";
+
+                            break;
+                    }
+
+                    if (isInactive) {
+                        name += " (@Html.Resource("Core, Inactive"))".toLocaleUpperCase();
+                        nameChart += " (@Html.Resource("Core, Inactive"))";
+                    }
+
+                    if (groupBy === "groupDocumentType") {
+                        if (sourceView === "author" || sourceView === "authorInactive") {
+                            xName = 'ContentAuthor';
+                            series.push({
+                                name: "@Html.Resource("Core, Author")",
+                                dataSource: data,
+                                xName: "ContentAuthor",
+                                yName: yName,
+                                tooltip: {
+                                    visible: true,
+                                    template: 'Tooltip'
+                                }
+                            })
+                        }
+                        else {
+                            xName = 'EntityTypeName';
+                            series.push({
+                                name: name,
+                                dataSource: data,
+                                xName: "EntityTypeName",
+                                yName: yName,
+                                tooltip: {
+                                    visible: true,
+                                    template: 'Tooltip'
+                                }
+                            })
+                        }
+                    }
+                    else {
+                        if (documentType) {
+
+                            let arryTypeCode = documentType.split(',');
+
+                            arryTypeCode.forEach(function (item) {
+
+                                let findItem;
+
+                                if (sourceView === "author" || sourceView === "authorInactive") {
+                                    findItem = e.actual.result.find(x => x.ContentAuthor === item);
+                                }
+                                else {
+                                    findItem = e.actual.result.find(x => x.EntityTypeCode === item);
+                                }
+
+                                let filter = e.actual.result.filter(function (element) {
+
+                                    if (sourceView === "author" || sourceView === "authorInactive") {
+                                        if (element.ContentAuthor == item) {
+                                            return element;
+                                        }
+                                    }
+                                    else {
+                                        if (element.EntityTypeCode == item) {
+                                            return element;
+                                        }
+                                    }
+                                });
+
+                                if (filter.length > 0) {
+                                    xName = 'EventMonth';
+                                    if (sourceView === "author" || sourceView === "authorInactive") {
+
+                                        series.push({
+                                            name: findItem.ContentAuthor,
+                                            dataSource: filter,
+                                            xName: "EventMonth",
+                                            yName: yName,
+                                            tooltip: {
+                                                visible: true,
+                                                template: 'Tooltip'
+                                            }
+                                        });
+                                    }
+                                    else {
+                                        series.push({
+                                            name: findItem.EntityTypeName,
+                                            dataSource: filter,
+                                            xName: "EventMonth",
+                                            yName: yName,
+                                            tooltip: {
+                                                visible: true,
+                                                template: 'Tooltip'
+                                            }
+                                        });
+                                    }
+                                }
+                            });
+                        }
+                        else {
+                            xName = 'EventMonth';
+                            series.push({
+                                name: name,
+                                dataSource: data,
+                                xName: "EventMonth",
+                                yName: yName,
+                                tooltip: {
+                                    visible: true,
+                                    template: 'Tooltip'
+                                }
+                            });
+                        }
+                    }
+
+                    $("#chartTypes").ejChart({
+                        locale: "es-ES",
+                        commonSeriesOptions:
+                        {
+                            type: type,
+                            enableAnimation: true
+                        },
+                        primaryXAxis: {
+                            title: { text: primaryXName },
+                            labelIntersectAction: "trim"
+                        },
+                        series: series,
+                        zooming:
+                        {
+                            enable: true,
+                            type: 'y',
+                            enableMouseWheel: true,
+                            enableScrollbar: true,
+					        enableDeferredZoom:false
+                        },
+
+                        crosshair: {
+                            visible: true,
+                            type: "trackball"
+                        },
+                        isResponsive: true,
+                        title: { text: nameChart },
+                        legend: { visible: true, position: 'bottom' }
+                    });
+
+                    $('#scrollbar').change(function () {
+			            var chart = $("#chartTypes").ejChart("instance");
+			            chart.model.zooming.enableScrollbar  = $('#scrollbar').is(":checked");
+			            chart.redraw();
+		            });
+                });
+        }
+
+        function loadingdataChartType(sender) {
+
+            sender.model.series[0].dataSource = data;
+            sender.model.series[0].xName = xName;
+            sender.model.series[0].yName = yName;
+        }
+</script>
+</body>
+</html>

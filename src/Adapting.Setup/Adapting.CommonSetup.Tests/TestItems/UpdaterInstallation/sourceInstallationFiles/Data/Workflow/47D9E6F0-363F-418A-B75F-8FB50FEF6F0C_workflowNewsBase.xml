@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<workflow xmlns="urn:workflow-configuration">
+  <states>
+      <state name="Pending" initial="true"/>    
+      <state name="Published" />
+      <state name="Archived" />    
+  </states>
+  <transitions>
+    <transition name="Publish">
+      <initialState>Pending</initialState>
+      <finalState>Published</finalState>
+      <roles>
+        <role>__REG__</role>        
+      </roles>      
+    </transition>
+    <transition name="Archive">
+      <initialState>Published</initialState>
+      <finalState>Archived</finalState>
+        <roles>
+            <role>__SUP__</role>
+			<role>__REG__</role>
+            <role>__ADM__</role>
+        </roles>      
+    </transition>
+    <transition name="Publish2">
+      <initialState>Archived</initialState>
+      <finalState>Published</finalState>
+        <roles>
+            <role>__ALL__</role>            
+        </roles>
+    </transition>
+  </transitions>
+</workflow>

@@ -1,0 +1,40 @@
+﻿@model Adapting.Network.Models.ContactFormViewModel
+           
+@using Adapting.Core.Web.Extensions;
+@using Adapting.Network.Web.Helpers;
+@using Microsoft.Web.Mvc;
+
+@{
+    Layout = "~/Views/Shared/_TwoColumn.cshtml";
+}
+@section Head{
+    @Html.AddScript(
+    Url.Content("~/Content/Javascript/EditFunctions.js"),
+    Url.Content("~/Content/Javascript/PopupLib.js"),
+    Url.Content("~/Content/Javascript/ListFunctions.js"))
+}
+@using (Html.BeginForm("Save", ViewContext.RouteData.GetRequiredString("controller"), FormMethod.Post, new { id = "form" }))
+{
+    @Html.HiddenFor(x => x.Id)    
+    
+    @Html.Tabs(Model.LeftTabsActions, "tabs")
+    
+    if (!Model.IsNew())
+    {
+            @Html.Tabs(Model.RigthTabsActions, "tabs1")
+    }
+    
+    <div id="tabBasicData" class="tab-content">
+        @{ Html.RenderPartial("ContactEdit", Model); }
+    </div>
+    
+    
+            
+    <div id="Caccionesficha">
+        @Html.AntiForgeryToken()
+        @Html.Hidden("actionToRedirect", "")
+        @Html.Button("saveCloseButton", Html.Resource("Core, Save"), HtmlButtonType.Submit, string.Format("javaScript:saveCloseMethod(\'{0}\');", Url.Action("List")))
+        @Html.SubmitButton("saveButton", Html.Resource("Core, SaveAndContinue"))
+        @Html.ActionLink(Html.Resource("Core,Cancel"), "List", "Contact")
+    </div>
+}

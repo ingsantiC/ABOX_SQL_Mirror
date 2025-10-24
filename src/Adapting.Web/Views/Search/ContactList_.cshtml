@@ -1,0 +1,69 @@
+﻿@model System.Web.Mvc.ViewPage<SearchResultsModel<Contact, Guid>>
+
+@using Adapting.Core.Membership
+@using Adapting.Network.Web.Models
+@using MvcContrib.Pagination
+@using Adapting.Network.Web.Helpers
+@using Adapting.Core.Web.Extensions
+@using Microsoft.Web.Mvc
+@using System
+
+
+
+@Html.AddScript(Url.Content("~/Content/Javascript/ListFunctions.js"))
+
+<div class="destacadodocument">
+   @* <div class="vermasacciones">
+        @if (Model.AllModuleResult && Model.Results.Count > Model.PageSize)
+           {
+            @Html.ActionLink(Html.Resource("Core, SeeMore"), "SimpleSearch", new { selectedEntity = "Contact", query = Model.Query, module = Model.Module }, new { Class = "vermas" })
+        }
+    </div>
+    <h2>
+        @Html.Resource("Core, Contacts")</h2>
+    <br />
+    @Html.Resource("Core, Found")
+    <strong>
+        @this.Model.Results.Count</strong>
+    @Html.Resource("Core, Contacts")
+    (@Model.Time s)
+    @if (Model.Results.Count > (Model.Page - 1) * Model.PageSize)
+       {
+        if (!Model.AllModuleResult)
+        { 
+            @Html.ExtendedPager(Model.Results.AsPagination(Model.Page, Model.PageSize), true, false)
+         }
+      else
+      {
+    <div class="pagination">
+        @Html.SimplePager(Model.Results.AsPagination(Model.Page, Model.PageSize), Html.Resource("Core, Contacts"))
+    </div>
+    }
+    <div id="Resultadosbusqueda">
+        <ol>
+            
+           @foreach (var contact in this.Model.Results.AsPagination(Model.Page, Model.PageSize))
+           { 
+            <li>
+                @Html.ActionLink(user.FullName, "Show", "Contacts", new { Id = user.Id, area="Network"}, null)
+                (@user.UserName)
+                <br />
+                <p>
+                    @user.Email</p>
+            </li>
+            }
+        </ol>
+    </div>
+    if (!Model.AllModuleResult)
+      {
+        @Html.ExtendedPager(Model.Results.AsPagination(Model.Page, Model.PageSize), false, false)
+        }
+    }
+    @if (Model.AllModuleResult && Model.Results.Count > Model.PageSize)
+       {
+    <div class="pagination">
+        @Html.ActionLink(Html.Resource("Core, SeeMore"), "SimpleSearch", new { selectedEntity = "Contact", query = Model.Query, module = Model.Module }, new { Class = "vermas" })%>
+    </div>
+    }*@
+</div>
+

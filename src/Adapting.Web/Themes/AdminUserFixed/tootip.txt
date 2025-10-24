@@ -1,0 +1,117 @@
+/* Menu mi espacio */
+#label {
+	float: left;
+	padding: 10px;
+	color: gray;
+	font: bold 12px "Helvetica Neue", Arial, Helvetica, Geneva, sans-serif;
+}
+
+#wrap_menu {
+	/*Menu mi espacio =*/ display: inline-block;/* display: none;*/
+	background-color: #efefef;
+	border: 1px solid silver;
+	padding: 5px;
+	-webkit-border-radius: 3px;
+	-moz-border-radius: 3px;
+	border-radius: 3px;
+	float: right;
+	position: absolute;
+	right: 150px;
+	top: 20px;
+}
+
+#custom{
+	display: inline-block;
+	float: left;
+}
+		#custom ul li{
+			display: inline-block;
+		}
+			#custom ul li a{
+				padding: 17px;
+				display: block;
+			}
+				#custom ul li a.document{
+					background: url(images/icn_misdocumentos.png) no-repeat center center;
+				}
+				
+				#custom ul li a.document:hover{
+					background: url(images/icn_misdocumentos.png) no-repeat center center;
+				}
+				
+				
+				#custom ul li a.casefolder{
+					background: url(images/icn_misexpedientes.png) no-repeat center center;
+				}
+				
+				#custom ul li a.casefolder:hover{
+					background: url(images/icn_misexpedientes.png) no-repeat center center;
+				}
+				
+				#custom ul li a.search{
+					background: url(images/icn_misbusquedas.png) no-repeat center center;
+				}
+				
+				#custom ul li a.search:hover{
+					background: url(images/icn_misbusquedas.png) no-repeat center center;
+				}
+				
+				#custom ul li a.task{
+					background: url(images/icn_mistareas.png) no-repeat center center;
+				}
+				
+				#custom ul li a.task:hover{
+					background: url(images/icn_mistareas.png) no-repeat center center;
+				}
+				
+				#custom ul li a.complete_task{
+					background: url(images/icn_mistareasresueltas.png) no-repeat center center;
+				}
+				
+				#custom ul li a.complete_task:hover{
+					background: url(images/icn_mistareasresueltas.png) no-repeat center center;
+				}
+				
+				#custom ul li a.all_task{
+					background: url(images/icn_todaslastareas.png) no-repeat center center;
+				}
+				
+				#custom ul li a.all_task:hover{
+					background: url(images/icn_todaslastareas.png) no-repeat center center;
+				}
+				
+				
+						
+
+#header{}
+
+#footer{}
+
+
+/* Tooltip_miespacio */
+
+#tooltip_miespacio_msg {
+	position:absolute;
+	z-index:9999;
+	letter-spacing: 0.6px;
+	font: 11px "Helvetica Neue", Arial, Helvetica, Geneva, sans-serif;
+	text-decoration: none;
+}
+
+#tooltip_miespacio_msg .tipHeader {
+	height:8px;
+}
+
+
+#tooltip_miespacio_msg .tipBody {
+	background-color: gray;
+	color: white;
+	padding: 10px;
+	-webkit-border-radius: 3px;
+	-moz-border-radius: 3px;
+	border-radius: 3px;
+}
+
+#tooltip_miespacio_msg .tipFooter {
+	height:8px;
+}

@@ -1,0 +1,50 @@
+﻿@using Syncfusion.MVC.EJ
+@using Syncfusion.JavaScript
+@using Adapting.Core.Web.Extensions;
+@using Syncfusion.JavaScript.DataVisualization
+@using Adapting.Document.Models
+@model Adapting.Document.Models.DocumentStatisticsListViewModel
+
+@{
+    Layout = "~/Areas/Document/Views/DocumentStatistics/_Layout.cshtml";
+}
+
+@section MainContent
+{
+    <div class="container" hidden>
+        <div class="container_table">
+            @*@(Html.EJ().Grid<GridType>("DocumentType")
+                     .Datasource(datasource => datasource.URL("UrlDataGridDocumentType").Adaptor(AdaptorType.UrlAdaptor))
+                     .AllowFiltering()
+                     .FilterSettings(filter => { filter.FilterType(FilterType.Excel); })
+                     .AllowPaging()
+                     .AllowSorting()
+                     .AllowMultiSorting()
+                     .AllowGrouping()
+                     .AllowTextWrap()
+                     .TextWrapSettings(wrap => { wrap.WrapMode(WrapMode.Both); })
+                     .AllowResizeToFit()
+
+                     .ToolbarSettings(toolbar =>
+                     {
+                         toolbar.ShowToolbar().ToolbarItems(items =>
+                         {
+                             items.AddTool(ToolBarItems.ExcelExport);
+                             items.AddTool(ToolBarItems.Search);
+                         });
+                     })
+                     .GroupSettings(group => { group.ShowToggleButton(true); })
+                     .Columns(col =>
+                     {
+                         col.Field("EventMonth").Format("{0:yyyy-MM}").HeaderText("MES").Add();
+                         col.Field("EntityTypeName").HeaderText("TIPO DOCUMENTAL").Add();
+                         col.Field("EntityTypeCode").HeaderText("CODIGO TIPO DOCUMENTAL").Add();
+                         col.Field("InsertedDocumentCount").HeaderText("DOCUMENTOS CREATED").Add();
+                         col.Field("DeletedDocumentCount").HeaderText("DOCUMENTOS DELETED").Add();
+
+                     })
+                     .ClientSideEvents(eve => { eve.ActionBegin("beginHandler"); })
+                )*@
+        </div>
+    </div>
+}

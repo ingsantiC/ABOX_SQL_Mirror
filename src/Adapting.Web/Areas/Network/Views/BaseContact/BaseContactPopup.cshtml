@@ -1,0 +1,100 @@
+﻿@model Adapting.Network.Models.BaseContactFormViewModel
+
+@using Adapting.Core.Contents;
+@using Adapting.Core.Web.Extensions;
+@using Adapting.Core.Web.Settings;
+@using Adapting.Core.Web.Helpers;
+@using Adapting.Core.Web;
+
+@using Adapting.Common.Culture;
+@using Adapting.Network.Web.Helpers;
+
+@using Microsoft.Web.Mvc;
+
+@using System.Threading;
+@using System.Web.Mvc.Html;
+
+@using Adapting.Core.Membership;
+@using Microsoft.Practices.ServiceLocation;
+
+@*{
+       Layout = "~/Views/Shared/_TwoColumn.cshtml";
+    }*@
+
+@*section Head{
+       Html.Include().Scripts(new[] { "adapting.common.js", "adapting.extensions.fields.organizationDataBaseLink.js", }).Join().Compress().Render()
+    }*@
+
+@*using (Html.BeginForm("Save", ViewContext.RouteData.GetRequiredString("controller"), FormMethod.Post, new { autocomplete="on", id = "form2", name = "form2", enctype = "multipart/form-data" }))
+    {*@
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+       
+        $('#contactTypePopup').change(function () {       
+            openContactForm($("#fieldNameContactPopup").val(), "", this.value, this.value, $("#canEditField").val());
+        });
+
+    });      
+
+
+</script>
+
+<div id="tabBasicData">
+
+    <table class="grid">
+
+        <thead>
+            @{ var _authorizationService = ServiceLocator.Current.GetInstance<IAuthorizationService>();}
+            @if (Model.Item != null && Guid.Empty != Model.Item.Id)
+            {
+                <tr>
+                    <th style="text-align:center" colspan="3">Editar Contacto</th>
+                </tr>
+            }
+            else
+            {
+                Model.Item = new BaseContact();
+                <tr>
+                    <th style="text-align:center" colspan="3">Nuevo Contacto</th>
+                </tr>
+            }
+        </thead>
+
+        <tr>
+            <td class="tcolumna1" style="width: 100px;">
+                @Html.Label(Model.Item, "contactType", Html.Resource("Core, ContactType"))
+            </td>
+            <td class="tcolumna2">
+                @Html.DropDownList("contactTypePopup", Model.Types, "Seleccione...")
+            </td>
+        <tr>
+            @Html.Hidden("fieldNameContactPopup", Model.FieldName)
+
+            @Html.Hidden("canEditField", Model.AllowEdit)
+
+    </table>
+
+</div>
+
+<br /><br />
+
+<div id="Caccionesficha">
+
+    <table class="grid">
+
+        <tr>
+
+            <td style="text-align:right; padding-right: 10px ">
+                <a href="@string.Format("javaScript:contactDataBaseLinkField.onCancelButtonClick(\'{0}\');", @Model.FieldName)">@Html.Resource("Core, Continue")</a>
+            </td>
+
+        </tr>
+
+    </table>
+
+</div>
+
+
+@*}*@

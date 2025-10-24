@@ -1,0 +1,874 @@
+﻿
+@using Adapting.Core.Web.Models;
+@using Adapting.Network.Web.Helpers;
+@using Adapting.Core.Web.Extensions;
+@using Microsoft.Web.Mvc;
+@using MvcContrib.UI.Html;
+@using System.Configuration;
+@using Adapting.Document.Helpers;
+@using Adapting.Core.Web.Settings;
+@model Adapting.Document.Models.CompressViewModel
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>@Model.PageInfo.Title :: abox</title>
+    <link rel="shortcut icon" href="@Html.Theming().Image("favicon.ico")" />
+
+    <!-- css -->
+    @Html.Include().Css(new[] { "common.css" }).Render()
+    @Html.Theming().ThemeCSS()
+    <style>
+        .busqueda {
+            margin-top: 7px;
+        }
+
+        .query {
+            padding-top: 4px !important;
+            padding-left: 16px !important;
+            padding-bottom: 4px !important;
+            background: #FFFFFF url(../../Content/Images/search.png) no-repeat scroll left center !important;
+            margin-right: 12px !important;
+        }
+
+        .typeQuery {
+            margin-right: 12px !important;
+            width: 200px !important;
+        }
+
+        .hasDatepicker {
+            width: 100px;
+        }
+
+        select[name*='docType'] {
+            padding-right: 20px;
+        }
+
+        .searchButton {
+            margin-right: 5px !important;
+            margin-left: 20px;
+        }
+
+        .Efecha {
+            margin-top: 5px !important;
+        }
+
+        .Epersonal {
+            top: 24px !important;
+        }
+
+        .metadataInputs {
+            margin-top: 2px;
+            font-size: 12px;
+        }
+
+        .metadataInput {
+            display: inline;
+        }
+
+            .metadataInput * {
+                margin-top: 2px;
+                font-size: 12px;
+            }
+
+        #searchForm {
+            margin-left: 5px;
+            margin-right: 5px;
+        }
+
+        .labelField {
+            font-weight: bold;
+            font-size: 11.4px;
+        }
+
+        #Cencabezadocontenido > span:first-of-type {
+            width: 24px;
+            height: 24px;
+            background-size: 24px;
+            padding-right: 0;
+        }
+
+        #Cencabezadocontenido h1 {
+            padding-right: 0;
+        }
+
+        .input-error {
+            border: 1px solid #ff0000 !important;
+            background-color: #ffeeee !important;
+        }
+
+        .resultMsg {
+            font-size: 12px;
+            color: red;
+        }
+
+        input[type="text"] {
+            font-size: 12px;
+        }
+
+        select {
+            font-size: 12px;
+        }
+
+        .tagsHeader {
+            font-size: 14px;
+        }
+
+        .numberField {
+            width: 100px;
+        }
+
+        .rowVisible {
+            display: block;
+        }
+
+        .rowHidden {
+            display: none;
+        }
+
+        .hide {
+            display: none;
+        }
+
+        .show {
+            display: inline;
+        }
+
+        .moreFields {
+            margin-left: 15px;
+            font-size: 12px !important;
+        }
+
+        .hideFields {
+            margin-left: 15px;
+            display: none;
+        }
+
+        input.ui-autocomplete-input {
+            max-width: 200px;
+        }
+
+        .cfIcon {
+            padding-top: 0px !important;
+        }
+
+        .mainFields {
+            width: 250px;
+        }
+
+        .trd {
+            display: flex;
+        }
+
+        .trd__container {
+            display: flex;
+            flex-direction: column;
+            width: 20%;
+            margin-right: 10px;
+        }
+
+        .trd__select {
+            margin-top: .7rem;
+        }
+
+        .trd__tree {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .trd__result {
+            font-size: 75%;
+        }
+
+        #Cexplorador {
+            width: 100% !important;
+        }
+
+        #Cencabezadocontenido {
+            margin: 0;
+        }
+
+        #Ccontenido {
+            margin: 0;
+        }
+
+        .selectedEntityTrd {
+            background-color: #ffd571;
+            padding: 2px;
+        }
+
+        #Ccontenidocontenido1columna {
+            margin: 0 !important;
+        }
+
+        .Cvistaanexo {
+            width: 38% !important;
+            /*position: static !important;*/
+        }
+
+            .Cvistaanexo > div {
+                width: 29.5%;
+                position: fixed;
+                /*top: 11.4em;*/
+            }
+
+        #Ctextocontenido {
+            width: 62% !important;
+        }
+
+        .breadcrumb {
+            display: -ms-flexbox;
+            display: flex;
+            -ms-flex-wrap: wrap;
+            flex-wrap: wrap;
+            /* padding: .75rem 1rem;*/
+            margin-bottom: 1rem;
+            list-style: none;
+            /*background-color: #e9ecef;*/
+            /*border-radius: .25rem;*/
+        }
+
+        .breadcrumb-item + .breadcrumb-item {
+            padding-left: .5rem;
+        }
+
+        .breadcrumb-item.active {
+            color: #6c757d;
+        }
+
+        .breadcrumb-item + .breadcrumb-item::before {
+            display: inline-block;
+            padding-right: .5rem;
+            color: #6c757d;
+            content: ">";
+        }
+    </style>
+    @{
+        var menutype = "dropdownsf";
+        if (!string.IsNullOrEmpty(ConfigurationManager.AppSettings["menuType"]) && ConfigurationManager.AppSettings["menuType"].ToLower() == "basic")
+        {
+            menutype = "basic";
+        }
+    }
+
+    <!-- atom - rss -->
+    <link rel="alternate" type="application/atom+xml" title="RSS" href="@Html.ResolveUrl("~/Articles/Feed")" />
+
+    <!-- scripts -->
+    @Html.Include().Scripts(new[] { "jquery-1.7.0.min.js", "jquery.signalR-1.1.3.min.js", "jquery.tooltipster.min.js" }).Render()
+    @Html.Include().Scripts(new[] { "jquery-ui-1.8.20.custom.min.js" }).Render()
+    @Html.Include().Scripts(new[] { "jquery.validate.js", "jquery.tooltip.min.js", "jquery.metadata.js", "adapting.extensions.visorcombinado.documentType.js" }).Join().Render()
+    @Html.Include().Scripts(new[] { "MenuFunctions.js", "CookieFunctions.js" }).Join().Compress().Render()
+
+    @Html.Include().Scripts(new[] { "ui.datepicker-es.js",
+        "EditFunctions.js",
+        "TabFunctions.js",
+        "PopupLib.js",
+        "ListFunctions.js",
+        "SwfUploadFunctions.js",
+        "PopupRebuildDocumentLib.js",
+
+        "PopupLinkLib.js",
+        "PopupSelectFolderLib.js",
+        "workflow-tooltip.js",
+        "CommentsFunctions.js"}).Join().Compress().Render()
+
+    @Html.Include().Scripts(new[] { "pdfobject.js" }).Render()
+
+    <link rel="stylesheet" href="@Url.Content("~/Content/Syncfusion/css/default-theme/ej.web.all.min.css")" type="text/css" />
+    <script type="text/javascript" src="@Url.Content("~/Content/Syncfusion/javascript/jquery.easing.1.3.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/Syncfusion/javascript/jsrender.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/Syncfusion/javascript/ej.web.all.min.js")"></script>
+
+    @Html.AddScript(Url.Content("~/Content/Javascript/jquery-ui-treeview.js"),
+    Url.Content("~/Content/JavaScript/jquery.treeview.async.js"),
+    Url.Content("~/Content/Javascript/ListFunctions.js"),
+    Url.Content("~/Content/Javascript/BrowserTrdEntitiesLib.js"))
+
+    <script type="text/javascript">
+        AppConfig = new Object();
+        AppConfig.baseUrl = '@{var u = Url.Content("~"); if (!u.EndsWith("/")) { u = u + "/"; }}@u';
+        AppConfig.currentTheme = '@Html.Theming().ThemeUrl()';
+
+        $(function () {
+            $("#ajax-indicator").ajaxStart(function () {
+                $(this).show();
+            });
+            $("#ajax-indicator").ajaxStop(function () {
+                $(this).hide();
+            });
+        });
+    </script>
+
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+            $("#cleanSubserie").click(function () {
+                $("#subserie").html("");
+                $("#SelectedEntitySubserie").val("");
+                $("#autocompleteDocType").val("");
+
+            });
+            $(".Cmessage").hide().fadeIn();
+            $("#ui-datepicker-div").hide();
+            $('#Cvistaanexo').css('width', '35%');
+            $('#Cvistaanexo').css('position', 'fixed');
+
+            $('#Ctextocontenido').css('width', '64%');
+            $('#Ctextocontenido').css('float', 'right');
+            $('#Cmenu1').css('padding-top', '0%');
+            $('#tabBasicData').css('overflow', 'scroll');
+            //Cambio para reducir el encabezado
+            var encabezadoDiv = document.getElementById("encabezado");
+
+            $("#showRows").click(function () {
+                $('.rowHidden').each(function () {
+                    $(this).attr('class', 'rowVisible');
+                });
+                $("#showRows").hide();
+                $("#hideRows").show();
+                $("#showMore").val("true");
+            });
+            $("#hideRows").click(function () {
+                $('.rowVisible').each(function () {
+                    $(this).attr('class', 'rowHidden');
+                });
+                $("#hideRows").hide();
+                $("#showRows").show();
+                $("#showMore").val("false");
+            });
+
+            $("#cleanForm").click(function () {
+                if ($("#searchFromDocType").val() != "true") {
+                    $("#docType").val("");
+                    $("#autocompleteDocType").val("");
+                    $("#SelectedEntitySubserie").val("");
+
+                }
+                $("#docCode").val("");
+                $("#subject").val("");
+                $("#author").val("");
+                $(".hasDatepicker").val("");
+                $(".metadataInput :input").val("");
+                $(".orgFieldLabel").text("Ninguno");
+                $("#searchTrd").val("");
+                let value = $("#selectTrdversion").val();
+                $(".trd__result").load('@Url.Content("~/Document/TrdVersions/ShowTrdTree?selectTrdversion=")' + value , function () { });
+            });
+
+            $("#showFieldsLink").click(function () {
+                $("#showFields").val("true");
+                $("#searchForm").submit();
+            });
+        });
+
+        $(function () {
+
+            $("#docType").change(function () {
+                $(".metadataInput :input").val("");
+                $(".metadataInput").hide();
+                $("#showRows").hide();
+                $("#hideRows").hide();
+                if ($(this).val() != '') {
+                    $("#showFieldsLink").show();
+                } else {
+                    $("#showFieldsLink").hide();
+                }
+            });
+
+            $("#autocompleteDocType").focus(function () {
+                $("#docType").val("");
+                $("#autocompleteDocType").val("");
+            })
+
+            $("#searchButton").click(function () {
+                if ($("#cfCode").length) {
+                    if (isEmptyOrSpaces($("#cfCode").val())) {
+                        return false;
+                    }
+                }
+
+                $('.field_value').each(function () {
+                    var criteria = $(this).siblings('.field_criteria').first();
+                    $(this).val(criteria.val());
+                });
+                $("#searchForm").submit();
+            });
+            $('#cfCode').keyup(function () {
+                if (isEmptyOrSpaces($("#cfCode").val())) {
+                    $("#cfCode").addClass("input-error");
+                    $("#resultMsg").text("Debe escribir un código de expediente.");
+                } else {
+                    $("#cfCode").removeClass("input-error");
+                    $("#resultMsg").text("");
+                }
+            });
+            $('#searchForm input[type=text]').keydown(function (event) {
+                // enter has keyCode = 13, change it if you want to use another button
+                if (event.keyCode == 13) {
+                    if ($("#cfCode").length) {
+                        if (isEmptyOrSpaces($("#cfCode").val())) {
+                            return false;
+                        }
+                    }
+                    $('.field_value').each(function () {
+                        var criteria = $(this).siblings('.field_criteria').first();
+                        $(this).val(criteria.val());
+                    });
+                    $("#searchForm").submit();
+                }
+            });
+            function isEmptyOrSpaces(str) {
+                return str === null || str.match(/^ *$/) !== null;
+            }
+        });
+
+
+    </script>
+
+    @RenderSection("MasterHead", required: false)
+</head>
+
+<body>
+
+    <div id="envoltorio">
+        <!-- Logo -->
+        <div id="encabezado">
+            <div id="Econtenido">
+                <div id="Elogo">
+                    @Html.SiteViewLogo(Url)
+                </div>
+            </div>
+            @{
+
+                if (menutype == "dropdownsf")
+                {
+                    //Sfusion menu
+                    <script type="text/javascript">
+                        jQuery(function ($) {
+                            $("#ModuleTabs").ejMenu();
+                            /*ej.base.enableRipple(true);
+                            var menuOptions = {
+                                beforeOpen: function (arg) {
+                                    if (arg.parentItem?.properties?.items.length > 15) {
+                                        ej.base.closest(arg.element, '.e-menu-wrapper').style.cssText = 'overflow-y: scroll; overflow-x: hidden; height:450px';
+                                    }
+                                },
+
+                            }; //options
+
+                            // Initialize Menu component.
+                            var menuObj = new ej.navigations.Menu(menuOptions, '#ModuleTabs');*/
+                        });
+
+                        $(document).ready(function () {
+
+                            /*Se le coloca la flecha para menus que tengan mas de 2 niveles*/
+                            $(".aschild:not(:has(>span))").append('<span class="e-icon e-arrowhead-right"></span>');
+                            /*Se marca como activo toda la rama del arbol del menú*/
+
+                            var menuactive = getCookie("LastMenuClick");
+                            if (menuactive != null && menuactive.length) {
+                                if ($("#li" + menuactive).length) {
+                                    $("#li" + menuactive).addClass("liactivo");
+                                } else {
+                                    if ($("#" + menuactive).length) {
+                                        $("#" + menuactive).addClass("liactivo");
+                                    }
+                                }
+                            }
+
+                            if (!$("#EselectorSfusion .liactivo").length) {
+                                if ($("#EselectorSfusion .liactivotemp").length) {
+                                    $("#EselectorSfusion .liactivotemp").addClass("liactivo");
+                                }
+                            } else {
+                                $("#EselectorSfusion .liactivo").last().parents("li:not(.liactivo)").addClass("liactivo");
+                            }
+                        });
+                    </script>
+                }
+            }
+
+            <div id="Emenu">
+                @{
+                    if (@menutype == "dropdownsf")
+                    {
+                        <div id="EselectorSfusion">
+                            <span id="Epowered">
+                                <a href="http://www.adapting.com" rel="external">
+                                    @Html.Image(Html.Theming().Image("Epowered.png"), "Powered by Adapting")
+                                </a>
+                            </span>
+                            @Html.ModuleTabsSyncfusion(Url)
+                        </div>
+                    }
+                    else
+                    {
+                        <div id="Eselector">
+                            <span id="Epowered">
+                                <a href="http://www.adapting.com" rel="external">
+                                    @Html.Image(Html.Theming().Image("Epowered.png"), "Powered by Adapting")
+                                </a>
+                            </span>
+                            @Html.ModuleTabs(Url)
+                        </div>
+                    }
+                }
+
+                <div id="Efecha" class="Efecha">
+                    @DateTime.Now.ToLongDateString()&nbsp;&middot;&nbsp;@DateTime.Now.ToShortTimeString()
+                </div>
+                <div id="Epersonal" class="Epersonal">
+                    @{
+                        if (Request.IsAuthenticated)
+                        {
+
+                            RenderSection("ContentPlaceHolder1", false);
+                            Html.RenderAction("Show", "UserDataComponent", new { area = "" });
+
+                        }
+                        else
+                        {
+                            <div id="Eacceso">
+                                @RenderSection("ContentPlaceHolder2", false)
+                                @Html.ActionLink("Entrar", "Index", "Login", new { area = string.Empty }, null)
+                            </div>
+                        }
+
+                    }
+                </div>
+            </div>
+
+        </div>
+        <div class="trd" id="cuerpo">
+            <div class="trd__container">
+                @Html.DropDownList("selectTrdversion", Model.TrdVersions, new { Class = "trd__select" })
+                <div class="trd__tree">
+                    <div class="trd__title" id="Cexplorador">
+                        <div>
+                            <!--align-items: center; margin-right: 1em; ">-->
+                            <div style="float:left ">
+                                <h2>Explorador</h2>
+                            </div>
+                            @Html.TextBox("searchTrd", string.Empty, new { @style = "float:right", @class = "query mainFields" })
+                        </div>
+                    </div>
+                    <div class="trd__result">
+                    </div>
+
+                </div>
+            </div>
+            <!-- Content -->
+            <!-- Cuerpo -->
+            <div style="width: 79% !important;">
+                @Html.Hidden("notShowDocType", "true")
+                @if (!Model.showGridRelations)
+                {
+                    <form id="searchForm" name="searchForm" action="@Url.Action("SearchCompress", "Compress", new {area = "Document"})" method="post">
+                        @Html.Hidden("ShowTrdTree", Model.ShowTrdTree)
+                        @Html.Hidden("SelectedTrdVersion", Model.SelectedTrdVersion)
+                        @Html.Hidden("SelectedEntitySubserie", Model.SelectedEntitySubserie)
+
+                        @if (Model.searchModel.ShowMoreFields)
+                        {
+                            @Html.Hidden("showMore", "true")
+                        }
+                        else
+                        {
+                            @Html.Hidden("showMore", "false")
+                        }
+                        @Html.Hidden("showFields", "false")
+                        @if (Model.searchModel.SearchFromDocType)
+                        {
+                            @Html.Hidden("searchFromDocType", "true")
+                        }
+                        else
+                        {
+                            @Html.Hidden("searchFromDocType", "false")
+                        }
+                        @if (Model.searchModel.BuildCsv)
+                        {
+                            @Html.Hidden("buildCsv", "true")
+                        }
+                        else
+                        {
+                            @Html.Hidden("buildCsv", "false")
+                        }
+
+                        <div id="Crastrodemigas" style="width: 100%; display: @(!string.IsNullOrEmpty(Model.SelectedTrdVersion) && (Model.HideSearchForm || (Model.ShowTrdTree)) ? "block;" : "none;")">
+                            @if (Model.ShowTrdTree && !Model.HideSearchForm)
+                            {
+                                @Model.Breadcrumb(Model.SelectedEntitySubserie)
+                            }
+                            else if (Model.HideSearchForm)
+                            {
+                                if (Model.TrdVersion != null)
+                                {
+                                    <nav aria-label="breadcrumb">
+                                        <ol class="breadcrumb">
+                                            <li class="breadcrumb-item" aria-current="page">Version</li>
+                                            <li class="breadcrumb-item active" aria-current="page">@(Model.TrdVersion.Name) (V @(Model.TrdVersion.VersionLabel) )</li>
+
+                                        </ol>
+                                    </nav>
+
+                                }
+
+                            }
+                            <a href="javascript:;" style="margin-right:200px" id="cleanSubserie">limpiar</a>
+                        </div>
+
+                        <div id="busqueda" class="busqueda" style="display: @(Model.HideSearchForm ? "none;" : "block;")">
+
+                            @if (!@Model.searchModel.CFCode.IsNullOrEmpty())
+                            {
+                                <span class="tagsHeader"> @Html.Resource("Core, SearchCasefolderViewCompress"):</span>
+                                if (!Model.searchModel.ResultMessage.IsNullOrEmpty())
+                                {
+                                    <input id="cfCode" class="query input-error mainFields" name="cfCode" type="text" value="@Model.searchModel.CFCode" required=required />
+                                }
+                                else
+                                {
+                                    <input id="cfCode" class="query mainFields" name="cfCode" type="text" value="@Model.searchModel.CFCode" required=required />
+                                }
+                            }
+                            <div id="entityTypeRef" style=" display: @(string.IsNullOrEmpty(Model.SelectedEntitySubserie) ? " none" : "inline;") " >
+                                <span class="tagsHeader"> @Html.Resource("Core, Type") doc:</span>
+                                <input id="autocompleteDocType" type="text" class="typeQuery" value="@Model.searchModel.DocTypeTextFormat" />
+                                @Html.Hidden("docType", Model.searchModel.DocType, new { @class = "typeQuery" })
+                            </div>                            
+                            <span class="tagsHeader"> @Html.Resource("Core, Code"):</span>
+                            @Html.TextBox("docCode", @Model.searchModel.DocCode, new { @class = "mainFields", style = "margin -right: 12px !important" })
+                            <span class="tagsHeader"> @Html.Resource("Core, subject"):</span>
+                            @Html.TextBox("subject", @Model.searchModel.Name, new { @class = "mainFields", style = "margin -right: 12px !important" })
+
+                            <span class="tagsHeader"> @Html.Resource("Core, Author"):</span>
+                            @Html.TextBox("author", @Model.searchModel.Author, new { @class = "mainFields", style = "margin-right: 12px !important" })
+                            <span class="tagsHeader"> @Html.Resource("Core, Dates"):</span>
+                            @{
+                                if (Model.searchModel.DaysBack > 0)
+                                {
+                                    @Html.DateTimePicker("minDate", DateTime.Now.AddDays(-Model.searchModel.DaysBack))
+                                    @Html.ValidationMessage("minDate")
+                                    @Html.DateTimePicker("maxDate", DateTime.Now)
+                                    @Html.ValidationMessage("maxDate")
+                                }
+                                else
+                                {
+                                    @Html.DateTimePicker("minDate", @Model.searchModel.MinDate)
+                                    @Html.ValidationMessage("minDate")
+                                    @Html.DateTimePicker("maxDate", @Model.searchModel.MaxDate)
+                                    @Html.ValidationMessage("maxDate")
+                                }
+                            }
+                            <button type="button" class="searchButton" id="searchButton">Buscar</button>
+                            @*<img src="~/Content/Images/exportcsv.png" title="@Html.Resource("Core, ExportCsv")" id="downloadCsvLink" style="cursor: pointer; margin-right: 10px; display: none;" />
+        <a href="javascript:;" class="hide" id="showFieldsLink" style="display: none;">@Html.Resource("Document, MoreCriteria")</a>*@
+                            <a href="javascript:;" id="cleanForm">Limpiar</a>
+                            <br />
+                            <span id="resultMsg" class="resultMsg">
+                                @Model.searchModel.ResultMessage
+                                @Model.searchModel.ResultMsgDocs
+                            </span>
+                        </div>
+                        <div id="metadataInputs" class="metadataInputs">
+                            @if (Model.htmlFields != null && Model.htmlFields.Any())
+                            {
+                                var fieldCont = 0;
+                                var rowCont = 0;
+                                foreach (var fieldHtml in Model.htmlFields)
+                                {
+                                    if (fieldCont == 0)
+                                    {
+                                        if (rowCont > 0)
+                                        {
+                                            if (Model.searchModel.ShowMoreFields)
+                                            {
+                                                @Html.Raw(HttpUtility.HtmlDecode("<div class='rowVisible'>"));
+                                            }
+                                            else
+                                            {
+                                                @Html.Raw(HttpUtility.HtmlDecode("<div class='rowHidden'>"));
+                                            }
+                                        }
+                                    }
+                                    <div class='metadataInput'> @fieldHtml </div>
+                                    if (fieldCont == 3)
+                                    {
+                                        if (rowCont == 0)
+                                        {
+                                            if (Model.searchModel.ShowMoreFields)
+                                            {
+                                                <a href="javascript:;" id="showRows" class="vermas moreFields hide">Ver más</a>
+                                                <a href="javascript:;" id="hideRows" class="vermenos moreFields show">Ver menos</a>
+                                            }
+                                            else
+                                            {
+                                                <a href="javascript:;" id="showRows" class="vermas moreFields show">Ver más</a>
+                                                <a href="javascript:;" id="hideRows" class="vermenos moreFields hide">Ver menos</a>
+                                            }
+                                        }
+                                        @Html.Raw(HttpUtility.HtmlDecode("</div>"));
+                                        fieldCont = -1;
+                                        rowCont++;
+                                    }
+                                    fieldCont++;
+                                }
+                                if (fieldCont >= 1 && fieldCont < 4)
+                                {
+                                    @Html.Raw(HttpUtility.HtmlDecode("</div>"));
+                                }
+                            }
+                        </div>
+                    </form>
+                }
+
+                <div id="Ccontenido">
+                    <div id="Cencabezadocontenido">
+                        @Html.MessageBox(TempData)
+                        @if (!Model.searchModel.CFCode.IsNullOrEmpty())
+                        {
+                            <a href="@Url.Action("showFolderCompress","Compress",new { Id = Model.FolderId })">
+                                @Html.EntityLogo("casefolders", "Cencabezadocontenidoico cfIcon")
+                            </a>
+                        }
+                        else
+                        {
+                            @Html.EntityLogo("documents", "Cencabezadocontenidoico")
+                        }
+                        @*</span>*@
+                        @RenderSection("TitleDocument", false)
+                    </div>
+                    <div id="Ccontenidocontenido1columna" style="position:relative; /*display: flex;*/">
+                        <div class="Cvistaanexo">
+                            <div>
+                                @RenderSection("Annex", false)
+                            </div>
+                        </div>
+                        <div id="Ctextocontenido">
+                            @RenderSection("MainContent", false)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <form id="relationsForm" name="relationsForm" action="@Url.Action("SearchRelatedDocuments", "Compress", new {area = "Document"})" method="post" target="_blank">
+            @Html.Hidden("docRelationCode", "")
+            @Html.Hidden("relatedDocs", "")
+        </form>
+    </div>
+
+    @(MvcHtmlString.Create(new ScriptContainer(Html.ViewContext.HttpContext).ToString()))
+
+<script>
+        $(document).ready(function () {
+            loadTree();
+            $("#selectTrdversion").change(function () {
+                loadTree();
+
+                $("#entityTypeRef").attr("style", "display: none;");
+
+                $("#SelectedEntitySubserie").val("");
+                $("#autocompleteDocType").val("");
+                $("#docType").val("");
+            });
+
+            function loadTree() {
+                let value = $("#selectTrdversion").val();
+
+                $(".trd__result")
+                    .load('@Url.Content("~/Document/TrdVersions/ShowTrdTree?selectTrdversion=")' + value, function () { });
+
+                $("#SelectedTrdVersion").val($("#selectTrdversion").val());
+            }
+            $("#searchTrd").keyup(function (event)
+            {
+                let value = $("#selectTrdversion").val();
+                let search = $("#searchTrd").val();
+                if (event.which == 13 && search.length >= 3)
+                {
+                    console.log(event.which);
+                    $(".trd__result").load('@Url.Content("~/Document/TrdVersions/ShowTrdTree?selectTrdversion=")' + value + "&search=" + search, function () {});
+                }
+                else if (search == "")
+                {
+                    $(".trd__result").load('@Url.Content("~/Document/TrdVersions/ShowTrdTree?selectTrdversion=")' + value, function () {});
+                }
+            });
+
+            $(".Trd").live("click", function (e) {
+                e.preventDefault();
+
+            });
+
+            $(".subserie").live("click", function (e) {
+
+                e.preventDefault();
+
+                let parent = this.parentElement;                
+                var query = $("#autocompleteDocType").val();
+                if (parent) {
+                    var subserieId = parent.id;
+                    var versionId = $("#SelectedTrdVersion").val();
+                    DataObjet(subserieId, versionId, query)
+                   
+                }
+            });
+            
+            if ($("#SelectedEntitySubserie").val()) {
+                var  query = $("#autocompleteDocType").val();
+                var subserieId = $("#SelectedEntitySubserie").val();
+                var versionId = $("#SelectedTrdVersion").val();
+                DataObjet(subserieId, versionId, query)
+            }
+
+        });
+    function DataObjet(subserieId, versionId, query) {  
+        var url = "@Url.Content("~/Document/Compress/GetTypesBryTrd")";
+        $.ajax({
+            url: url,
+            type: "post",
+            dataType: "json",
+            data: {
+                versionId: versionId,
+                subserie: subserieId,
+                query: query,
+                filter: ""
+            },
+
+            success: function (data) {
+                if (data !== "") {
+                    console.log(data);
+                    loadAutocompleteType(subserieId, data);
+                }
+            }
+        });
+    }
+    function loadAutocompleteType(parent,data)
+    {
+       
+            if (parent) {
+                $("span.subserie").removeClass("selectedEntityTrd");
+                var element = $("#" + parent + " > span.subserie");
+                $(element).addClass("selectedEntityTrd");
+
+                localStorage.setItem("entitySubserie", parent);
+
+                $("#SelectedEntitySubserie").val(parent);
+                $("#entityTypeRef").attr("style", "display: inline;");
+
+                var url = "@Url.Content("~/Document/Compress/GetTypesBryTrd")";
+                createAutocompleteTrdFun("autocompleteDocType",data);
+            }
+        }
+
+</script>
+
+</body>
+
+</html>
+

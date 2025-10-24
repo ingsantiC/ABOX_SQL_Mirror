@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.2" assembly="Adapting.Document" namespace="Adapting.Document.Domain">
+  <joined-subclass name="Record" extends="Adapting.Core.Contents.StaticContent, Adapting.Core" table="Records">
+    <key column="recordId" />
+
+    <many-to-one name="RecordType" column="recordType" class="RecordType" />
+
+    <!--<bag name="Components" cascade="all" inverse="false" >
+      <key column="recordId" />
+      <one-to-many class="Component" />
+    </bag>-->
+
+    <many-to-one class="Folder" name="Folder" column="folderId" />
+
+    <many-to-one class="Volume" name="Volume" column="volumeId" />
+
+    <bag name="Documents" table="RecordDocuments" inverse="false">
+      <key column="recordId" />
+      <many-to-many column="documentId" class="Document" />
+    </bag>
+    
+  </joined-subclass>
+</hibernate-mapping>

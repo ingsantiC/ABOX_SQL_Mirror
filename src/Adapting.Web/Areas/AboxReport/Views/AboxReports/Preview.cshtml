@@ -1,0 +1,723 @@
+﻿@model Adapting.AboxReport.Models.ListStaticContentViewModel
+
+@using Adapting.Network.Web.Helpers;
+@using Adapting.Core.Web.Extensions;
+@using Adapting.Core.Contents;
+@using Adapting.Document.Domain;
+
+@using MvcContrib.Pagination;
+@using MvcContrib.UI.Grid;
+@using MvcContrib;
+
+@using Microsoft.Web.Mvc;
+
+@using Adapting.AboxReport.Domain;
+@using Adapting.AboxReport.Helpers;
+@using Adapting.Core.Web.Settings
+@using Adapting.Document.Models
+
+@{
+    Layout = "~/Views/Shared/_ThreeColumn.cshtml";
+}
+
+@section Head{
+
+    @Html.Include().Scripts(new[] { "ListFunctions.js", "adapting.common.js", "adapting.aboxreport.aboxreport.preview.js", "jquery.fileDownload.js" }).Join().Compress().Render()
+
+<script type="text/javascript">
+        $(document).ready(function () {
+            function indexCheckRowFilter() {
+                //Esto sirve para que salga un check y filtrar por un campo vacio, mas adelante se podrá parametrizar desde el informe
+                var wordToHead = "Nombre_metadato_filtrar_vacio";
+                return $('table[isdatabody=true] > thead > tr').find('th:contains(\"' + wordToHead + '\")').first().index();
+            }
+
+            if (indexCheckRowFilter() >= 0) {
+                $('#showEmptyCols').show();
+                $('#textShowEmptyCols').show();
+                $('table[isdatabody=true] > tbody > tr').find('td:nth-child(' + (indexCheckRowFilter() + 1) + '):empty').parents('tr').hide();
+
+                //Para mostrar el numero de contenidos que se esta mostrando en el filtro
+                var contentsShowing = $('table[isdatabody=true] > tbody > tr:visible').length;
+                var html = $('#contentsShowing').html().split('|');
+                $('#contentsShowing').html(contentsShowing + "|" + html[1]);
+
+            }
+
+
+            function filterTable() {
+                //split the current value of searchInput
+                var data = $("#searchInput")[0].value.split(" ");
+                var dataAnd = $("#searchInput")[0].value.split("+");
+                var andOr = $("#searchInput")[0].value.indexOf("+");
+                var or = $("#searchInput")[0].value.indexOf(" ");
+                //create a jquery object of the rows
+                var jo = $("table[isDataBody='true'] > tbody > tr");
+                if (this.value == "") {
+                    jo.show();
+                    return;
+                }
+                //hide all the rows
+                jo.hide();
+                //Recusively filter the jquery object to get results.
+                jo.filter(function (i, v) {
+                    var $t = $(this);
+                    var flag = true;
+
+                    if (andOr > -1 && or > -1) {
+                        var andValue = $("#searchInput")[0].value.substring(0, $("#searchInput")[0].value.indexOf(" "));
+                        var orValue = $("#searchInput")[0].value.substring(andValue.length, $("#searchInput")[0].value.length);
+                        var arrayAndValue = andValue.trim().split("+");
+                        var arrayOrValue = orValue.trim().split(" ");
+                        for (var c = 0; c < arrayAndValue.length; ++c) {
+                            if ($t.text().toLowerCase().indexOf(arrayAndValue[c].toLowerCase()) == -1) {
+                                flag = false;
+                            }
+                        }
+                        if (flag) return flag;
+                        for (var c = 0; c < arrayOrValue.length; ++c) {
+                            if ($t.text().toLowerCase().indexOf(arrayOrValue[c].toLowerCase()) > -1) {
+                                return true;
+                            }
+                        }
+                        return flag;
+                    }
+
+                    if (andOr > -1) {
+                        for (var c = 0; c < dataAnd.length; ++c) {
+                            if ($t.text().toLowerCase().indexOf(dataAnd[c].toLowerCase()) == -1) {
+                                flag = false;
+                            }
+                        }
+                        return flag;
+                    }
+                    if (or > -1 || (!(andOr > -1) && !(or > -1))) {
+                        for (var d = 0; d < data.length; ++d) {
+                            if ($t.text().toLowerCase().indexOf(data[d].toLowerCase()) > -1) {
+                                return true;
+                            }
+                        }
+                        return false;
+                    }
+
+                }).show();
+
+                if ($("#showEmptyCols").is(":visible") && !$("#showEmptyCols").prop('checked')) {
+                    var index = indexCheckRowFilter();
+                    if (index >= 0) {
+                        $('table[isdatabody=true] > tbody > tr').find('td:nth-child(' + (index + 1) + '):empty').parents('tr').hide();
+                    }
+                }
+
+                //Para mostrar el numero de contenidos que se esta mostrando en el filtro
+                var contentsShowing = $('table[isdatabody=true] > tbody > tr:visible').length;
+                var html = $('#contentsShowing').html().split('|');
+                $('#contentsShowing').html(contentsShowing + "|" + html[1]);
+            }
+
+
+            function filterTableReport() {
+                //split the current value of searchInput
+                var data = $("#searchInput")[0].value.split(" ");
+                var dataAnd = $("#searchInput")[0].value.split("+");
+                var andOr = $("#searchInput")[0].value.indexOf("+");
+                var or = $("#searchInput")[0].value.indexOf(" ");
+                //create a jquery object of the rows
+                var jo = $("table[isDataBody='true'] > tbody > tr");
+                if (this.value == "") {
+                    jo.show();
+                    jo.removeClass("notReport");
+                    return;
+                }
+                //hide all the rows
+                jo.hide();
+                jo.addClass("notReport");
+                //Recusively filter the jquery object to get results.
+                jo.filter(function (i, v) {
+                    var $t = $(this);
+                    var flag = true;
+
+                    if (andOr > -1 && or > -1) {
+                        var andValue = $("#searchInput")[0].value.substring(0, $("#searchInput")[0].value.indexOf(" "));
+                        var orValue = $("#searchInput")[0].value.substring(andValue.length, $("#searchInput")[0].value.length);
+                        var arrayAndValue = andValue.trim().split("+");
+                        var arrayOrValue = orValue.trim().split(" ");
+                        for (var c = 0; c < arrayAndValue.length; ++c) {
+                            if ($t.text().toLowerCase().indexOf(arrayAndValue[c].toLowerCase()) == -1) {
+                                flag = false;
+                            }
+                        }
+                        if (flag) return flag;
+                        for (var c = 0; c < arrayOrValue.length; ++c) {
+                            if ($t.text().toLowerCase().indexOf(arrayOrValue[c].toLowerCase()) > -1) {
+                                return true;
+                            }
+                        }
+                        return flag;
+                    }
+
+                    if (andOr > -1) {
+                        for (var c = 0; c < dataAnd.length; ++c) {
+                            if ($t.text().toLowerCase().indexOf(dataAnd[c].toLowerCase()) == -1) {
+                                flag = false;
+                            }
+                        }
+                        return flag;
+                    }
+                    if (or > -1 || (!(andOr > -1) && !(or > -1))) {
+                        for (var d = 0; d < data.length; ++d) {
+                            if ($t.text().toLowerCase().indexOf(data[d].toLowerCase()) > -1) {
+                                return true;
+                            }
+                        }
+                        return false;
+                    }
+
+                }).each(function () {
+                    // Una vez que se muestran las filas, quitar la clase "notReport"
+                    $(this).show().removeClass("notReport");
+                });
+
+                if ($("#showEmptyCols").is(":visible") && !$("#showEmptyCols").prop('checked')) {
+                    var index = indexCheckRowFilter();
+                    if (index >= 0) {
+                        $('table[isdatabody=true] > tbody > tr').find('td:nth-child(' + (index + 1) + '):empty').parents('tr').hide();
+                    }
+                }
+
+                //Para mostrar el numero de contenidos que se esta mostrando en el filtro
+                var contentsShowing = $('table[isdatabody=true] > tbody > tr:visible').length;
+                var html = $('#contentsShowing').html().split('|');
+                $('#contentsShowing').html(contentsShowing + "|" + html[1]);
+            }
+
+            $("#searchInput").keyup(function (e) {
+                var key = e.which;
+                var filterIsEmpty = $("#searchInput").val() != null && $("#searchInput").val() == "";
+                if (key == 13 || filterIsEmpty) {
+                    if (Boolean("@GlobalSettings.Current.ShowGenerateStikertCaseFolders")) {
+                        filterTableReport();
+                    } else {
+                        filterTable();
+                    }
+                }
+            }).focus(function () {
+                this.value = "";
+                $(this).css({
+                    "color": "black"
+                });
+                $(this).unbind('focus');
+            }).css({
+                "color": "#C0C0C0"
+            });
+
+            $("#showEmptyCols").change(function () {
+                filterTable();
+                /*if (this.checked) {
+                    $('table[isdatabody=true] > tbody > tr').find('td:nth-child(5):not(:empty)').parents('tr').hide();
+                    //$('#searchInput').keyup();
+                } else {
+                    $('table[isdatabody=true] > tbody > tr').find('td:nth-child(5):not(:empty)').parents('tr').show();
+                    //$('#searchInput').keyup();
+                }*/
+            });
+
+
+            //REPORTE CSV
+            // Selecciona el enlace del reporte CSV por su índice en la lista de elementos <li>
+            var isAlternativeReport = false;
+            if (isAlternativeReport && ("@GlobalSettings.Current.ShowGenerateStikertCaseFolders" == "true" || "@GlobalSettings.Current.ShowGenerateStikertCaseFolders" == "True")) {
+                var reporteCSV = document.querySelectorAll('#Cmenu1 .Cacciones ul li')[2].querySelector('a');
+                reporteCSV.id = 'exportCsv';
+                reporteCSV.href = '#';
+
+                $("#exportCsv").click(function () {
+                    Csv();
+                });
+            }
+
+        });
+
+        function Csv() {
+            // Nombre del csv
+            let h1Element = document.querySelector('h1');
+            var textoCompleto = h1Element.textContent.trim();
+            var partes = textoCompleto.split(':');
+            var texto = partes[partes.length - 1].trim();
+
+            let cantContenidos = 0;
+            let content = '';
+            //Fechas
+            var contenidoFechas = $("#contentsShowing").next().text().trim();
+
+            let table = $(".grid").last();
+            cantContenidos = table.find("tr.gridrow, tr.gridrow_alternate").find("input[name='exportable_checks']:checked").length;
+
+            let existClassChack = table.find("th.tcolumnapeq");
+            if (cantContenidos > 0 && existClassChack.length > 0) {
+
+                let csvContent = `No Contenidos: ${cantContenidos}\t   Fechas: ${contenidoFechas}\n\n`;
+                // Obtener los datos de los th
+                var dataTh = table.find("tr:not(.notReport)")
+                    .map(function () {
+                        return $(this).find("th:not(:first-child)").map(function () {
+                            return procesarValor($(this).text());
+
+                        }).get().join(";");
+                    }).get().join("");
+
+
+                // Obtener los datos de los td
+                var dataTd = table.find("tr.gridrow, tr.gridrow_alternate").filter(function () {
+                    return $(this).find("input[name='exportable_checks']").is(":checked");
+                }).map(function () {
+                    return $(this).find("td:not(:first-child)").map(function () {
+                        return procesarValor($(this).text());
+                    }).get().join(";");
+                }).get().join("\n");
+
+                content = `${csvContent}${dataTh}\n${dataTd} \n`;
+            }
+            else {
+
+                let contenido = $("#contentsShowing").text();
+                let numeros = contenido.split("|");
+                cantContenidos = numeros[0];
+
+                let csvContent = `No Contenidos: ${cantContenidos}\t   Fechas: ${contenidoFechas}\n\n`;
+
+                let data = table.find("tr:not(.notReport)")
+                    .map(function () {
+                        return $(this).find("th:not(:first-child), td:not(:first-child)").map(function () {
+                            var texto = procesarValor($(this).text());
+                            return texto;
+                        }).get().join(";");
+                    }).get().join("\n");
+
+                content = `${csvContent}${data}`;
+            }
+
+            // Crear el objeto Blob para el contenido CSV
+            var csv = new Blob([new Uint8Array([0xEF, 0xBB, 0xBF]), content], {
+                type: "text/csv;charset=utf8"
+            });
+
+            // Establecer el atributo href del enlace de descarga
+            $("#exportCsv").attr({
+                download: texto + ".csv",
+                href: URL.createObjectURL(csv)
+            });
+
+
+        }
+
+        // La función que procesa el valor
+        function procesarValor(valor) {
+
+            valor = valor.replace(/\n/g, " "); // Reemplazar <br> con coma y espacio
+            // Eliminar etiquetas HTML y mantener saltos de línea
+            valor = valor.replace(/<p>/g, "")
+                .replace(/<\/p>/g, "\n\n")
+                .replace(/<br\s*\/?>/g, "\n");
+
+            // Eliminar todas las etiquetas HTML
+            valor = valor.replace(/<[^>]+>/g, "");
+
+            // Reemplazar caracteres especiales
+            valor = valor.replace(/"/g, '""')
+                .replace(/;/g, "")
+                .replace(/•/g, "-");
+
+            // Agregar comillas
+            valor = '"' + valor + '"';
+
+            return valor;
+        }
+
+
+
+
+
+</script>
+    <style>
+        table.grid th {
+            text-align: center
+        }
+    </style>
+}
+
+<div id="ListContent">
+
+    @{
+        <br />
+
+        @Html.Hidden("allowSelection", AboxReportHelper.GetCurrentAboxReport(Model.ReportCode, Model.Author).AllowSelection)
+        @Html.Hidden("reportCode", Model.ReportCode)
+
+        <table class="grid">
+            <thead>
+                <tr>
+                    @if (AboxReportHelper.GetCurrentAboxReport(Model.ReportCode, Model.Author).AllowSelection &&
+                        AboxReportHelper.GetCurrentAboxReport(Model.ReportCode, Model.Author).Groups != null &&
+                        AboxReportHelper.GetCurrentAboxReport(Model.ReportCode, Model.Author).Groups.Count > 1)
+                    {
+                        <th colspan="4">
+                            @MvcHtmlString.Create(AboxReportHelper.CreateExportableCheckSelectAll(AboxReportHelper.GetCurrentAboxReport(Model.ReportCode, Model.Author).Groups.Count + ""))&nbsp;&nbsp;&nbsp;&nbsp;Seleccionar Todos los grupos
+                            <div style="text-align: center">@AboxReportHelper.GetCurrentAboxReport(Model.ReportCode, Model.Author).Name</div>
+                        </th>
+                    }
+                    else
+                    {
+                        <th style="text-align: center" colspan="4">@AboxReportHelper.GetCurrentAboxReport(Model.ReportCode, Model.Author).Name</th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="gridrow">
+                    <th style="width: 80px">@Html.Resource("Core, Description"):</th>
+                    <th>@AboxReportHelper.GetCurrentAboxReport(Model.ReportCode, Model.Author).Description</th>
+                </tr>
+                <tr class="gridrow">
+                    <th>@Html.Resource("Core, Type"):</th>
+                    <th>@AboxReportHelper.GetCurrentAboxReport(Model.ReportCode, Model.Author).AboxReportType.Name</th>
+                    <th style="width: 100px">
+                        <div>No @Html.Resource("Core, Contents"):</div>
+                        <div>@Html.Resource("Core, Dates"):</div>
+                    </th>
+                    <th>
+                        <div id="contentsShowing">@AboxReportHelper.GetCurrentAboxReport(Model.ReportCode, Model.Author).ContentAmount|@AboxReportHelper.GetCurrentAboxReport(Model.ReportCode, Model.Author).ContentAmount</div>
+                        <div>@string.Format("({0} - {1})", AboxReportHelper.GetCurrentAboxReport(Model.ReportCode, Model.Author).MinDate, AboxReportHelper.GetCurrentAboxReport(Model.ReportCode, Model.Author).MaxDate)</div>
+                    </th>
+                </tr>
+                <tr class="gridrow">
+                    <th>@Html.Resource("Core, Date"):</th>
+                    <th>@DateTime.Now</th>
+                    @{
+                        if (AboxReportHelper.GetCurrentAboxReport(Model.ReportCode, Model.Author).Groups == null )
+                        {
+                            if (AboxReportHelper.GetCurrentAboxReport(Model.ReportCode, Model.Author).AllowSelection)
+                            {
+                                <th colspan="2">
+                                    @Html.Label("Filtrar: ", new { id = "searchLabel" }) &nbsp; @Html.TextBox("searchInput") @Html.Label(" 0 Seleccionados", new { id = "contentsSelected" }) <br />
+                                    @Html.CheckBox("showEmptyCols", new { style = "display: none;" }) @Html.Label(" Mostrar sin clientes activos", new { id = "textShowEmptyCols", style = "display: none;" })
+                                </th>
+                            }
+                        }
+                    }
+                </tr>
+            </tbody>
+        </table>
+    }
+
+    <br />
+    <br />
+
+    <div style="overflow-x:scroll;">
+
+        @{
+
+            if (AboxReportHelper.GetCurrentAboxReport(Model.ReportCode, Model.Author).Groups == null)
+            {
+                Html.Grid(Model.Items.AsPagination(Model.ListInfo.Page, Model.ListInfo.PageSize))
+
+                .Columns(column =>
+                {
+                    if (AboxReportHelper.GetCurrentAboxReport(Model.ReportCode, Model.Author).AllowSelection)
+                    {
+                        column.For(p => AboxReportHelper.CreateExportableCheck(p.Id.ToString(), p.Exportable.ToString())).Named(AboxReportHelper.CreateExportableCheckAll()).Encode(false).HeaderAttributes(Class => "tcolumnapeq");
+                    }
+
+                    var columns = AboxReportHelper.GetColumnsWithOutHistoryStates(AboxReportHelper.GetCurrentAboxReport(Model.ReportCode, Model.Author));
+                    var fieldsWithoutHistoryStates = AboxReportHelper.GetAboxReportTypeFieldsWithOutHistoryStates(AboxReportHelper.GetCurrentAboxReport(Model.ReportCode, Model.Author));
+
+                    for (int i = 0; i < columns.Count; i++)
+                    {
+                        var col = columns.ElementAt(i);
+                        var c = col;
+
+                        var aboxReportTypeField = fieldsWithoutHistoryStates.Where(x => AboxReportHelper.GetRealCode(x.Field.Code) == c.Key).First();
+
+
+                        switch (aboxReportTypeField.Field.Type.ToLower())
+                        {
+                            case "currency":
+                                if (aboxReportTypeField.Hidden)
+                                {
+                                    column.For(p => aboxReportTypeField.Field.ViewValue(null, p.Properties[c.Key], null)).Attributes(style => "display:none").Named(c.Value).HeaderAttributes(new Hash(style => "display:none"));
+                                }
+                                else
+                                {
+                                    column.For(p => aboxReportTypeField.Field.ViewValue(null, p.Properties[c.Key], null)).Named(c.Value);
+                                }
+
+                                continue;
+                            case "memo":
+                                if (aboxReportTypeField.Hidden)
+                                {
+                                    column.For(p => p.Properties[c.Key]).Attributes(style => "white-space: pre;display:none").Named(c.Value).HeaderAttributes(new Hash(style => "display:none"));
+                                }
+                                else
+                                {
+                                    column.For(p => p.Properties[c.Key]).Attributes(style => "white-space: pre").Named(c.Value);
+                                }
+
+                                continue;
+
+                        }
+
+                        switch (c.Key)
+                        {
+                            case "Code":
+                                if (aboxReportTypeField.Hidden)
+                                {
+                                    column.For(p => AboxReportHelper.ShowLink(Html, c, p, Model.ControllerName)).Attributes(style => "display:none").Encode(false).HeaderAttributes(new Hash(scope => "col", style => "display:none")).Named(c.Value);
+                                }
+                                else
+                                {
+                                    column.For(p => AboxReportHelper.ShowLink(Html, c, p, Model.ControllerName)).Encode(false).HeaderAttributes(new Hash(scope => "col")).Named(c.Value);
+                                }
+
+                                break;
+
+                            case "FolderCode":
+                                if (aboxReportTypeField.Hidden)
+                                {
+                                    column.For(p => AboxReportHelper.ShowLink(Html, c, p, Model.ControllerName)).Attributes(style => "display:none").Encode(false).HeaderAttributes(new Hash(scope => "col", style => "display:none")).Named(c.Value);
+                                }
+                                else
+                                {
+                                    column.For(p => AboxReportHelper.ShowLink(Html, c, p, Model.ControllerName)).Encode(false).HeaderAttributes(new Hash(scope => "col")).Named(c.Value);
+                                }
+
+                                break;
+
+                            case "CaseFolderCode":
+                                if (aboxReportTypeField.Hidden)
+                                {
+                                    column.For(p => AboxReportHelper.ShowLink(Html, c, p, Model.ControllerName)).Attributes(style => "display:none").Encode(false).HeaderAttributes(new Hash(scope => "col", style => "display:none")).Named(c.Value);
+                                }
+                                else
+                                {
+                                    column.For(p => AboxReportHelper.ShowLink(Html, c, p, Model.ControllerName)).Encode(false).HeaderAttributes(new Hash(scope => "col")).Named(c.Value);
+                                }
+
+                                break;
+                            case "LevelRisk":
+                                if (aboxReportTypeField.Hidden)
+                                {
+                                    column.For(p => AboxReportHelper.GetInfoRiskLevel(Html, p)).Attributes(style => "display:none").Encode(false).HeaderAttributes(new Hash(scope => "col", style => "display:none")).Named(c.Value);
+                                }
+                                else
+                                {
+                                    column.For(p => AboxReportHelper.GetInfoRiskLevel(Html, p)).Encode(false).HeaderAttributes(new Hash(scope => "col")).Named(c.Value);
+                                }
+
+                                break;
+
+                            case "BarCode":
+                                if (aboxReportTypeField.Hidden)
+                                {
+                                    column.For(p => p.Properties.ContainsKey(c.Key) ? Html.ImageActionLink(Url.Content("~/Content/BarCodes/" + p.Properties[c.Key].Split(',')[0]), "código", "Show", Model.ControllerName, new { Id = p.Id, Area = "Document" }) : MvcHtmlString.Create("---")).Attributes(style => "display:none").Encode(false).HeaderAttributes(new Hash(scope => "col", style => "display:none")).Named(c.Value);
+                                }
+                                else
+                                {
+                                    column.For(p => p.Properties.ContainsKey(c.Key) ? Html.ImageActionLink(Url.Content("~/Content/BarCodes/" + p.Properties[c.Key].Split(',')[0]), "código", "Show", Model.ControllerName, new { Id = p.Id, Area = "Document" }) : MvcHtmlString.Create("---")).Encode(false).HeaderAttributes(new Hash(scope => "col")).Named(c.Value);
+                                }
+
+                                break;
+
+                            case "RelatedDocs":
+                                if (aboxReportTypeField.Hidden)
+                                {
+                                    column.For(p => AboxReportHelper.ShowLink(Html, c, p, Model.ControllerName)).Attributes(style => "display:none").Encode(false).HeaderAttributes(new Hash(scope => "col", style => "display:none")).Named(c.Value);
+                                }
+                                else
+                                {
+                                    column.For(p => AboxReportHelper.ShowLink(Html, c, p, Model.ControllerName)).Encode(false).HeaderAttributes(new Hash(scope => "col")).Named(c.Value);
+                                }
+                                break;
+                            case "TrdVersionId":
+                                Guid trdId;
+                                if (aboxReportTypeField.Hidden)
+                                {
+                                    column.For(p => AboxReportHelper.ShowLink(Html, c, p, Model.ControllerName)).Attributes(style => "display:none").Encode(false).HeaderAttributes(new Hash(scope => "col", style => "display:none")).Named(c.Value);
+                                }
+                                else
+                                {
+                                    column.For(p => MvcHtmlString.Create(p.Properties.ContainsKey(c.Key) ? DocumentFormViewModel.ViewTrd(Guid.TryParse(p.Properties[c.Key], out trdId) ? trdId : Guid.Empty ) : "---")).Named(c.Value);
+                                }
+                                break;
+                            default:
+                                if (aboxReportTypeField.Hidden)
+                                {
+                                    column.For(p => MvcHtmlString.Create(p.Properties.ContainsKey(c.Key) ? AboxReportHelper.GetValue(c.Key, p.Properties[c.Key]) : "---")).Attributes(style => "display:none").Named(c.Value).HeaderAttributes(new Hash(style => "display:none"));
+                                }
+                                else
+                                {
+                                    column.For(p => MvcHtmlString.Create(p.Properties.ContainsKey(c.Key) ? AboxReportHelper.GetValue(c.Key, p.Properties[c.Key]) : "---")).Named(c.Value);
+                                }
+
+
+                                break;
+                        }
+
+                    }
+                })
+
+                .Empty(string.Format("<span class=\"tdempty\" >{0}</span>", Html.Resource("Core, None")))
+                .Attributes(isDataBody => "true", style => "text-align: center")
+                .Render();
+            }
+            else
+            {
+                List<AboxReportTypeField> reportTypeFields;
+                Dictionary<string, string> columns;
+                bool historyStatesGroup = false;
+
+                switch (AboxReportHelper.GetCurrentAboxReport(Model.ReportCode, Model.Author).GroupColumn)
+                {
+                    case "HistoryStates":
+                        reportTypeFields = AboxReportHelper.GetCurrentAboxReport(Model.ReportCode, Model.Author).AboxReportType.AboxReportTypeFields.ToList();
+                        columns = AboxReportHelper.GetCurrentAboxReport(Model.ReportCode, Model.Author).Columns;
+                        historyStatesGroup = true;
+                        break;
+
+                    default:
+                        reportTypeFields = AboxReportHelper.GetAboxReportTypeFieldsWithOutHistoryStates(AboxReportHelper.GetCurrentAboxReport(Model.ReportCode, Model.Author));
+                        columns = AboxReportHelper.GetColumnsWithOutHistoryStates(AboxReportHelper.GetCurrentAboxReport(Model.ReportCode, Model.Author));
+                        break;
+                }
+
+                for (int i = 0; i < AboxReportHelper.GetCurrentAboxReport(Model.ReportCode, Model.Author).Groups.Count; i++)
+                {
+                    var group = AboxReportHelper.GetCurrentAboxReport(Model.ReportCode, Model.Author).Groups[i];
+                    var reportGroup = AboxReportHelper.GetCurrentAboxReport(Model.ReportCode, Model.Author).GroupsList.First(x => x.GroupName == group);
+
+                    if (reportGroup == null)
+                    {
+                        continue;
+                    }
+
+                    var g = group;
+
+                    <table class="grid">
+                        <thead>
+                            <tr>
+                                @{
+                                    if (AboxReportHelper.GetCurrentAboxReport(Model.ReportCode, Model.Author).GroupColumn == "HistoryStates" || AboxReportHelper.GetCurrentAboxReport(Model.ReportCode, Model.Author).GroupColumn == "WorkflowState")
+                                    {
+                                        var workflowInfo = AboxReportHelper.GetWorkflowInfo(g);
+                                        <th>
+                                            @string.Format("{0} - {1}", workflowInfo.WorkflowName, Html.Resource(string.Format("Workflow, {0}", workflowInfo.GroupName)))&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                            No @Html.Resource("Core, Contents"): @reportGroup.ContentAmount&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                            @Html.Resource("Core, Dates"):
+                                            @string.Format("({0} - {1})", reportGroup.MinDate, reportGroup.MaxDate)
+                                        </th>
+                                    }
+                                    else
+                                    {
+                                        <th>
+                                            @string.Format("{0}", MvcHtmlString.Create(g))&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                            No @Html.Resource("Core, Contents"): @reportGroup.ContentAmount&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                            @Html.Resource("Core, Dates"):
+                                            @string.Format("({0} - {1})", reportGroup.MinDate, reportGroup.MaxDate)
+                                        </th>
+                                    }
+                                }
+                            </tr>
+                        </thead>
+                    </table>
+
+                    Html.Grid(reportGroup.Elements.AsPagination(Model.ListInfo.Page, Model.ListInfo.PageSize))
+
+                    .Columns(column =>
+                    {
+                        if (AboxReportHelper.GetCurrentAboxReport(Model.ReportCode, Model.Author).AllowSelection)
+                        {
+                            column.For(p => AboxReportHelper.CreateExportableCheckForGroup(p.Id.ToString(), p.Exportable.ToString(), i + "")).Named(AboxReportHelper.CreateExportableCheckForGroupAll(i + "")).Encode(false).HeaderAttributes(Class => "tcolumnapeq");
+                        }
+
+                        for (int j = 0; j < columns.Count; j++)
+                        {
+                            var col = columns.ElementAt(j);
+
+                            if (AboxReportHelper.GetCurrentAboxReport(Model.ReportCode, Model.Author).GroupColumn == col.Key && AboxReportHelper.GetCurrentAboxReport(Model.ReportCode, Model.Author).GroupColumn != "HistoryStates")
+                            {
+                                continue;
+                            }
+
+                            var c = col;
+
+                            var rtf = reportTypeFields.Where(x => AboxReportHelper.GetRealCode(x.Field.Code) == c.Key);
+
+                            if (rtf.Any())
+                            {
+                                if (rtf.First().Hidden) continue;
+
+                                switch (rtf.First().Field.Type.ToLower())
+                                {
+                                    case "currency":
+                                        column.For(p => rtf.First().Field.ViewValue(null, p.Properties[c.Key], null)).Named(c.Value);
+                                        continue;
+                                        break;
+                                    case "memo":
+                                        column.For(p => p.Properties[c.Key]).Attributes(style => "white-space: pre").Named(c.Value);
+                                        continue;
+                                        break;
+                                }
+                            }
+
+                            switch (c.Key)
+                            {
+                                case "Code":
+                                    column.For(p => AboxReportHelper.ShowLink(Html, c, p, Model.ControllerName)).Encode(false).HeaderAttributes(new Hash(scope => "col")).Named(c.Value);
+                                    break;
+
+                                case "FolderCode":
+                                    column.For(p => AboxReportHelper.ShowLink(Html, c, p, Model.ControllerName)).Encode(false).HeaderAttributes(new Hash(scope => "col")).Named(c.Value);
+                                    break;
+
+                                case "CaseFolderCode":
+                                    column.For(p => AboxReportHelper.ShowLink(Html, c, p, Model.ControllerName)).Encode(false).HeaderAttributes(new Hash(scope => "col")).Named(c.Value);
+                                    break;
+
+                                case "RelatedDocs":
+                                    column.For(p => AboxReportHelper.ShowLink(Html, c, p, Model.ControllerName)).Encode(false).HeaderAttributes(new Hash(scope => "col")).Named(c.Value);
+                                    break;
+
+                                case "BarCode":
+                                                    //column.For(p => Html.Image(Url.Content("~/Data/Temp/" + p.Properties[c.Key].Split(',')[0]))).Encode(false).HeaderAttributes(new Hash(scope => "col", style => "width: 90%")).Named(c.Value);
+                                                    //column.For(p => Html.ImageActionLink(Url.Content("/Data/Temp/" + p.Properties[c.Key].Split(',')[0]), "código", "Show", Model.ControllerName, new {Id = p.Id, Area = "Document"})).Encode(false).HeaderAttributes(new Hash(scope => "col")).Named(c.Value);
+                                                    //column.For(p => Html.ImageActionLink(AboxReportHelper.GetTempRepositoryImage(p.Properties[c.Key].Split(',')[0]), "código", "Show", Model.ControllerName, new { Id = p.Id, Area = "Document" })).Encode(false).HeaderAttributes(new Hash(scope => "col")).Named(c.Value);
+                                                    column.For(p => p.Properties.ContainsKey(c.Key) ? Html.ImageActionLink(Url.Content("~/Content/BarCodes/" + p.Properties[c.Key].Split(',')[0]), "código", "Show", Model.ControllerName, new { Id = p.Id, Area = "Document" }) : MvcHtmlString.Create("---")).Encode(false).HeaderAttributes(new Hash(scope => "col")).Named(c.Value);
+                                    break;
+                                case "LevelRisk":
+                                    column.For(p => AboxReportHelper.GetInfoRiskLevel(Html, p)).Encode(false).HeaderAttributes(new Hash(scope => "col")).Named(c.Value);
+                                    break;
+
+                                default:
+                                    column.For(p => MvcHtmlString.Create(p.Properties.ContainsKey(c.Key) ? AboxReportHelper.GetValue(c.Key, p.Properties[c.Key]) : "---")).Named(c.Value);
+                                    break;
+                            }
+                        }
+                    })
+
+                    .Empty(string.Format("<span class=\"tdempty\" >{0}</span>", Html.Resource("Core, None")))
+                    .Attributes(isDataBody => "true", style => "text-align: center")
+                    .Render();
+
+                    <br />
+                    <br />
+                }
+            }
+        }
+
+    </div>
+</div>
+
+@section OtherActionsContent{
+
+    @Html.DrawActionBox(Url, Model.RelatedActions)
+
+
+}

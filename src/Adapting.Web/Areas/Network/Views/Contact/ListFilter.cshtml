@@ -1,0 +1,20 @@
+﻿@model Adapting.Network.Models.Membership.ContactFilter
+
+@using Adapting.Core.Web.Extensions;
+
+
+@Html.Hidden("pageSize", Model.PageSize)
+    <table id="filterTable" class="grid dosfields">
+        <tbody>
+        <tr>
+            <td class="tcolumna1"><label for="filterString">@Html.Resource("Core, Name")</label></td>
+            <td class="tcolumna2">@Html.TextBox("filterString", Model.FilterString)</td>
+            
+            <td class="tcolumna1"><label for="email">@Html.Resource("Core, Email")</label></td>
+            <td class="tcolumna2">@Html.TextBox("email", Model.Email)</td>
+
+            <td class="tcolumna1"><label for="email">@Html.Resource("Core, Origen")</label></td>
+            <td class="tcolumna2"> @Html.DropDownList("origen", new SelectList(Model.AllOrigenTypes, "Id", "Name", Model.OrigenType))</td>
+        </tr>             
+       </tbody>
+    </table>  

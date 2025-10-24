@@ -1,0 +1,102 @@
+﻿<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+           xmlns="urn:workflow-configuration"
+           elementFormDefault="qualified"
+           targetNamespace="urn:workflow-configuration">
+  <xsd:element name="workflow" type="WorkflowType"/>
+
+  <xsd:complexType name="WorkflowType">
+    <xsd:sequence>
+      <xsd:element name="states" type="states" minOccurs="0" maxOccurs="1" />
+      <xsd:element name="transitions" type="transitions" minOccurs="0" maxOccurs="unbounded" />
+    </xsd:sequence>
+  </xsd:complexType>
+
+  <!-- Estados del workflow -->
+  <xsd:complexType name="states">
+    <xsd:sequence>
+      <xsd:element name="state" minOccurs="0" maxOccurs="unbounded">
+        <xsd:complexType>
+          <xsd:sequence>
+
+            <!-- Permisos que se aplicarán cuando el workflow entre en este estado -->
+                  <xsd:element name="role" minOccurs="0" maxOccurs="unbounded" >
+                    <xsd:complexType>
+                      <xsd:sequence>
+                        <xsd:element name="permission" minOccurs="1" maxOccurs="unbounded" type="xsd:string" />
+                      </xsd:sequence>
+                      <xsd:attribute name="code" type="xsd:string" use="required" />
+                      <xsd:attribute name="entity" type="xsd:string" />
+                    </xsd:complexType>
+                  </xsd:element>
+                </xsd:sequence>
+
+          <xsd:attribute name="name" type="xsd:string" use="required" />
+          <xsd:attribute name="initial" type="xsd:boolean" default="false" />
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+
+  <!-- Lógica a ejecutar en el cambio de estado, de un estado inicial a uno final-->
+  <xsd:complexType name="transitions">
+    <xsd:sequence>
+      <xsd:element name="transition" minOccurs="0" maxOccurs="unbounded">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="initialState" type="xsd:string" minOccurs="1" maxOccurs="1"/>
+            <xsd:element name="finalState" type="xsd:string" minOccurs="1" maxOccurs="1"/>
+
+            <!-- Roles que tienen permiso para ejecutar el cambio de estado -->
+            <xsd:element name="roles" minOccurs="0" maxOccurs="1">
+              <xsd:complexType>
+                <xsd:sequence>
+                  <xsd:element name="role" minOccurs="0" maxOccurs="unbounded" />                                    
+                </xsd:sequence>
+                <xsd:attribute name="entity" type="xsd:string" />
+              </xsd:complexType>
+            </xsd:element>
+
+            <!-- Guardas a ejecutar para comprobar si puede ejecutarse el cambio de estado -->
+            <xsd:element name="guard" minOccurs="0" maxOccurs="1">
+              <xsd:complexType>
+                <xsd:sequence>
+                  <xsd:element name="param" type="param" minOccurs="0" maxOccurs="unbounded"/>
+                </xsd:sequence>
+                <xsd:attribute name="type" type="xsd:string" use="required"/>
+              </xsd:complexType>
+            </xsd:element>
+
+            <!-- Acciones a realizar tras el cambio de estado -->
+            <xsd:element name="actions" type="actions" minOccurs="0" maxOccurs="1"/>
+
+          </xsd:sequence>
+          <xsd:attribute name="name" type="xsd:string" use="required"/>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+
+  <xsd:complexType name="actions">
+    <xsd:sequence>
+      <xsd:element name="action" minOccurs="0" maxOccurs="unbounded">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="param" type="param" minOccurs="0" maxOccurs="unbounded"/>
+          </xsd:sequence>
+          <xsd:attribute name="type" type="xsd:string" use="required"/>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+
+
+  <xsd:complexType name="param">
+    <xsd:simpleContent>
+      <xsd:extension base="xsd:string">
+        <xsd:attribute name="name" type="xsd:string"/>
+      </xsd:extension>
+    </xsd:simpleContent>
+  </xsd:complexType>
+
+
+</xsd:schema>

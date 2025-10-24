@@ -1,0 +1,87 @@
+﻿@model BaseViewModel
+           
+@using Adapting.Core.Web.Models;
+@using Adapting.Network.Web.Controllers
+@using Adapting.Network.Web.Helpers
+@using Adapting.Core.Web.Extensions;
+@using MvcContrib.UI.Html;
+@using Microsoft.Web.Mvc;
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>@Model.PageInfo.Title :: abox</title>
+    <link rel="shortcut icon" href="@Html.Theming().Image("favicon.ico")" />
+    @Html.Include().Css(new[] { "common.css" }).Render()
+    @Html.Theming().ThemeCSS()
+    @Html.Include().Scripts(new[] { "jquery-1.6.1.min.js" }).Render()
+    @Html.Include().Scripts(new[] { "jquery-ui-1.8.20.custom.min.js" }).Render()
+    @Html.Include().Scripts(new[] { "jquery.validate.js", "jquery.tooltip.min.js", "jquery.metadata.js" }).Join().Render()
+    @Html.Include().Scripts(new[] { "MenuFunctions.js", "CookieFunctions.js" }).Join().Compress().Render()
+    @Html.Include().Scripts(new[] { "EditFunctions.js", "TabFunctions.js", "PopupLib.js" }).Join().Compress().Render()
+    @Html.Include().Scripts(new[] { "pdfobject.js" }).Render()
+    <link rel="alternate" type="application/atom+xml" title="RSS" href="@Html.ResolveUrl("~/Articles/Feed")" />
+    <script type="text/javascript">
+        AppConfig = new Object();
+        AppConfig.baseUrl = '@{var u = Url.Content("~"); if (!u.EndsWith("/")) { u = u + "/"; }}@u';
+        AppConfig.currentTheme = '@Html.Theming().ThemeUrl()';
+
+        $(function () {
+            $("#ajax-indicator").ajaxStart(function () {
+                $(this).show();
+            });
+            $("#ajax-indicator").ajaxStop(function () {
+                $(this).hide();
+            });
+        });
+    </script>
+    @RenderSection("MasterHead",false)
+</head>
+<body>
+    <div id="envoltorio">
+        <div id="encabezado">
+            <div id="Econtenido">
+                <div id="Elogo">
+                    @Html.SiteViewLogo(Url)
+                </div>
+            </div>
+        </div>
+        <div id="cuerpo">
+            <div id="Ccontenido">
+                <div id="Cencabezadocontenido" style="margin-left: 178px;">
+                    <span class="Cencabezadocontenidoico" style="background-image: url( @Html.Theming().Image("Documents_logo.png"))">
+                    </span>
+                    <div id="Crastrodemigas">
+                        &nbsp;</div>
+                        @RenderSection("TitleDocument",false)
+                </div>
+                <div id="Ccontenidocontenido1columna">
+                    <div id="CtextocontenidoFlash">
+                    @RenderSection("MainContent",false)
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- fin #cuerpo -->
+        <div id="pie">
+            <span id="footerVersion">&copy;&nbsp;@DateTime.Now.Year
+                abox @Html.ShowVersion()</span> <span><a href="http://www.adapting.com">Powered
+                    by Adapting</a><a href="http://www.adapting.com">@Html.Image(Html.Theming().Image("Ppowered.png"),"Powered by Adapting")
+                    </a></span><span>
+                        @Html.DialogMessage("LegalAdvice", Resources.Core.LegalAdvice, Resources.Core.LegalAdvice, Url.Action("ShowLegalAdvice", "Dialogs"))
+                    </span><span>
+                        @Html.DialogMessage("Contact", Resources.Core.Contact, Resources.Core.Contact, Url.Action("ShowContactForm", "Dialogs"))
+                    </span>
+        </div>
+    </div>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $(".Cmessage").hide().fadeIn();
+
+            $("#ui-datepicker-div").hide();
+        });
+    </script>
+    @(MvcHtmlString.Create(new  ScriptContainer(Html.ViewContext.HttpContext).ToString()))
+</body>
+</html>

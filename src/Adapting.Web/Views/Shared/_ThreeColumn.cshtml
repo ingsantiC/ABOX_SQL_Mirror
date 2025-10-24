@@ -1,0 +1,24 @@
+﻿@{
+    Layout = "~/Views/Shared/_Site.cshtml";
+}
+
+@section MasterHead {
+    @RenderSection("Head", false)
+}
+
+@section MenuPlaceHolder {
+    <div id="Cmenu1">
+        @RenderSection("OtherActionsContent", false)
+    </div><!-- fin #Cmenu1 --> 
+}
+
+    <div id="Ccontenidocontenido3columnas">
+
+        @* TODO :: esta capa solo se utiliza en el document y en los tipos *@
+        @RenderSection("LocationWrapper", false)
+        
+        <div id="Ctextocontenido">            
+            @RenderBody()
+        </div>
+    </div>
+

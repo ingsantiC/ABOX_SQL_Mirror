@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<codeGenerator>
+  <containerTypes prefix="AEEB" year="" code="" separator="">
+    <containerType code="03.01">
+      <prefixType>[parent]</prefixType>
+      <currentCode>[num_child]</currentCode>
+      <numberOfDigits>3</numberOfDigits>
+    </containerType>
+    <containerType code="05">
+      <prefixType>AB</prefixType>
+      <currentCode>56</currentCode>
+      <numberOfDigits>5</numberOfDigits>
+    </containerType>
+    <containerType code="06">
+      <prefixType>132[parent]</prefixType>
+      <currentCode>[num_child]</currentCode>
+      <numberOfDigits>3</numberOfDigits>
+    </containerType>
+    <default code="">
+      <prefixType>[code]</prefixType>
+      <currentCode>[num_child]</currentCode>
+      <numberOfDigits>3</numberOfDigits>
+    </default>
+  </containerTypes>
+</codeGenerator>

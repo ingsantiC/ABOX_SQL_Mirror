@@ -1,0 +1,392 @@
+﻿@using Adapting.Common.Util
+@using Adapting.Core.Web.Extensions
+@using Adapting.Network.Web.Helpers
+@using Microsoft.Web.Mvc
+@model Adapting.Document.Models.CompressViewModel
+~/Views/Shared/ViewAndEdit.Master
+
+@{
+    Layout = "~/Areas/Document/Views/Shared/ViewCompressFolderWithTrdHeader.cshtml";
+}
+
+@section MasterHead
+{
+    @Html.Include().Scripts(new[] { "jquery.scrollTableBody-1.0.0.js" }).Join().Compress().Render()
+
+    <script type="text/javascript">
+           
+        $(document).ready(function () {
+            
+            if ($('#buildCsv').val() == "true") {
+                $('#buildCsv').val("false");
+                window.location.href = AppConfig.baseUrl + "Document/Compress/DownloadCsv";
+            }
+            $("#downloadCsvLink").click(function () {
+                $("#buildCsv").val("true");
+                $("#searchForm").submit();
+            });
+        });
+
+        function doSearch() {
+            $("tbody").show();
+            var tableReg = document.getElementById('gridHistory');
+            var searchText = document.getElementById('searchTable').value.toLowerCase();
+            var cellsOfRow = "";
+            var found = false;
+            var compareWith = "";
+            // Recorremos todas las filas con contenido de la tabla
+            for (var i = 1; i < tableReg.rows.length; i++) {
+                cellsOfRow = tableReg.rows[i].getElementsByTagName('td');
+                found = false;
+                // Recorremos todas las celdas
+                for (var j = 0; j < cellsOfRow.length && !found; j++) {
+                    compareWith = cellsOfRow[j].innerHTML.toLowerCase();
+                    // Buscamos el texto en el contenido de la celda
+                    if (searchText.length == 0 || (compareWith.indexOf(searchText) > -1)) {
+                        found = true;
+                    }
+                }
+                if (found) {
+                    tableReg.rows[i].style.display = '';
+                } else {
+                    // si no ha encontrado ninguna coincidencia, esconde la
+                    // fila de la tabla
+                    tableReg.rows[i].style.display = 'none';
+                }
+            }
+            
+            $(".group-header").show();
+            $(".container-icon>img").attr("src","@Url.Content("/Content/Images/minus-32.png")");
+            
+        }
+
+    </script>
+    <style type="text/css">
+        tbody.scrollContent {
+            display: block; /*obligado*/
+            height: 262px; /*la que necesites*/
+            overflow: auto; /*obligado*/
+            width: 100%;
+        }
+
+        .compressIcon {
+            width: 14px;
+            vertical-align: middle;
+        }
+
+        .gridrow_alternate td {
+            vertical-align: middle !important;
+        }
+
+        .gridrow td {
+            vertical-align: middle !important;
+        }
+
+        .annexesBrowser {
+            display: none;
+            cursor: pointer;
+        }
+
+        .annexesBrowsercont {
+            padding-right: 5px;
+            display: inline-flex;
+            margin-top: 3px;
+        }
+
+        .countAnnexes {
+            padding-right: 4px;
+            padding-left: 4px;
+        }
+
+        .titleDocument {
+            padding-left: 4px;
+            padding-right: 4px;
+        }
+
+        .titleTable {
+            margin-left: 0;
+        }
+
+        .tcolumnagran {
+            width: auto;
+        }
+        tr.group-header {
+            cursor: pointer;
+        }
+        .h4 {
+            font-weight: bold;
+            line-height: 1.1;
+            font-size: .8rem;
+        }
+        tr.group-header td {
+            padding: 8px;
+            vertical-align: top;
+            line-height: 1.428571429;
+        }
+        .tbody_header {
+            background: #3f42b9;
+        }
+        
+        .div-line {
+            border: 1px;
+            border-style: none none solid;
+            margin-left: 1.5rem;
+        }
+        .text-header {
+            padding-top: .5rem;
+        }
+        #GlobalCollapseHide, #GlobalCollapseShow {
+            padding: 0;
+            margin: 0;
+        }
+        .msgRelations {
+            font-size: 12px;
+            padding: 5px 0 5px 5px;
+        }
+        .highlight {
+            background-color: #E7D069 !important;
+        }
+        #Ctextocontenido {
+            float: none !important;
+            margin-left: 0 !important;
+            width: 100% !important;
+        }
+    </style>
+
+}
+
+@section TitleDocument
+{
+    <div>
+        
+        <div style="display: flex; justify-content: end;">
+            
+            <div style="display: flex">
+                <div style="font-size: 80%">
+                    Buscar: @Html.TextBox("searchTable", string.Empty, new {onkeyup = "doSearch()"})
+                </div>
+                <div style="font-size: 80%; margin-top: 4px">
+                    Núm. @Html.Resource("Core, Folder"):
+                    @if (Model.Folders != null)
+                    {<span><b>@string.Format("{0}", Model.Folders.Count)</b></span>}
+                </div>
+                <div style="font-size: 80%; padding-left: 10px; margin-top: 2px">
+                    @if (Model.Listado != null && Model.Listado.Count(x => x.Descent == "abox-compressed") > 0)
+                    {
+                        <span>Ver inactivos</span><span>@string.Format("({0})", Model.Listado.Count(x => x.Descent == "abox-compressed")): </span>
+                        @Html.CheckBox("filterCompressed", false, new { id = "checkFilterCompressed" })
+                    }
+                </div>
+
+            </div>
+        </div>
+    </div>
+}
+
+@section MainContent
+{
+        <table id="gridHistory" class="grid">
+            <thead>
+                <tr>
+                    <th class="tcolumnagran" scope="col">
+                        <div style="display: flex; width: 0; margin-left: 0.3em;">
+                            <div id="collapseshow" style="width: 2em; display: flex; justify-content: center;">
+                                @Html.Image("~/Content/Images/mas-32.png", "show All", new { id = "GlobalCollapseShow" })
+                            </div>
+                            <div id="collapsehide" style="width: 2em; display: flex; justify-content: center;">
+                                @Html.Image("~/Content/Images/minus-32.png", "hide All", new { id = "GlobalCollapseHide" })
+                            </div>
+                        </div>
+                    </th>
+                    <th scope="col"></th>
+                    <th scope="col"></th>
+                    <th class="tcolumnagran" scope="col">@Html.Resource("Core, Title")</th>
+                    <th>@Html.Resource("Core, LevelRisk")</th>
+                    <th class="tcolumnagran" scope="col">@Html.Resource("Core, Code")</th>
+                    <th class="tcolumnagran" scope="col">@Html.Resource("Core, Author")</th>
+                    <th class="tcolumnagran" scope="col">@Html.Resource("Core, DateCreated")</th>
+                    @if (Model.showFolderColumn)
+                    {
+                        <th class="tcolumnagran" scope="col">@Html.Resource("Core, Folder")</th>
+                    }
+                </tr>
+            </thead>
+
+            @if (Model.Folders != null)
+            {
+                var docCount = 1;
+                var prevType = "";
+                foreach (var group in Model.Folders.OrderBy(x=> x.FolderTypeCode).GroupBy(x => string.Format("{0} [{1}]", x.NameType, x.FolderTypeCode)))
+                {
+                    <tbody>
+                        <tr class="group-header" nameType="@group.Key">
+                            <th colspan="12" class="content-header">
+                                <div style="display: flex;">
+                                    <div class="container-icon">
+                                        @Html.Image("~/Content/Images/minus-32.png")
+                                    </div>
+                                    <div class="text-header">
+                                        <span class="h4">@group.Key - (@group.Count() exptes.)</span>
+                                    </div>
+                                </div>
+                                <div class="div-line"></div>
+                            </th>
+                        </tr>
+                    </tbody>
+                    <tbody nameType="@group.Key">
+                        @foreach (var folder in group.OrderBy(x => x.NameType).ThenBy((p => p.DateCreated)))
+                        {
+                        <tr documentCode="@folder.Code" class="@folder.Descent  @(docCount % 2 == 0 ? "gridrow_alternate ui-draggable dz-clickable" : "gridrow ui-draggable dz-clickable")">
+                            <td style="padding-right: 0">@Html.Image("~/Content/Images/rightarrow.png", new {@class="pointer-left", style= "display: none; margin-bottom: -2px"})</td>
+                            <td class="gridrow tcolumnapeq">   
+                                @if (!folder.ExistsRiskLevelCheckCompressed)
+                                {
+                                if (folder.Entity.ToLower() == "casefolder")
+                                {
+                                    @Html.ImageActionLink(@Url.Action("SearchFromCasefolder", "Compress",
+                                                          new { Code = folder.Code, SelectedTrdVersion = Model.searchModel.SelectedTrdVersion, HideSearchForm = true }),
+                                                          Html.Image(@Url.Content("~/Content/Images/Casefolder.png"), new { Class = "compressIcon", title = folder.Title }), new { target = "_blank" })
+                                }
+                                else if (folder.Entity.ToLower() == "folder")
+                                {
+                                    @Html.ImageActionLink(@Url.Action("SearchFromCasefolder", "Compress",
+                                                          new { Code = folder.Code, SelectedTrdVersion = Model.searchModel.SelectedTrdVersion, HideSearchForm = true }),
+                                                          Html.Image(@Url.Content("~/Content/Images/folder.png"), new { Class = "compressIcon", title = folder.Title, target = "_blank" }), new { target = "_blank" })
+                                }
+                                }
+                                else
+                                {
+                                <img src="~/Content/Images/casefolder_locked.png" class="compressIcon" title="@folder.Title" />
+                                }
+                            </td>
+                            <td></td>
+                            <td>@folder.Title</td>
+                            <td style="color:@folder.ColorRisk">@folder.LevelRisk</td>
+                            <td class="gridrow tcolumnagran">
+                                @if (folder.Descent.Equals("abox"))
+                                {
+                                    @Html.ActionLink(folder.Code, "SearchFromCasefolder", "Compress", new { Code = folder.Code, SelectedTrdVersion = Model.searchModel.SelectedTrdVersion, HideSearchForm = true }, new { target = "_blank" })
+                                }
+                                else
+                                {
+                                    if (!folder.Code.IsNullOrEmpty())
+                                    {
+                                        @Html.ActionLink(folder.Code, "SearchFromCasefolder", "Compress", new { Code = folder.Code, SelectedTrdVersion = Model.searchModel.SelectedTrdVersion, HideSearchForm = true }, new { target = "_blank" })
+                                    }
+                                }
+                                @if (folder.Descent.Equals("abox-compressed"))
+                                {
+                                    <img class="compressIcon" title="Compactado" src="~/Content/Images/Compress.png">
+                                }
+                            </td>
+                            @if (folder.NameType == @prevType)
+                                {
+                                <td class="gridrow tcolumnagran" style="display: none;">@folder.NameType (@folder.FolderTypeCode)</td>
+                            }
+                            else
+                            {
+                                <td class="gridrow tcolumnagran" style="display: none; font-weight: bold">@folder.NameType (@folder.FolderTypeCode)</td>
+                            }
+
+                            <td class="gridrow tcolumnagran">@folder.Author</td>
+                            <td class="gridrow tcolumnagran">
+                                @if (folder.DateCreated != null)
+                                {
+                                    @folder.DateCreated.Value.ToString("dd/MM/yyyy HH:mm:ss")
+                                }
+                            </td>
+                            @if (Model.showFolderColumn)
+                                {
+                        <td>
+                            @if (folder.ParentEntity.ToLower() == "casefolder")
+                            {
+                                        @Html.ActionLink(folder.Code, "SearchFromCasefolder", "Compress", new { code = folder.ParentCode, SelectedTrdVersion = Model.searchModel.SelectedTrdVersion, HideSearchForm = true, area = "Document" }, new { })
+
+                                @Html.ImageActionLink(@Url.Action("SearchFromCasefolder", "Compress",
+                                    new { Code = folder.ParentCode, SelectedTrdVersion = Model.searchModel.SelectedTrdVersion, HideSearchForm = true }),
+                                    Html.Image(@Url.Content("~/Content/Images/Casefolder.png"), new { Class = "compressIcon", title = folder.Title }), new { target = "_blank" })
+                            }
+                            else
+                            {
+                                        if (folder.ParentEntity.ToLower() == "folder")
+                                        {
+                                            @Html.ActionLink(folder.ParentCode, "SearchFromCasefolder", "Compress", new { code = folder.ParentCode, SelectedTrdVersion = Model.searchModel.SelectedTrdVersion, HideSearchForm = true, area = "Document" }, new { })
+
+
+                                    @Html.ImageActionLink(@Url.Action("SearchFromCasefolder", "Compress",
+                                        new { Code = folder.ParentCode, SelectedTrdVersion = Model.searchModel.SelectedTrdVersion, HideSearchForm = true }),
+                                        Html.Image(@Url.Content("~/Content/Images/folder.png"), new { Class = "compressIcon", title = folder.Title, target = "_blank" }), new { target = "_blank" })
+                                        }
+                                    }
+                        </td>
+                            }
+                        </tr>
+                            prevType = folder.NameType;
+                            docCount++;
+                        }
+                    </tbody>
+                }
+            }
+            @if (!Model.searchModel.ResultMsgRelations.IsNullOrEmpty())
+                                {
+                <tr><td class="msgRelations"> @Model.searchModel.ResultMsgRelations</td></tr>
+            }
+        </table>
+    
+        <script type="text/javascript">
+            $(function () {
+                $(".group-header").click(function () {
+                                    var nameType = $(this).attr("nameType");
+
+                                    var th = $(this).children()[0];
+                                    var div = $(th).children()[0];
+                                    var divIcon = $(div).children()[0];
+                                    var spanIcon = $(divIcon).children()[0];
+
+                                    if ($("tbody[nameType=\"" + nameType + "\"]").is(":visible")) {
+                        $("tbody[nameType=\"" + nameType + "\"]").hide();
+                         $(spanIcon).attr("src","@Url.Content("~/Content/Images/mas-32.png")");
+                                    } else {
+                        $("tbody[nameType=\"" + nameType + "\"]").show();
+                        $(spanIcon).attr("src","@Url.Content("~/Content/Images/minus-32.png")");
+                                    }
+
+                                })
+
+                $("#GlobalCollapseHide").click(function () {
+                                    var groupHeader = $(".group-header");
+
+                    $.each(groupHeader, function (index, item) {
+                                        var nameType = item.attributes["nameType"].value;
+
+                                        var th = $(item).children()[0];
+                                        var div = $(th).children()[0];
+                                        var divIcon = $(div).children()[0];
+                                        var spanIcon = $(divIcon).children()[0];
+
+                        $("tbody[nameType=\"" + nameType + "\"]").hide();
+                        $(spanIcon).attr("src","@Url.Content("~/Content/Images/mas-32.png")");
+
+                                    })
+                });
+
+                $("#GlobalCollapseShow").click(function () {
+                                    var groupHeader = $(".group-header");
+
+                    $.each(groupHeader, function (index, item) {
+                                        var nameType = item.attributes["nameType"].value;
+
+                                        var th = $(item).children()[0];
+                                        var div = $(th).children()[0];
+                                        var divIcon = $(div).children()[0];
+                                        var spanIcon = $(divIcon).children()[0];
+
+                        $("tbody[nameType=\"" + nameType + "\"]").show();
+                        $(spanIcon).attr("src","@Url.Content("~/Content/Images/minus-32.png")");
+
+                                    })
+                });
+            })
+        </script>
+
+}

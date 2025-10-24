@@ -1,0 +1,15 @@
+﻿@model RenderListViewModel<Adapting.Document.Domain.Document>
+
+@using Adapting.Core.Web.Models
+@using Adapting.Core.Web.Extensions
+
+
+@{
+    Layout = "~/Views/Shared/_TwoColumn.cshtml";
+}
+
+@section Head{
+    @Html.Include().Scripts(new[] { "ListFunctions.js", "RenderFunctions.js" }).Join().Compress().Render()
+}
+
+@Model.List

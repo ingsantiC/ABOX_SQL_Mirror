@@ -1,0 +1,47 @@
+﻿@model Adapting.AboxReport.Models.MetadataSelectorPopupViewModel
+
+@using Adapting.Core.Web;
+@using Adapting.Core.Contents;
+@using Adapting.Core.Web.Extensions;
+@using Adapting.Network.Web.Helpers;
+@using Adapting.Core.Web.Settings;
+@using Adapting.Common.Culture;
+
+@using Adapting.AboxReport.Helpers;
+
+@using Microsoft.Web.Mvc;
+@using MvcContrib.UI.Grid;
+@using MvcContrib.Pagination;
+@using MvcContrib;
+
+@using System.Web.Mvc.Html;
+@using System.Web.Mvc;
+@using System.Web;
+@using System.Threading;
+
+<div id="PopupMetadataSelectorListContent" >
+
+    @Html.Hidden("orderBy", !string.IsNullOrEmpty(Model.ListInfo.SortColumn) ? string.Format("{0},{1}", Model.ListInfo.SortColumn, Model.ListInfo.SortAscending.ToString().ToLower()) : "")
+               
+    @Html.ExtendedPager(Model.All.AsPagination(Model.ListInfo.Page, Model.ListInfo.PageSize), Html.Resource("Core, Fields"), true, Model.Filter.IsActive, true, "PopupMetadataSelector", string.Empty)
+        
+    @{ Html.Grid(Model.All.AsPagination(Model.ListInfo.Page, Model.ListInfo.PageSize))
+
+        .Columns(column =>
+        {
+            column.For(p => Html.CheckThis(p.Id)).Named(string.Empty).Encode(false).HeaderAttributes(Class => "tcolumnapeq"); ;
+
+            // Lo de ruber.
+            //column.For(p => string.Format("<input id=\"element_{0}\" onclick=\"adapting.extensions.popups.common['grid-selection'].checkElement('PopupMetadataSelector', this)\" class=\"item_check\" type=\"checkbox\" value=\"Tipo documental\" name=\"element_{0}\">", p.Id)).Named("loquesea").Encode(false).HeaderAttributes(Class => "tcolumnapeq");
+            
+            column.For(p => string.Format("<span id=\"line-{0}\">{1}</span>", p.Id, p.Name.SingleString)).Named(Html.Resource("Core, Name")).Encode(false);
+
+        })
+
+        .Empty(string.Format("<span class=\"tdempty\" >{0}</span>", Html.Resource("AboxReport, NoAboxReportTypeMetadata")))
+
+        .Render(); } 
+
+    @Html.ExtendedPager(Model.All.AsPagination(Model.ListInfo.Page, Model.ListInfo.PageSize), Html.Resource("Core, Fields"), false, Model.Filter.IsActive, true, "PopupMetadataSelector", string.Empty)
+
+</div>

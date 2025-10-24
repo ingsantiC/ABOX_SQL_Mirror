@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.2" assembly="Adapting.Core" namespace="Adapting.Core.Portal">
+  <class name="Menu" table="Menu">
+    <id name="Id" column="id">
+      <generator class="native" />
+    </id>
+    <property name="Code" column="code" not-null="true" />
+    
+    <property name="Name" column="name" not-null="true" />
+    <property name="Hidden" column="hidden" not-null="true" />
+    <property name="Position" column="position" not-null="true" />
+    <property name="Customizable" column="customizable" not-null="true" />
+    <property name="DefaultRoute" column="defaultRoute" />
+    <property name="ModuleName" />
+    
+    <many-to-one name="RootEntry" column="root" class="RootMenuEntry" cascade="all"/>    
+
+    <many-to-one name="SiteView" column="SiteViewId" class="SiteView" />
+    
+  </class>
+</hibernate-mapping>

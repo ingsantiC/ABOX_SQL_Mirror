@@ -1,0 +1,64 @@
+﻿@using Syncfusion.MVC.EJ
+@using Syncfusion.JavaScript
+@using Adapting.Document.Models
+@model Adapting.Document.Models.DocumentStatisticsListViewModel
+
+@{
+    Layout = "~/Areas/Document/Views/DocumentStatistics/_Layout.cshtml";
+}
+@section MasterHead {
+    <style>
+        .container_options {
+            display: flex;
+        }
+
+        .row {
+            margin-right: 10px;
+        }
+
+        .e-grid .e-pager .e-pagercontainer {
+            border-width: 0px;
+            overflow: visible;
+        }
+    </style>
+}
+
+@section MainContent
+{
+    <div class="container" hidden>
+
+        <div class="container_table">
+            @*@(Html.EJ().Grid<GridType>("CasefolderType")
+                .Datasource(datasource => datasource.URL("UrlDataGridCaseFolderType").Adaptor(AdaptorType.UrlAdaptor))
+                .AllowFiltering()
+                .FilterSettings(filter => { filter.FilterType(FilterType.Excel); })
+                .AllowPaging()
+                .AllowSorting()
+                .AllowMultiSorting()
+                .AllowGrouping()
+                .AllowTextWrap()
+                .TextWrapSettings(wrap => { wrap.WrapMode(WrapMode.Both); })
+                .AllowResizeToFit()
+                .ToolbarSettings(toolbar =>
+                {
+                    toolbar.ShowToolbar().ToolbarItems(items =>
+                    {
+                        items.AddTool(ToolBarItems.ExcelExport);
+                        items.AddTool(ToolBarItems.Search);
+                    });
+                })
+                .GroupSettings(group => { group.ShowToggleButton(true); })
+                .Columns(col =>
+                {
+                    col.Field("EventMonth").Format("{0:yyyy-MM}").HeaderText("MES").Add();
+                    col.Field("EntityTypeName").HeaderText("SERIE DOCUMENTAL").Add();
+                    col.Field("EntityTypeCode").HeaderText("CODIGO SERIE DOCUMENTAL").Add();
+                    col.Field("InsertedCaseFolderCount").HeaderText("DOCUMENTOS CREATED").Add();
+                    col.Field("DeletedCaseFolderCount").HeaderText("DOCUMENTOS DELETED").Add();
+
+                })
+                .ClientSideEvents(eve => { eve.ActionBegin("beginHandler"); })
+            )*@
+        </div>
+    </div>
+}

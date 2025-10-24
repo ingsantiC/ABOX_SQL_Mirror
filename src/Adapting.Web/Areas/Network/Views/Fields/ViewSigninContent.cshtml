@@ -1,0 +1,29 @@
+﻿@using Adapting.Core.Web.Extensions
+@using Microsoft.Web.Mvc
+@model Adapting.Core.Web.Models.SigninContentFormViewModel
+
+@{
+    Layout = null;
+}
+
+<div>
+    <table>
+        @{
+            var name = Model.PropertyContent[0].Split(',');
+            var date = Model.PropertyContent[1].Split(',');
+            <tr>
+                <td>Nombre firmante/Fecha firma @Html.Image("~/Content/Images/signed.png", Model.ToolTipInformation):</td>
+                <td>@name[1]  @date[1] @Html.Image("~/Content/Images/help.png", Model.ToolTipInfoToValidate)</td>
+            </tr>
+        }
+            <tr>
+                <td>@Html.Resource("Core,SigninValidate")  <a href="javascript:signinContentField.ValidateSignin('@Model.Content.Id.ToString()','@Model.FieldId')"> @Html.Image("~/Content/Images/authenticate.png",@Html.Resource("Core,Validate")) </a></td>
+                <td>
+                    <div id="@string.Format("{0}divValidateSign",Model.FieldId)">
+                    </div>
+                </td>
+            </tr>
+    </table>
+</div>
+
+

@@ -1,0 +1,26 @@
+﻿namespace Adapting.Document.Binders
+{
+    using System;
+    using System.Web.Mvc;
+    using Core.Web.Binding;
+    using Models;
+
+    public class DocumentPrintViewModelBinder : IFilteredModelBinder
+    {
+        public object BindModel(ControllerContext controllerContext, ModelBindingContext bindingContext)
+        {
+            var helper = new ModelBindingHelper(bindingContext);
+
+            var model = bindingContext.Model as DocumentPrintViewModel ?? new DocumentPrintViewModel();
+
+             model.Id = helper.BindGuid("id");
+
+            return model;
+        }
+
+        public bool IsMatch(Type modelType)
+        {
+            return modelType.IsAssignableFrom(typeof(DocumentPrintViewModel));
+        }
+    }
+}

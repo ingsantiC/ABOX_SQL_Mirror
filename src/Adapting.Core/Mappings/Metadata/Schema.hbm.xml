@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.2" assembly="Adapting.Core" namespace="Adapting.Core.Metadata">
+  <class name="Schema" table="Schemas">
+    <id name="Id" column="id">
+      <generator class="native" />
+    </id>
+    <!--<discriminator column="entity" not-null="true" />-->
+    <property name="Code" column="code"/>
+    <property name="Name" column="name" not-null="true" />
+    <property name="Description">
+      <column name="description" sql-type="Text"/>
+    </property>
+    <property name="Hidden" column="hidden" />
+    <property name="Position" column="position" />
+    <property name="DateCreated" column="dateCreated" />
+    <property name="DateModified" column="dateModified" />
+    
+    <bag name="Fields" cascade="all" inverse="false">
+      <key column="schemaId" />
+      <one-to-many class="Field" />
+    </bag>
+
+    <many-to-one class="Adapting.Core.Metadata.EntityTypeBase, Adapting.Core" name="EntityType" column="typeId" />
+    
+    <!--<any name="Entity" meta-type="System.String" id-type="System.Int32">
+      <meta-value class="Adapting.Network.Core.Membership.InternalUser, Adapting.Network.Core" value="iuser" />
+      <meta-value class="Adapting.Network.Core.Membership.ExternalUser, Adapting.Network.Core" value="euser" />
+      <meta-value class="Adapting.Network.Core.Membership.UserGroup, Adapting.Network.Core" value="group" />
+      <meta-value class="Adapting.Network.Core.Membership.Role, Adapting.Network.Core" value="role"/>
+      <meta-value class="Adapting.Network.Core.Membership.InternalOrganization, Adapting.Network.Core" value="iorg" />
+      <meta-value class="Adapting.Network.Core.Membership.ExternalOrganization, Adapting.Network.Core" value="eorg" />      
+      <column name="entityType" />
+      <column name="entityId" />
+    </any>-->
+    
+  </class>
+</hibernate-mapping>

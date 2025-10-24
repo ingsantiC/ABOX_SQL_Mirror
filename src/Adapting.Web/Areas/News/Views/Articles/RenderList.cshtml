@@ -1,0 +1,17 @@
+﻿@model RenderListViewModel<Article>
+
+@using Adapting.Core.Web.Models
+@using Adapting.Core.Web.Extensions
+@using Adapting.News.Domain
+
+
+@{
+    Layout = "~/Views/Shared/_TwoColumn.cshtml";
+}
+
+@section Head{
+    @Html.Include().Scripts(new[] { "ListFunctions.js", "RenderFunctions.js" }).Join().Compress().Render()
+}
+
+@Model.List
+

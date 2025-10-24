@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.2" assembly="Adapting.Document" namespace="Adapting.Document.Domain">
+  <class name="CaseFolderElement" table="CaseFolderElements">
+    <id name="Id" column="id">
+      <generator class="native" />
+    </id>
+    
+    <property name="Name" column="name" not-null="1"/>
+    <property name="Description" column="description" />
+    <property name="Mandatory" column="mandatory" />
+    <property name="Position" column="position" />
+    
+    <many-to-one class="DocumentType" name="DocumentType" column="documentTypeId"/>
+    <many-to-one class="CaseFolderType" name="CaseFolderType" column="caseFolderTypeId"/>
+
+  </class>
+</hibernate-mapping>

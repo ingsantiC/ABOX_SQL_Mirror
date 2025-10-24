@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<codeGenerator name="xmlCodeGenerator" xmlns="urn:codeGenerator-configuration">
+	<rules> 
+    
+		<rule name="documentType">
+			<documentTypes>
+				<documentType code="005">FAC</documentType>
+				<documentType code="006">ALB</documentType>
+				<documentType>DOC</documentType> <!-- Para cualquier otro tipo -->
+			</documentTypes>
+		</rule>   
+    
+		<rule name="incrementalNumber">
+			<documentTypes>
+				<documentType code="005">
+					<initialNumber>200</initialNumber>
+					<numberOfDigits>4</numberOfDigits>
+				</documentType>
+				<documentType code="006">
+					<initialNumber>1000</initialNumber>
+					<numberOfDigits>4</numberOfDigits>
+				</documentType>
+				<documentType>
+					<initialNumber>1</initialNumber>
+					<numberOfDigits>6</numberOfDigits>
+				</documentType>
+			</documentTypes>
+		</rule>	
+    
+		<rule name="constant">_</rule>
+    
+    <!-- M/d/yyyy            // "3/9/2011" -->
+    <!-- MM/dd/yyyy          // "03/09/2011" -->
+    <!-- ddd, MMM d, yyyy    // "Sun, Mar 9, 2011" -->
+    <!-- dddd, MMMM d, yyyy  // "Sunday, March 9, 2011" -->
+    <!-- d/M/yyyy HH:mm:ss   // "3/9/2011 16:05:07" -->
+		<rule name="dateTime">d/M/yyyy</rule>
+    
+		<rule name="mode">
+			<inputMode>IN</inputMode>
+			<outputMode>OUT</outputMode>
+      <normalMode></normalMode>
+		</rule>
+	</rules>
+</codeGenerator>

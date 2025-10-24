@@ -1,0 +1,84 @@
+﻿@model Adapting.News.Models.WebPageListViewModel
+           
+@using Adapting.Network.Web.Helpers;
+@using MvcContrib.Pagination;
+@using MvcContrib.UI.Grid;
+@using Adapting.Core.Web.Extensions;
+@using Microsoft.Web.Mvc;
+@using Adapting.Core.Contents
+
+@{   
+    Layout = "~/Views/Shared/_ThreeColumn.cshtml";
+}
+
+@section Head{
+   @Html.Include().Scripts(new[] { "ui.datepicker-es.js", "ListFunctions.js" }).Join().Compress().Render()
+}
+
+ @using (Html.BeginForm("Search", "Search", new { area="Network" }, FormMethod.Get))
+   {
+    <div id="Busqueda">
+        @Html.Hidden("module", "News")
+        @{Html.RenderAction("LoadSearchBox", "Search", new { area = "Network", module = "News", entity = "webPage" });}
+    </div>
+    }
+
+@using (Html.BeginForm("List", "WebPages", FormMethod.Get)){
+    <div id="Filtros">
+        <fieldset id="Filtroscampos1">
+            @{ Html.RenderPartial("ListFilter", Model.Filter); }
+            @Html.Hidden("orderBy", !string.IsNullOrEmpty(Model.ListInfo.SortColumn)?string.Format("{0},{1}",Model.ListInfo.SortColumn,Model.ListInfo.SortAscending.ToString().ToLower()):"")
+          @Html.SubmitButton("Apply", Html.Resource("Core, ApplyFilter"))
+
+@if (Model.Filter.IsActive)
+{
+    @Html.Button("Remove", Html.Resource("Core, ResetFilter"), HtmlButtonType.Button, string.Format("resetFilter();location.href='{0}'", Url.Action("ResetFilter", new { area = "News", paseSize = Model.ListInfo.PageSize})))
+}
+        </fieldset>
+    </div>
+    }
+
+     @using (Html.BeginForm("MultipleDelete", "WebPages", FormMethod.Post, new { id = "form" }))
+     {
+        <div id="ListContent">
+        <div class="Caccioneslistado">
+            @Html.DrawMultipleActions(Url, Model.ButtonActions, Model.DropDownActions, Model.Items.Count(), "Caccionesmultiples")
+            <div class="Caccionesindependientes">
+                @if(Model.CanNewWebPage){
+                    @Html.Button("newWebPage", string.Format("{0} {1}", Html.Resource("Core, NewF"), Html.Resource("News, WebPage")), HtmlButtonType.Button, "location.href='" + Url.Action("New") + "'")
+                }
+            </div>
+        </div>
+        @Html.ExtendedPager(Model.Items.AsPagination(Model.ListInfo.Page, Model.ListInfo.PageSize), Html.Resource("News, WebPages"), true, false)
+        
+        @{ Html.Grid(Model.Items.AsPagination(Model.ListInfo.Page, Model.ListInfo.PageSize))
+               .Columns(column =>
+                            {
+                                column.For(p => Html.CheckThis(p.Id)).Named(Html.CheckAll()).Encode(false).HeaderAttributes(Class => "tcolumnapeq");
+                                column.For(p => Html.EditViewLink(p.Title.SingleString, "Show", "Edit", "WebPages", new { Id = p.Code })).Named(Html.OrderbyLink(Html.Resource("News, Title"), "Title")).Encode(false);
+                                column.For(p => p.Code).Named(Html.OrderbyLink(Html.Resource("News, Code"), "Code"));
+                                column.For(p => (p.Parent != null ? ((StaticContentCategory)p.Parent).Title.SingleString : Html.Resource("Core, None"))).Named(Html.Resource("News, Category"));
+                                column.For(p => Html.ActionLink(p.RelatedContents.Count > 0 ? p.RelatedContents.Count.ToString() : "0", "ListRelatedContents", "WebPages", new { id = p.Id }, new { })).Named(Html.OrderbyLink<Adapting.News.Domain.WebPage>(Html.Resource("Core, NumEntity", Html.Resource("News, RelatedContents")), x => x.RelatedContents.ToString())).Encode(false);
+                                column.For(p => Html.ParseDate(p.DateModified.ToLocalTime())).Named(Html.OrderbyLink(Html.Resource("Core, DateModified"), "DateModified"));
+                            })
+               .Empty(string.Format("<span class=\"tdempty\" >{0}</span>", Html.Resource("News, NoWebPages")))
+               .Render(); }
+
+        <div class="Caccioneslistado">
+            @Html.DrawMultipleActions(Url, Model.ButtonActions, Model.DropDownActions, Model.Items.Count(), "Caccionesmultiples")
+            <div class="Caccionesindependientes">
+            @if (Model.CanNewWebPage)
+            {
+                @Html.Button("newWebPage", string.Format("{0} {1}", Html.Resource("Core, NewF"), Html.Resource("News, WebPage")), HtmlButtonType.Button, "location.href='" + Url.Action("New") + "'")
+            }
+            </div>
+        </div>
+
+        @Html.ExtendedPager(Model.Items.AsPagination(Model.ListInfo.Page, Model.ListInfo.PageSize), Html.Resource("News, WebPages"), false, false)
+        </div>
+    }
+
+     @section OtherActionsContent{
+      @Html.DrawRelatedActionBox(Model.RelatedActions)  
+    }
+

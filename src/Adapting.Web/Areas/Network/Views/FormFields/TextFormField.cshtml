@@ -1,0 +1,16 @@
+﻿@using Adapting.Core.Web.Extensions
+@model Adapting.Network.Models.Forms.FormFieldFormViewModel
+
+<div>
+    <table class="grid">
+       <tr>
+                <td class="tcolumna1">@Html.Resource("Core, NumEntity", Html.Resource("Core, Characters").ToLower()):</td>
+                <td class="tcolumna2">
+                    @Html.TextBox("minValue", Model.Item.MinValue, new { style = "width:40px" })
+                    @Html.ValidationMessage("minValue")  -  
+                    @Html.TextBox("maxValue", Model.Item.MaxValue, new { style = "width:40px" })
+                    @Html.ValidationMessage("maxValue") (Mín. - Máx.)                
+                </td>
+        </tr>
+    </table>
+</div>

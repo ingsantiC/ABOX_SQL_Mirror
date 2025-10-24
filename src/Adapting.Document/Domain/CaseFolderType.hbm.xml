@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.2" assembly="Adapting.Document" namespace="Adapting.Document.Domain">
+
+  <subclass extends="Adapting.Core.Metadata.EntityTypeBase, Adapting.Core" name="CaseFolderType" discriminator-value="caseFolder" >
+
+    <many-to-one class="Adapting.Document.Domain.CaseFolderType, Adapting.Document" name="Parent" column="parentId" update="false" insert="false" />
+
+    <bag name="Children" table="EntityTypes" inverse="false" lazy="false">
+      <key column="parentId" />
+      <one-to-many class="CaseFolderType" />
+    </bag>
+
+    <bag name="CaseFolderElements" cascade="all" inverse="false">
+      <key column="caseFolderTypeId" />
+      <one-to-many class="CaseFolderElement" />
+    </bag>
+
+  </subclass>
+
+</hibernate-mapping>

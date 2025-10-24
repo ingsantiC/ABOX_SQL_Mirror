@@ -1,0 +1,504 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>9.0.30729</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{5A94453A-1AFC-429E-82CA-7506DFCD0BCD}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Adapting.Core</RootNamespace>
+    <AssemblyName>Adapting.Core</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <OldToolsVersion>3.5</OldToolsVersion>
+    <UpgradeBackupLocation />
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\..\bin\Debug\</OutputPath>
+    <DefineConstants>TRACE;DEBUG;CODE_ANALYSIS</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <PlatformTarget>x64</PlatformTarget>
+    <OutputPath>bin\x64\Debug\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <PlatformTarget>x64</PlatformTarget>
+    <OutputPath>bin\x64\Release\</OutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Castle.Core, Version=1.1.0.0, Culture=neutral, PublicKeyToken=407dd0808d44fbdc, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\Castle\Castle.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Castle.Windsor, Version=2.0.0.0, Culture=neutral, PublicKeyToken=407dd0808d44fbdc, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\Castle\Castle.Windsor.dll</HintPath>
+    </Reference>
+    <Reference Include="FluentNHibernate, Version=1.0.0.593, Culture=neutral, PublicKeyToken=8aa435e3cb308880, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\FluentNHibernate\FluentNHibernate.dll</HintPath>
+    </Reference>
+    <Reference Include="itextsharp, Version=4.1.6.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\itextsharp\itextsharp.dll</HintPath>
+    </Reference>
+    <Reference Include="Lucene.Net, Version=2.0.0.4, Culture=neutral, PublicKeyToken=255f08c3cb6b422d, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\NHibernate\Lucene.Net.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.ServiceLocation, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\Microsoft.Practices\Microsoft.Practices.ServiceLocation.dll</HintPath>
+    </Reference>
+    <Reference Include="NHibernate, Version=3.3.0.4000, Culture=neutral, PublicKeyToken=aa95f207798dfdb4, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\NHibernate\NHibernate.dll</HintPath>
+    </Reference>
+    <Reference Include="NHibernate.Burrow, Version=1.1.0.1001, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\NHibernate\NHibernate.Burrow.dll</HintPath>
+    </Reference>
+    <Reference Include="NHibernate.Search, Version=2.0.0.1001, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\NHibernate\NHibernate.Search.dll</HintPath>
+    </Reference>
+    <Reference Include="NHibernate.Validator, Version=1.3.1.4000, Culture=neutral, PublicKeyToken=70154e18752585bd, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\NHibernate\NHibernate.Validator.dll</HintPath>
+    </Reference>
+    <Reference Include="Sanford.StateMachineToolkit, Version=6.2.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\Sanford\Sanford.StateMachineToolkit.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.Core">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Helpers">
+      <HintPath>..\..\lib\System\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc">
+      <HintPath>..\..\lib\System\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages">
+      <HintPath>..\..\lib\System\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data.DataSetExtensions">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\GlobalAssemblyInfo.cs">
+      <Link>Properties\GlobalAssemblyInfo.cs</Link>
+    </Compile>
+    <Compile Include="Application\AccessLog.cs" />
+    <Compile Include="Application\AuditListener.cs" />
+    <Compile Include="Application\AuthenticationResponse.cs" />
+    <Compile Include="Application\ConfigurationEntry.cs" />
+    <Compile Include="Application\DataService.cs" />
+    <Compile Include="Application\EventLog.cs" />
+    <Compile Include="Application\EventLogTargetUserType.cs" />
+    <Compile Include="Application\IAuditService.cs" />
+    <Compile Include="Application\IConfigurationService.cs" />
+    <Compile Include="Application\IDataService.cs" />
+    <Compile Include="Application\MessageLog.cs" />
+    <Compile Include="Application\Module.cs" />
+    <Compile Include="Application\StaticContentLog.cs" />
+    <Compile Include="Application\TrdVersionLog.cs" />
+    <Compile Include="Application\WorkflowLog.cs" />
+    <Compile Include="Attributes\BaseContactAttribute.cs" />
+    <Compile Include="Banners\Banner.cs" />
+    <Compile Include="Banners\BannerFile.cs" />
+    <Compile Include="Banners\IBannerService.cs" />
+    <Compile Include="Contents\AclCacheHierarchy.cs" />
+    <Compile Include="Contents\AclCacheEntry.cs" />
+    <Compile Include="Contents\Annex.cs" />
+    <Compile Include="Contents\BaseContent.cs" />
+    <Compile Include="Contents\BaseContentType.cs" />
+    <Compile Include="Contents\Comment.cs" />
+    <Compile Include="Contents\ContentPermissionCache.cs" />
+    <Compile Include="Contents\ContentPermissionType.cs" />
+    <Compile Include="Contents\DownLoadFile.cs" />
+    <Compile Include="Contents\FileCategory.cs" />
+    <Compile Include="Contents\ICategoryService.cs" />
+    <Compile Include="Contents\File.cs" />
+    <Compile Include="Contents\FileRepository.cs" />
+    <Compile Include="Contents\IContent.cs" />
+    <Compile Include="Contents\IContentService.cs" />
+    <Compile Include="Contents\IFileService.cs" />
+    <Compile Include="Contents\IHasContent.cs" />
+    <Compile Include="Contents\IHasAnnexes.cs" />
+    <Compile Include="Contents\IHasRelatedContents.cs" />
+    <Compile Include="Contents\INode.cs" />
+    <Compile Include="Contents\IProperty.cs" />
+    <Compile Include="Contents\IPropertyValue.cs" />
+    <Compile Include="Contents\IRepositoryService.cs" />
+    <Compile Include="Contents\ContentRelation.cs" />
+    <Compile Include="Contents\ITypedNode.cs" />
+    <Compile Include="Contents\KeywordNetwork.cs" />
+    <Compile Include="Contents\RelationType.cs" />
+    <Compile Include="Contents\RelationTypeGroup.cs" />
+    <Compile Include="Contents\SelectedContent.cs" />
+    <Compile Include="Contents\StaticContent.cs" />
+    <Compile Include="Contents\ContentPermission.cs" />
+    <Compile Include="Contents\StaticContentCategory.cs" />
+    <Compile Include="Contents\StaticContentCodeGenerator.cs" />
+    <Compile Include="Contents\StaticContentPermission.cs" />
+    <Compile Include="Contexts\CodeGenerators\BannerCodeGenerationContext.cs" />
+    <Compile Include="Contexts\CodeGenerators\ContactCodeGenerationContext.cs" />
+    <Compile Include="Contexts\CodeGenerators\FieldCodeGenerationContext.cs" />
+    <Compile Include="Contexts\CodeGenerators\DownloadsCodeGenerationContext.cs" />
+    <Compile Include="Contexts\CodeGenerators\OrganizationCodeGenerationContext.cs" />
+    <Compile Include="Contexts\CodeGenerators\SchemaCodeGenerationContext.cs" />
+    <Compile Include="Contexts\CodeGenerators\TaskCategoryGeneratorContext.cs" />
+    <Compile Include="Contexts\CodeGenerators\UserTypeCodeGenerationContext.cs" />
+    <Compile Include="Contexts\CodeGenerators\WorkflowCodeGenerationContext.cs" />
+    <Compile Include="Creators\BarcodeCreator.cs" />
+    <Compile Include="Data\IContentRepository.cs" />
+    <Compile Include="Data\ISortableRepository.cs" />
+    <Compile Include="Data\NHContentRepository.cs" />
+    <Compile Include="Data\NHDownloadFileRepository.cs" />
+    <Compile Include="Data\SessionManager.cs" />
+    <Compile Include="Events\ValidateEventArgs.cs" />
+    <Compile Include="Events\GetFileEventArgs.cs" />
+    <Compile Include="Events\NotifyEventArgs.cs" />
+    <Compile Include="Events\PresentationEventArgs.cs" />
+    <Compile Include="Forms\Actions\IFormAction.cs" />
+    <Compile Include="Forms\Form.cs" />
+    <Compile Include="Forms\FormAction.cs" />
+    <Compile Include="Forms\FormActionContextBase.cs" />
+    <Compile Include="Forms\FormActionParam.cs" />
+    <Compile Include="Forms\FormField.cs" />
+    <Compile Include="Forms\FormFilter.cs" />
+    <Compile Include="Forms\IFormService.cs" />
+    <Compile Include="Forms\XmlFormActionMachine.cs" />
+    <Compile Include="Forms\XmlFormActionMachineConfiguration.cs" />
+    <Compile Include="ImporterLog\IImporterLogService.cs" />
+    <Compile Include="ImporterLog\ImporterLog.cs" />
+    <Compile Include="ImporterLog\IRegisterTransitionMassiveService.cs" />
+    <Compile Include="ImporterLog\RegisterTransitionMassive.cs" />
+    <Compile Include="Interfaces\IHasComments.cs" />
+    <Compile Include="Interfaces\IHasFriendlyUrl.cs" />
+    <Compile Include="Interfaces\IHasSeoEntity.cs" />
+    <Compile Include="Interfaces\IMultipleTransitionFilter.cs" />
+    <Compile Include="Interfaces\IRecordable.cs" />
+    <Compile Include="Interfaces\IWorkflableContent.cs" />
+    <Compile Include="Interfaces\IWorkflowKeyword.cs" />
+    <Compile Include="Mappings\Application\AccessLogMap.cs" />
+    <Compile Include="Mappings\Application\ConfigurationEntryMap.cs" />
+    <Compile Include="Mappings\Application\EventLogMap.cs" />
+    <Compile Include="Mappings\Application\MessageLogMap.cs" />
+    <Compile Include="Mappings\Application\StaticContentLogMap.cs" />
+    <Compile Include="Mappings\Application\TrdVersionLogMap.cs" />
+    <Compile Include="Mappings\Banners\BannerFileMap.cs" />
+    <Compile Include="Mappings\Banners\BannerMap.cs" />
+    <Compile Include="Mappings\Contents\AclCacheHierarchyMap.cs" />
+    <Compile Include="Mappings\Contents\AclCacheEntryMap.cs" />
+    <Compile Include="Mappings\Contents\AnnexesMap.cs" />
+    <Compile Include="Mappings\Contents\CommentMap.cs" />
+    <Compile Include="Mappings\Contents\ContentPermissionCacheUserType.cs" />
+    <Compile Include="Mappings\Contents\ContentPermissionMap.cs" />
+    <Compile Include="Mappings\Contents\ContentRelationMap.cs" />
+    <Compile Include="Mappings\Contents\DownloadFileMap.cs" />
+    <Compile Include="Mappings\Contents\FileMap.cs" />
+    <Compile Include="Mappings\Contents\RelationTypeGroupMap.cs" />
+    <Compile Include="Mappings\Contents\RelationTypeMap.cs" />
+    <Compile Include="Mappings\Contents\StaticContentCategoryMap.cs" />
+    <Compile Include="Mappings\Contents\StaticContentMap.cs" />
+    <Compile Include="Mappings\Forms\FormFieldMap.cs" />
+    <Compile Include="Mappings\Forms\FormMap.cs" />
+    <Compile Include="Mappings\ImporterLog\ImporterLogMap.cs" />
+    <Compile Include="Mappings\ImporterLog\RegisterTransitionMassiveMap.cs" />
+    <Compile Include="Mappings\Membership\ContactMap.cs" />
+    <Compile Include="Mappings\Membership\OrganizationContentMap.cs" />
+    <Compile Include="Mappings\Membership\OrganizationGroupMap.cs" />
+    <Compile Include="Mappings\Membership\OrganizationMap.cs" />
+    <Compile Include="Mappings\Membership\OrganizationTypeMap.cs" />
+    <Compile Include="Mappings\Membership\PermissionMap.cs" />
+    <Compile Include="Mappings\Membership\RoleMap.cs" />
+    <Compile Include="Mappings\Membership\UserContentMap.cs" />
+    <Compile Include="Mappings\Membership\UserPasswordHistoryMap.cs" />
+    <Compile Include="Mappings\Metadata\ClassMap.cs" />
+    <Compile Include="Mappings\Portal\FriendlyRouteMap.cs" />
+    <Compile Include="Mappings\Portal\ListElementBaseMap.cs" />
+    <Compile Include="Mappings\Portal\MetaTagListElementMap.cs" />
+    <Compile Include="Mappings\Search\SavedSearchMap.cs" />
+    <Compile Include="Mappings\Search\SavedSearchCategoryMap.cs" />
+    <Compile Include="Mappings\Tasks\KeywordNetworkMap.cs" />
+    <Compile Include="Mappings\Tasks\TaskCategoryMap.cs" />
+    <Compile Include="Mappings\Template\TemplateMap.cs" />
+    <Compile Include="Mappings\Utils\TempDataMap.cs" />
+    <Compile Include="Membership\AuditModule.cs" />
+    <Compile Include="Membership\BaseContact.cs" />
+    <Compile Include="Membership\Contact.cs" />
+    <Compile Include="Membership\IBaseContactService.cs" />
+    <Compile Include="Membership\IKeywordNetworkService.cs" />
+    <Compile Include="Membership\UserContent.cs" />
+    <Compile Include="Mappings\Membership\UserGroupMap.cs" />
+    <Compile Include="Mappings\Membership\UserMap.cs" />
+    <Compile Include="Mappings\Membership\UserTypeMap.cs" />
+    <Compile Include="Mappings\Metadata\EntityTypeBaseMap.cs" />
+    <Compile Include="Mappings\Metadata\FieldMap.cs" />
+    <Compile Include="Mappings\Metadata\FieldValueMap.cs" />
+    <Compile Include="Mappings\Metadata\ListElementMap.cs" />
+    <Compile Include="Mappings\Metadata\MasterListElementMap.cs" />
+    <Compile Include="Mappings\Metadata\MasterListMap.cs" />
+    <Compile Include="Mappings\Metadata\SchemaMap.cs" />
+    <Compile Include="Mappings\Portal\MenuEntryMap.cs" />
+    <Compile Include="Mappings\Portal\MenuMap.cs" />
+    <Compile Include="Mappings\Portal\SiteViewMap.cs" />
+    <Compile Include="Mappings\Application\WorkflowLogMap.cs" />
+    <Compile Include="Mappings\Tasks\TaskMap.cs" />
+    <Compile Include="Mappings\Workflow\WorkflowMap.cs" />
+    <Compile Include="Membership\AuthorizationException.cs" />
+    <Compile Include="Membership\IAuthorizationService.cs" />
+    <Compile Include="Membership\IHasRoles.cs" />
+    <Compile Include="Membership\INodePermission.cs" />
+    <Compile Include="Membership\IPermission.cs" />
+    <Compile Include="Membership\IUserService.cs" />
+    <Compile Include="Membership\Organization.cs" />
+    <Compile Include="Membership\OrganizationContent.cs" />
+    <Compile Include="Membership\OrganizationGroup.cs" />
+    <Compile Include="Membership\OrganizationType.cs" />
+    <Compile Include="Membership\Permission.cs" />
+    <Compile Include="Membership\PermissionCollection.cs" />
+    <Compile Include="Membership\PermissionCollectionExtensions.cs" />
+    <Compile Include="Membership\PermissionValue.cs" />
+    <Compile Include="Membership\Role.cs" />
+    <Compile Include="Membership\User.cs" />
+    <Compile Include="Membership\UserGroup.cs" />
+    <Compile Include="Membership\UserIdentity.cs" />
+    <Compile Include="Membership\UserPasswordHistory.cs" />
+    <Compile Include="Membership\UserPrincipal.cs" />
+    <Compile Include="Membership\UsersExtensions.cs" />
+    <Compile Include="Membership\UserType.cs" />
+    <Compile Include="Messaging\Attachment.cs" />
+    <Compile Include="Messaging\IHasAttachments.cs" />
+    <Compile Include="Metadata\ChangeEntityTypeResult.cs" />
+    <Compile Include="Metadata\Class.cs" />
+    <Compile Include="Metadata\EntityTypeBase.cs" />
+    <Compile Include="Metadata\EntityTypeBridge.cs" />
+    <Compile Include="Metadata\Field.cs" />
+    <Compile Include="Attributes\FieldImplAttribute.cs" />
+    <Compile Include="Metadata\FieldProvider.cs" />
+    <Compile Include="Metadata\FieldType.cs" />
+    <Compile Include="Metadata\FieldValue.cs" />
+    <Compile Include="Metadata\ICustomFieldService.cs" />
+    <Compile Include="Metadata\IFieldProvider.cs" />
+    <Compile Include="Metadata\IHasMetadata.cs" />
+    <Compile Include="Metadata\ListElement.cs" />
+    <Compile Include="Metadata\ListElementBase.cs" />
+    <Compile Include="Metadata\MasterList.cs" />
+    <Compile Include="Metadata\MasterListElement.cs" />
+    <Compile Include="Metadata\MetadataBridge.cs" />
+    <Compile Include="Metadata\Schema.cs" />
+    <Compile Include="Portal\ActionMenuEntry.cs" />
+    <Compile Include="Portal\FriendlyRoute.cs" />
+    <Compile Include="Portal\ISiteService.cs" />
+    <Compile Include="Portal\Menu.cs" />
+    <Compile Include="Portal\MenuEntry.cs" />
+    <Compile Include="Portal\MetaTagListElement.cs" />
+    <Compile Include="Portal\RootMenuEntry.cs" />
+    <Compile Include="Portal\SiteView.cs" />
+    <Compile Include="Portal\SiteViewList.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Registrars\ContentRepositoryRegistrar.cs" />
+    <Compile Include="Registrars\StaticContentCodeFactoryRegistrar.cs" />
+    <Compile Include="Registrars\StaticContentRegistrar.cs" />
+    <Compile Include="Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Search\Lucene\AclCacheBridge.cs" />
+    <Compile Include="Search\Lucene\StaticContentBridge.cs" />
+    <Compile Include="Search\MetadataCriteriaPair.cs" />
+    <Compile Include="Search\SavedSearch.cs" />
+    <Compile Include="Search\SavedSearchCategory.cs" />
+    <Compile Include="Serializers\SearchParametersSerializer.cs" />
+    <Compile Include="Serializers\XmlActionMenuEntriesSerializer.cs" />
+    <Compile Include="Serializers\XmlBaseContactSerializer.cs" />
+    <Compile Include="Serializers\XmlBaseContactsSerializer.cs" />
+    <Compile Include="Serializers\XmlFieldsSerializer.cs" />
+    <Compile Include="Serializers\XmlFilesSerializer.cs" />
+    <Compile Include="Serializers\XmlSchemasSerializer.cs" />
+    <Compile Include="Serializers\XmlAclCacheEntriesSerializer.cs" />
+    <Compile Include="Serializers\SetMetadataSerializerResult.cs" />
+    <Compile Include="Serializers\XmlMasterListsSerializer.cs" />
+    <Compile Include="Serializers\XmlOrganizationsSerializer.cs" />
+    <Compile Include="Serializers\XmlUserSerializer.cs" />
+    <Compile Include="Serializers\XmlUsersSerializer.cs" />
+    <Compile Include="Tags\ITagsService.cs" />
+    <Compile Include="Tasks\TaskCategory.cs" />
+    <Compile Include="Tasks\ITaskService.cs" />
+    <Compile Include="Tasks\Task.cs" />
+    <Compile Include="Tasks\TaskNotificationResult.cs" />
+    <Compile Include="TempData\ITemporalDataService.cs" />
+    <Compile Include="TempData\TempData.cs" />
+    <Compile Include="Template\ITemplateService.cs" />
+    <Compile Include="Template\Template.cs" />
+    <Compile Include="Template\TemplateMode.cs" />
+    <Compile Include="Template\TemplateType.cs" />
+    <Compile Include="Workflow\Actions\AssignPermissionsAction.cs" />
+    <Compile Include="Workflow\Actions\IWorkflowAction.cs" />
+    <Compile Include="Workflow\Actions\ShowMessageAction.cs" />
+    <Compile Include="Workflow\Guards\IWorkflowGuard.cs" />
+    <Compile Include="Workflow\Guards\ValidateMultipleGuardsGuard.cs" />
+    <Compile Include="Workflow\InformativeStateMachine.cs" />
+    <Compile Include="Workflow\IWorkflowService.cs" />
+    <Compile Include="Workflow\Keywords\CurrentContentCodeKeyword.cs" />
+    <Compile Include="Workflow\Keywords\CurrentContentDateCreatedKeyword.cs" />
+    <Compile Include="Workflow\Keywords\CurrentContentDateModifiedKeyword.cs" />
+    <Compile Include="Workflow\Keywords\CurrentContentParentCodeKeyword.cs" />
+    <Compile Include="Workflow\Keywords\CurrentContentStateKeyword.cs" />
+    <Compile Include="Workflow\Keywords\CurrentDateKeyword.cs" />
+    <Compile Include="Workflow\Keywords\CurrentEntityTypeCodeKeyword.cs" />
+    <Compile Include="Workflow\Keywords\CurrentUserKeyword.cs" />
+    <Compile Include="Workflow\Keywords\CurrentUserOrganizationsKeyword.cs" />
+    <Compile Include="Workflow\Keywords\CurrentUserRolesKeyword.cs" />
+    <Compile Include="Workflow\MultipleTransitionFilterType.cs" />
+    <Compile Include="Workflow\MultipleTransitionResult.cs" />
+    <Compile Include="Workflow\PostStateMachine.cs" />
+    <Compile Include="Workflow\StateInfo.cs" />
+    <Compile Include="Workflow\TransitionInfo.cs" />
+    <Compile Include="Workflow\Workflow.cs" />
+    <Compile Include="Workflow\WorkflowAction.cs" />
+    <Compile Include="Workflow\WorkflowActionParam.cs" />
+    <Compile Include="Workflow\WorkflowArgumentInfo.cs" />
+    <Compile Include="Workflow\WorkflowContextBase.cs" />
+    <Compile Include="Workflow\WorkflowGuard.cs" />
+    <Compile Include="Workflow\WorkflowGuardParam.cs" />
+    <Compile Include="Workflow\WorkflowKeyword.cs" />
+    <Compile Include="Workflow\WorkflowMode.cs" />
+    <Compile Include="Workflow\WorkflowResult.cs" />
+    <Compile Include="Workflow\XmlStateMachine.cs" />
+    <Compile Include="Workflow\XmlStateMachineConfiguration.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Adapting.Common\Adapting.Common.csproj">
+      <Project>{4583253C-E00D-4F11-96EE-0D196C8BFE35}</Project>
+      <Name>Adapting.Common</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Contents\Diagrams\Content_ClassDiagram.cd" />
+    <None Include="Mappings\Contents\StaticContent.hbm.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Mappings\Metadata\EntityTypeBase.hbm.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Mappings\Metadata\Field.hbm.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Mappings\Metadata\FieldValue.hbm.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Mappings\Metadata\ListElement.hbm.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Mappings\Metadata\MasterList.hbm.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Mappings\Metadata\MasterListElement.hbm.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Mappings\Metadata\Schema.hbm.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Mappings\Membership\Organization.hbm.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Mappings\Membership\OrganizationContent.hbm.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Mappings\Membership\OrganizationGroup.hbm.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Mappings\Membership\OrganizationType.hbm.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Mappings\Membership\Role.hbm.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Mappings\Membership\User.hbm.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Mappings\Membership\UserGroup.hbm.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Mappings\Application\AccessLog.hbm.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Mappings\Application\EventLog.hbm.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Mappings\Application\StaticContentLog.hbm.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Mappings\Contents\File.hbm.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Mappings\Membership\Permission.hbm.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Mappings\Application\ConfigurationEntry.hbm.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Mappings\Portal\Menu.hbm.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Mappings\Portal\MenuEntry.hbm.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Mappings\Portal\SiteView.hbm.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Mappings\Contents\ContentRelation.hbm.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Mappings\Contents\ContentPermission.hbm.xml" />
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

@@ -1,0 +1,36 @@
+﻿using System;
+using System.Collections.Generic;
+using Adapting.Archivo.Domain;
+using Adapting.Core.Application;
+using Adapting.Core.Web.Models;
+
+namespace Adapting.Archivo.Models
+{
+    public class ServiceWorkflowFormViewModel : FormViewModel<Service, Guid>
+    {
+        public override bool IsNew()
+        {
+            return false;
+        }
+
+        public override void UpdateItem(Service item)
+        {
+
+        }
+
+        public string CaseFolderCode { get; set; }
+        /// <summary>
+        /// Obtiene o establece los estados por los que ha pasado el item
+        /// </summary>
+        public IList<WorkflowLog> WorkflowLogs { get; set; }
+        /// <summary>
+        /// Obtiene o estable las transiciones disponibles a partir del estado actual del documento
+        /// </summary>
+        public IList<RelatedAction> AvailableWorkflowActions { get; set; }
+        /// <summary>
+        /// Nombre del workflow actual que aplica al documento (propio o heredado)
+        /// </summary>
+        public string WorkflowName { get; set; }
+        public Core.Workflow.Workflow Workflow { get; set; }
+    }
+}

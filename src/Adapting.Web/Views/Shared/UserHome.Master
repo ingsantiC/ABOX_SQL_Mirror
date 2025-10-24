@@ -1,0 +1,234 @@
+﻿<%@ Import Namespace="Adapting.Network.Web.Helpers" %>
+<%@ Import Namespace="Adapting.Core.Web.Models" %>
+
+<%@ Master Language="C#" Inherits="System.Web.Mvc.ViewMasterPage<BaseViewModel>" %>
+<%@ Import Namespace="Adapting.Core.Web.Settings" %>
+<%@ Import Namespace="Adapting.Document" %>
+<%@ Import Namespace="Adapting.Core.Tasks" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head id="Head1" runat="server">
+    <% var menutype = "dropdownsf";
+       if (!string.IsNullOrEmpty(ConfigurationManager.AppSettings["menuType"]) && ConfigurationManager.AppSettings["menuType"].ToLower() == "basic")
+       {
+           menutype = "basic";
+       } %>
+    <%Response.CacheControl = "no-cache"; %>
+    <%Response.Expires = -1; %>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title><%= Html.MetaTitle(Model) %> :: abox</title>
+    <%=Html.MetaTags(Model) %>
+    <link rel="shortcut icon" href="<%= Html.Theming().Image("favicon.ico") %>" />
+    <link rel="stylesheet" href="<%= Url.Content("~/Content/FancyBox/jquery.fancybox-1.3.4.css") %>" type="text/css" />
+    <link rel="stylesheet" href="<%= Url.Content("~/Content/Css/tooltipster.css") %>" type="text/css" />
+    <%= Html.Include().Css(new[] { "common.css" }).Render() %>
+    <%= Html.Theming().ThemeCSS() %>
+    <%= Html.Include().Scripts(new[] { "jquery-1.7.0.min.js", "FancyBoxLib.js" }).Render()%>
+    <script type="text/javascript" src="<%=Url.Content("~/Content/FancyBox/jquery.fancybox-1.3.4.js")%>"></script>
+    <% if (false)
+       { %>
+    <script type="text/javascript" src="~/Content/Javascript/jquery-1.6.1-vsdoc.js"></script>
+    <% } %>
+    <%= Html.Include().Scripts(new[] { "jquery-ui-1.8.20.custom.min.js" }).Render()%>
+    <%= Html.Include().Scripts(new[] { "jquery.validate.js", "jquery.tooltip.min.js","jquery.tooltipster.min.js" }).Join().Render()%>
+    <%= Html.Include().Scripts(new[] { "MenuFunctions.js", "TabFunctions.js", "CookieFunctions.js", "ContactPopupLib.js" }).Join().Render()%>
+    <%= Html.Include().Scripts(new[] { "adapting.template.myspace.js" }).Render()%>
+    <link rel="alternate" type="application/atom+xml" title="RSS" href="<%=Html.ResolveUrl("~/Articles/Feed")%>" />
+    <script type="text/javascript" src="<%=Url.Content("~/Content/Javascript/dropzone_4_2.js")%>"></script>
+    
+    <link rel="stylesheet" href="<%= Url.Content("~/Content/Syncfusion/css/default-theme/ej.web.all.min.css") %>" type="text/css" />
+    <script type="text/javascript" src="<%= Url.Content("~/Content/Syncfusion/javascript/jquery.easing.1.3.min.js") %>"></script>
+    <script type="text/javascript" src="<%= Url.Content("~/Content/Syncfusion/javascript/jsrender.min.js") %>"></script>
+    <script type="text/javascript" src="<%= Url.Content("~/Content/Syncfusion/javascript/ej.web.all.min.js") %>"></script>
+
+    <script type="text/javascript">
+        AppConfig = new Object();
+        AppConfig.baseUrl = '<% var u = Url.Content("~"); if (!u.EndsWith("/")) { u = u + "/"; } Response.Write(u); %>';
+        AppConfig.currentTheme = '<%= Html.Theming().ThemeUrl() %>';
+
+        <% if (menutype == "dropdownsf")
+           { %>
+                <%--Sfusion menu--%>
+                jQuery(function ($) {
+                    $("#ModuleTabs").ejMenu();
+            
+                    /*ej.base.enableRipple(true);
+                    var menuOptions = {
+                        beforeOpen: function (arg) {
+                            if (arg.parentItem?.properties?.items.length > 15) {
+                                ej.base.closest(arg.element, '.e-menu-wrapper').style.cssText = 'overflow-y: scroll; overflow-x: hidden; height:450px';
+                            }
+                        }
+
+                    }; //options
+
+                    // Initialize Menu component.
+                    var menuObj = new ej.navigations.Menu(menuOptions, '#ModuleTabs');*/
+                });
+
+                $(document).ready(function () {
+                    /*Se le coloca la flecha para menus que tengan mas de 2 niveles*/
+                    $(".aschild:not(:has(>span))").append('<span class="e-icon e-arrowhead-right"></span>');
+                    /*Se marca como activo toda la rama del arbol del menú*/
+
+                    var menuactive = getCookie("LastMenuClick");
+                    if (menuactive != null && menuactive.length) {
+                        if ($("#li" + menuactive).length) {
+                            $("#li" + menuactive).addClass("liactivo");
+                        } else {
+                            if ($("#" + menuactive).length) {
+                                $("#" + menuactive).addClass("liactivo");
+                            }
+                        }
+                    }
+
+                    if (!$("#EselectorSfusion .liactivo").length) {
+                        if ($("#EselectorSfusion .liactivotemp").length) {
+                            $("#EselectorSfusion .liactivotemp").addClass("liactivo");
+                        }
+                    } else {
+                        $("#EselectorSfusion .liactivo").last().parents("li:not(.liactivo)").addClass("liactivo");
+                    }
+                });
+        <%
+           }
+        %>
+
+    </script>
+    <asp:ContentPlaceHolder ID="UserHeader" runat="server" />
+</head>
+<body>
+<% var menutype = "dropdownsf";
+   if (!string.IsNullOrEmpty(ConfigurationManager.AppSettings["menuType"]) && ConfigurationManager.AppSettings["menuType"].ToLower() == "basic")
+   {
+       menutype = "basic";
+   }%>
+    <div id="contentscollector"> </div>
+    <div id="contenedor">
+        <div id="envoltorio">
+            <div id="encabezado">
+                <div id="Econtenido">
+                    <div id="Elogo">
+                        <%=Html.SiteViewLogo(Url) %>
+                    </div>
+                </div>
+                <div id="Emenu">
+                    <% if (menutype == "dropdownsf")
+                       { %>
+                            <div id="EselectorSfusion">
+                                <span id="Epowered"><a href="http://www.adapting.com" rel="external">
+                                    <%= Html.Image(Html.Theming().Image("Epowered.png"), "Powered by Adapting") %>
+                                </a></span>
+                                    <%= Html.ModuleTabsSyncfusion(Url) %>
+                            </div>
+                    <% }
+                       else
+                       { %>
+                            <div id="Eselector">
+                                <span id="Epowered"><a href="http://www.adapting.com" rel="external">
+                                    <%= Html.Image(Html.Theming().Image("Epowered.png"), "Powered by Adapting") %>
+                                </a></span>
+                                    <%= Html.ModuleTabs(Url) %>
+                            </div>
+                    <% } %>
+                    <!--<div id="Ebusqueda">
+                        <% using (Html.BeginForm("Search", "Search", new { area = "Network" }, FormMethod.Get))
+                           { %>
+                        <% Html.RenderAction("LoadUserSearchBox", "Search", new { area = "Network", module = "Document", entity = "document" });%>
+                        <% } %>
+                        <span id="vermasEbusqueda">
+                            <%= Html.ActionLink(Html.Resource("Core, GotoEntity", Html.Resource("Core, AdvancedSearch")), "AdvancedSearch", "Search", new { area = "Network", module = "Document", entity = "document" }, new { Class = "vermas", Title = Html.Resource("Core, GotoEntity", Html.Resource("Core, AdvancedSearch")) })%>
+                        </span>
+                        <script type="text/javascript">
+                            var defaultText = '<%= Html.Resource("Core, SearchName")+"..." %>';
+                            $('#query').focus(function () { if ($(this).val() == defaultText) $(this).val(''); });
+                        </script>
+                    </div>-->
+                    <div id="Efecha">
+                        <%=DateTime.Now.ToLongDateString() %>&nbsp;&middot;&nbsp;<%=DateTime.Now.ToShortTimeString() %>
+                    </div>
+                    <% if (GlobalSettings.Current.EnableCaptureDownloads)
+                   { %>
+                   <div id="Ecapture">                                     
+                    <%= Html.DialogMessage("Capture", "Abox Capture Demos", Html.Image(Html.Theming().Image("ima_capturadora.png"), "¡Descarguese las demos de captura!").ToHtmlString(), Url.Action("ShowCaptureDownloads", "Dialogs", new { area = "Network" }))%>
+                   </div>
+                 <%} %>
+                   <div id="Epersonal">
+                    <% if (Request.IsAuthenticated) {%>                
+                        <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server" />
+                        <% Html.RenderAction("Show", "UserDataComponent", new { area = "" }); %>                                
+                   <%} else { %>                    
+                        <div id="Eacceso">
+                            <asp:ContentPlaceHolder ID="ContentPlaceHolder2" runat="server" />
+                            <%= Html.ActionLink("Entrar ", "Index", "Login", new {area = string.Empty}, null) %>
+                        </div>                    
+                    <% } %>
+                    </div> 
+                    <% if (GlobalSettings.Current.ShowCultureSelector) { %>
+                    <div id="Ecultures">
+                         <% Html.RenderAction("ShowDropDownList", "Culture", new {area = "Network"}); %>
+                    </div>
+                    <% } %>
+                    <div id="EAlternativeSpaceMenu">
+                        <div id="wrap_menu" >
+				            <div id="label"><%= Html.Resource("Core, MySpace")%></div>
+					        <div id="custom">
+						        <ul>
+							        <li>
+                                        <%= Html.ActionLink(" ", "List", "Documents", new { area = "Document", author = this.ViewContext.HttpContext.User.Identity.Name }, new { Class = "document", rel = "tooltip_miespacio", title = Html.Resource("Core, MyDocuments") }) %>
+                                    </li>
+							        <li>
+                                        <%= Html.ActionLink(" ", "List", "CaseFolders", new { area = "Document", author = this.ViewContext.HttpContext.User.Identity.Name }, new { Class = "casefolder", rel = "tooltip_miespacio", title = Html.Resource("Core, MyCaseFolders") }) %>
+                                    </li>
+							        <li>
+                                        <%= Html.ActionLink(" ", "List", "SavedSearches", new { area = "Network", author = this.ViewContext.HttpContext.User.Identity.Name }, new { Class = "search", rel = "tooltip_miespacio", title= Html.Resource("Core, MySearches") }) %>
+                                    </li>
+                                        <%  if (DocumentSettings.Current.HasTasks)
+                                        { %>
+                                            <li>
+                                                <%= Html.ActionLink(" ", "List", "Tasks", new { area = "Network", state = TaskState.CompletedNotArchived }, new { Class = "complete_task", rel = "tooltip_miespacio", title= Html.Resource("Core, MyCompletedTasks") }) %>
+                                            </li>
+                                            <li>
+                                                <%= Html.ActionLink(" ", "List", "Tasks", new { area = "Network", state = TaskState.PendingNotArchived }, new { Class = "task", rel = "tooltip_miespacio", title= Html.Resource("Core, MyTasks") }) %>
+                                            </li>
+							                <li>
+                                               <%= Html.ActionLink(" ", "List", "Tasks", new { area = "Network", showAll = "true", author = this.ViewContext.HttpContext.User.Identity.Name }, new { Class = "all_task", rel = "tooltip_miespacio", title= Html.Resource("Core, MyCreatedTasks") }) %>
+                                            </li>
+                                        <% } %>
+						        </ul>
+					        </div>
+				        </div> <!-- End #wrap_menu -->
+                    </div>
+                </div>
+            </div>
+            <asp:ContentPlaceHolder ID="BodyHomeDocument" runat="server" />
+            <div id="pie">
+                <span id="footerVersion">&copy;&nbsp;<%= DateTime.Now.Year %>
+                    abox <%= Html.ShowVersion() %></span> <span><a href="http://www.adapting.com">Powered
+                        by Adapting</a><a href="http://www.adapting.com"><%=Html.Image(Html.Theming().Image("Ppowered.png"),"Powered by Adapting")%>
+                        </a></span><span>
+                <%= Html.DialogMessage("LegalAdvice", Resources.Core.LegalAdvice,Resources.Core.LegalAdvice, Url.Action("ShowLegalAdvice", "Dialogs", new {area = "Network"}))%>
+                        </span><span><a href="#" id="contactLink"><%=Resources.Core.Contact%></a>   
+                       </span>
+                            <div id="ContactPopup" title="<%=Html.Resource("Core, FormContact") %>"></div>
+            </div>
+    </div>
+    <%= Html.Hidden("toReference", Html.Resource("Core, ToReference")) %>
+    <%= Html.Hidden("accept", Html.Resource("Core, Accept")) %>
+    <%= Html.Hidden("cancel", Html.Resource("Core, Cancel")) %>
+    
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $(".Cmessage").hide().fadeIn();
+            $("#contactLink").live("click", function() {
+                OpenContactPopup();
+            });
+            <%= Html.DrawContentsCollector() %>
+        });
+    </script>
+
+    <%= new ScriptContainer(Html.ViewContext.HttpContext).ToString() %>
+	</div>
+</body>
+</html>

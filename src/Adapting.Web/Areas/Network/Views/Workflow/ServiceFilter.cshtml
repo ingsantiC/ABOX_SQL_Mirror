@@ -1,0 +1,51 @@
+﻿@using Adapting.Core.Web.Extensions 
+@using Adapting.Core.Metadata
+@using Adapting.Core.Workflow
+
+@model Adapting.Archivo.Filters.ServiceMultipleTransitionFilter
+ 
+ <script type="text/javascript">
+     $(document).ready(function () {
+         $("#ClearServiceType").click(function () {
+
+             var strNone = '@Html.Resource("Core, All")';
+
+             $("#txthServiceTypeId").text(strNone);
+             $("#hServiceTypeId").val("");
+             $("#transition").empty();
+
+             return false;
+         });
+
+
+         if ($("#hWorkflowId").val() != "" && $("#hWorkflowId").val() != "undefined" && $("#hWorkflowId").val() != null) {
+             $("#transitions").show();
+             fillDropDownTransitionsByWorkflow($("#hWorkflowId").val());
+         }
+
+
+         if ($("#hServiceTypeId").val() != "" && $("#hServiceTypeId").val() != "undefined" && $("#hServiceTypeId").val() != null) {
+             $("#transitions").show();
+             fillDropDownTransitions($("#hServiceTypeId").val());
+         }
+
+         $("#hWorkflowId").change(function() {
+             $("#transitions").show();
+             fillDropDownTransitionsByWorkflow($("#hWorkflowId").val());
+         });
+     });
+     
+    </script>
+
+
+<tr id="divSelectType"  @string.Format("style=display:{0}", Model.MultipleTransitionFilterType == MultipleTransitionFilterType.Type ? "table-row" : "none")>
+    <td class="tcolumna1">
+        <label for="filterString">
+            @Html.Resource("Archivo, ServiceType")</label>
+    </td>
+    <td class="tcolumna2">
+        @Html.DropDownList("hServiceTypeId", new SelectList(Model.ServiceTypes, "Id", "Name.SingleString", Model.EntityType), "Seleccione tipo")
+        @Html.ValidationMessage("hServiceTypeId")
+    </td>
+</tr>
+

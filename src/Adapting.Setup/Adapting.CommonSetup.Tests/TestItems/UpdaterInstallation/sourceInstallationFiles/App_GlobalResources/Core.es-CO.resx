@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+	<xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+		<xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+		<xsd:element name="root" msdata:IsDataSet="true">
+			<xsd:complexType>
+				<xsd:choice maxOccurs="unbounded">
+					<xsd:element name="metadata">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" />
+							</xsd:sequence>
+							<xsd:attribute name="name" use="required" type="xsd:string" />
+							<xsd:attribute name="type" type="xsd:string" />
+							<xsd:attribute name="mimetype" type="xsd:string" />
+							<xsd:attribute ref="xml:space" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="assembly">
+						<xsd:complexType>
+							<xsd:attribute name="alias" type="xsd:string" />
+							<xsd:attribute name="name" type="xsd:string" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="data">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+								<xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+							</xsd:sequence>
+							<xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+							<xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+							<xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+							<xsd:attribute ref="xml:space" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="resheader">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+							</xsd:sequence>
+							<xsd:attribute name="name" type="xsd:string" use="required" />
+						</xsd:complexType>
+					</xsd:element>
+				</xsd:choice>
+			</xsd:complexType>
+		</xsd:element>
+	</xsd:schema>
+	<resheader name="resmimetype">
+		<value>text/microsoft-resx</value>
+	</resheader>
+	<resheader name="version">
+		<value>2.0</value>
+	</resheader>
+	<resheader name="reader">
+		<value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<resheader name="writer">
+		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<data name="Create" xml:space="preserve">
+		<value>Crear</value>
+	</data>
+	<data name="Nif" xml:space="preserve">
+		<value>C.C</value>
+	</data>
+	<data name="QuickNew" xml:space="preserve">
+		<value>Creación rápida</value>
+	</data>
+	<data name="DropDownList" xml:space="preserve">
+		<value>Listado</value>
+	</data>
+	<data name="File" xml:space="preserve">
+		<value>Archivo</value>
+	</data>
+	<data name="DateCreated" xml:space="preserve">
+		<value>Fecha de creación</value>
+	</data>
+	<data name="Login" xml:space="preserve">
+		<value>Iniciar sesión</value>
+	</data>
+	<data name="LogOnExpirationDate" xml:space="preserve">
+		<value>Fecha de expiración</value>
+	</data>
+	<data name="XmlFile" xml:space="preserve">
+		<value>Archivo XML</value>
+	</data>
+	<data name="ExpirationDate" xml:space="preserve">
+		<value>Fecha de expiración</value>
+	</data>
+	<data name="NoExpiration" xml:space="preserve">
+		<value>No expira</value>
+	</data>
+	<data name="Username" xml:space="preserve">
+		<value>Usuario</value>
+	</data>
+	<data name="LegalAdviceText" xml:space="preserve">
+		<value>&lt;p&gt;Diseñada y programada por {0}&lt;/p&gt;
+&lt;hr class="hr1" /&gt;
+&lt;h3&gt;Propiedad intelectual&lt;/h3&gt;
+&lt;p&gt;Los textos, imágenes, sonidos, animaciones, vídeos y resto de contenidos incluidos en este website son propiedad o pueden ser empleados por &lt;strong&gt;{1}, {2}&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;Queda prohibida la transmisión, distribución, reproducción o almacenamiento, total o parcial, de este material, excepto si se obtiene el previo y expreso consentimiento por escrito de &lt;strong&gt;{1} &lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;Los logotipos de &lt;strong&gt;{1}&lt;/strong&gt; y empresas del grupo, así como los nombres de sus productos, son marcas registradas.&lt;/p&gt;
+&lt;p&gt;Este website puede contener enlaces a páginas externas sobre el contenido de las cuales &lt;strong&gt;{1}&lt;/strong&gt; no se responsabiliza.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;{1}&lt;/strong&gt; puede modificar sin previo aviso las especificaciones, fotografías, nombres de productos, así como cualquier otra información aquí recogida, la cual no está sujeta a ninguna garantía de ningún tipo.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;{1}&lt;/strong&gt; no es responsable de cualquier daño directo o indirecto que pueda ocasionar la exactitud, veracidad o exhaustividad de dicha información, o el uso que de ella pueda hacerse.&lt;/p&gt;
+&lt;hr class="hr1" /&gt;
+&lt;h3&gt;Política de privacidad de datos&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;{1}&lt;/strong&gt; tiene una política clara sobre la privacidad de datos personales de acuerdo a la ley 1266 de 2008 de Colombia, de Protección de Datos de Carácter Personal.&lt;/p&gt;
+&lt;p&gt;Los datos facilitados por los usuarios registrados de la sede web son utilizados exclusivamente para la gestión, administraciónn, ampliación, mejora y personalización de nuestros servicios, así como para el envío de información de interés sobre los servicios y productos para los clientes de &lt;strong&gt;{1}&lt;/strong&gt;, y en ningún caso serán cedidos a terceros.&lt;/p&gt;
+&lt;hr class="hr1" /&gt;
+&lt;p&gt;©{3} &lt;strong&gt;{1}&lt;/strong&gt;. Todos los derechos reservados.&lt;/p&gt;</value>
+	</data>
+	<data name="OpenFile" xml:space="preserve">
+		<value>Abrir archivo</value>
+	</data>
+	<data name="ChangeFileName" xml:space="preserve">
+		<value>Cambiar nombre del archivo (opcional)</value>
+	</data>
+	<data name="NoFileFound" xml:space="preserve">
+		<value>Debe añadir un archivo a importar</value>
+	</data>
+	<data name="File" xml:space="preserve">
+		<value>Archivo</value>
+	</data>
+	<data name="InvalidXml" xml:space="preserve">
+		<value>El archivo no es un xml válido</value>
+	</data>
+	<data name="XmlFile" xml:space="preserve">
+		<value>Archivo XML</value>
+	</data>
+	<data name="LOPD" xml:space="preserve">
+		<value>La comunicación con {0} a través de su dirección de correo electrónico, ya sea a través del formulario presente en este sitio web o del enlace a su “email” presente en la misma, supone el consentimiento expreso para que sus datos personales sean incorporados a archivos de titularidad de {0}, cuya dirección es {1}  {0} le informa que los datos que introduzca en este formulario serán tratados por nuestra empresa bajo nuestra responsabilidad con la finalidad de obtener sugerencias, ideas de mejora o contactos comerciales, teniendo el interesado derecho de acceso, rectificación, cancelación y oposición con respecto a los datos personales que consten en los expresados ficheros, pudiendo revocar su consentimiento por escrito en cualquier momento (Ley 1266 de 2008 de Colombia , de Protección de Datos de Carácter Personal).</value>
+	</data>
+	<data name="NoSupportedFile" xml:space="preserve">
+		<value>Ese tipo de archivo no está soportado.</value>
+	</data>
+	<data name="OpenFile" xml:space="preserve">
+		<value>Abir archivo</value>
+	</data>
+	<data name="UnSupportedExtension" xml:space="preserve">
+		<value>La extensión del archivo no está soportada. Las extensiones validas son: {0}</value>
+	</data>
+	<data name="Create" xml:space="preserve">
+		<value>Creación de </value>
+	</data>
+	<data name="DateCreated" xml:space="preserve">
+		<value>Fecha de creación</value>
+	</data>
+	<data name="QuickNew" xml:space="preserve">
+		<value>Creación rápida</value>
+	</data>
+</root>

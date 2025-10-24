@@ -1,0 +1,321 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AddressClient" xml:space="preserve">
+    <value>Client address</value>
+  </data>
+  <data name="AutomaticFolders" xml:space="preserve">
+    <value>¿Van a existir carpetas automáticas de usuarios/organizaciones?</value>
+  </data>
+  <data name="AvailableCultures" xml:space="preserve">
+    <value>Available cultures</value>
+  </data>
+  <data name="CaptureWebServices" xml:space="preserve">
+    <value>¿Habilitar web services de captura?</value>
+  </data>
+  <data name="CaseFolders" xml:space="preserve">
+    <value>¿Va a existir gestión de expedientes?</value>
+  </data>
+  <data name="CaseFoldersCodeGenerator" xml:space="preserve">
+    <value>Elija un tipo de generación de códigos para los expedientes</value>
+  </data>
+  <data name="CaseFolderTypesCodeGenerator" xml:space="preserve">
+    <value>Elija un tipo de generación de códigos para las series documentales</value>
+  </data>
+  <data name="CaseFolderWorkflow" xml:space="preserve">
+    <value>¿Desea poder asociar workflows a los expedientes?</value>
+  </data>
+  <data name="Client" xml:space="preserve">
+    <value>Client name</value>
+  </data>
+  <data name="DefaultSiteView" xml:space="preserve">
+    <value>Sitio web a cargar al iniciar la aplicación</value>
+  </data>
+  <data name="DNIe" xml:space="preserve">
+    <value>¿Existe integración con DNIe?</value>
+  </data>
+  <data name="DocumentMetadata" xml:space="preserve">
+    <value>¿Hay gestión de metadatos en Document?</value>
+  </data>
+  <data name="DocumentsCodeGenerator" xml:space="preserve">
+    <value>Elija un tipo de generación de códigos para los documentos</value>
+  </data>
+  <data name="DocumentTypes" xml:space="preserve">
+    <value>¿Hay gestión de tipos de documentales?</value>
+  </data>
+  <data name="DocumentTypesCodeGenerator" xml:space="preserve">
+    <value>Elija un tipo de generación de códigos para los tipos de documentos</value>
+  </data>
+  <data name="DocumentWebServices" xml:space="preserve">
+    <value>¿Desea tener habilitados los Servicios Web del Document?</value>
+  </data>
+  <data name="DocumentWorkflow" xml:space="preserve">
+    <value>¿Desea poder asociar workflows a los documentos?</value>
+  </data>
+  <data name="ExternalUsersRolesAndOrganizations" xml:space="preserve">
+    <value>¿Habrán usuarios, roles y organizationes externas?</value>
+  </data>
+  <data name="FieldsCodeGenerator" xml:space="preserve">
+    <value>Elija un tipo de generación de códigos para los metadatos</value>
+  </data>
+  <data name="FoldersCodeGenerator" xml:space="preserve">
+    <value>¿Desea poder asociar workflows a los documentos?</value>
+  </data>
+  <data name="ImportAnnexesService" xml:space="preserve">
+    <value>¿Existe importación masiva de anexos?</value>
+  </data>
+  <data name="IsAuthenticated" xml:space="preserve">
+    <value>Indica si la conexión SMTP será autenticada</value>
+  </data>
+  <data name="LDAP" xml:space="preserve">
+    <value>¿Existe integración con LDAP?</value>
+  </data>
+  <data name="LicenseControlByNumUsers" xml:space="preserve">
+    <value>Control de licencias por usuarios de tipo activo</value>
+  </data>
+  <data name="LockDocuments" xml:space="preserve">
+    <value>¿Se van a poder bloquear documentos?</value>
+  </data>
+  <data name="LockFolders" xml:space="preserve">
+    <value>¿Se van a poder bloquear carpetas?</value>
+  </data>
+  <data name="MailContact" xml:space="preserve">
+    <value>Email para el formulario de contacto</value>
+  </data>
+  <data name="MailMailing" xml:space="preserve">
+    <value>Email del emisor del servicio de mailing</value>
+  </data>
+  <data name="MailNewsletter" xml:space="preserve">
+    <value>Email del emisor del boletín electrónico</value>
+  </data>
+  <data name="MailPartner" xml:space="preserve">
+    <value>Partner mail</value>
+  </data>
+  <data name="MailSupport" xml:space="preserve">
+    <value>Technical support mail</value>
+  </data>
+  <data name="MailWebMaster" xml:space="preserve">
+    <value>Webmaster mail</value>
+  </data>
+  <data name="MaxFileSize" xml:space="preserve">
+    <value>Maximum file size</value>
+  </data>
+  <data name="OldVersionsAreAvailable" xml:space="preserve">
+    <value>¿Las versiones anteriores de un documento serán accesibles?</value>
+  </data>
+  <data name="OrganizationGroups" xml:space="preserve">
+    <value>¿Van a existir grupos de organizaciones?</value>
+  </data>
+  <data name="Organizations" xml:space="preserve">
+    <value>¿Van a existir organizaciones?</value>
+  </data>
+  <data name="OrganizationsHierarchy" xml:space="preserve">
+    <value>En el caso de existir organizaciones, ¿Serán jerarquizables?</value>
+  </data>
+  <data name="OrganizationTypes" xml:space="preserve">
+    <value>¿Van a existir tipos de organizaciones?</value>
+  </data>
+  <data name="PageSize" xml:space="preserve">
+    <value>Número de elementos a mostrar por defecto en los listados de la aplicación</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>Contraseña para el usuario de la conexión SMTP autenticada</value>
+  </data>
+  <data name="PDFAVersion" xml:space="preserve">
+    <value>¿Se crea una versión del documento en PDF-A?</value>
+  </data>
+  <data name="PhoneNumber" xml:space="preserve">
+    <value>Teléfono del cliente</value>
+  </data>
+  <data name="Records" xml:space="preserve">
+    <value>¿Existe gestión de records?</value>
+  </data>
+  <data name="Relations" xml:space="preserve">
+    <value>¿Desea poder establecer relaciones entre documentos?</value>
+  </data>
+  <data name="SchemasCodeGenerator" xml:space="preserve">
+    <value>Elija un tipo de generación de códigos para los esquemas de metadatos</value>
+  </data>
+  <data name="Server" xml:space="preserve">
+    <value>IP or DNS server name</value>
+  </data>
+  <data name="SiteViewMode" xml:space="preserve">
+    <value>Modo de sitios web, por ruta (path) o subdominio (domain)</value>
+  </data>
+  <data name="SiteViews" xml:space="preserve">
+    <value>¿Existe gestión de sitios webs?</value>
+  </data>
+  <data name="SupportedDocumentExtensions" xml:space="preserve">
+    <value>Extensiones soportadas</value>
+  </data>
+  <data name="SupportedExtensions" xml:space="preserve">
+    <value>Otras extensiones soportadas</value>
+  </data>
+  <data name="SupportedImageExtensions" xml:space="preserve">
+    <value>Extensiones soportadas para imágenes</value>
+  </data>
+  <data name="SupportedMediaExtensions" xml:space="preserve">
+    <value>Extensiones multimedia soportadas</value>
+  </data>
+  <data name="SystemMetadata" xml:space="preserve">
+    <value>¿Hay gestión de metadatos en System?</value>
+  </data>
+  <data name="SystemWebServices" xml:space="preserve">
+    <value>¿Desea tener habilitados los Servicios Web del System?</value>
+  </data>
+  <data name="Tasks" xml:space="preserve">
+    <value>¿Desea disponer de tareas pendientes?</value>
+  </data>
+  <data name="UserComments" xml:space="preserve">
+    <value>¿Los usuarios registrados van a poder insertar comentarios sobre las noticias publicadas?</value>
+  </data>
+  <data name="UserGroups" xml:space="preserve">
+    <value>¿Van a existir grupos de usuarios?</value>
+  </data>
+  <data name="Username" xml:space="preserve">
+    <value>Username for the authenticated SMTP connection</value>
+  </data>
+  <data name="UserSignature" xml:space="preserve">
+    <value>¿Existe la opción de firma de usuario?</value>
+  </data>
+  <data name="UserTypes" xml:space="preserve">
+    <value>¿Van a existir tipos de usuario?</value>
+  </data>
+  <data name="UserTypesCodeGenerator" xml:space="preserve">
+    <value>Elija un tipo de generación de códigos para los tipos de usuario</value>
+  </data>
+  <data name="Versions" xml:space="preserve">
+    <value>¿Desea poder crear nuevas versiones de los documentos?</value>
+  </data>
+  <data name="WebServiceEFactura" xml:space="preserve">
+    <value>¿Desea tener disponible un Servicio Web de conciliación de facturas?</value>
+  </data>
+  <data name="DaysToExpireTask" xml:space="preserve">
+    <value>Si dispone de tareas, indique el número de días por defecto en los que caducará una tarea</value>
+  </data>
+  <data name="DaysToShowAlarmTask" xml:space="preserve">
+    <value>Número de días de antelación en los que se mostrará un aviso antes de que una tarea caduque</value>
+  </data>
+  <data name="SiteUrl" xml:space="preserve">
+    <value>Base URL for Web Sites</value>
+  </data>
+  <data name="SiteUrlHelp" xml:space="preserve">
+    <value>Can be blank to use autodetection but must be specified if there are inconsistencies.</value>
+  </data>
+</root>

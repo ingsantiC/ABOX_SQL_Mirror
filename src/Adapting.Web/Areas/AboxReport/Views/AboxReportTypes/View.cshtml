@@ -1,0 +1,47 @@
+﻿@model Adapting.AboxReport.Models.AboxReportTypeFormViewModel
+@using Adapting.Core.Web.Extensions;
+@using Adapting.Network.Web.Helpers;
+@using Adapting.Core.Membership;
+@using Adapting.Core.Web.Helpers;
+@using Adapting.Core.Contents; 
+
+@{  
+   Layout = "~/Views/Shared/_ThreeColumn.cshtml";
+}
+
+@Html.Tabs(Model.LeftTabsActions, "tabs")
+@Html.Tabs(Model.RigthTabsActions, "tabs1") 
+
+<div id="tabBasicData" class="tab-content">
+
+    <table>
+
+          <tr>
+              <td class="tcolumna1">@Html.Resource("AboxReport, Code"):</td>
+              <td class="tcolumna2">@Model.Item.Code</td>
+          </tr>
+
+          <tr>
+              <td class="tcolumna1">@Html.Resource("AboxReport, Name"):</td>
+              <td class="tcolumna2">@Model.Item.Name</td>
+          </tr>
+
+          <tr>
+              <td class="tcolumna1">@Html.Resource("AboxReport, Entity"):</td>
+              <td class="tcolumna2">@Html.Resource("Core, " + Model.Item.Entity)</td>
+          </tr>
+
+          <tr>
+              <td class="tcolumna1">@Html.Resource("AboxReport, Description"):</td>
+              <td class="tcolumna2">@Model.Item.Description</td>
+          </tr>
+                    
+      </table>
+
+  </div> 
+
+   @Html.Partial("ViewActions", Model) 
+
+   @section OtherActionsContent{
+     @Html.DrawRelatedActionBox(Model.RelatedActions)
+   }

@@ -1,0 +1,52 @@
+<div id="fb-root">
+</div>
+<script>    (function (d, s, id) {
+        var js, fjs = d.getElementsByTagName(s)[0];
+        if (d.getElementById(id)) { return; }
+        js = d.createElement(s); js.id = id;
+        js.src = "//connect.facebook.net/es_ES/all.js#xfbml=1";
+        fjs.parentNode.insertBefore(js, fjs);
+    } (document, 'script', 'facebook-jssdk'));
+
+</script>
+<div class="body_noticia">
+    <div class="cabezote_noticia">
+        <div class="meta_categoria_fecha">
+            <div class="meta_categoria">
+                {category}</div>
+            <div class="meta_fecha">
+                {publishDate}</div>
+        </div>
+        <div class="_divisor">
+        </div>
+        <div class="meta_autor_subtitulo">
+            <div class="meta_autor">
+                <div class="foto_autor">
+                    {#Field$06.02#}
+                </div>
+                <div class="meta_nombreautor">
+                    {#Field$06.01#}
+                </div>
+            </div>
+            <div class="meta_subtitulo">
+                {summary}</div>
+        </div>
+    </div>
+    <div class="_divisor">
+    </div>
+    <div class="contenido_noticia">
+        <div class="foto_noticia">
+            <div class="zoom">
+                <img src="images/lengua_zoom.png" alt="" width="41" height="34" /></div>
+            <div class="foto">
+                {image}</div>
+            <div class="pie_defoto">
+                {#Field$06.03#}</div>
+        </div>
+        {body}</div>
+		                <div class="fb-like" data-href="{currentUrl}" data-send="true" data-width="450" data-show-faces="true">
+                </div>
+	    
+    </div>	
+	<div class="fb-comments" data-href="{currentUrl}" data-num-posts="2" data-width="400">
+</div>

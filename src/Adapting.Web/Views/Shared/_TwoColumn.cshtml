@@ -1,0 +1,20 @@
+﻿@{
+    Layout = "~/Views/Shared/_Site.cshtml";
+}
+
+@section MasterHead {
+    @RenderSection("Head", false)
+}
+
+@section MasterImage{
+    @RenderSection("SectionImage",false)
+}
+      <div id="Ccontenidocontenido2columnas">
+        
+        @* // TODO :: esta capa solo se utiliza en el document y en los tipos *@
+        @RenderSection("LocationWrapper", false)
+        
+        <div id="Ctextocontenido">
+            @RenderBody()
+        </div>
+      </div>

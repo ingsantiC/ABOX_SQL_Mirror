@@ -1,0 +1,154 @@
+﻿@using Syncfusion.MVC.EJ
+@using Syncfusion.JavaScript
+@using Adapting.Document.Models
+@model Adapting.Document.Models.DocumentStatisticsListViewModel
+
+@{
+    Layout = "~/Areas/Document/Views/DocumentStatistics/_Layout.cshtml";
+}
+@section MasterHead {
+    <style>
+        .container_options {
+            display: flex;
+        }
+        .row {
+            margin-right: 10px;
+        }
+        .e-grid .e-pager .e-pagercontainer {
+	       border-width: 0px;
+	       overflow: visible;
+         }
+    </style>
+}
+
+@section MainContent
+{
+    <div class="container">
+        <div class="container_table">
+            @(Html.EJ().Grid<GridType>("AltaAndDeleted")
+             .Datasource(datasource => datasource.Json(Model.DisplayTypes.GridTypes).Adaptor(AdaptorType.JsonAdaptor))
+             .AllowPaging()
+             .PageSettings(Page => {
+                 Page.EnableTemplates().ShowDefaults(false);
+                 Page.PageSize(50);
+             })
+             .AllowFiltering()
+             .FilterSettings(filter => { filter.FilterType(FilterType.Excel); })
+             .AllowSorting()
+             .AllowMultiSorting()
+             .AllowGrouping()
+             .AllowTextWrap()
+             .TextWrapSettings(wrap => { wrap.WrapMode(WrapMode.Both); })
+             .AllowResizeToFit()
+             .ShowColumnChooser()
+             .ToolbarSettings(toolbar =>
+             {
+                 toolbar.ShowToolbar().ToolbarItems(items =>
+                 {
+                     items.AddTool(ToolBarItems.ExcelExport);
+                     items.AddTool(ToolBarItems.Search);
+                 });
+             })
+             .GroupSettings(group => { group.ShowToggleButton(true); })
+             .Columns(col =>
+             {
+                 col.Field("EventMonth").Format("{0:yyyy-MM}").HeaderText("MES").Add();
+                 col.Field("FolderName").HeaderText("NOMBRE CARPETA/EXPEDIENTE").Add();
+                 col.Field("FolderCode").HeaderText("CODIGO C/E").Add();
+                 col.Field("FolderTypeName").HeaderText("TIPO DE CARPETA/EXPEDIENTE").Add();
+                 col.Field("FolderTypeCode").HeaderText("CODE TIPO C/E").Add();
+                 col.Field("EntityTypeName").HeaderText("TIPO DOCUMENTAL").Add();
+                 col.Field("EntityTypeCode").HeaderText("CODIGO TIPO DOCUMENTAL").Add();
+                 col.Field("InsertedDocumentCount").HeaderText("DOCUMENTOS CREATED").Add();
+                 col.Field("DeletedDocumentCount").HeaderText("DOCUMENTOS DELETED").Add();
+                 col.Field("InsertedCaseFolderCount").HeaderText("EXPEDIENTES CREATED").Add();
+                 col.Field("DeletedCaseFolderCount").HeaderText("EXPEDIENTES DELETED").Add();
+             })
+             .ClientSideEvents(eve => { eve.ActionBegin("beginHandler"); })
+            )
+        </div>
+    </div>
+}
+
+@section MasterFooter {
+    <script>
+        var flag = flag1 = false;
+    
+        function beginHandler(args) {
+            if (args.requestType == "paging") {
+                var val = $("#counttxt").ejNumericTextbox().val();
+                var model = $("#AltaAndDeleted").ejGrid("getPager").ejPager("model");
+                if (val != model.pageCount && val != "")
+                    model.pageCount = val;
+                if (flag1 == false) {
+                    flag = true;
+                    $("#pagetxt").ejNumericTextbox({ value: args.currentPage });
+                }
+                else
+                    flag1 = false;
+            }
+        }
+
+        function onClick(args) {
+            var model = $("#AltaAndDeleted").ejGrid("model");
+            model.pageSettings.currentPage = 1;
+            $("#pagetxt").ejNumericTextbox("model.value", model.pageSettings.currentPage);
+            if (!args.isChecked)
+                $("#pagetxt, #counttxt, #sizetxt").ejNumericTextbox("disable");
+            else
+                $("#pagetxt, #counttxt, #sizetxt").ejNumericTextbox("enable");
+            $("#AltaAndDeleted").ejGrid({ allowPaging: args.isChecked });
+        }
+       
+        function pageValChange(args) {
+            if (flag == false) {
+                flag1 = true;
+                if (checkNumericValue(args.value))
+                    return;
+                var model = $("#AltaAndDeleted").ejGrid("getPager").ejPager("model");
+                if ( (parseInt(args.value) <= model.totalPages))
+                    $("#AltaAndDeleted").ejGrid("getPager").ejPager("goToPage", args.value);
+                setPageValue(args.model.name, model.totalPages);
+            }
+            else
+                flag = false;
+        }
+       
+        function countValChange(args) {
+            var model = $("#AltaAndDeleted").ejGrid("model");
+            var pagermodel = $("#AltaAndDeleted").ejGrid("getPager").ejPager("model");
+            if (checkNumericValue(args.value))
+                return;
+            if (args.value > pagermodel.totalPages) {
+                $("#counttxt").ejNumericTextbox({ value: pagermodel.totalPages });
+                return;
+            }
+            if (Math.ceil(model.pageSettings.totalRecordsCount / model.pageSettings.pageSize) >= parseInt(args.value))
+                $("#AltaAndDeleted").ejGrid({ "pageSettings": { pageCount: parseInt(args.value)} });
+        }
+        function setPageValue(id,val) {
+            $("#"+id).ejNumericTextbox("model").maxValue = val;
+        }
+        function checkNumericValue(value) {
+            var pagermodel = $("#AltaAndDeleted").ejGrid("getPager").ejPager("model");
+            return (value == "" || value == 0);
+        }
+        function sizeValChange(args) {
+            if (checkNumericValue(args.value))
+                return;
+            var model = $("#AltaAndDeleted").ejGrid("model");
+            var model1 = $("#AltaAndDeleted").ejGrid("getPager").ejPager("model");
+            var newLastPage = Math.ceil(model.pageSettings.totalRecordsCount / args.value);
+            $("#AltaAndDeleted").ejGrid({ "pageSettings": { pageSize: parseInt(args.value) } });
+            if (model1.pageCount > newLastPage)
+                $("#counttxt").ejNumericTextbox({ value: newLastPage });
+            else {
+                setPageValue("pagetxt", model1.totalPages);
+                $("#counttxt").ejNumericTextbox({ value: model1.pageCount });
+                flag = true;
+                $("#pagetxt").ejNumericTextbox({ value: model1.currentPage });
+                flag = false;
+            }
+        }
+    </script>
+}

@@ -1,0 +1,602 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AltaMasiva" xml:space="preserve">
+    <value>Alta Masiva</value>
+  </data>
+  <data name="Capacity" xml:space="preserve">
+    <value>Capacidad</value>
+  </data>
+  <data name="container" xml:space="preserve">
+    <value>Contenedor</value>
+  </data>
+  <data name="Prefix" xml:space="preserve">
+    <value>Prefijo que llevaran los nombres de los contenedores que se crearán.</value>
+  </data>
+  <data name="Parent" xml:space="preserve">
+    <value>Contenedor Padre</value>
+  </data>
+  <data name="EntidadProductora" xml:space="preserve">
+    <value>Entidad Productora</value>
+  </data>
+  <data name="Archive" xml:space="preserve">
+    <value>Archivar</value>
+  </data>
+  <data name="ContainerType" xml:space="preserve">
+    <value>Tipo de Contenedor</value>
+  </data>
+  <data name="Browser" xml:space="preserve">
+    <value>Explorador de contenedores</value>
+  </data>
+  <data name="Mover" xml:space="preserve">
+    <value>Mover</value>
+  </data>
+  <data name="ContainerFull" xml:space="preserve">
+    <value>La capacidad del contenedor donde se desea guardar ha llegado a su límite</value>
+  </data>
+  <data name="Cantidad" xml:space="preserve">
+    <value>Cantidad</value>
+  </data>
+  <data name="CapacityContainer" xml:space="preserve">
+    <value>Capacidad para contenedores</value>
+  </data>
+  <data name="capacityDocument" xml:space="preserve">
+    <value>Capacidad para  Folios</value>
+  </data>
+  <data name="AC" xml:space="preserve">
+    <value>Archivo Central</value>
+  </data>
+  <data name="AG" xml:space="preserve">
+    <value>Archivo de Gestión</value>
+  </data>
+  <data name="AH" xml:space="preserve">
+    <value>Archivo Historico</value>
+  </data>
+  <data name="organizationNull" xml:space="preserve">
+    <value>Debe seleccionar una organización</value>
+  </data>
+  <data name="AllowsDocuments" xml:space="preserve">
+    <value>Permite documentos</value>
+  </data>
+  <data name="SignaturaTopografica" xml:space="preserve">
+    <value>Signatura topográfica</value>
+  </data>
+  <data name="InvalidDestOrganizationContainer" xml:space="preserve">
+    <value>Disculpe, no se puede {0} el contenedor porque su organización&lt;b&gt; {1} &lt;/b&gt; no es igual a la del destino &lt;b&gt; {2} &lt;/b&gt;</value>
+  </data>
+  <data name="InvalidDestParentContainer" xml:space="preserve">
+    <value>Disculpe, el tipo de contenedor destino debe ser superior al seleccionado.</value>
+  </data>
+  <data name="InvalidDestSubContainer" xml:space="preserve">
+    <value>Disculpe, no se puede {0} el contenedor &lt;b&gt; {1} &lt;/b&gt; porque &lt;b&gt; {2} &lt;/b&gt; es un subcontenedor de él.</value>
+  </data>
+  <data name="FolderCaseFolder" xml:space="preserve">
+    <value>Carpeta/Expediente</value>
+  </data>
+  <data name="InvalidDestAlmacenContainer" xml:space="preserve">
+    <value>Disculpe, no se puede {0} el contenedor porque su almacen es diferente al del destino</value>
+  </data>
+  <data name="AvoidClousure" xml:space="preserve">
+    <value>Anular cierre</value>
+  </data>
+  <data name="CloseContainer" xml:space="preserve">
+    <value>Cerrar contenedor</value>
+  </data>
+  <data name="fieldNull" xml:space="preserve">
+    <value>Seleccione un valor de la lista.</value>
+  </data>
+  <data name="ServiceType" xml:space="preserve">
+    <value>Tipo de servicio</value>
+  </data>
+  <data name="CapLibreConts" xml:space="preserve">
+    <value>Capacidad libre de contenedores</value>
+  </data>
+  <data name="CapLibreDocs" xml:space="preserve">
+    <value>Capacidad libre de documentos</value>
+  </data>
+  <data name="ActualizarSignatura" xml:space="preserve">
+    <value>La signatura topográfica se actualiza al guardar.</value>
+  </data>
+  <data name="signaturaAltaMasiva" xml:space="preserve">
+    <value>La signatura topográfica cambiará para cada contenedor creado</value>
+  </data>
+  <data name="ContainerTypeExist" xml:space="preserve">
+    <value>El código del tipo de contendor ya existe.</value>
+  </data>
+  <data name="ServiceTypes" xml:space="preserve">
+    <value>Tipos de Servicio</value>
+  </data>
+  <data name="ContainerTypes" xml:space="preserve">
+    <value>Tipo de Contenedor</value>
+  </data>
+  <data name="endDate" xml:space="preserve">
+    <value>Fecha Fin</value>
+  </data>
+  <data name="Motivo" xml:space="preserve">
+    <value>Motivo</value>
+  </data>
+  <data name="starDate" xml:space="preserve">
+    <value>Fecha Inicio</value>
+  </data>
+  <data name="Containers" xml:space="preserve">
+    <value>Contenedores</value>
+  </data>
+  <data name="PendingDocuments" xml:space="preserve">
+    <value>Gestión de Bodegas</value>
+  </data>
+  <data name="Servicios" xml:space="preserve">
+    <value>Servicios</value>
+  </data>
+  <data name="CapacityValue" xml:space="preserve">
+    <value>Disculpe, la capacidad para documentos debe ser un número entero mayor que cero</value>
+  </data>
+  <data name="CapacityCValue" xml:space="preserve">
+    <value>Disculpe, la capacidad para contenedores debe ser un número entero mayor o igual a cero</value>
+  </data>
+  <data name="InvalidDestOrganizationContainerr" xml:space="preserve">
+    <value>La organización no coincide</value>
+  </data>
+  <data name="Service" xml:space="preserve">
+    <value>Servicio</value>
+  </data>
+  <data name="Services" xml:space="preserve">
+    <value>Servicios</value>
+  </data>
+  <data name="emptyName" xml:space="preserve">
+    <value>Este campo no debe ser nulo o vacio</value>
+  </data>
+  <data name="Documents" xml:space="preserve">
+    <value>Documentos</value>
+  </data>
+  <data name="isBorrowing" xml:space="preserve">
+    <value>Prestado</value>
+  </data>
+  <data name="AlmacenEmpty" xml:space="preserve">
+    <value>Debe seleccionar un documento de la lista</value>
+  </data>
+  <data name="ContainerCard" xml:space="preserve">
+    <value>Ficha del contenedor</value>
+  </data>
+  <data name="LinkToContainer" xml:space="preserve">
+    <value>Enlace a Contenedor</value>
+  </data>
+  <data name="CloseService" xml:space="preserve">
+    <value>Cerrar Servicio</value>
+  </data>
+  <data name="AsociarDocs" xml:space="preserve">
+    <value>Asociar documentos</value>
+  </data>
+  <data name="ServiceHistory" xml:space="preserve">
+    <value>Historial de Servicios</value>
+  </data>
+  <data name="ServiceWorkflow" xml:space="preserve">
+    <value>Workflow de Servicios</value>
+  </data>
+  <data name="Almacen" xml:space="preserve">
+    <value>Almacén</value>
+  </data>
+  <data name="almacenNull" xml:space="preserve">
+    <value>El valor del almacén no es válido</value>
+  </data>
+  <data name="AreYouSureChangeContainerType" xml:space="preserve">
+    <value>Está seguro que desea cambiar el tipo de contenedor? Se podrían perder los metadatos y documentos asociados al contenedor</value>
+  </data>
+  <data name="CurrentContainerType" xml:space="preserve">
+    <value>Tipo de contenedor actual</value>
+  </data>
+  <data name="haveDocumentsBorrows" xml:space="preserve">
+    <value>No se puede cambiar el tipo de conetedor ya que este contenedor tiene documentos prestados</value>
+  </data>
+  <data name="NewContainerType" xml:space="preserve">
+    <value>Nuevo tipo de contenedor</value>
+  </data>
+  <data name="NullContainer" xml:space="preserve">
+    <value>El valor del contenedor no es válido</value>
+  </data>
+  <data name="NullContainerType" xml:space="preserve">
+    <value>El valor del tipo de contenedor no es válido</value>
+  </data>
+  <data name="SameContainerType" xml:space="preserve">
+    <value>El tipo de contenedor es la misma que la actual</value>
+  </data>
+  <data name="SContainerType" xml:space="preserve">
+    <value>Seleccione un tipo de contenedor</value>
+  </data>
+  <data name="ChangeContainerTypeOK" xml:space="preserve">
+    <value>El tipo de contenedor fue cambiado con exito</value>
+  </data>
+  <data name="PrefixDocument" xml:space="preserve">
+    <value>Prefijo que llevaran todos los documentos que se crearán.</value>
+  </data>
+  <data name="AnexoEmpty" xml:space="preserve">
+    <value>Seleccione un archivo para anexo principal</value>
+  </data>
+  <data name="CantidadNoValida" xml:space="preserve">
+    <value>Digite un número entre 1 y 250</value>
+  </data>
+  <data name="DocumentEmpty" xml:space="preserve">
+    <value>Seleccione un tipo documental</value>
+  </data>
+  <data name="FolderEmpty" xml:space="preserve">
+    <value>Seleccione una carpeta</value>
+  </data>
+  <data name="OrganizationEmpty" xml:space="preserve">
+    <value>Seleccione una oficina productora</value>
+  </data>
+  <data name="WorkflowStateCurrent" xml:space="preserve">
+    <value>Estado actual del workflow</value>
+  </data>
+  <data name="PrefixEmpty" xml:space="preserve">
+    <value>El prefijo no puede ser vacio</value>
+  </data>
+  <data name="AllowedDocuments" xml:space="preserve">
+    <value>Docs ({0}/{1}/{2}/{3})</value>
+  </data>
+  <data name="CapacityCLess" xml:space="preserve">
+    <value>Existen contenedores de este tipo cuya cantidad de hijos supera a la capacidad digitada. Digíte un valor igual o superior a {0}</value>
+  </data>
+  <data name="CapacityDocLess" xml:space="preserve">
+    <value>Existen contenedores de este tipo cuya cantidad de folios supera a la capacidad digitada. Digíte un valor igual o superior a {0}</value>
+  </data>
+  <data name="MetadatosCont" xml:space="preserve">
+    <value>Para almacenar en un contenedor debe verificar los sgtes metadatos: Formato papel (TRD Soporte) (Si), Oficina productora (TRD- Retención y Disposición) (La misma del contenedor), Accesible para préstamos (TRD- Retención y Disposición) (Escoger una opción siempre y cuando puedan prestarse)</value>
+  </data>
+  <data name="MetadatosBad" xml:space="preserve">
+    <value>Los metadatos necesarios para archivar documentos no son correctos.</value>
+  </data>
+  <data name="ContainerTypeNotAllowDocument" xml:space="preserve">
+    <value>Este tipo de contenedor no permite documentos</value>
+  </data>
+  <data name="AllowedContainers" xml:space="preserve">
+    <value>Conts. ({0}/{1}/{2}/{3})</value>
+  </data>
+  <data name="AsociarConts" xml:space="preserve">
+    <value>Asociar contenedores</value>
+  </data>
+  <data name="Code" xml:space="preserve">
+    <value>Código</value>
+  </data>
+  <data name="DateCreated" xml:space="preserve">
+    <value>Fecha de creación</value>
+  </data>
+  <data name="DateModified" xml:space="preserve">
+    <value>Fecha de modificación</value>
+  </data>
+  <data name="DocumentName" xml:space="preserve">
+    <value>Nombre del documento</value>
+  </data>
+  <data name="NoContainerClosed" xml:space="preserve">
+    <value>Ocultar cerrados</value>
+  </data>
+  <data name="IsArchived" xml:space="preserve">
+    <value>Almacenado</value>
+  </data>
+  <data name="PrefixCode" xml:space="preserve">
+    <value>Prefijo código</value>
+  </data>
+  <data name="PrefixName" xml:space="preserve">
+    <value>Prefijo nombre</value>
+  </data>
+  <data name="workflowState" xml:space="preserve">
+    <value>Para altas masivas de elementos físicos el estado recomendado es "Archivado"</value>
+  </data>
+  <data name="InvalidDestContainerBorrowed" xml:space="preserve">
+    <value>El contenedor destino se encuentra prestado</value>
+  </data>
+  <data name="ServiceTypeExist" xml:space="preserve">
+    <value>El código de tipo del servicio ya existe.</value>
+  </data>
+  <data name="Digits" xml:space="preserve">
+    <value>Número de dígitos en consecutivo</value>
+  </data>
+  <data name="issue" xml:space="preserve">
+    <value>Asunto</value>
+  </data>
+  <data name="Box" xml:space="preserve">
+    <value>Caja</value>
+  </data>
+  <data name="Separador" xml:space="preserve">
+    <value>Separador</value>
+  </data>
+  <data name="SimboloSeparador" xml:space="preserve">
+    <value>Simbolo con el que serán separados el prefijo y un número consecutivo.</value>
+  </data>
+  <data name="RutaContainer" xml:space="preserve">
+    <value>Ruta Contenedor</value>
+  </data>
+  <data name="LargeEmptyContainerImage" xml:space="preserve">
+    <value>Imagen grande vacia</value>
+  </data>
+  <data name="LargeFilledContainerImage" xml:space="preserve">
+    <value>Imagen grande rellena</value>
+  </data>
+  <data name="SmallEmptyContainerImage" xml:space="preserve">
+    <value>Imagen pequeña vacia</value>
+  </data>
+  <data name="SmallFilledContainerImage" xml:space="preserve">
+    <value>Imagen pequeña rellena</value>
+  </data>
+  <data name="Subject" xml:space="preserve">
+    <value>Notificación de servicios</value>
+  </data>
+  <data name="NotifyMailBody" xml:space="preserve">
+    <value>Notificación de servicio.&lt;br /&gt;&lt;br /&gt;
+
+{0} le envia información relativa al servicio &lt;b&gt; {1}&lt;/b&gt;.&lt;br /&gt;&lt;br /&gt;
+
+Si dispone de acceso al Gestor Documental {0}, &lt;a href="{2}"&gt;pulse aquí para ver el servicio&lt;/a&gt; on-line.&lt;br /&gt;
+De lo contrario, contacte con el administrador.</value>
+  </data>
+  <data name="SendServiceSubject" xml:space="preserve">
+    <value>Envío del servicio {0} </value>
+  </data>
+  <data name="ServicesSend" xml:space="preserve">
+    <value>Envío de servicios</value>
+  </data>
+  <data name="SuccessNotify" xml:space="preserve">
+    <value>La notificación se ha enviado correctamente.</value>
+  </data>
+  <data name="ServiceNotification" xml:space="preserve">
+    <value>Notificación de servicios</value>
+  </data>
+  <data name="ServiceNotificationSubject" xml:space="preserve">
+    <value>Notificación por mail del servicio {0}</value>
+  </data>
+  <data name="ServiceSubject" xml:space="preserve">
+    <value>Notificación por mail del servicio</value>
+  </data>
+  <data name="ServiceSubjectSend" xml:space="preserve">
+    <value>Notificar servicio</value>
+  </data>
+  <data name="ContenedoresAlmacenados" xml:space="preserve">
+    <value>Contenedores Almacenados</value>
+  </data>
+  <data name="FoliosAlmacenados" xml:space="preserve">
+    <value>Folios Almacenados</value>
+  </data>
+  <data name="Subcontainers" xml:space="preserve">
+    <value>Subcontenedores</value>
+  </data>
+  <data name="AlertCloseContainer" xml:space="preserve">
+    <value>El contenedor va a ser cerrado, ¿Desea continuar?</value>
+  </data>
+  <data name="PorcentajeOcupacionCaja" xml:space="preserve">
+    <value>Porcentaje Ocupación Caja</value>
+  </data>
+  <data name="PorcentajeOcupacionDocs" xml:space="preserve">
+    <value>Porcentaje Ocupación Documentos</value>
+  </data>
+  <data name="BoxArchived" xml:space="preserve">
+    <value>Cajas Almacenadas</value>
+  </data>
+  <data name="FoldersArchived" xml:space="preserve">
+    <value>Folder Almacenados</value>
+  </data>
+  <data name="Warehouse" xml:space="preserve">
+    <value>Bodega</value>
+  </data>
+  <data name="DocumentosAlmacenados" xml:space="preserve">
+    <value>Documentos Almacenados</value>
+  </data>
+  <data name="ResetSearch" xml:space="preserve">
+    <value>Anular Búsqueda</value>
+  </data>
+  <data name="Title" xml:space="preserve">
+    <value>Título</value>
+  </data>
+  <data name="ImportMovements" xml:space="preserve">
+    <value>Importar movimientos</value>
+  </data>
+  <data name="CsvFile" xml:space="preserve">
+    <value>Fichero CSV</value>
+  </data>
+  <data name="ContainerNoExist" xml:space="preserve">
+    <value>El contenedor con código {0} no existe</value>
+  </data>
+  <data name="ContentNoExist" xml:space="preserve">
+    <value>No existe un contenido con código {0}</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Descripción</value>
+  </data>
+  <data name="CaseFolderArchive" xml:space="preserve">
+    <value>Alta masiva de expedientes</value>
+  </data>
+  <data name="ContainerHistory" xml:space="preserve">
+    <value>Histórial del contenedor</value>
+  </data>
+  <data name="ContainerPermission" xml:space="preserve">
+    <value>Permisos del contenedor</value>
+  </data>
+  <data name="LoadCasefolders_step1" xml:space="preserve">
+    <value>Paso 1</value>
+  </data>
+  <data name="Migration" xml:space="preserve">
+    <value>Migración</value>
+  </data>
+  <data name="ServicePermission" xml:space="preserve">
+    <value>Permisos del servicio</value>
+  </data>
+  <data name="ShowServiceClosed" xml:space="preserve">
+    <value>Ver Cerrados</value>
+  </data>
+  <data name="InfoContainersInService" xml:space="preserve">
+    <value>Contenedores &lt;br /&gt;S/P/C/R  </value>
+  </data>
+  <data name="InfoDocumentsInService" xml:space="preserve">
+    <value>Documentos&lt;br /&gt;S/P/C/R  </value>
+  </data>
+  <data name="Codes" xml:space="preserve">
+    <value>Códigos</value>
+  </data>
+  <data name="DevolucionIncompleta" xml:space="preserve">
+    <value>Devolución Incompleta</value>
+  </data>
+  <data name="DevueltosCompletos" xml:space="preserve">
+    <value>Devueltos 100%</value>
+  </data>
+  <data name="Return" xml:space="preserve">
+    <value>Devolver</value>
+  </data>
+  <data name="SPCR" xml:space="preserve">
+    <value>Solicitado/Prestado/Cerrado/Rechazado</value>
+  </data>
+  <data name="Activities" xml:space="preserve">
+    <value>Actividades</value>
+  </data>
+  <data name="FirstCode" xml:space="preserve">
+    <value>Primer código a generar.</value>
+  </data>
+  <data name="AlmacenParentDiferent" xml:space="preserve">
+    <value>El almacén debe ser igual al del padre</value>
+  </data>
+  <data name="MoveTo" xml:space="preserve">
+    <value>Mover a contenedor</value>
+  </data>
+  <data name="ContsLentTotalInService" xml:space="preserve">
+    <value>Contenedores &lt;/br&gt; P/T </value>
+  </data>
+  <data name="DocsLentTotalInService" xml:space="preserve">
+    <value>Documentos &lt;/br&gt; P/T </value>
+  </data>
+  <data name="CreateBorrowFromContainers" xml:space="preserve">
+    <value>Crear préstamo</value>
+  </data>
+  <data name="IncludeContainersInBorrow" xml:space="preserve">
+    <value>Incluir en préstamo</value>
+  </data>
+  <data name="SearchContainerLinkHelp" xml:space="preserve">
+    <value>Buscar por codigo directo el contenedor</value>
+  </data>
+  <data name="containerlinkfield" xml:space="preserve">
+    <value>Enlace a contenedor</value>
+  </data>
+  <data name="servicecontainerstate" xml:space="preserve">
+    <value>Estado del contenedor</value>
+  </data>
+  <data name="servicedocumentstate" xml:space="preserve">
+    <value>Estado del documento</value>
+  </data>
+  <data name="CapacityContainers" xml:space="preserve">
+    <value>Capacidad de contenedores</value>
+  </data>
+  <data name="AvailabilityProgress" xml:space="preserve">
+    <value>Porcentaje de disponibilidad</value>
+  </data>
+</root>

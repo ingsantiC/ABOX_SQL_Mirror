@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+	<xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+		<xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+		<xsd:element name="root" msdata:IsDataSet="true">
+			<xsd:complexType>
+				<xsd:choice maxOccurs="unbounded">
+					<xsd:element name="metadata">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" />
+							</xsd:sequence>
+							<xsd:attribute name="name" use="required" type="xsd:string" />
+							<xsd:attribute name="type" type="xsd:string" />
+							<xsd:attribute name="mimetype" type="xsd:string" />
+							<xsd:attribute ref="xml:space" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="assembly">
+						<xsd:complexType>
+							<xsd:attribute name="alias" type="xsd:string" />
+							<xsd:attribute name="name" type="xsd:string" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="data">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+								<xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+							</xsd:sequence>
+							<xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+							<xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+							<xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+							<xsd:attribute ref="xml:space" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="resheader">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+							</xsd:sequence>
+							<xsd:attribute name="name" type="xsd:string" use="required" />
+						</xsd:complexType>
+					</xsd:element>
+				</xsd:choice>
+			</xsd:complexType>
+		</xsd:element>
+	</xsd:schema>
+	<resheader name="resmimetype">
+		<value>text/microsoft-resx</value>
+	</resheader>
+	<resheader name="version">
+		<value>2.0</value>
+	</resheader>
+	<resheader name="reader">
+		<value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<resheader name="writer">
+		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<data name="ConfirmPasswordHelp" xml:space="preserve">
+    <value>Dans ce domaine, vous devez répéter le mot de passe donné avant pour une sécurité accrue</value>
+  </data>
+	<data name="AdminDocument" xml:space="preserve">
+    <value>Description du produit de documents</value>
+  </data>
+	<data name="UserNameHelp" xml:space="preserve">
+    <value>Le nom d'utilisateur est utilisé pour identifier l'utilisateur dans l'application</value>
+  </data>
+	<data name="InvalidFilenameCharacters" xml:space="preserve">
+    <value>Caractères non valides: \ /:*?"&lt;&gt;|</value>
+  </data>
+	<data name="MetadataHelp" xml:space="preserve">
+    <value>C'est une structure configurable de champs de métadonnées que les deux utilisateurs et les organisations peuvent hériter</value>
+  </data>
+	<data name="RoleUserTypes" xml:space="preserve">
+    <value>Attention: Lorsque l'élimination d'un type d'utilisateur à partir d'un rôle, les utilisateurs qui n'appartiennent pas aux types d'utilisateurs assignés seront incontrôlée de ce rôle</value>
+  </data>
+	<data name="PasswordHelp" xml:space="preserve">
+    <value>Le mot de passe doit être supérieur à 8 caractères. Le mot de passe peuvent contenir des chiffres et des lettres. Si vous laissez le champ vide, le mot de passe précédent ne seront pas mis à jour.</value>
+  </data>
+	<data name="AdminWorkflow" xml:space="preserve">
+    <value>Description du produit par flux de travail</value>
+  </data>
+	<data name="AdminELearning" xml:space="preserve">
+    <value>Produit Campus 'description</value>
+  </data>
+	<data name="SiteViewsHelp" xml:space="preserve">
+    <value>Ce sont les différentes pages web, où la demande peut être montré à l'utilisateur</value>
+  </data>
+	<data name="ArticleTitle" xml:space="preserve">
+    <value>Dans ce domaine, vous devez introduire le titre des nouvelles. Ce titre sera d'identifier les nouvelles chaque fois qu'il est présenté</value>
+  </data>
+	<data name="Versionable" xml:space="preserve">
+    <value>Cochez cette case si vous souhaitez définir des versions du document dans le type du document sélectionné</value>
+  </data>
+	<data name="OrganizationsHelp" xml:space="preserve">
+    <value>Vous pouvez regrouper des utilisateurs dans une hiérarchie de la construction d'un organigramme pour tout type d'organisation</value>
+  </data>
+	<data name="CaseFolderHelp" xml:space="preserve">
+    <value>Cas la description du dossier</value>
+  </data>
+	<data name="FolderHelp" xml:space="preserve">
+    <value>Dossier Description</value>
+  </data>
+	<data name="AdminCMS" xml:space="preserve">
+    <value>Gère le contenu dynamique de la plate-forme</value>
+  </data>
+	<data name="BrowserHelp" xml:space="preserve">
+    <value>Browser description</value>
+  </data>
+	<data name="AdminNetwork" xml:space="preserve">
+    <value>Core description</value>
+  </data>
+	<data name="AdminERegistros" xml:space="preserve">
+    <value>Produit eRecords 'description</value>
+  </data>
+	<data name="AdminCore" xml:space="preserve">
+    <value>Gère les entités horizontales et utilitaires de base de la plate-forme</value>
+  </data>
+	<data name="AdminEFactura" xml:space="preserve">
+    <value>description du produit eInvoices '</value>
+  </data>
+	<data name="DocumentHelp" xml:space="preserve">
+    <value>Document description</value>
+  </data>
+	<data name="DocumentTypesHelp" xml:space="preserve">
+    <value>Document Type Description</value>
+  </data>
+	<data name="CaseFolderTypesHelp" xml:space="preserve">
+    <value>Cas type de dossier Description</value>
+  </data>
+	<data name="SchemasHelp" xml:space="preserve">
+    <value>Schéma de description</value>
+  </data>
+	<data name="UsersHelp" xml:space="preserve">
+    <value>Ce sont les utilisateurs qui ont des permissions spéciales dans la demande, après la connexion avec identifiant et mot de passe</value>
+  </data>
+	<data name="RolesHelp" xml:space="preserve">
+    <value>Celles-ci représentent le rôle effectuées par l'utilisateur dans l'application</value>
+  </data>
+	<data name="AdminECommerce" xml:space="preserve">
+    <value>ECommerce description</value>
+  </data>
+	<data name="CodeFormHelp" xml:space="preserve">
+    <value>La valeur de ce champ définit l'association entre le champ du formulaire et le champ du modèle. Il doit être identifié avec le même nom dans la forme et modèle.</value>
+  </data>
+	<data name="WorkflowEntityTypesHelp" xml:space="preserve">
+    <value>Si un flux de travail est associé à un type, tous les types enfants hériteront de ce flux de travail</value>
+  </data>
+	<data name="LockedTypes" xml:space="preserve">
+    <value>Si un type est verrouillé, aucune {0} peuvent être assignés à sa création. Ceci ne s'applique pas aux types d'enfants</value>
+  </data>
+	<data name="WorkflowAvailableHelp" xml:space="preserve">
+    <value>Cela indique si un flux de travail est disponible pour être affecté à un type</value>
+  </data>
+	<data name="WorkflowFrozenHelp" xml:space="preserve">
+    <value>Cela indique si le flux de travail peut être exécuté. Aucun changement ne sera effectué jusqu'à ce que le flux de travail est dégelé à nouveau</value>
+  </data>
+	<data name="UserTypeModeHelp" xml:space="preserve">
+		<value>Indique si les utilisateurs de ce type sont passive (pas seulement les consommateurs de contenu) ou actif (avec gestion des compétences)</value>
+	</data>
+	<data name="DocumentTypeVersionable" xml:space="preserve">
+		<value>Cochez cette case si vous voulez créer des versions de documents tels documentaire</value>
+	</data>
+	<data name="DocumentTypeRecord" xml:space="preserve">
+		<value>Indique si de nouveaux documents de ce type devraient être traités comme des documents</value>
+	</data>
+	<data name="DocumentLockedTypes" xml:space="preserve">
+		<value>Si un gars est verrouillé, vous pouvez assigner des documents, mais leurs types de descendants</value>
+	</data>
+	<data name="FileSearchHelp" xml:space="preserve">
+		<value>Trouvez le mot, le contenu de l&amp;#39;annexe du document, recherche des fichiers avec un filtre enregistré dans le serveur d&amp;#39;index sur le serveur.</value>
+	</data>
+	<data name="MetadataSearchHelp" xml:space="preserve">
+		<value>De la recherche pour le terme à tous les métadonnées dans le texte consultable</value>
+	</data>
+	<data name="SpecificMetadataSearchHelp" xml:space="preserve">
+		<value>Recherche de contenu dans laquelle la valeur des métadonnées est le terme introduit</value>
+	</data>
+	<data name="TableFormatDefinition" xml:space="preserve">
+		<value>Spécifie la table de la structure en définissant ses colonnes. La notation utilisée est la suivante: «colonne Nom, taille de la colonne, la longueur maximale du champ #&amp;quot;. &lt;br /&gt;&lt;br /&gt; Exemple: &lt;br /&gt; Décret n °, 12, 15 # &lt;br /&gt; Ordre, 10, 15 # &lt;br /&gt; Description, 12, 50</value>
+	</data>
+	<data name="ExtraRecipientsHelp" xml:space="preserve">
+		<value>adresses de courriel supplémentaires à laquelle ils envoient le courrier électronique. S&amp;#39;il vous plaît entrer une adresse e-mail pour chaque ligne.</value>
+	</data>
+	<data name="DocumentsCounterHelp" xml:space="preserve">
+		<value>Ne tient pas compte des documents déposés, ou le permis ou le contenu des sous-dossiers</value>
+	</data>
+	<data name="ImportUsersOverwrite" xml:space="preserve">
+		<value>Cochez cette case pour mettre à jour les données des utilisateurs dont le code utilisateur existe déjà dans le système</value>
+	</data>
+</root>

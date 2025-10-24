@@ -1,0 +1,56 @@
+﻿@model Adapting.Document.Filters.DocumentMultipleTransitionFilter
+
+@using Adapting.Core.Contents
+@using Adapting.Core.Web.Extensions
+@using Adapting.Core.Metadata
+@using Adapting.Core.Workflow
+
+ <script type="text/javascript">
+
+     $(document).ready(function () {
+
+         $("#ClearDocumentType").click(function () {
+
+             var strNone = '@Html.Resource("Core, All")';
+
+             $("#txthDocumentTypeId").text(strNone);
+             $("#hDocumentTypeId").val("");
+             $("#transition").empty();
+
+             return false;
+         });         
+
+         if ($("#hDocumentTypeId").val() != "" && $("#hDocumentTypeId").val() != "undefined" && $("#hDocumentTypeId").val() != null) {
+             $("#transitions").show();             
+             fillDropDownTransitions($("#hDocumentTypeId").val(), $("#workflowState").val());
+         }
+
+        
+     });    
+     
+    </script>
+
+<tr>        
+    <td class="tcolumna1">
+        <label for="state">@Html.Resource("Document, Folder")</label>
+    </td>
+    <td class="tcolumna2">
+        @(Html.ModalPopupWithUniqueResult<INode, Guid>("hFolderId", Url.Action("ShowPopupFolderSelectionWithFilter", "Folders", new { area = "Document", id = Model.Parent == null ? Guid.Empty : Model.Parent.Id, newMode = false, popupHolderSelector = false, allowOnlyFolders = false, SimpleCaseFolderResult = true, prefix = "hFolderId", popupName = "hFolderId" }), "Selección de carpeta padre", Model.Parent, "900", "400"))
+        <br />
+        @Html.CheckBox("includeSubFolders", Model.IncludeSubfolders)
+        @Html.Resource("Document, IncludeSubfolders")
+    </td>   
+</tr>
+
+<tr id="divSelectType"  @string.Format("style=display:{0}", Model.MultipleTransitionFilterType == MultipleTransitionFilterType.Type ? "table-row" : "none")>
+    <td class="tcolumna1" style="width:100px;">
+        <label for="filterString">@Html.Resource("Document, DocumentType")</label>
+    </td>
+    <td class="tcolumna2">
+       @(Html.ModalPopupWithUniqueResult<EntityTypeBase, Guid>("hDocumentTypeId", Url.Action("ShowPopupDocumentTypeSelection", "DocumentTypes", new { area = "Document", multipleTransition= true }), Html.Resource("Core, SelectType"), Model.EntityType, "720", "500"))
+       &nbsp;
+       @Html.ActionLink(string.Format("({0})", Html.Resource("Core, Clear")), "Show", "Documents", new { }, new { id = "ClearDocumentType" })
+       @Html.ValidationMessage("hDocumentTypeId")
+    </td>
+</tr>
+

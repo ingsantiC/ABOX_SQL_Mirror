@@ -1,0 +1,411 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>9.0.30729</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{DB531C54-65D3-447C-BC3A-8CDCC59C65A2}</ProjectGuid>
+    <ProjectTypeGuids>{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Adapting.Network.Tests</RootNamespace>
+    <AssemblyName>Adapting.Network.Tests</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SignAssembly>false</SignAssembly>
+    <AssemblyOriginatorKeyFile>..\Adapting.Network.Core\Adapting.snk</AssemblyOriginatorKeyFile>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <OldToolsVersion>3.5</OldToolsVersion>
+    <UpgradeBackupLocation />
+    <TargetFrameworkProfile />
+	<SonarQubeExclude>true</SonarQubeExclude>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\..\bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>..\..\bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <PlatformTarget>x64</PlatformTarget>
+    <OutputPath>bin\x64\Debug\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <PlatformTarget>x64</PlatformTarget>
+    <OutputPath>bin\x64\Release\</OutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Castle.Core, Version=1.0.3.0, Culture=neutral, PublicKeyToken=407dd0808d44fbdc, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\Castle\Castle.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Castle.Windsor, Version=1.0.3.0, Culture=neutral, PublicKeyToken=407dd0808d44fbdc, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\Castle\Castle.Windsor.dll</HintPath>
+    </Reference>
+    <Reference Include="itextsharp, Version=4.1.2.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\itextsharp\itextsharp.dll</HintPath>
+    </Reference>
+    <Reference Include="log4net, Version=1.2.10.0, Culture=neutral, PublicKeyToken=1b44e1d426115821, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\log4net\log4net.dll</HintPath>
+    </Reference>
+    <Reference Include="Lucene.Net, Version=2.0.0.4, Culture=neutral, PublicKeyToken=255f08c3cb6b422d, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\NHibernate\Lucene.Net.dll</HintPath>
+    </Reference>
+    <Reference Include="MefContrib.Hosting.Generics">
+      <HintPath>..\..\lib\MefContrib\MefContrib.Hosting.Generics.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.ServiceLocation, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\Microsoft.Practices\Microsoft.Practices.ServiceLocation.dll</HintPath>
+    </Reference>
+    <Reference Include="MvcContrib, Version=3.0.0.99, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\MvcContrib\MvcContrib.dll</HintPath>
+    </Reference>
+    <Reference Include="MvcContrib.TestHelper, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\MvcContrib\MvcContrib.TestHelper.dll</HintPath>
+    </Reference>
+    <Reference Include="NHibernate, Version=2.0.0.1001, Culture=neutral, PublicKeyToken=aa95f207798dfdb4, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\NHibernate\NHibernate.dll</HintPath>
+    </Reference>
+    <Reference Include="NHibernate.Burrow, Version=1.0.0.3002, Culture=neutral, PublicKeyToken=e2284a17e88d4b1f, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\NHibernate\NHibernate.Burrow.dll</HintPath>
+    </Reference>
+    <Reference Include="NHibernate.ByteCode.Castle, Version=2.1.0.2002, Culture=neutral, PublicKeyToken=aa95f207798dfdb4, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\NHibernate\NHibernate.ByteCode.Castle.dll</HintPath>
+    </Reference>
+    <Reference Include="NHibernate.Search, Version=0.0.0.0, Culture=neutral, PublicKeyToken=dc8082ea949e2354, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\NHibernate\NHibernate.Search.dll</HintPath>
+    </Reference>
+    <Reference Include="NHibernate.Validator, Version=1.0.0.4000, Culture=neutral, PublicKeyToken=70154e18752585bd, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\NHibernate\NHibernate.Validator.dll</HintPath>
+    </Reference>
+    <Reference Include="nunit.framework, Version=2.4.7.0, Culture=neutral, PublicKeyToken=96d09a1eb7f44a77, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\nunit\nunit.framework.dll</HintPath>
+    </Reference>
+    <Reference Include="Quartz, Version=1.0.3.3, Culture=neutral, PublicKeyToken=f6b8c98a402cc8a4, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\Quartz\Quartz.dll</HintPath>
+    </Reference>
+    <Reference Include="Rhino.Mocks, Version=3.5.0.1337, Culture=neutral, PublicKeyToken=0b3305902db7183f, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\Rhino.Mocks\Rhino.Mocks.dll</HintPath>
+    </Reference>
+    <Reference Include="Sanford.StateMachineToolkit, Version=6.2.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\Sanford\Sanford.StateMachineToolkit.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Core">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.DataSetExtensions">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.Web.Helpers, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL" />
+    <Reference Include="System.Web.Mvc, Version=4.0.0.1, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL" />
+    <Reference Include="System.Web.Routing, Version=3.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\System.Web.Routing.dll</HintPath>
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Linq">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\GlobalAssemblyInfo.cs">
+      <Link>Properties\GlobalAssemblyInfo.cs</Link>
+    </Compile>
+    <Compile Include="BaseFixture.cs" />
+    <Compile Include="Contents\BaseActionFixture.cs" />
+    <Compile Include="Controllers\AccessLogControllerFixture.cs" />
+    <Compile Include="Controllers\AccountControllerFixture.cs" />
+    <Compile Include="Controllers\ContactsControllerFixture.cs" />
+    <Compile Include="Controllers\DataImporterControllerFixture.cs" />
+    <Compile Include="Controllers\MasterListControllerFixture.cs" />
+    <Compile Include="Controllers\MasterListElementsControllerFixture.cs" />
+    <Compile Include="Controllers\NetworkBaseControllerFixture.cs" />
+    <Compile Include="Controllers\CultureControllerFixture.cs" />
+    <Compile Include="Controllers\ErrorsControllerFixture.cs" />
+    <Compile Include="Controllers\EventLogControllerFixture.cs" />
+    <Compile Include="Controllers\FieldsControllerFixture.cs" />
+    <Compile Include="Controllers\HomeControllerFixture.cs" />
+    <Compile Include="Controllers\LoginControllerFixture.cs" />
+    <Compile Include="Controllers\MenusControllerFixture.cs" />
+    <Compile Include="Controllers\MenusEntriesControllerFixture.cs" />
+    <Compile Include="Controllers\OrganizationsControllerFixture.cs" />
+    <Compile Include="Controllers\OrganizationsGroupsControllerFixture.cs" />
+    <Compile Include="Controllers\OrganizationsTypesControllerFixture.cs" />
+    <Compile Include="Controllers\PermissionsControllerFixture.cs" />
+    <Compile Include="Controllers\RolesControllerFixture.cs" />
+    <Compile Include="Controllers\SearchControllerFixture.cs" />
+    <Compile Include="Controllers\SchemasControllerFixture.cs" />
+    <Compile Include="Controllers\SiteViewsControllerFixture.cs" />
+    <Compile Include="Controllers\StaticPermissionControllerFixture.cs" />
+    <Compile Include="Controllers\TasksControllerFixture.cs" />
+    <Compile Include="Controllers\ToolsControllerFixture.cs" />
+    <Compile Include="Controllers\UsersControllerFixture.cs" />
+    <Compile Include="Controllers\UsersGroupsControllerFixture.cs" />
+    <Compile Include="Controllers\UserTypesControllerFixture.cs" />
+    <Compile Include="Controllers\WorkflowControllerFixture.cs" />
+    <Compile Include="Core\Application\FileRepositoryFixture.cs" />
+    <Compile Include="Integration\MappingTests.cs" />
+    <Compile Include="Integration\MessageLogEntryRepositoryTests.cs" />
+    <Compile Include="Portal\BaseActionFixture.cs" />
+    <Compile Include="Scheduler\SendAlarmTaskJobFixture.cs" />
+    <Compile Include="Scripts\ScriptsDBFixture.cs" />
+    <Compile Include="Serializers\MasterListsImportSerializerFixture.cs" />
+    <Compile Include="Serializers\ImportSerializerFixture.cs" />
+    <Compile Include="Serializers\OrganizationsImportSerializerFixture.cs" />
+    <Compile Include="Serializers\OrganizationsSerializerFixture.cs" />
+    <Compile Include="Serializers\UsersImportSerializerFixture.cs" />
+    <Compile Include="Serializers\UsersSerializerFixture.cs" />
+    <Compile Include="Services\AuditServiceFixture.cs" />
+    <Compile Include="Services\AuthenticationServiceFixture.cs" />
+    <Compile Include="Services\AuthorizationServiceFixture.cs" />
+    <Compile Include="Services\BannerServiceFixture.cs" />
+    <Compile Include="Services\CodeGenerators\FieldGenerators\FieldBasicCodeGeneratorFixture.cs" />
+    <Compile Include="Services\CodeGenerators\SchemaGenerators\SchemasBasicCodeGeneratorFixture.cs" />
+    <Compile Include="Services\CodeGenerators\UserTypeGenerators\UserTypeBasicCodeGeneratorFixture.cs" />
+    <Compile Include="Services\CommonWebServiceTests.cs" />
+    <Compile Include="Services\ConfigurationServiceFixture.cs" />
+    <Compile Include="Services\ContentsServiceFixture.cs" />
+    <Compile Include="Services\CustomFieldServiceFixture.cs" />
+    <Compile Include="Core\CoreExceptionFixture.cs" />
+    <Compile Include="Services\ApplicationServiceFixture.cs" />
+    <Compile Include="BaseTest.cs" />
+    <Compile Include="Core\Logging\LogServiceFixture.cs" />
+    <Compile Include="Membership\BaseActionFixture.cs" />
+    <Compile Include="Services\FileServiceFixture.cs" />
+    <Compile Include="Services\FormServiceFixture.cs" />
+    <Compile Include="Services\MailTransportTests.cs" />
+    <Compile Include="Services\MessagingServiceTests.cs" />
+    <Compile Include="Services\ModuleRepositoryTests.cs" />
+    <Compile Include="Services\RepositoryServiceFixture.cs" />
+    <Compile Include="Services\SearchServiceFixture.cs" />
+    <Compile Include="Services\SiteServiceFixture.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Services\TaskServiceFixture.cs" />
+    <Compile Include="Services\TemplateServiceFixture.cs" />
+    <Compile Include="Services\UserServiceFixture.cs" />
+    <Compile Include="Services\WorkflowServiceFixture.cs" />
+    <Compile Include="TestHelpers\HtmlStringExtensions.cs" />
+    <Compile Include="TestHelpers\NetworkControllerTestBase.cs" />
+    <Compile Include="TestModule.cs" />
+    <Compile Include="TestModuleRepository.cs" />
+    <Compile Include="TestPermissionRepository.cs" />
+    <Compile Include="TestServices\TestCustomFieldService.cs" />
+    <Compile Include="TestServices\TestSiteService.cs" />
+    <Compile Include="Web\Binders\AccessLogFilterModelBinderTests.cs" />
+    <Compile Include="Web\Binders\CustomFieldsModelBinderFixture.cs" />
+    <Compile Include="Web\Binders\EventLogFilterModelBinderFixture.cs" />
+    <Compile Include="Web\Binders\ListInfoModelBinderTests.cs" />
+    <Compile Include="Web\Binders\MenuFilterModelBinderFixture.cs" />
+    <Compile Include="Web\Binders\OrganizationListModelBinderTests.cs" />
+    <Compile Include="Web\Binders\OrganizationViewModelBinderFixture.cs" />
+    <Compile Include="Web\Binders\PermissionFilterModelBinderFixture.cs" />
+    <Compile Include="Web\Binders\RoleListModelBinderTests.cs" />
+    <Compile Include="Web\Binders\SearchFormViewModelBinderFixture.cs" />
+    <Compile Include="Web\Binders\UserFilterModelBinderFixture.cs" />
+    <Compile Include="Web\Binders\UserFormViewModelBinderFixture.cs" />
+    <Compile Include="Web\Helpers\DateTimeParserFixture.cs" />
+    <Compile Include="Web\Helpers\DropDownListExtensionsTests.cs" />
+    <Compile Include="Web\Helpers\MasterPageExtensionsTests.cs" />
+    <Compile Include="Web\Helpers\MenuExtensionsTests.cs" />
+    <Compile Include="Web\Helpers\Messaging\MailNotificationFactoryFixture.cs" />
+    <Compile Include="Web\Models\WorkflowCriteriaModelFixture.cs" />
+    <Compile Include="Web\Providers\CookieContainerFixture.cs" />
+    <Compile Include="Web\Providers\ModuleProviderFixture.cs" />
+    <Compile Include="Web\Providers\BasicMembershipProviderFixture.cs" />
+    <Compile Include="Web\Providers\BasicRoleProviderFixture.cs" />
+    <Compile Include="Workflow\TestFalseGuard.cs" />
+    <Compile Include="Workflow\TestTrueGuard.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Adapting.Common.XmlRpc\Adapting.Common.XmlRpc.csproj">
+      <Project>{8F9C2E40-B977-4DDF-9B9B-3ACA57A097AA}</Project>
+      <Name>Adapting.Common.XmlRpc</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Adapting.Common\Adapting.Common.csproj">
+      <Project>{4583253C-E00D-4F11-96EE-0D196C8BFE35}</Project>
+      <Name>Adapting.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Adapting.Core.TestHelpers\Adapting.Core.TestHelpers.csproj">
+      <Project>{4F45148B-2AFA-4221-999E-702548553E99}</Project>
+      <Name>Adapting.Core.TestHelpers</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Adapting.Core.Tests\Adapting.Core.Tests.csproj">
+      <Project>{22DDCF6F-88C9-4605-B6FE-768519DE39DE}</Project>
+      <Name>Adapting.Core.Tests</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Adapting.Core.Web\Adapting.Core.Web.csproj">
+      <Project>{AFEF50FE-F61A-4F0A-AB16-0CB332582D5D}</Project>
+      <Name>Adapting.Core.Web</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Adapting.Core\Adapting.Core.csproj">
+      <Project>{5A94453A-1AFC-429E-82CA-7506DFCD0BCD}</Project>
+      <Name>Adapting.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Adapting.Network\Adapting.Network.csproj">
+      <Project>{1824D757-CAB3-436B-9328-614EB9A2662F}</Project>
+      <Name>Adapting.Network</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\TestItems\Themes\Admin\theme.config">
+      <Link>TestItems\Themes\Admin\theme.config</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="App.config">
+      <SubType>Designer</SubType>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="..\TestItems\workflowTest.xml">
+      <Link>TestItems\workflowTest.xml</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <None Include="..\TestItems\usersToImport.xml">
+      <Link>TestItems\usersToImport.xml</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="..\TestItems\usersToImportWithErrors.xml">
+      <Link>TestItems\usersToImportWithErrors.xml</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <Content Include="..\..\scripts\B01-LoadBasicCoreData.sql">
+      <Link>Scripts\B01-LoadBasicCoreData.sql</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\..\scripts\B10-LoadBasicCMSData.sql">
+      <Link>Scripts\B10-LoadBasicCMSData.sql</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\..\scripts\B20-LoadBasicDocumentData.sql">
+      <Link>Scripts\B20-LoadBasicDocumentData.sql</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\..\scripts\B30-LoadBasicMailingData.sql">
+      <Link>Scripts\B30-LoadBasicMailingData.sql</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\..\scripts\C01-SchemaNetwork.sql">
+      <Link>Scripts\C01-SchemaNetwork.sql</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\..\scripts\C02-SchemaCMS.sql">
+      <Link>Scripts\C02-SchemaCMS.sql</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\..\scripts\C03-SchemaDocument.sql">
+      <Link>Scripts\C03-SchemaDocument.sql</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\..\scripts\C04-SchemaMailing.sql">
+      <Link>Scripts\C04-SchemaMailing.sql</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\..\scripts\D01-SchemaNetwork.sql">
+      <Link>Scripts\D01-SchemaNetwork.sql</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\..\scripts\D02-SchemaCMS.sql">
+      <Link>Scripts\D02-SchemaCMS.sql</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\..\scripts\D03-SchemaDocument.sql">
+      <Link>Scripts\D03-SchemaDocument.sql</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\..\scripts\D04-SchemaMailing.sql">
+      <Link>Scripts\D04-SchemaMailing.sql</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\..\scripts\E01-loadDataWithExamples.sql">
+      <Link>Scripts\E01-loadDataWithExamples.sql</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <None Include="..\TestItems\Importations\Organizations\organizations.xml">
+      <Link>TestItems\organizations.xml</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="..\TestItems\Importations\Organizations\organizations_emptyCode.xml">
+      <Link>TestItems\organizations_emptyCode.xml</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="..\TestItems\Importations\Organizations\organizations_invalidParent.xml">
+      <Link>TestItems\organizations_invalidParent.xml</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="..\TestItems\Importations\Organizations\organizations_invalidUsers.xml">
+      <Link>TestItems\organizations_invalidUsers.xml</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="..\TestItems\Importations\MasterLists\MasterList.xml">
+      <Link>TestItems\MasterList.xml</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="..\TestItems\Importations\MasterLists\MasterListElements.xml">
+      <Link>TestItems\MasterListElements.xml</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="..\TestItems\Importations\MasterLists\masterListElements_withErrors.xml">
+      <Link>TestItems\masterListElements_withErrors.xml</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="..\TestItems\Themes\Admin\color-template.css">
+      <Link>TestItems\Themes\Admin\color-template.css</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <Content Include="network.hibernate.cfg.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <SubType>Designer</SubType>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Core\Modules\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

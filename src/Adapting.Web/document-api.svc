@@ -1,0 +1,1 @@
+﻿<%@ ServiceHost Language="C#" Debug="false" Service="Adapting.Document.WebServices.Impl.LegacyDocumentApi" %>

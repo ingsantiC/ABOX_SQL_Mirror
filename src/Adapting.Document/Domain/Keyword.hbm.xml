@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.2" assembly="Adapting.Document" namespace="Adapting.Document.Domain">
+  <class name="Keyword" table="Keywords">
+    <id name="Id" column="id">
+      <generator class="native" />
+    </id>
+    
+    <property name="Word" type="Adapting.Common.Culture.CultureStringUserType, Adapting.Common">
+      <column name="word" sql-type="Text"/>
+    </property>
+
+    <property name="Definition" type="Adapting.Common.Culture.CultureStringUserType, Adapting.Common">
+      <column name="definition" sql-type="Text"/>
+    </property>
+
+    <property name="DateCreated" column="dateCreated" />
+    <property name="DateModified" column="dateModified" />
+    <property name="Name" column="name" />
+
+    
+   </class>
+</hibernate-mapping>

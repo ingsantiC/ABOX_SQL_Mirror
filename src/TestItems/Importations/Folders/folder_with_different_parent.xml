@@ -1,0 +1,18 @@
+<xml>
+  <entities>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>admin</Author>
+      <Description />
+      <Name>Carpeta con nuevo padre</Name>
+      <Code>01.01</Code>
+      <Language>es-ES</Language>
+      <Parent>newParent01</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>01/12/2009 0:00:00</DateCreated>
+      <DateModified>01/12/2009 0:00:00</DateModified>
+    </folder>	  
+  </entities>
+</xml>

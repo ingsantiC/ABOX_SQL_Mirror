@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.2" assembly="Adapting.Core" namespace="Adapting.Core.Membership">
+  <class name="Role" table="Roles">
+    <id name="Id" column="id">
+      <generator class="native" />
+    </id>
+    <property name="Name" column="name" not-null="true" />
+    <property name="Description">
+      <column name="description" sql-type="Text"/>
+    </property>
+    <property name="Code" column="code" />
+    <property name="Hidden" column="hidden" />
+    <property name="Protected" column="protected" />
+    <property name="DateCreated" column="dateCreated" />
+    <property name="DateModified" column="dateModified" />
+
+    <bag name="Users" table="RolesUsers" inverse="true">
+      <key column="roleId" />
+      <many-to-many column="userId" class="User" />
+    </bag>
+    <bag name="Organizations" table="RolesOrganizations" inverse="true">
+      <key column="roleId" />
+      <many-to-many column="organizationId" class="Organization" />
+    </bag>
+    <bag name="UserGroups" table="RolesUserGroups" inverse="true">
+      <key column="roleId" />
+      <many-to-many column="userGroupId" class="UserGroup" />
+    </bag>
+    <bag name="OrganizationGroups" table="RolesOrganizationGroups" inverse="true">
+      <key column="roleId" />
+      <many-to-many column="organizationGroupId" class="OrganizationGroup" />
+    </bag>
+    <!--<bag name="Permissions" table="Permissions" inverse="true">
+      <key column="roleId" />
+      <one-to-many  class="Permission" />
+    </bag>-->
+    
+  </class>
+</hibernate-mapping>

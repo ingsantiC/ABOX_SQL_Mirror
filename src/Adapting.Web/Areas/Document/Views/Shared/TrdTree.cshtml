@@ -1,0 +1,31 @@
+﻿@using Adapting.Core.Web.Models;
+@using Adapting.Core.Web.Extensions;
+@using Adapting.Document.Helpers;
+@using Adapting.Core.Web.Settings;
+@model Adapting.Document.Models.TrdVersionsFormViewModel
+
+
+
+@Html.AddScript(Url.Content("~/Content/Javascript/jquery-ui-treeview.js"),
+Url.Content("~/Content/JavaScript/jquery.treeview.async.js"),
+Url.Content("~/Content/Javascript/ListFunctions.js"),
+Url.Content("~/Content/Javascript/BrowserTrdEntitiesLib.js"))
+
+<script type="text/javascript">
+    AppConfig = new Object();
+    AppConfig.baseUrl = '@{var u = Url.Content("~"); if (!u.EndsWith("/")) { u = u + "/"; }}@u';
+    AppConfig.currentTheme = '@Html.Theming().ThemeUrl()';
+
+    $(function () {
+        $("#ajax-indicator").ajaxStart(function () {
+            $(this).show();
+        });
+        $("#ajax-indicator").ajaxStop(function () {
+            $(this).hide();
+        });
+    });
+</script>
+
+@Html.XmlTRDEntityTree("browser", "tipodoc", "filetree treeview-famfamfam", "TrdVersions", "List", 2, Model.RootParents, c => c.Name, null, true)
+
+@(MvcHtmlString.Create(new ScriptContainer(Html.ViewContext.HttpContext).ToString()))

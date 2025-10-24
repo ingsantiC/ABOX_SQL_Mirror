@@ -1,0 +1,74 @@
+﻿@model StaticContentCategoryListViewModel
+
+@using MvcContrib.UI.Grid
+@using MvcContrib.Pagination
+@using Adapting.News.Domain
+@using Adapting.Network.Web.Helpers
+@using Adapting.Core.Web.Extensions
+@using Microsoft.Web.Mvc
+@using MvcContrib
+@using Adapting.Network.Models.Contents
+
+@{   
+    Layout = "~/Views/Shared/_ThreeColumn.cshtml";
+}
+
+
+@section Head{ 
+        @Html.Include().Scripts(new[] { "ListFunctions.js" }).Join().Compress().Render()
+}
+
+
+@using (Html.BeginForm("List", "WebPageCategories", FormMethod.Get, new { Id = "formFilter" }))
+{
+    <div id="Filtros">
+        <fieldset id="Filtroscampos1">
+            @{ Html.RenderPartial("ListFilter", Model.Filter); }
+            @Html.SubmitButton("Apply", Html.Resource("Core, ApplyFilter"))
+                
+            @{ if (Model.Filter.IsActive)
+               {
+                   @Html.Button("Remove", Html.Resource("Core, ResetFilter"), HtmlButtonType.Button, "resetFilter();location.href='WebPageCategories/ResetFilter'")
+               } }
+                
+        </fieldset>
+    </div>
+}
+    
+@using (Html.BeginForm("List", "WebPageCategories", FormMethod.Post, new { id = "form" }))
+{
+     <div id="ListContent">   
+            <div class="Caccioneslistado">
+                @Html.DrawMultipleActions(Url, Model.ButtonActions, Model.DropDownActions, Model.Items.Count(), "Caccionesmultiples")
+             <div class="Caccionesindependientes">
+                  @Html.Button("newCategory",
+                                   Html.Resource("Core, NewF") + " " + Html.Resource("News, category").ToLower(),
+                                   HtmlButtonType.Button, "location.href='" + Url.Action("New") + "'")
+                </div>
+            </div>
+            @Html.ExtendedPager(Model.Items.AsPagination(Model.ListInfo.Page, Model.ListInfo.PageSize), Html.Resource("News, Categories"), true, false)
+            @{Html.Grid(Model.Items.AsPagination(Model.ListInfo.Page, Model.ListInfo.PageSize))
+                .Columns(column =>
+                             {
+                                 column.For(p => p.IsProtected ? string.Empty : Html.CheckThis(p.Id)).Named(Html.CheckAll()).Encode(false).HeaderAttributes(new Hash(Class => "tcolumnapeq"));
+                                 column.For(p => Html.EditViewLink(p.Name, "Show", "Edit", "WebPageCategories", new { Id = p.Id })).Encode(false).Named(Html.OrderbyLink<Category>(Html.Resource("Core, Name"), x => x.Name));
+                                 column.For(p => p.Code).Named(Html.Resource("Core, Code"));
+                             })
+                             .Empty(Html.Resource("Core, NoEntityFound", Html.Resource("News, Categories").ToLower()))
+                             .Render();
+            }
+            <div class="Caccioneslistado">
+                @Html.DrawMultipleActions(Url, Model.ButtonActions, Model.DropDownActions, Model.Items.Count(), "Caccionesmultiples")
+                <div class="Caccionesindependientes">
+                  @Html.Button("newCategory",
+                                   Html.Resource("Core, NewF") + " " + Html.Resource("News, category").ToLower(),
+                                                         HtmlButtonType.Button, "location.href='" + Url.Action("New") + "'")
+                </div>
+            </div>
+            @Html.ExtendedPager(Model.Items.AsPagination(Model.ListInfo.Page, Model.ListInfo.PageSize), Html.Resource("News, Categories"), false, false)
+        </div>
+    }
+
+@section OtherActionsContent{
+    @Html.DrawRelatedActionBox(Model.RelatedActions)
+}

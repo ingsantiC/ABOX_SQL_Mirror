@@ -1,0 +1,2 @@
+﻿UPDATE [Configuration] SET value='http://abox-trunk-local.adapting.net' WHERE id='E8B0AC3C-2F9E-4C52-A9CE-B660170229A9'
+UPDATE [Configuration] SET value='abox-trunk-local.adapting.net' WHERE id='CA7C298E-76CF-48FC-9E94-87A10E17A11F'

@@ -1,0 +1,19 @@
+﻿@model Adapting.Core.Web.Models.BaseViewModel
+@{
+    Layout = "~/Views/Shared/_TwoColumn.cshtml";
+}
+
+
+    <p>Los índices se han reconstruido:</p>
+    <ul>
+        @{
+            foreach (var val in ViewData["result"] as IDictionary<Type, int>)
+            {
+                <li>
+                    @string.Format("{0}-{1}", val.Key.Name, val.Value);
+                </li>
+            }
+        }
+     </ul>
+    <br />
+    <p>@string.Format("Tiempo total: {0} seg.", ViewData["totalTime"])</p>

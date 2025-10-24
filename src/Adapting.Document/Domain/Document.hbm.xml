@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.2" assembly="Adapting.Document" namespace="Adapting.Document.Domain">
+  <joined-subclass name="Document" extends="Adapting.Core.Contents.StaticContent, Adapting.Core" table="Documents">
+    <key column="documentId" />
+    
+    <property name="Title" type="Adapting.Common.Culture.CultureStringUserType, Adapting.Common" not-null="true">
+      <column name="title" sql-type="Text"/>
+    </property>
+    
+    <property name="Author" column="author" not-null="true" />
+
+    <property name="Keywords" column="keywords" />
+
+    <property name="WorkflowState" column="workflowState" not-null="true" />
+    
+    <property name="WorkflowStateDate" column="workflowStateDate" />        
+    
+    <property name="Description" type="Adapting.Common.Culture.CultureStringUserType, Adapting.Common" >
+      <column name="description" sql-type="Text"/>
+    </property>
+
+    <!-- Versions -->
+    <property name="VersionSerieId" column="versionSerieId" not-null="true" />
+    <property name="VersionLabel" column="versionLabel" not-null="true" />
+    <property name="VersionDetail" column="versionDetail" />
+    <property name="LatestVersion" column="latestVersion" not-null="true" />
+    
+    
+    <many-to-one name="DocumentType" column="documentTypeId" class="DocumentType" />
+
+    <many-to-one name="MainFile" column="mainFile" class="Adapting.Core.Contents.File, Adapting.Core" />
+
+  </joined-subclass>
+</hibernate-mapping>

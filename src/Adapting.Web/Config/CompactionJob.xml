@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<compressContentsConfig xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" active="false" quantity="60" total="13">
+  <requiredTimes>
+    <requiredTime days="0">
+      <subseries>
+        <subserie compressed="0" toCompress="true" batchSize="10" closed="true" archived="true">528.21.01</subserie>
+        <transitions>
+          <transition code="ToTransferToAC.F@" output_metadata="DatosRetDisp.Coment" ini_state="TransferToAG" compress="true" action="compress" FileDocument="Confirmar ingreso AC" DocumentType="999.ToTransferToAC" Folder="529.03.14" Template="Plantilla_Transferencia.xlsx" />
+          <transition code="ToEliminateCasefolder.F@" output_metadata="DatosRetDisp.Coment" ini_state="TransferToAC" compress="true" action="compress" FileDocument="Ir a eliminación" DocumentType="999.ToEliminateCasefolder" Folder="529.03.14" Template="Plantilla_Transferencia.xlsx" />
+          <transition code="ToSelectCasefolder@" output_metadata="DatosRetDisp.Coment" ini_state="TransferToAC" compress="true" action="compress" FileDocument="Iniciar selección" DocumentType="999.ToSelectCasefolder" Folder="529.03.14" Template="Plantilla_Transferencia.xlsx" />
+          <transition code="ToTransferToAH.F@" output_metadata="DatosRetDisp.Coment" ini_state="TransferToAC" compress="true" action="compress" FileDocument="Ir a conservación" DocumentType="999.ToTransferToAH" Folder="529.03.14" Template="Plantilla_Transferencia.xlsx" />
+          <transition code="ToTransferToAH2.F@" output_metadata="DatosRetDisp.Coment" ini_state="SelectCasefolder" compress="true" action="compress" FileDocument="Ir a conservación (x selección)" DocumentType="999.ToConservedInAH" Folder="529.03.14" Template="Plantilla_Transferencia.xlsx" />
+          <transition code="ToEliminateCasefolder2.F@" output_metadata="DatosRetDisp.Coment" ini_state="SelectCasefolder" compress="true" action="compress" FileDocument="Ir a eliminación (x selección)" DocumentType="999.ToEliminateCasefolder" Folder="529.03.14" Template="Plantilla_Transferencia.xlsx" />
+          <transition code="ToIsEliminated.F@" output_metadata="DatosRetDisp.Coment" ini_state="EliminateCasefolder" compress="true" action="delete" FileDocument="Confirmar eliminación (final)" DocumentType="999.ToIsEliminated" Folder="529.03.10" Template="Plantilla_Eliminacion.xlsx">
+            <metadata code="Exp.UbicFisica.FechaIni3" Name="INICIAL" />
+            <metadata code="Exp.UbicFisica.FechaFin3" Name="FINAL" />
+            <metadata code="Exp.UbicFisica.Folios" Name="FOLIOS" />
+            <metadata code="Exp.UbicFisica.Carpeta" Name="NUMERO DE LA UNIDAD DOCUMENTAL SSPD" />
+            <metadata code="DOC.ESQ.ELIM.FINAL" Name="NUMERO DE LA UNIDAD DOCUMENTAL DATABOX" />
+            <metadata code="Exp.UbicFisica.Signatura" Name="NUMERO CAJA SSPD" />
+            <metadata code="DOC.ESQ.ELIM.FINAL" Name="NUMERO CAJA DATABOX" />
+            <metadata code="DOC.ESQ.ELIM.FINAL" Name="NUMERO CAJA MTI" />
+            <metadata code="DOC.ESQ.ELIM.CAJA" Name="NUMERO CAJA ALPOPULAR" />
+            <metadata code="DOC.ESQ.ELIM.CAJA" Name="CAR" />
+            <metadata code="DOC.ESQ.ELIM.CAJA" Name="AZ" />
+            <metadata code="DOC.ESQ.ELIM.CAJA" Name="LB" />
+            <metadata code="DOC.ESQ.ELIM.CARPETAS" Name="Fisico" />
+            <metadata code="DOC.ESQ.ELIM.TOMOS" Name="Electronico" />
+            <metadata code="DOC.ESQ.ELIM.OTROS" Name="Físico/Electrónico" />
+            <metadata code="DOC.ESQ.ELIM.VOLUMEN" Name="FRECUENCIA DE CONSULTA" />
+            <metadata code="DOC.ESQ.ELIM.VOLUMEN" Name="OBSERVACIONES" />
+            <metadata code="DOC.ESQ.ELIM.CARPETAS" Name="Carpetas" />
+            <metadata code="DOC.ESQ.ELIM.TOMOS" Name="Tomos" />
+            <metadata code="DOC.ESQ.ELIM.OTROS" Name="Otros" />
+            <metadata code="DOC.ESQ.ELIM.VOLUMEN" Name="Volumen" />
+          </transition>
+          <transition code="ToConservedInAH.F@" output_metadata="DatosRetDisp.Coment" ini_state="TransferToAH" compress="false" action="compress" FileDocument="Confirmar conservación (final)" DocumentType="999.ToEliminateCasefolder" Folder="529.03.14" Template="Plantilla_Transferencia.xlsx" />
+        </transitions>
+      </subseries>
+    </requiredTime>
+  </requiredTimes>
+</compressContentsConfig>

@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.2" assembly="Adapting.Core" namespace="Adapting.Core.Application">
+  <class name="ConfigurationEntry" table="Configuration">
+    <composite-id>
+      <key-property name="Section" column="section" length="450"/>
+      <key-property name="Keyword" column="keyword" length="450" />
+    </composite-id>
+    <property name="Value" column="value" />
+    <property name="Description" column="description" />
+    <property name="Private" column="private" not-null="0" />
+  </class>
+</hibernate-mapping>

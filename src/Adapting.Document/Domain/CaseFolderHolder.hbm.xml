@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.2" assembly="Adapting.Document" namespace="Adapting.Document.Domain">
+  <class name="CaseFolderHolder" table="CaseFolderHolders">
+    <id name="Id" column="id" unsaved-value="00000000-0000-0000-0000-000000000000">
+      <generator class="guid.comb" />
+    </id>
+
+
+    <many-to-one class="CaseFolderElement" name="CaseFolderElement" column="caseFolderElementId" />
+
+    <!--<many-to-one class="Document" name="Document" column="documentId"/>-->
+    <many-to-one name="Document" class="Document" not-null="false"  column="documentId"/>
+
+  </class>
+</hibernate-mapping>

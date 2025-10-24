@@ -1,0 +1,60 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<workflow xmlns="urn:workflow-configuration">
+  <states>
+    <state>Pending</state>
+    <state>Approved</state>
+    <state>Archived</state>
+    <state>Rejected</state>
+  </states>
+  <transitions>
+    <transition name="Approve">
+      <initialStates>Pending</initialStates>
+      <finalState>Approved</finalState>
+      <roles>
+        <role>__REG__</role>
+      </roles>
+      <actions>
+        <action type="SendMail">
+          <params>
+            <param name="message">Ejecutada acción 1 de la transición Aprovar. </param>
+          </params>
+        </action>
+        <action type="SendMail">
+          <params>
+            <param name="message2">Ejecutada acción 2 de la transición Aprovar. </param>
+          </params>
+        </action>
+      </actions>
+    </transition>
+    <transition name="Archive">
+      <initialState>Approved</initialState>
+      <finalState>Archived</finalState>
+      <roles>
+        <role>__ADM__</role>
+        <role>__PART__</role>
+        <role>__SUP__</role>
+      </roles>
+      <actions>
+        <action type="SendMail">
+          <params>
+            <param name="message">Documento archivado! (Message from xml)</param>
+          </params>
+        </action>
+      </actions>
+    </transition>
+    <transition name="Reject">
+      <initialState>Pending</initialState>
+      <finalState>Rejected</finalState>
+      <roles>
+        <role>__ADM__</role>
+      </roles>
+      <actions>
+        <action type="SendMail">
+          <params>
+            <param name="message">Documento rechazado! (Message from xml)</param>
+          </params>
+        </action>
+      </actions>
+    </transition>
+  </transitions>
+</workflow>

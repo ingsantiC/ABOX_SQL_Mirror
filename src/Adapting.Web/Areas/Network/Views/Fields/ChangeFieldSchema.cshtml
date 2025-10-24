@@ -1,0 +1,68 @@
+﻿@model Adapting.Network.Web.Models.Contents.FieldViewModel
+
+@using Microsoft.Web.Mvc
+@using Adapting.Core.Web.Extensions
+
+@{
+    Layout = "~/Views/Shared/_TwoColumn.cshtml";
+}
+
+@section Head{
+    @Html.Include().Scripts(new[] { "PopupLib.js" }).Join().Compress().Render()
+    <script type="text/javascript">
+
+        function ChangeFieldSchema() {
+            if (confirm('@(new MvcHtmlString(Html.Resource("Messages, AreYouSureChangeFieldSchema")))')) {
+                $("#form").submit();
+            }
+        }  
+    </script>
+}
+<div id="Previsualizar">
+        <a href="#" class="vermas">@Html.Resource("Core, Preview")</a>
+</div>
+    @using (Html.BeginForm("ChangeFieldSchema", "Fields", FormMethod.Post, new { id = "form", name = "form"}))
+    {
+    @Html.HiddenFor(x => x.Id)
+    @Html.Hidden("entity",Model.EntityName)
+
+    <div class="tabs">
+        <ul>
+            <li><a href="#tabBasicData" id="atabBasicData" class="selected">
+                @Html.Resource("Core, BasicData")</a></li></ul>
+    </div>
+    <div id="tabBasicData" class="tab-content">
+        <table class="grid">
+            <tr>
+                <td class="tcolumna1">
+                    @Html.Resource("Core, CurrentEntity", new []{Html.Resource("Core, Schema") })
+                </td>
+                <td class="tcolumna2">
+                    @((Model.Item.Schema != null && Model.Item.Schema.Name != null)?Model.Item.Schema.Name.SingleString:string.Empty)
+                </td>
+            </tr>
+            <tr>
+                <td class="tcolumna1">
+                    @Html.Resource("Core, NewEntityParameter", new[] { Html.Resource("Core, Schema").ToLower() })
+                </td>
+            
+                <td class="tcolumna2">                                                
+                     @Html.DropDownList("schemaId",new SelectList(Model.Schemas,"Id", "Name.SingleString",
+                                              Model.Item.Schema == null
+                                                          ? 0
+                                                          : Model.Item.Schema.Id))
+                    @Html.ValidationMessage("schemaId")
+                </td>
+                </tr>           
+        </table>
+    </div>
+    <div id="Caccionesficha">
+        @Html.AntiForgeryToken()
+        @Html.Hidden("accept",Html.Resource("Core, Accept"))
+        @Html.Hidden("cancel",Html.Resource("Core, Cancel"))
+        @Html.Hidden("selectedTab", Model.SelectedTab)
+        @Html.Hidden("actionToRedirect", "")
+        @Html.Button("saveButton", Html.Resource("Core, Change"), HtmlButtonType.Button, "javaScript:ChangeFieldSchema();")
+        @Html.ActionLink(Html.Resource("Core, Cancel"), "List", "Filds", new { Id = Model.Id, schemaId = (Model.Item.Schema!=null)?Model.Item.Schema.Id.ToString():string.Empty, entity = Model.EntityName }, null)
+    </div>
+    }

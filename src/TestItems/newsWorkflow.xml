@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<workflow xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="Content/Xsd/workflow.xsd">
+	<states>
+		<state>Pending</state>
+		<state>Published</state>
+		<state>Archived</state>
+  </states>
+	<transitions>
+		<transition name="Publish">
+			<initialState>Pending</initialState>
+			<finalState>Published</finalState>
+			<actions>
+				<action type="ShowMessage">
+					<params>
+						<param name="message">Ejecutada acción 1 de la transición Publicar. </param>
+					</params>
+				</action>
+				<action type="ShowMessage">
+					<params>
+						<param name="message2">Ejecutada acción 2 de la transición Publicar. </param>
+					</params>
+				</action>
+			</actions>
+		</transition>
+		<transition name="Archive">
+			<initialState>Published</initialState>
+			<finalState>Archived</finalState>
+			<actions>
+				<action type="ShowMessage">
+					<params>
+						<param name="message">Noticia archivada! (Message from xml)</param>
+					</params>
+				</action>
+			</actions>
+		</transition>
+  </transitions>
+</workflow>

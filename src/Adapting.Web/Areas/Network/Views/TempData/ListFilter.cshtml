@@ -1,0 +1,17 @@
+﻿@model Adapting.Network.Models.TempData.TempDataFilter
+
+@using Adapting.Core.Web.Extensions;
+
+
+    @Html.Hidden("pageSize", Model.PageSize)
+    <table id="filterTable" class="grid dosfields">
+        <tbody>
+        <tr>
+            <td class="tcolumna1"><label for="filterString">@Html.Resource("Core, Code")</label></td>
+            <td class="tcolumna2">@Html.TextBox("filterString")</td>
+            
+            <td class="tcolumna1"><label for="filterStringUserName">@Html.Resource("Core, UserName")</label></td>
+            <td class="tcolumna2">@Html.TextBox("filterStringUserName")</td>
+        </tr>             
+       </tbody>
+    </table>      

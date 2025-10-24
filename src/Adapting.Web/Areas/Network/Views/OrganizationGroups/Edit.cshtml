@@ -1,0 +1,79 @@
+﻿@model Adapting.Network.Models.Membership.OrganizationGroupFormViewModel
+           
+@using Adapting.Core.Web.Extensions;
+@using Adapting.Network.Web.Helpers;
+@using Microsoft.Web.Mvc;
+@using System.Web.Mvc.Html;
+@using Adapting.Core.Membership
+
+@{
+    Layout = "~/Views/Shared/_TwoColumn.cshtml";
+}
+
+@section Head{
+    @Html.Include().Scripts(new[] { "ListFunctions.js", "EditFunctions.js", "PopupLib.js" }).Join().Compress().Render()
+   
+}
+
+
+@using (Html.BeginForm("Save", ViewContext.RouteData.GetRequiredString("controller"), FormMethod.Post, new { id = "form", name = "form", enctype = "multipart/form-data" }))
+{
+    @Html.HiddenFor(x => x.Id)    
+   
+     <div class="tabs">
+        <ul>
+            <li><a href="#tabBasicData" id="atabBasicData" class="selected">
+                @Html.Resource("Core,BasicData")</a></li></ul>
+    </div>
+    <div id="tabBasicData" class="tab-content">
+        <table class="grid">
+            <tr>
+                <td class="tcolumna1" style="width: 100px;">
+                    @Html.Label(Model.Item, "Name", Html.Resource("Core, Name")):
+                </td>
+                <td class="tcolumna2">
+                    @Html.TextBox("name", Model.Item.Name ?? "", new { size = 106 })
+                    @Html.ValidationMessage("name")
+                </td>
+            </tr>
+            <tr>
+                    <td class="tcolumna1">@Html.Label(Model.Item, "Code", Html.Resource("Core, Code")) *:</td>
+                    <td class="tcolumna2">
+                       <!--if (!Model.IsNew())
+                           {
+                             Model.Item.Code
+                             Html.Hidden("code", Model.Item.Code)
+                        }else{-->
+                             @Html.UniqueCodeTextbox("code", Model.Item.Code, Url.Action("IsCodeAvailable" , "OrganizationGroups", new { oldCode = Model.Item.Code ?? ""}), new { size = 106 })
+                             @Html.ValidationMessage("code")
+                        <!--}-->             
+                    </td>
+                </tr>
+            <tr>
+                <td class="tcolumna1">
+                    @Html.Label(Model.Item, "Description", Html.Resource("Core, Description")):
+                </td>
+                <td class="tcolumna2">
+                    @Html.TextArea("description", Model.Item.Description, new { cols = 103 })
+                    @Html.ValidationMessage("description")
+                </td>
+            </tr>
+            <tr>
+                <td class="tcolumna1" style="width: 100px;">
+                    @Html.Label(Model.Item.Organizations, "Name", Html.Resource("Core, Organizations")):
+                </td>
+                <td class="tcolumna2">
+                    @(Html.ModalPopup<Organization, Guid>("hOrganizations", Url.Action("ShowPopupOrganizations", "Organizations"), Html.Resource("Core, organizations"), Model.Item.Organizations))
+                </td>
+            </tr>
+        </table>
+    </div> 
+    
+ <div id="Caccionesficha">
+        @Html.AntiForgeryToken()
+        @Html.Hidden("actionToRedirect", "")
+        @Html.Button("saveCloseButton", Html.Resource("Core, Save"), HtmlButtonType.Submit, string.Format("javaScript:saveCloseMethod(\'{0}\');", Url.Action("List")))
+        @Html.SubmitButton("saveButton", Html.Resource("Core, SaveAndContinue"))
+        @Html.ActionLink(Html.Resource("Core,Cancel"), "List", "OrganizationGroups")
+    </div>
+}

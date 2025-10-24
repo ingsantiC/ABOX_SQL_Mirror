@@ -1,0 +1,22 @@
+﻿@model Adapting.Core.Web.Models.Workflow.WorkflowFilter
+           
+@using Adapting.Core.Web.Extensions;
+
+@Html.Hidden("pageSize", Model.PageSize)
+<table id="filterTable" class="grid dosfields">
+    <tbody>
+        <tr>
+            <td class="tcolumna1">
+                <label for="filterString">@Html.Resource("Core, Name")</label>
+            </td>
+            <td class="tcolumna2">@Html.TextBox("filterString")
+            </td>
+            <td class="tcolumna1">
+                <label for="state">@Html.Resource("Workflow, Entity") *</label>
+            </td>
+            <td class="tcolumna2">
+                @Html.DropDownList("entity", new SelectList(Model.Entities, "Key", "Value", Model.EntityName), Html.Resource("Workflow, SelectEntity"))
+            </td>
+        </tr>
+    </tbody>
+</table>

@@ -1,0 +1,86 @@
+﻿@model Adapting.AboxReport.Models.AboxReportTypeListViewModel
+@using Adapting.Network.Web.Helpers;
+@using MvcContrib.Pagination;
+@using MvcContrib.UI.Grid;
+@using MvcContrib;
+@using Adapting.Core.Web.Extensions;
+@using Microsoft.Web.Mvc;
+@using Adapting.AboxReport.Domain; 
+
+@{  
+   Layout = "~/Views/Shared/_ThreeColumn.cshtml";
+}
+ 
+@section Head{
+    @Html.Include().Scripts(new[] { "ListFunctions.js"}).Join().Compress().Render()
+}
+
+    @using (Html.BeginForm("MultipleDelete", "AboxReportTypes", FormMethod.Post, new { id = "form" }))
+    {
+
+      <div id="ListContent">
+      <div class="Caccioneslistado">
+
+           @Html.DrawMultipleActions(Url, Model.ButtonActions, Model.DropDownActions, Model.Items.Count(), "Caccionesmultiples")
+
+          <div class="Caccionesindependientes">
+
+               @Html.Button("newAboxReportType", string.Format("{0} {1}", Html.Resource("AboxReport, NewF"), Html.Resource("AboxReport, AboxReportType")), HtmlButtonType.Button, "location.href='" + Url.Action("New") + "'")
+
+          </div>
+
+      </div>
+
+       @Html.ExtendedPager(Model.Items.AsPagination(Model.ListInfo.Page, Model.ListInfo.PageSize), Html.Resource("AboxReport, AboxReportType"), true, false)         
+
+       @{ Html.Grid(Model.Items.AsPagination(Model.ListInfo.Page, Model.ListInfo.PageSize))
+
+              .Columns(column =>
+
+                           {                                                           
+                               column.For(p => Html.CheckThis(p.Id)).Named(Html.CheckAll()).Encode(false).HeaderAttributes(Class => "tcolumnapeq");
+
+                               column.For(p => Html.EditViewLink(p.Name, "Show", "Edit", "AboxReportTypes", new { Id = p.Id }, new { Id = p.Id }) + (Html.ImageActionLink(Url.Content("~/Content/Images/folder_info.gif"), p.Name, "Show", "AboxReportTypes", new { Id = p.Id }))                                                   
+                                                   ).Encode(false).HeaderAttributes(new Hash(Class => "tcolumnagran", scope => "col")).Named(Html.OrderbyLink(Html.Resource("AboxReport, Name"), "Name"));
+
+                               column.For(p => p.Code).Named(Html.OrderbyLink(Html.Resource("AboxReport, Code"), "code"));                       
+
+                               column.For(p => Html.Resource("Core," + p.Entity)).Named(Html.OrderbyLink(Html.Resource("AboxReport, Entity"), "entity"));
+                               
+                               column.For(p => p.Description).Named(Html.OrderbyLink(Html.Resource("AboxReport, Description"), "description"));
+
+                               column.For(p => Html.ImageActionLink(Url.Content("~/Content/Images/DuplicateReport.png"),
+                                                                    "Duplicar",
+                                                                    "DuplicateReportType",
+                                                                    "AboxReportTypes",
+                                                                    new {p.Id, area = "AboxReport"}));
+
+                           })
+
+              .Empty(string.Format("<span class=\"tdempty\" >{0}</span>", Html.Resource("AboxReport, NoAboxReportType")))
+
+              .Render(); } 
+
+      <div class="Caccioneslistado">
+
+           @Html.DrawMultipleActions(Url, Model.ButtonActions, Model.DropDownActions, Model.Items.Count(), "Caccionesmultiples")
+
+          <div class="Caccionesindependientes">
+
+               @Html.Button("newAboxReportType", string.Format("{0} {1}", Html.Resource("AboxReport, NewF"), Html.Resource("AboxReport, AboxReportType")), HtmlButtonType.Button, "location.href='" + Url.Action("New") + "'")
+
+          </div>
+
+      </div> 
+
+       @Html.ExtendedPager(Model.Items.AsPagination(Model.ListInfo.Page, Model.ListInfo.PageSize), Html.Resource("AboxReport, AboxReportType"), false, false)
+
+      </div>
+
+   } 
+
+    @section OtherActionsContent{
+
+     @Html.DrawActionBox(Url, Model.RelatedActions)
+
+   }

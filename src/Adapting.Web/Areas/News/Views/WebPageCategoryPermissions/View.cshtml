@@ -1,0 +1,43 @@
+﻿@model StaticContentPermissionsFormViewModel
+
+@using Adapting.Network.Web.Helpers
+@using Adapting.Core.Web.Extensions
+@using Adapting.Network.Models.Contents
+
+@{
+    Layout = "~/Views/Shared/_ThreeColumn.cshtml";
+}
+
+@section Head
+{
+    @Html.Include().Scripts(new[] { "PopupSelectFolderLib.js", "PopupLinkFolderLib.js", "TabFunctions.js" }).Join().Compress().Render()
+}
+
+
+@Html.Tabs(Model.LeftTabsActions, "tabs")
+@Html.Tabs(Model.RigthTabsActions, "tabs1")
+@Html.Hidden("id", Model.Item.StaticContent.Id)
+
+
+@using (Html.BeginForm("View", "WebPageCategories", FormMethod.Post, new { id = "form", name = "form" }))
+{ 
+     <div id="tabBasicData" class="tab-content">      
+  
+        @{Html.RenderPartial("ViewPermissions", Model.PermissionsViewModel);}
+        <br /> <br />
+        
+    @if (Model.CanAssignPermissions)
+       {
+       @Html.ImageActionLink("~/Content/Images/Assign.png", Html.Resource("Core, AssignPermissions"), "Step1", "StaticPermissions", Html.Resource("Core, AssignPermissions"), new { staticId = Model.Item.StaticContent.Id })
+       @Html.ActionLink(Html.Resource("Core, AssignPermissions"), "Step1", "StaticPermissions", new { staticId = Model.Item.StaticContent.Id, area = "Network" }, new { })
+    } 
+    
+    </div>
+ }
+     @{Html.RenderPartial("ViewActions", Model);}   
+
+    
+@section OtherActionsContent
+{
+     @Html.DrawRelatedActionBox(Model.RelatedActions)
+}

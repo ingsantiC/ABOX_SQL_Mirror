@@ -1,0 +1,33 @@
+﻿@model ArticleMultipleTransitionFilter
+
+@using Adapting.Core.Web.Extensions
+@using Adapting.News.Filters
+@using Adapting.Core.Workflow
+ 
+ <script type="text/javascript">
+     $(document).ready(function () {
+         if ($("#hArticleTypeId").val() != "" && $("#hArticleTypeId").val() != "undefined" && $("#hArticleTypeId").val() != null) {
+             $("#transitions").show();
+             fillDropDownTransitions($("#hArticleTypeId").val(), $("#workflowState").val());
+         }
+      
+         $("#hArticleTypeId").change(function () {
+             fillDropDownTransitions($("#hArticleTypeId").val(), $("#workflowState").val());
+             $("#transitions").show();
+         });
+
+     });
+     
+    </script>
+
+
+<tr id="divSelectType"  @string.Format("style=display:{0}", Model.MultipleTransitionFilterType == MultipleTransitionFilterType.Type ? "table-row" : "none")>
+    <td class="tcolumna1" style="width:100px;">
+        <label for="filterString">
+            @Html.Resource("News, ArticleType")</label>
+    </td>
+    <td class="tcolumna2">
+        @Html.DropDownList("hArticleTypeId", new SelectList(Model.ArticleTypes, "Id", "Name.SingleString", Model.EntityType), "Seleccione tipo")
+        @Html.ValidationMessage("hArticleTypeId")
+    </td>
+</tr>

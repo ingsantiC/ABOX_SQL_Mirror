@@ -1,0 +1,67 @@
+﻿@using Adapting.Core.Web.Extensions
+@using Adapting.Core.Web.Settings
+@using Microsoft.Web.Mvc
+@model Adapting.Core.Web.Models.NotFoundViewModel
+           
+@{
+    Layout = "~/Views/Shared/_TwoColumn.cshtml";
+}
+
+<style>
+
+    #elmahTable {
+        width: 80%;
+        color: black;
+    }
+    #elmahTable p{
+        margin-left:0px;
+    }
+</style>
+<script type="text/javascript">
+    $(document).ready(function () {
+        var urlName = window.location.origin + AppConfig.baseUrl + "elmah.axd/detail?id=" + "@Model.IdElmah"
+        $('#linkelmah').attr('href', urlName)
+
+    });
+ </script>
+
+@{
+    <div>
+        <div class="warningtools">
+            <div id="div.warning">
+
+                <h1>@Html.Resource("Core, Error500Body1")</h1>
+
+                <p>@Html.Resource("Core, Error500Body2_1") @Html.Mailto(@Html.Resource("Core, Error500Body2_2"), @MailSettings.Current.ContactMail) @Html.Resource("Core, Error500Body2_3")</p>
+
+                <p>@Html.Resource("Core, Error500Body3")</p>
+
+                <p>@Html.Resource("Core, Error500Body4")</p>
+
+                <table id="elmahTable" border="1">
+                    <tr>
+                        <td><p>Host</p></td>
+                        <td><p>Code</p></td>
+                        <td><p>Type</p></td>
+                        <td><p>Error</p></td>
+                    </tr>
+                    <tr>
+                        <td><p>@Model.Host</p></td>
+                        <td><p>@Model.Code</p></td>
+                        <td><p>@Model.TypeError</p></td>
+                        <td><p>@Model.Error <a id="linkelmah" href="">Details</a></p> </td>
+                    </tr>
+
+                </table>
+
+            </div>
+        </div>
+
+        <div align="center">
+        @if (!string.IsNullOrEmpty(GlobalSettings.Current.Error500Image))
+        {
+            @Html.Image(string.Format("~/Content/Images/{0}",GlobalSettings.Current.Error500Image),Html.Resource("Core, Error500"))
+        }
+        </div>
+    </div>
+}

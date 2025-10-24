@@ -1,0 +1,449 @@
+﻿@model Adapting.AboxReport.Models.AboxReportFormViewModel
+
+@using Adapting.Common.Culture;
+@using Adapting.Common.Util;
+
+@using Adapting.AboxReport.Helpers;
+
+@using Adapting.Core.Web;
+@using Adapting.Core.Web.Extensions;
+@using Adapting.Core.Contents;
+@using Adapting.Core.Metadata;
+@using Adapting.Core.Web.Extensions;
+@using Adapting.Core.Web.Settings;
+@using Adapting.Core.Web.Helpers;
+@using Adapting.Core.Application;								 
+
+@using Adapting.Document.Domain;
+@using Adapting.Document.Domain;
+
+@using Adapting.Network.Web.Helpers;
+
+@using System;
+@using System.Threading;
+@using System.Web.Mvc.Html;
+@using Microsoft.Practices.ServiceLocation;										   
+@using Microsoft.Web.Mvc;
+
+@{
+   Layout = "~/Views/Shared/_TwoColumn.cshtml";
+}
+
+@section Head{
+   @Html.Include().Scripts(new[] { "EditFunctions.js", "ui.datepicker-es.js", "adapting.aboxreport.aboxreport.edit.js", "ListFunctions.js", "PopupLib.js"}).Join().Compress().Render()
+  
+    <script type="text/javascript">
+        
+        var editUtils = adapting.aboxreport.aboxreport.edit;
+
+        function clearComboBoxFields() {
+
+            $("#groupby>option").remove();
+            $('#groupby').append('<option value=""> -- Seleccione --</option>');
+
+            $("#order1>option").remove();
+            $('#order1').append('<option value=""> -- Seleccione --</option>');
+
+            $("#order2>option").remove();
+            $('#order2').append('<option value=""> -- Seleccione --</option>');
+
+            $("#order3>option").remove();
+            $('#order3').append('<option value=""> -- Seleccione --</option>');
+
+            if ($("#entity").children(":selected").val() === "Document") {
+                $("#trShowVersion").show();
+            } else {
+                $("#trShowVersion").hide();
+            }
+
+        }
+
+            function showDaysMonth() {
+                $('#selectDaysMonth').toggle('slow');
+            }
+        
+        
+    </script> 
+
+}
+
+@using (Html.BeginForm("Save", ViewContext.RouteData.GetRequiredString("controller"), FormMethod.Post, new { id = "form", name = "form", enctype = "multipart/form-data" }))
+{
+   @Html.HiddenFor(x => x.Id)  
+
+   @Html.Tabs(Model.LeftTabsActions, "tabs") 
+
+  <div id="tabBasicData" class="tab-content">
+      <table class="grid">
+          
+          <tr>
+
+              <td class="tcolumna1">@Html.Label(Model.Item, "code", Html.Resource("AboxReport, Code")):</td>
+
+              <td class="tcolumna2">
+                   @Html.TextBox("code", Model.Item.Code)
+                   @Html.ValidationMessage("code")
+              </td>
+
+          </tr>
+
+          <tr>
+
+            <td class="tcolumna1">@Html.Label(Model.Item, "name", Html.Resource("AboxReport, Name")):</td>
+
+              <td class="tcolumna2">
+                   @Html.TextBox("name", Model.Item.Name)
+                   @Html.ValidationMessage("name")
+              </td>
+
+          </tr>
+
+      <tr>
+
+          <td class="tcolumna1">@Html.Label(Model.Item, "entity", Html.Resource("AboxReport, Entity")):</td>
+
+          <td class="tcolumna2">
+
+              @Html.DropDownList("entity", Model.Entities, "-- " + Html.S("Entities") + " --", new { onchange = 
+                  "editUtils.populateAboxReportTypes('" + Url.Action("PopulateAboxReportTypes", "AboxReports") + "')," +  
+                  "editUtils.populateSearchs('" + Url.Action("PopulateSearchs", "AboxReports") + "')," +                                                        
+                  "clearComboBoxFields();"
+              })               
+                                                            
+              @Html.ValidationMessage("entity")
+          </td>
+
+      </tr>
+      
+      <tr id="trShowVersion" style ="@if (Model.Entity != "Document")
+                                     {
+                                         @("display: none;");
+                                     }">
+                                    
+          <td class="tcolumna1">@Html.Label(Model.Item, "showVersionLabel", Html.Resource("AboxReport, ShowVersion")):</td>
+          <td class="tcolumna2">@Html.CheckBox("showVersion",Model.Item.ShowDocVersion)</td>
+      </tr>
+          
+      @if (Model.Categories.Count > 0)
+          {
+                <tr>
+                    <td class="tcolumna1">
+                        @Html.Label(Model.Categories, "Name", Html.Resource("News, Categories"))
+                    </td>
+                    <td class="tcolumna2">                      
+                            @Html.DropDownList("category", new SelectList(Model.Categories, "Id", "Name.SingleString" , Model.Item.AboxReportCategory !=null ? Model.Item.AboxReportCategory.Id.ToString(): string.Empty),"Seleccione una categoría")
+                            <br />
+                        @Html.ValidationMessage("category")
+                    </td>
+                </tr>
+          }
+
+          <tr>
+
+            <td class="tcolumna1">@Html.Label(Model.Item, "aboxreporttype", Html.Resource("AboxReport, AboxReportType")):</td>
+
+              <td class="tcolumna2">
+                   @Html.DropDownList("aboxreporttype", Model.AboxReportTypes, "-- " + Html.Resource("AboxReport, AboxReportTypes") + " --", new { onchange = 
+                                                          "editUtils.populateFields('" + Url.Action("PopulateFields", "AboxReports") + "');" })                   
+                   @Html.ValidationMessage("aboxreporttype")
+              </td>
+
+          </tr>
+
+          <tr>
+
+            <td class="tcolumna1">@Html.Label(Model.Item, "savesearch", Html.Resource("AboxReport, Search")):</td>
+
+              <td class="tcolumna2">
+                   @Html.DropDownList("savedsearch", Model.SavedSearchs, "-- " + Html.Resource("AboxReport, Searchs") + " --")                   
+                   @Html.ValidationMessage("savedsearch")
+              </td>
+
+          </tr>
+
+          <tr>
+
+            <td class="tcolumna1">@Html.Label(Model, "groupby", Html.Resource("AboxReport, GroupBy")):</td>
+
+              <td class="tcolumna2">
+                   @Html.DropDownList("groupby", Model.GroupByFields, "-- " + Html.Resource("AboxReport, Select") + " --")                                                         
+              </td>
+
+          </tr>
+
+          <tr>
+
+            <td class="tcolumna1">@Html.Label(Model, "sort1", Html.Resource("AboxReport, Sort")):</td>
+
+              <td class="tcolumna2">
+                   @Html.DropDownList("order1", Model.Order1Fields, "-- " + Html.Resource("AboxReport, Select") + " --")                   
+                   @Html.DropDownList("order1sorttype", Model.Order1SortTypes, "-- " + Html.Resource("AboxReport, Select") + " --")                                      
+              </td>             
+
+          </tr>
+
+          <tr>
+
+            <td class="tcolumna1">@Html.Label(Model, "sort2", "")</td>
+
+              <td class="tcolumna2">
+                   @Html.DropDownList("order2", Model.Order2Fields, "-- " + Html.Resource("AboxReport, Select") + " --")                   
+                   @Html.DropDownList("order2sorttype", Model.Order2SortTypes, "-- " + Html.Resource("AboxReport, Select") + " --")     
+              </td>
+
+          </tr>
+
+          <tr>
+
+            <td class="tcolumna1">@Html.Label(Model, "sort3", "")</td>
+
+              <td class="tcolumna2">
+                   @Html.DropDownList("order3", Model.Order3Fields, "-- " + Html.Resource("AboxReport, Select") + " --")                   
+                   @Html.DropDownList("order3sorttype", Model.Order3SortTypes, "-- " + Html.Resource("AboxReport, Select") + " --")     
+              </td>
+
+          </tr>
+          
+          <tr>
+
+            <td class="tcolumna1">@Html.Label(Model.Item, "checkPermissions", Html.Resource("AboxReport, CheckPermissions")):</td>
+            
+              <td class="tcolumna2">
+                   @Html.CheckBox("checkPermissions", Model.Item.CheckPermissions)                   
+                   @Html.ValidationMessage("checkPermissions")
+              </td>
+
+          </tr>
+
+          <tr>
+
+            <td class="tcolumna1">@Html.Label(Model.Item, "allowSelection", Html.Resource("AboxReport, AllowSelection")):</td>
+            
+              <td class="tcolumna2">
+                   @Html.CheckBox("allowSelection", Model.Item.AllowSelection)                   
+                   @Html.ValidationMessage("allowSelection")
+              </td>
+
+          </tr>
+          
+	@{
+		var ConfigurationService_= ServiceLocator.Current.GetInstance<IConfigurationService>();
+		var result = ConfigurationService_.GetBoolValue("Network", "ReportAutomatic");
+		if (result)
+		{
+          <tr>
+
+            <td class="tcolumna1">@Html.Label(Model.Item, "automaticGenerate", Html.Resource("AboxReport, AutomaticGenerate")):</td>
+            
+              <td class="tcolumna2">
+                   @Html.CheckBox("automaticGenerate", Model.Item.AutomaticGenerate)                   
+                   @Html.ValidationMessage("automatic")
+              </td>
+
+          </tr>
+          
+          <tr>
+
+            <td class="tcolumna1">@Html.Label(Model.Item, "dayWeek", Html.Resource("AboxReport, dayWeek")):</td>
+            
+              <td class="tcolumna2">
+                      @Html.CheckBox("Lunes", Model.ListDayWeek[1]) @Html.Label(Model.Item, "dayWeek", Html.Resource("AboxReport, Monday"))
+                  <br/>
+                      @Html.CheckBox("Martes", Model.ListDayWeek[2]) @Html.Label(Model.Item, "dayWeek", Html.Resource("AboxReport, Tuesday"))
+                  <br/>
+                      @Html.CheckBox("Miercoles", Model.ListDayWeek[3]) @Html.Label(Model.Item, "dayWeek", Html.Resource("AboxReport, Wednesday"))
+                  <br/>
+                      @Html.CheckBox("Jueves", Model.ListDayWeek[4]) @Html.Label(Model.Item, "dayWeek", Html.Resource("AboxReport, Thursday"))
+                  <br/>
+                      @Html.CheckBox("Viernes", Model.ListDayWeek[5]) @Html.Label(Model.Item, "dayWeek", Html.Resource("AboxReport, Friday"))
+                  <br/>
+                      @Html.CheckBox("Sabado", Model.ListDayWeek[6]) @Html.Label(Model.Item, "dayWeek", Html.Resource("AboxReport, Saturday"))
+                  <br/>
+                      @Html.CheckBox("Domingo", Model.ListDayWeek[7]) @Html.Label(Model.Item, "dayWeek", Html.Resource("AboxReport, Sunday"))
+              </td>
+
+          </tr>
+          
+          <tr>
+
+            <td class="tcolumna1">@Html.Label(Model.Item, "dayMonth", Html.Resource("AboxReport, dayMonth")):</td>
+            
+              <td class="tcolumna2">
+                  <a href="javascript:showDaysMonth();" id="DaysMonth" >ver dias del mes</a>
+                  <div id="selectDaysMonth" style="display:none; width: 35%;">
+                      <table border="1">
+                          <tr>
+                              <td>
+                                  @Html.CheckBox("1", Model.ListDayMonth[1])&nbsp;1
+                              </td>
+                              <td>
+                                  @Html.CheckBox("2", Model.ListDayMonth[2])&nbsp;2
+                              </td>
+                              <td>
+                                  @Html.CheckBox("3", Model.ListDayMonth[3])&nbsp;3
+                              </td>
+                              <td>
+                                  @Html.CheckBox("4", Model.ListDayMonth[4])&nbsp;4
+                              </td>
+                              <td>
+                                  @Html.CheckBox("5", Model.ListDayMonth[5])&nbsp;5
+                              </td>
+                              <td>
+                                  @Html.CheckBox("6", Model.ListDayMonth[6])&nbsp;6
+                              </td>
+                              <td>
+                                  @Html.CheckBox("7", Model.ListDayMonth[7])&nbsp;7
+                              </td>
+                          </tr>
+                          <tr>
+                              <td>
+                                  @Html.CheckBox("8", Model.ListDayMonth[8])&nbsp;8
+                              </td>
+                              <td>
+                                  @Html.CheckBox("9", Model.ListDayMonth[9])&nbsp;9
+                              </td>
+                              <td>
+                                  @Html.CheckBox("10", Model.ListDayMonth[10])&nbsp;10
+                              </td>
+                              <td>
+                                  @Html.CheckBox("11", Model.ListDayMonth[11])&nbsp;11
+                              </td>
+                              <td>
+                                  @Html.CheckBox("12", Model.ListDayMonth[12])&nbsp;12
+                              </td>
+                              <td>
+                                  @Html.CheckBox("13", Model.ListDayMonth[13])&nbsp;13
+                              </td>
+                              <td>
+                                  @Html.CheckBox("14", Model.ListDayMonth[14])&nbsp;14
+                              </td>
+                          </tr>
+                          <tr>
+                              <td>
+                                  @Html.CheckBox("15", Model.ListDayMonth[15])&nbsp;15
+                              </td>
+                              <td>
+                                  @Html.CheckBox("16", Model.ListDayMonth[16])&nbsp;16
+                              </td>
+                              <td>
+                                  @Html.CheckBox("17", Model.ListDayMonth[17])&nbsp;17
+                              </td>
+                              <td>
+                                  @Html.CheckBox("18", Model.ListDayMonth[18])&nbsp;18
+                              </td>
+                              <td>
+                                  @Html.CheckBox("19", Model.ListDayMonth[19])&nbsp;19
+                              </td>
+                              <td>
+                                  @Html.CheckBox("20", Model.ListDayMonth[20])&nbsp;20
+                              </td>
+                              <td>
+                                  @Html.CheckBox("21", Model.ListDayMonth[21])&nbsp;21
+                              </td>
+                          </tr>
+                          <tr>
+                              <td>
+                                  @Html.CheckBox("22", Model.ListDayMonth[22])&nbsp;22
+                              </td>
+                              <td>
+                                  @Html.CheckBox("23", Model.ListDayMonth[23])&nbsp;23
+                              </td>
+                              <td>
+                                  @Html.CheckBox("24", Model.ListDayMonth[24])&nbsp;24
+                              </td>
+                              <td>
+                                  @Html.CheckBox("25", Model.ListDayMonth[25])&nbsp;25
+                              </td>
+                              <td>
+                                  @Html.CheckBox("26", Model.ListDayMonth[26])&nbsp;26
+                              </td>
+                              <td>
+                                  @Html.CheckBox("27", Model.ListDayMonth[27])&nbsp;27
+                              </td>
+                              <td>
+                                  @Html.CheckBox("28", Model.ListDayMonth[28])&nbsp;28
+                              </td>
+                          </tr>
+                          <tr>
+                              <td>
+                                  @Html.CheckBox("29", Model.ListDayMonth[29])&nbsp;29
+                              </td>
+                              <td>
+                                  @Html.CheckBox("30", Model.ListDayMonth[30])&nbsp;30
+                              </td>
+                              <td colspan="5">
+                                  @Html.CheckBox("31", Model.ListDayMonth[31])&nbsp; &nbsp; @Html.Label(Model.Item, "dayWeek", Html.Resource("AboxReport, LastDayMonth"))
+                              
+                              </td>
+                          </tr>
+                      </table> 
+                  </div>
+              </td>
+
+          </tr>
+        }
+	}  
+          <tr>
+              <td class="tcolumna1">@Html.Label(Model.Item, "TypeAnnex", Html.Resource("AboxReport, TypeAnnex")):</td>
+              <td class="tcolumna2">@AboxReportHelper.DropDownListSingle("TypeAnnex",Model.ListTypeAnnex,Model.Item.TypeAnnex)</td>
+          </tr>
+
+          <tr>
+
+              <td class="tcolumna1">@Html.Label(Model.Item, "editSearch", Html.Resource("AboxReport, EditSearch")):</td>
+
+              <td class="tcolumna2">
+                   @Html.CheckBox("editSearch", Model.Item.EditSearch)
+                   @Html.ValidationMessage("editSearch")
+              </td>
+
+          </tr>
+
+          <tr>
+
+            <td class="tcolumna1">@Html.Label(Model.Item, "documentType", Html.Resource("Document, DocumentType")):</td>
+            
+              <td class="tcolumna2">
+                    @(Html.ModalPopupWithUniqueResult<EntityTypeBase, Guid>("hDocumentTypeId", Url.Action("ShowPopupDocumentTypeSelection", "DocumentTypes", new { id = Guid.Empty, newMode = true, hasNotLinkedDocumentTypes = true, Area = "Document" }),  Html.Resource("Core, SelectType"), Model.Item.DocumentType, "720", "500"))
+                  @Html.Image("~/Content/Images/help.png",Html.Resource("AboxReport, AboxReportDocumentTypeHelp"))
+              </td>
+
+          </tr>  
+
+          <tr>
+
+            <td class="tcolumna1">@Html.Label(Model.Item, "logo", Html.Resource("AboxReport, Logo")):</td>
+            
+              <td class="tcolumna2">
+                    @AboxReportHelper.DrawTypeImageByData(Html, "aboxReportLogo", "AboxReports", "DeleteAboxReportLogo", "AboxReport", (Model.Item != null) ? Model.Item.Id.ToString() : string.Empty, "AboxReportLogo", string.Empty)                                                                                                    
+              </td>
+
+          </tr>  
+
+          <tr>
+
+            <td class="tcolumna1">@Html.Label(Model.Item, "description", Html.Resource("AboxReport, Description")):</td>
+            
+              <td class="tcolumna2">
+                   @Html.TextArea("description", Model.Item.Description)
+                   @Html.ValidationMessage("description")
+              </td>
+
+          </tr>          
+
+      </table>
+
+  </div>
+  
+  <div id="Caccionesficha">
+
+       @Html.AntiForgeryToken()
+       @Html.Hidden("actionToRedirect", "")
+       @Html.Button("saveCloseButton", Html.Resource("Core, Save"), HtmlButtonType.Submit, string.Format("javaScript:saveCloseMethod(\'{0}\');", Url.Action("List")))       
+       @Html.SubmitButton("saveButton", Html.Resource("Core, SaveAndContinue"))
+       @Html.ActionLink(Html.Resource("Core,Cancel"), "List", "AboxReportTypes")
+
+  </div>
+
+}
+

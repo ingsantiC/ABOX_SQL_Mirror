@@ -1,0 +1,594 @@
+﻿@using Syncfusion.MVC.EJ
+@using Adapting.Core.Web.Extensions
+@model Adapting.Document.Models.DocumentStatisticsListViewModel
+
+@{
+    Layout = "~/Areas/Document/Views/DocumentStatistics/_Layout.cshtml";
+}
+
+@section MainContent
+{
+    <section class="content">
+        <div id="chartDashboard"></div>
+        <div class="container-fluid">
+            <div class="row-custom">
+                <!-- ./col -->
+                <div class="col-lg-3 col-6">
+                    <!-- small box -->
+                    <div class="small-box bg-success">
+                        <div class="inner dashboardOptionView" name="document">
+                            <div id="shiva">
+                                <h3 id="dashboardDocument" class="white count">@Model.DashBoardDocument.Total</h3>
+                            </div>
+                            <p class="white">@Html.Resource("Document, Documents")</p>
+                        </div>
+                        @*<div class="icon">
+                    <i class="ion ion-stats-bars"></i>
+                </div>*@
+                        <a href="" class="small-box-footer dashboardOptionUpdate" name="dashboardDocument">@Html.Resource("Core, ToUpdate") @(!string.IsNullOrEmpty(Model.DashBoardDocument.LastUpdateDate) ? "(" + Model.DashBoardDocument.LastUpdateDate + ")" : "")</a>
+                    </div>
+                </div>
+                <!-- ./col -->
+                <div class="col-lg-3 col-6">
+                    <!-- small box -->
+                    <div class="small-box bg-info">
+                        <div class="inner dashboardOptionView" name="casefolder">
+                            <div id="shiva">
+                                <h3 id="dashboardCasefolder" class="white count">@Model.DashBoardCaseFolder.Total</h3>
+                            </div>
+
+                            <p class="white">@Html.Resource("Document, CaseFolders")</p>
+                        </div>
+                        @*<div class="icon">
+                    <i class="ion ion-bag"></i>
+                </div>*@
+                        <a href="" class="small-box-footer dashboardOptionUpdate" name="dashboardCasefolder">@Html.Resource("Core, ToUpdate") @(!string.IsNullOrEmpty(Model.DashBoardCaseFolder.LastUpdateDate) ? "(" + Model.DashBoardCaseFolder.LastUpdateDate + ")" : "")</a>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-6">
+                    <!-- small box -->
+                    <div class="small-box bg-warning">
+                        <div class="inner dashboardOptionView" name="folder">
+                            <div id="shiva">
+                                <h3 id="dashboardFolder" class="black count">@Model.DashBoardFolder.Total</h3>
+                            </div>
+
+                            <p class="black">@Html.Resource("Document, Folders")</p>
+                        </div>
+                        @*<div class="icon">
+                    <i class="ion ion-person-add"></i>
+                </div>*@
+                        <a href="" class="small-box-footer dashboardOptionUpdate" name="dashboardFolder">@Html.Resource("Core, ToUpdate") @(!string.IsNullOrEmpty(Model.DashBoardFolder.LastUpdateDate) ? "(" + Model.DashBoardFolder.LastUpdateDate + ")" : "")</a>
+                    </div>
+                </div>
+                <!-- ./col -->
+                <div class="col-lg-3 col-6">
+                    <!-- small box -->
+                    <div class="small-box bg-danger">
+                        <div class="inner dashboardOptionView" name="documentInactive">
+                            <div id="shiva">
+                                <h3 id="dashboardDocumentInactive" class="white count">@Model.DashBoardDocumentInactive.Total</h3>
+                            </div>
+
+                            <p class="white">@Html.Resource("Core, Document") @Html.Resource("Core, Inactive")</p>
+                        </div>
+                        @*<div class="icon">
+                    <i class="ion ion-pie-graph"></i>
+                </div>*@
+                        <a href="" class="small-box-footer dashboardOptionUpdate" name="dashboardDocumentInactive">@Html.Resource("Core, ToUpdate") @(!string.IsNullOrEmpty(Model.DashBoardDocumentInactive.LastUpdateDate) ? "(" + Model.DashBoardDocumentInactive.LastUpdateDate + ")" : "")</a>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-6">
+                    <!-- small box -->
+                    <div class="small-box bg-warning">
+                        <div class="inner dashboardOptionView" name="Container">
+                            <div id="shiva">
+                                <h3 id="dashboardContainer" class="white count">@Model.DashBoardContainer.Total</h3>
+                            </div>
+
+                            <p class="white">@Html.Resource("Core, Container")</p>
+                        </div>
+                        @*<div class="icon">
+                    <i class="ion ion-pie-graph"></i>
+                </div>*@
+                        <a href="" class="small-box-footer dashboardOptionUpdate" name="dashboardContainer">@Html.Resource("Core, ToUpdate") @(!string.IsNullOrEmpty(Model.DashBoardContainer.LastUpdateDate) ? "(" + Model.DashBoardContainer.LastUpdateDate + ")" : "")</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="charts-dashboard">
+            <div id="chartDashboard2"></div>
+            <div id="chartDashboard3"></div>
+            <div id="scrollcontent"></div>
+        </div>
+    </section>
+
+    <script>
+        // Para el manejo de los datos
+        let dataManger = new ej.DataManager(
+            {
+                url: "@Url.Action("UrlDataChartDashboard","DocumentStatistics")", crossDomain: true, adaptor: new ej.UrlAdaptor()
+            });
+
+        $("#chartDashboard").ejWaitingPopup()
+        $("#chartDashboard").ejWaitingPopup("show");
+
+        // Parametros que se envian al metodo
+        let currentDate = new Date();
+        let lastDate = new Date(currentDate.getFullYear() -1, currentDate.getMonth(), currentDate.getDay());
+
+        let query = ej.Query()
+            .addParams('groupBy', 'date')
+            .addParams("source", 'accesslog');
+
+        var serie1 = [];
+        var serie2 = [];
+
+        dataManger.executeQuery(query)
+            .done(function (e) {
+
+                serie1 = e.actual.result;
+                serie2 = e.actual.result2;
+
+                $('#chartDashboard').ejWaitingPopup('hide');
+
+                $('#chartDashboard').ejChart({
+                    commonSeriesOptions:
+                    {
+                        type: 'splinearea',
+                        enableAnimation: true,
+                        style: { border :{width: 2 }}
+                    },
+                    primaryXAxis: {
+                        title: { text: '@Html.Resource("Core, Month")' },
+                        labelIntersectAction: "trim",
+                        range: { interval: 1 },
+                        intervalType: 'Months',
+
+                    },
+                    primaryYAxis:
+                    {
+                        axisLine: { visible: false },
+                        majorTickLines: { visible: false },
+                        range: { min: 0 },
+                    },
+                    series: [
+                        {
+                            name: lastDate.getFullYear().toString(),
+                            dataSource: serie2,
+                            xName: 'DateFormat',
+                            yName: 'Total',
+                            border: { color: '#d2d6de', width: 2 },
+                            opacity: 0.5,
+					        fill: '#d2d6de',
+                            tooltip: {
+                                visible: true,
+                                template: 'Tooltip'
+                            }
+                        },
+                        {
+                            name: currentDate.getFullYear().toString(),
+                            dataSource: serie1,
+                            xName: 'DateFormat',
+                            yName: 'Total',
+                            border: { color: '#408fbd', width: 2 },
+                            opacity: 0.5,
+					        fill: '#408fbd',
+                            tooltip: {
+                                visible: true,
+                                template: 'Tooltip'
+                            }
+                        }
+                    ],
+                    title :{text: "@Html.Resource("Core, AccessLog")"},
+			        load:'loadTheme',
+                    crosshair: {
+                        visible: true,
+                        type: 'trackball'
+                    },
+                    isResponsive: true,
+                    legend: { visible: true }
+                });
+            });
+
+        $('.dashboardOptionUpdate').click(function (e) {
+
+            e.preventDefault();
+
+            let currentElement = this;
+            let option = $(currentElement).attr('name');
+
+            switch (option) {
+                case 'dashboardDocument':
+                    $.post("@Url.Action("UpdateDataDocument","DocumentStatistics")", function (data, status) {
+                        if (data != null) {
+                            $('#' + option).html(data.count)
+                            $(currentElement).text('Actualizar (' + data.lastUpdateDate + ')');
+                            loadNumber(option);
+                        }
+                    });
+                    break;
+                case 'dashboardCasefolder':
+                    $.post("@Url.Action("UpdateDataCaseFolder","DocumentStatistics")", function (data, status) {
+                        if (data != null) {
+                            $('#' + option).html(data.count)
+                            $(currentElement).text('Actualizar (' + data.lastUpdateDate + ')');
+                            loadNumber(option);
+                        }
+                    });
+                    break;
+                case 'dashboardFolder':
+                    $.post("@Url.Action("UpdateDataFolder","DocumentStatistics")", function (data, status) {
+                        if (data != null) {
+                            $('#' + option).html(data.count)
+                            $(currentElement).text('Actualizar ('+ data.lastUpdateDate + ')');
+                            loadNumber(option);
+                        }
+                    });
+                    break;
+                case 'dashboardDocumentInactive':
+                    $.post("@Url.Action("UpdateDataDocumentInactive","DocumentStatistics")", function (data, status) {
+                        if (data != null) {
+                            $('#' + option).html(data.count)
+                            $(currentElement).text('Actualizar (' + data.lastUpdateDate + ')');
+                            loadNumber(option);
+                        }
+                    });
+                    break;
+                case 'dashboardContainer':
+                    $.post("@Url.Action("UpdateDataContainer", "Containers", new {area="Archivo"})", function (data, status) {
+                        if (data != null) {
+                            $('#' + option).html(data.count)
+                            $(currentElement).text('Actualizar (' + data.lastUpdateDate + ')');
+                            loadNumber(option);
+                        }
+                    });
+                    break;
+            }
+        });
+
+        function loadNumber(option) {
+            $('#' + option).each(function () {
+                $(this).prop('Counter', 0).animate({
+                    Counter: $(this).text()
+                }, {
+                        duration: 1000,
+                        easing: 'swing',
+                        step: function (now) {
+                            $(this).text(Math.ceil(now));
+                        }
+                    });
+            });
+        }
+
+        //$('.count').each(function () {
+        //    $(this).prop('Counter', 0).animate({
+        //        Counter: $(this).text()
+        //    }, {
+        //            duration: 4000,
+        //            easing: 'swing',
+        //            step: function (now) {
+        //                $(this).text(Math.ceil(now));
+        //            }
+        //        });
+        //});
+
+        $('.dashboardOptionView').click(function (e) {
+
+            let currentElement = this;
+            let optionView = $(currentElement).attr("name");
+
+            switch (optionView) {
+                case 'document':
+                    GraphicAllDate({ url: '@Url.Action("UrlDataChartDashboard","DocumentStatistics")' }, '@Html.Resource("Core, DocumentsCreated")', '#28a745', 'document');
+                    break;
+                case 'casefolder':
+                    GraphicAllDate({ url: '@Url.Action("UrlDataChartDashboard","DocumentStatistics")' }, '@Html.Resource("Core, CaseFoldersCreated")', '#17a2b8', 'casefolder');
+                    break;
+                case 'folder':
+                    GraphicAllDate({ url: '@Url.Action("UrlDataChartDashboard","DocumentStatistics")' }, '@Html.Resource("Core, FoldersCreated")', '#ffc107', 'folder');
+                    break;
+                case 'documentInactive':
+                    GraphicAllDate({ url: '@Url.Action("UrlDataChartDashboard","DocumentStatistics")' }, '@Html.Resource("Core, DocumentsInactiveCreated")', '#dc3545', 'documentinactive');
+                    break;
+                case 'Container':
+                    GraphicAllDate({ url: '@Url.Action("UrlDataChartDashboard", "DocumentStatistics")' }, '@Html.Resource("Core, ContainersCreated")', '#28a745', 'container');
+
+                 break;
+
+            }
+        });
+        let data = [];
+
+        function GraphicAllDate(option, name, color, source) {
+
+            let date = new Date();
+
+            let currentDate = date.getFullYear().toString();
+            let lastDate = (date.getFullYear() - 1).toString();
+
+            // Para el manejo de los datos
+            let dataManger = new ej.DataManager(
+            {
+                url: option.url, crossDomain: true, adaptor: new ej.UrlAdaptor()
+            });
+
+            $('#charts-dashboard').html('<div id="chartDashboard2"></div><div id="chartDashboard3"></div><div id="scrollcontent"></div>');
+
+            $('#chartDashboard2').ejWaitingPopup()
+            $('#chartDashboard2').ejWaitingPopup('show');
+
+            $('#chartDashboard3').ejWaitingPopup()
+            $('#chartDashboard3').ejWaitingPopup('show');
+
+            let query = ej.Query()
+                .addParams('groupBy', 'date')
+                .addParams('source', source);
+
+            let query2 = ej.Query().addParams('source', source);
+
+            dataManger.executeQuery(query)
+                .done(function (e) {
+                    $('#chartDashboard2').ejWaitingPopup('hide');
+
+                    $('#chartDashboard2').ejChart({
+                        commonSeriesOptions:
+                        {
+                            type: 'column',
+                            enableAnimation: true,
+                            style: { border :{width: 2 }}
+                        },
+                        primaryXAxis: {
+                            title: { text: '@Html.Resource("Core, Month")' },
+                            labelIntersectAction: 'trim',
+                            range: { interval: 1 },
+                            intervalType: 'Months',
+
+                        },
+                        series: [
+                            {
+                                name: lastDate,
+                                dataSource: e.actual.result2,
+                                xName: 'DateFormat',
+                                yName: 'Total',
+                                fill: "#ddd",
+                                opacity: 0.8,
+                                tooltip: {
+                                    visible: true,
+                                    template: 'Tooltip'
+                                }
+                            },
+                            {
+                                name: currentDate,
+                                dataSource: e.actual.result,
+                                xName: 'DateFormat',
+                                yName: 'Total',
+                                fill: color,
+                                tooltip: {
+                                    visible: true,
+                                    template: 'Tooltip'
+                                }
+                            }
+                        ],
+                        zooming:
+                        {
+                            enable: true,
+                            type: 'y',
+                            enableMouseWheel: true,
+                            enableScrollbar: true,
+					        enableDeferredZoom:false
+                        },
+                        title: { text: name },
+			            load:'loadTheme',
+                        crosshair: {
+                            visible: true,
+                            type: 'trackball'
+                        },
+                        isResponsive: true,
+                        legend: { visible: true }
+                    });
+                });
+
+            dataManger.executeQuery(query2)
+                .done(function (e) {
+
+                    data = e.actual.result;
+
+                    $('#chartDashboard3').ejWaitingPopup('hide');
+
+                    $('#chartDashboard3').ejChart(
+                    {
+                        //Initializing Primary X Axis
+                        primaryXAxis:
+                        {
+                            labelFormat: 'yyyy, MMM',
+                            valueType: 'datetime',
+                            majorGridLines: { visible: false },
+                            labelIntersectAction: 'trim'
+                        },
+                        //Initializing Primary Y Axis
+                        primaryYAxis:
+                        {
+                            majorGridLines: { visible: false }
+                        },
+                        commonSeriesOptions: { type: 'area', enableAnimation: true },
+                        //Initializing Series
+                        series:[
+                            {
+                                name: name,
+                                dataSource: e.actual.result,
+                                xName: 'Date',
+                                yName: 'Total',
+                                border: { color, width: 2 },
+                                opacity: 0.5,
+					            fill: color,
+                                tooltip: {
+                                    visible: true,
+                                    template: 'Tooltip'
+                                }
+                            }
+                        ],
+                        zooming:
+                        {
+                            enable: true,
+                            type: 'y',
+                            enableMouseWheel: true,
+                            enableScrollbar: true,
+					        enableDeferredZoom:false
+                        },
+                        load: 'chartLoad',
+                        trackToolTip: 'trackballTooltip',
+                        title: { text: name },
+                        crosshair: {
+                            visible: true, type: 'trackball', line: { color: 'transparent' },
+                            },
+                        isResponsive: true,
+                        size: { height: '500' },
+                        legend: { visible: false },
+                        });
+
+                    let endDate = e.actual.endDate;
+
+                    $('#scrollcontent').ejRangeNavigator({
+                        enableDeferredUpdate: true,
+                        sizeSettings: { height: '75' },
+                        selectedRangeSettings: {
+                            start: new Date(endDate.getFullYear(), endDate.getMonth() - 12, endDate.getDate()).toLocaleString(),
+                            end: endDate.toLocaleString()
+                        },
+                        labelSettings: {
+                            higherLevel: {
+                                visible: true, labelPlacement: 'inside'
+
+                            },
+                            lowerLevel: {
+                                visible: false,
+                                intervalType: 'quarters',
+                            }
+                        },
+                        valueAxisSettings: {
+                            visble: true, axisLine: { visible: true },
+						        range:{min:0, max:120,interval:20},
+				        },
+                        navigatorStyleSettings: { thumbColor: '#ffffff', unselectedRegionColor: '#999999', unselectedRegionOpacity: 0.3, selectedRegionColor: '#0f4f4f4' },
+                        isResponsive: true,
+                        series: [{
+                            name: name,
+                            enableAnimation: false,
+                            type: 'line',
+                            fill: '#357cd2',
+                            width: 1
+                        }],
+                        loaded: 'loadingtheme',
+                        load: 'loadingdata',
+                        rangeChanged: 'onchartloaded'
+                    });
+                });
+        }
+
+        function loadingdata(sender) {
+
+            rangeNavigator = $('#scrollcontent').ejRangeNavigator('instance');
+            sender.model.series[0].dataSource = data;
+            sender.model.series[0].xName = 'Date';
+            sender.model.series[0].yName = 'Total';
+        }
+
+        function loadingtheme(sender) {
+            var theme = window.themestyle + window.themecolor + window.themevarient;
+            if (theme) {
+                switch (theme) {
+                    case "flatazurelight":
+                        theme = "azurelight";
+                        break;
+                    case "flatlimelight":
+                        theme = "limelight";
+                        break;
+                    case "flatsaffronlight":
+                        theme = "saffronlight";
+                        break;
+                    case "gradientazurelight":
+                        theme = "gradientazure";
+                        break;
+                    case "gradientlimelight":
+                        theme = "gradientlime";
+                        break;
+                    case "gradientsaffronlight":
+                        theme = "gradientsaffron";
+                        break;
+                    case "flatazuredark":
+                        theme = "azuredark";
+                        break;
+                    case "flatlimedark":
+                        theme = "limedark";
+                        break;
+                    case "flatsaffrondark":
+                        theme = "saffrondark";
+                        break;
+                    case "gradientazuredark":
+                        theme = "gradientazuredark";
+                        break;
+                    case "gradientlimedark":
+                        theme = "gradientlimedark";
+                        break;
+                    case "gradientsaffrondark":
+                        theme = "gradientsaffrondark";
+                        break;
+                    case "flathigh-contrast-01dark":
+                        theme = "highcontrast01";
+                        break;
+                    case "flathigh-contrast-02dark":
+                        theme = "highcontrast02";
+                        break;
+                    case "flatmateriallight":
+                        theme = "material";
+                        break;
+                    case "flatoffice-365light":
+                        theme = "office";
+                        break;
+                    default:
+                        theme = "flatlight";
+                        break;
+                }
+                if (theme == "azuredark" || theme == "limedark" || theme == "saffrondark" || theme == "gradientazuredark" || theme == "gradientlimedark" || theme == "gradientsaffrondark" ||
+                    theme == "highcontrast01" || theme == "highcontrast02") {
+                    sender.model.labelSettings.higherLevel.style.font.color = "white";
+                    var buttonFont = document.getElementsByClassName("monthButton");
+                    for (var i = 0; i < buttonFont.length; i++)
+                        buttonFont[i].style.color = "white";
+                    sender.model.navigatorStyleSettings.unselectedRegionOpacity = 0.4;
+					sender.model.navigatorStyleSettings.opacity = 0.08;
+
+                }
+                else {
+                    sender.model.labelSettings.higherLevel.style.font.color = "black";
+                    var buttonFont = document.getElementsByClassName("monthButton");
+                    for (var i = 0; i < buttonFont.length; i++)
+                        buttonFont[i].style.color = "black";
+                }
+				sender.model.navigatorStyleSettings.thumbColor = "#ffffff";
+                sender.model.navigatorStyleSettings.unselectedRegionColor = "#999999";
+                sender.model.navigatorStyleSettings.selectedRegionColor = "#0f4f4f4";
+
+
+            }
+        }
+
+        function onchartloaded(sender) {
+            var chartobj = $('#chartDashboard3').data('ejChart');
+            if (chartobj != null) {
+                // primaryXAxis
+                chartobj.model.primaryXAxis.zoomPosition = sender.zoomPosition;
+                chartobj.model.primaryXAxis.zoomFactor = sender.zoomFactor;
+                // primaryYAxis
+                //chartobj.model.primaryYAxis.zoomPosition = sender.zoomPosition;
+                //chartobj.model.primaryYAxis.zoomFactor = sender.zoomFactor;
+            }
+            $('#chartDashboard3').ejChart('redraw');
+
+        }
+    </script>
+}
+

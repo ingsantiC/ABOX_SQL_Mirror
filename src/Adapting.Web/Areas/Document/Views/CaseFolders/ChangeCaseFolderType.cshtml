@@ -1,0 +1,122 @@
+﻿@model Adapting.Document.Models.CaseFolderFormViewModel
+
+@using Adapting.Core.Contents
+@using Adapting.Core.Metadata
+@using Adapting.Document.Domain
+@using Adapting.Core.Web.Extensions
+@using Adapting.Core.Web.Helpers
+@using Adapting.Document.Helpers
+@using Microsoft.Web.Mvc
+@using Adapting.Core.Web.Settings
+
+@{
+    Layout = "~/Views/Shared/_TwoColumn.cshtml";
+}
+
+@section Head{
+    @Html.Include().Scripts(new[] { "PopupLib.js" }).Join().Compress().Render()
+    <script type="text/javascript">
+
+        function ChangeCaseFolderType() {
+            if (confirm('@(new MvcHtmlString(Html.Resource("Messages, AreYouSureChangeCaseFolderType")))')) {
+                $("#form").submit();
+            }
+        }
+
+        function ResetEntityType() {
+            var urlToReset = '@Url.Action("EditCaseFolderType","CaseFolders",new {id=Model.Id,resetEntityTypeTargetLevel=(Model.ResetEntityTypeTargetLevel+1),Area="Document"})';
+            window.location = urlToReset;
+            return false;
+        }
+        
+        function goToRootType() {
+            var urlToReset = '@Url.Action("EditCaseFolderType","CaseFolders",new { id = Model.Id, rootEntityTypeLevel = (Model.RootEntityTypeLevel+0), Area="Document"})';
+            window.location = urlToReset;
+            return false;
+        }
+        
+        $(document).ready(function () {
+            $("#resetTypes").click(ResetEntityType);
+            $("#goToRootType").click(goToRootType);
+        });
+    </script>
+}
+
+    <div id="Previsualizar">
+        <a href="#" class="vermas">@Html.Resource("Core, Preview")</a>
+    </div>
+    @using (Html.BeginForm("ChangeCaseFolderType", "CaseFolders", FormMethod.Post, new { id = "form", name = "form"}))
+    {
+    @Html.HiddenFor(x => x.Id)
+    <div class="tabs">
+        <ul>
+            <li><a href="#tabBasicData" id="atabBasicData" class="selected">
+                @Html.Resource("Core, BasicData")</a></li></ul>
+    </div>
+    <div id="tabBasicData" class="tab-content">
+        <table class="grid">
+            <tr>
+                <td class="tcolumna1">
+                    @Html.Resource("Document, CurrentCaseFolderType")
+                </td>
+                <td class="tcolumna2">
+                    @Html.ShowImageByEntity((Model.Item != null && Model.Item.EntityType!=null) ? Model.Item.EntityType.Id.ToString(): string.Empty,CaseFolderType.SmallEmptyCaseFolderImage, FileRepository.ImageTypeRepository, CaseFolderType.DefaultSmallEmptyFolderImageSource, string.Empty,"width=\"16\"")
+                    @Html.DrawEntityTypeInheritance(Model.Item, "CaseFolderTypes")
+                    @if (Model.Item != null && Model.Item.EntityType != null && Model.Item.EntityType.IsLocked)
+                    {
+                     @Html.Image(Url.Content("~/Content/Images/doclocked.png"), Html.Resource("Document, BlockedCasefolderType"))
+                    } 
+                    @Html.IdentificationInformationExpander("additionalIdentificationInformation", Html.Resource("Core, Code"), Model.Item.EntityType.Code)
+                </td>
+            </tr>
+            <tr>
+                <td class="tcolumna1">
+                    @Html.Resource("Document, NewCaseFolderType")
+                </td>
+            
+                <td class="tcolumna2">
+                    <span id="NewCaseFolderTypeImage">
+                        @Html.ShowImageByEntity((Model.EntityTypeTarget!=null) ? Model.EntityTypeTarget.Id.ToString(): string.Empty,CaseFolderType.SmallEmptyCaseFolderImage, FileRepository.ImageTypeRepository, CaseFolderType.DefaultSmallEmptyFolderImageSource, string.Empty, string.Empty)                                            
+                        @*@Html.ShowImage(Model.EntityTypeTarget.Image, FileRepository.ImageTypeRepository, Model.EntityTypeTarget.Name.SingleString, new Guid(DocumentType.DefaultDocTypeImageId),"width=\"16\"")*@
+                    </span>
+
+                    @(Html.ModalPopupWithUniqueResult<EntityTypeBase, Guid>("hCaseFolderTypeId", Url.Action("ShowPopupCaseFolderTypeSelection", "CaseFolderTypes", new { id = GlobalSettings.Current.AllowChangeEntityTypeUp ? Model.EntityTypeTarget == null ?  Model.Item.EntityType.Id : Model.EntityTypeTarget.Id : Guid.Empty, newMode = Model.IsNew() ? true : false, hasNotLinkedCaseFolderTypes = false }), Html.Resource("Core, SelectType"), Model.EntityTypeTarget, "740", "500")) 
+
+                    @if (Model.EntityTypeTarget != null && Model.EntityTypeTarget.IsLocked)
+                    {
+                      <span id="imgLocked">
+                       @Html.Image(Url.Content("~/Content/Images/doclocked.png"), Html.Resource("Document, BlockedCasefolderType"))
+                     </span>
+                    } 
+
+                    @if (GlobalSettings.Current.AllowChangeEntityTypeUp && Model.CanEditContent && Model.EntityTypeTarget != null && Model.EntityTypeTarget.Parent != null && !Model.HasRelatedCaseFolderType)
+                    {
+                        @Html.ActionLink(string.Format("({0})", Html.Resource("Core, ResetType")), "#", null, new {id = "resetTypes"})
+                    }
+                    
+                    @if (GlobalSettings.Current.AllowChangeEntityTypeUp && Model.CanEditContent && Model.EntityTypeTarget != null && Model.EntityTypeTarget.Parent != null && !Model.HasRelatedCaseFolderType)
+                    {
+                        @Html.ActionLink(string.Format("({0})", Html.Resource("Core, GoToRootType")), "#", null, new {id = "goToRootType"})
+                    }
+                    
+                    @Html.ValidationMessage("hCaseFolderTypeId")
+                </td>
+                </tr>           
+        </table>
+    </div>
+    <div id="Caccionesficha">
+        @Html.AntiForgeryToken()
+        @Html.Hidden("accept",Html.Resource("Core, Accept"))
+        @Html.Hidden("cancel",Html.Resource("Core, Cancel"))
+        @Html.Hidden("selectedTab", Model.SelectedTab)
+        @Html.Hidden("actionToRedirect", "")
+        @Html.Button("saveButton", Html.Resource("Document, ChangeCaseFolderType"), HtmlButtonType.Button, "javaScript:ChangeCaseFolderType();")
+        @*if (GlobalSettings.Current.AllowChangeEntityTypeUp && Model.CanEditContent)
+        {
+            @Html.Button("resetEntityType", Html.Resource("Core, ResetType"), HtmlButtonType.Button, "javaScript:ResetEntityType();")
+        }*@
+        @Html.ActionLink(Html.Resource("Core, Cancel"),"Show","CaseFolders",new{Id=Model.Item.Id},null)
+    </div>
+    }
+
+

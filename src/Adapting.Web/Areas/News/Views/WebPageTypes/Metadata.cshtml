@@ -1,0 +1,71 @@
+﻿@model Adapting.News.Models.WebPageTypeFormViewModel
+           
+@using Adapting.Network.Web.Helpers;
+@using Adapting.Core.Web.Extensions;
+@using Microsoft.Web.Mvc;
+
+@{   
+    Layout = "~/Views/Shared/_ThreeColumn.cshtml";
+}
+
+@section Head{
+    <script type="text/javascript" language="javascript">
+        controller = "News/WebPageTypes";  
+    </script> 
+
+ @Html.AddScript(
+                    Url.Content("~/Content/Javascript/ListFunctions.js"),
+                    Url.Content("~/Content/Javascript/OrderFunctions.js"),
+                    Url.Content("~/Content/Javascript/PopupLib.js"),
+                    Url.Content("~/Content/Javascript/PopupSchemas.js"))
+}
+
+@Html.Tabs(Model.LeftTabsActions,"tabs")
+@Html.Tabs(Model.RigthTabsActions,"tabs1")
+    
+    <div id="" class="tab-content">
+        
+         @using (Html.BeginForm("AddSchemas", "ArticleTypes", FormMethod.Post, new { id = "form" }))
+         {
+           @Html.Hidden("hEntityTypeId", Model.Id)
+           @Html.Hidden("entity", Model.Item.Entity)
+
+            <div id="ListContent">
+                <div class="listadoentabs">
+                
+                 <div class="Caccioneslistado">
+                   
+                    @Html.DrawMultipleActions(Url, Model.ButtonActions, Model.DropDownActions, Model.SchemaViewModel.Schemas.Count(), "Caccionesmultiples")
+
+                    <div class="Caccionesindependientes">
+                      @Html.Button("newSchema", Html.Resource("Core, AssociateSchema"), HtmlButtonType.Button, string.Format("SelectSchema('{0}')", Url.Action("SaveSchemas", "ArticleTypes", new { area = "News", Id = Model.Item.Id })))
+                    </div>
+                </div> 
+                
+                <div id="ajaxSchemasGrid">
+                    @{Html.RenderPartial("SchemasGrid", Model.SchemaViewModel);}
+                </div>
+                   
+                <div class="Caccioneslistado">
+                    @Html.DrawMultipleActions(Url, Model.ButtonActions, Model.DropDownActions, Model.SchemaViewModel.Schemas.Count(), "Caccionesmultiples")
+
+                    <div class="Caccionesindependientes">
+                      @Html.Button("newSchema", Html.Resource("Core, AssociateSchema"), HtmlButtonType.Button, string.Format("SelectSchema('{0}')", Url.Action("SaveSchemas", "ArticleTypes", new { area="News", Id = Model.Item.Id })))
+                    </div>
+                </div> 
+                       
+            </div>
+           
+        </div> 
+         }       
+    </div>
+    @Html.ActionLink(Html.Resource("Core,Cancel"), "List", "WebPageTypes")
+    @{Html.RenderPartial("ViewEntitySuperiorActions", Model);}
+    
+    
+    <div id="PopupSchemas" title="@Html.Resource("Core, SelectSchemas")"></div>
+
+     @section OtherActionsContent{
+      @Html.DrawRelatedActionBox(Model.RelatedActions)  
+    }
+

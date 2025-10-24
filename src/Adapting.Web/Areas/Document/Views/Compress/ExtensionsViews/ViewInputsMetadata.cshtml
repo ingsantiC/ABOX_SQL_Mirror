@@ -1,0 +1,13 @@
+﻿@using Adapting.Core.Web.Extensions
+@model Adapting.Document.Models.CompressExtensionsViewModel
+
+@if (Model.htmlFields.Any())
+{
+   foreach (var fieldHtml in Model.htmlFields)
+    {
+        @MvcHtmlString.Create(@fieldHtml.ToString())
+
+    }
+}
+
+

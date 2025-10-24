@@ -1,0 +1,35 @@
+﻿@model Adapting.News.Domain.WebPage
+           
+@using Adapting.Core.Web.Extensions;
+@using Microsoft.Web.Mvc;
+@using Adapting.News;
+@using Adapting.Common.Util;
+@using Adapting.Network.Web.Helpers;
+
+<div id="Datosdocumento">
+    <div id="imagendocumento">
+
+    </div>
+    <div id="datodocumento1">
+        @(Model.Title != null ? Model.Title.SingleString : "")
+        @if (Model.IsArchived)
+          { 
+            @Html.Image(Url.Content("~/Content/Images/archive.png"), Html.Resource("News, ArchivedWebPage"))
+        }
+    </div>
+    <div id="datodocumento2">
+        @Model.Code
+    </div>
+    <div id="datodocumento3">
+        <ul>           
+            @if (NewsSettings.Current.HasWebPageWorkflow && !string.IsNullOrEmpty(Model.WorkflowState))
+               {
+            <li><strong>
+                @Html.Resource("Workflow, " + Model.WorkflowState).SanitizeWorkflow()</strong>
+                @Html.ParseDate(Model.WorkflowStateDate.ToLocalTime())</li>
+                @Html.Hidden("workflowTooltipText", Model.WorkflowName)
+                @Html.Hidden("workflowGroupTag", Html.Resource("Document, WorkflowBoxTitle"))
+               }
+        </ul>
+    </div>
+</div>

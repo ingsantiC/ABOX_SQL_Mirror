@@ -1,0 +1,16 @@
+<xml>
+  <entities>
+    <organization>
+      <Name>[E01031] Relojerias Hnos.Sanchis, S.L.</Name>
+      <Description/>
+      <Code></Code>
+      <DateCreated>02/11/2011 12:35:25</DateCreated>
+      <DateModified>02/11/2011 12:35:25</DateModified>
+      <Users></Users>      
+      <OrganizationGroups/>
+      <OrganizationType>RootOrganizationType</OrganizationType>
+      <Enabled>1</Enabled>      
+      <Parent>RootOrganization</Parent>     
+    </organization>
+  </entities>
+</xml>

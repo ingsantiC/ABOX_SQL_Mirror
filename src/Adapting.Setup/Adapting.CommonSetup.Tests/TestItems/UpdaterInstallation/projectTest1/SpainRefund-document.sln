@@ -1,0 +1,47 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 11.00
+# Visual Studio 2010
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Adapting.Web", "Adapting.Web", "{635871BA-1BBD-4547-A18F-BAF1D1FAE887}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Adapting.Web", "src\Adapting.Web\Adapting.Web.csproj", "{90A10891-9619-4D69-90B6-F24AAF4BE49E}"
+EndProject
+Project("{C8D11400-126E-41CD-887F-60BD40844F9E}") = "Adapting.DB", "src\Adapting.DB\Adapting.DB.dbproj", "{67CBC824-A49E-4E9B-A947-360F3DFE65C3}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "SpainRefund.Extensions", "SpainRefund.Extensions", "{2E08B255-612C-4C80-8A46-2C5BA0D487AC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Adapting.SpainRefund.Extensions", "src\Adapting.SpainRefund.Extensions\Adapting.SpainRefund.Extensions.csproj", "{2B8C5843-A268-4E04-85FA-C123A227BF0B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Adapting.SpainRefund.Extensions.Tests", "src\Adapting.SpainRefund.Extensions.Tests\Adapting.SpainRefund.Extensions.Tests.csproj", "{D61EE6D8-A020-426A-ADCF-8CC69F0521A9}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{90A10891-9619-4D69-90B6-F24AAF4BE49E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{90A10891-9619-4D69-90B6-F24AAF4BE49E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{90A10891-9619-4D69-90B6-F24AAF4BE49E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{90A10891-9619-4D69-90B6-F24AAF4BE49E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{67CBC824-A49E-4E9B-A947-360F3DFE65C3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{67CBC824-A49E-4E9B-A947-360F3DFE65C3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{67CBC824-A49E-4E9B-A947-360F3DFE65C3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{67CBC824-A49E-4E9B-A947-360F3DFE65C3}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{2B8C5843-A268-4E04-85FA-C123A227BF0B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2B8C5843-A268-4E04-85FA-C123A227BF0B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2B8C5843-A268-4E04-85FA-C123A227BF0B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2B8C5843-A268-4E04-85FA-C123A227BF0B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D61EE6D8-A020-426A-ADCF-8CC69F0521A9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D61EE6D8-A020-426A-ADCF-8CC69F0521A9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D61EE6D8-A020-426A-ADCF-8CC69F0521A9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D61EE6D8-A020-426A-ADCF-8CC69F0521A9}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{90A10891-9619-4D69-90B6-F24AAF4BE49E} = {635871BA-1BBD-4547-A18F-BAF1D1FAE887}
+		{2B8C5843-A268-4E04-85FA-C123A227BF0B} = {2E08B255-612C-4C80-8A46-2C5BA0D487AC}
+		{D61EE6D8-A020-426A-ADCF-8CC69F0521A9} = {2E08B255-612C-4C80-8A46-2C5BA0D487AC}
+	EndGlobalSection
+EndGlobal

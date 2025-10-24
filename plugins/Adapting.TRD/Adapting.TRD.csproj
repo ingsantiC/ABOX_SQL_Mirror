@@ -1,0 +1,158 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{14630826-2F57-4B89-9A84-D0CADA7A123C}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Adapting.TRD</RootNamespace>
+    <AssemblyName>Adapting.TRD</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\..\..\..\TRD-6409\src\Adapting.Web\bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>..\..\bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Adapting.Archivo, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\abox\Adapting.Archivo.dll</HintPath>
+    </Reference>
+    <Reference Include="DocumentFormat.OpenXml">
+      <HintPath>..\..\lib\Microsoft.Practices\DocumentFormat.OpenXml.dll</HintPath>
+    </Reference>
+    <Reference Include="EPPlus">
+      <HintPath>..\..\lib\EPPlus\EPPlus.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.ServiceLocation">
+      <HintPath>..\..\lib\Microsoft.Practices\Microsoft.Practices.ServiceLocation.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=6.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL" />
+    <Reference Include="NHibernate">
+      <HintPath>..\..\lib\NHibernate\NHibernate.dll</HintPath>
+    </Reference>
+    <Reference Include="NHibernate.Burrow">
+      <HintPath>..\..\lib\NHibernate\NHibernate.Burrow.dll</HintPath>
+    </Reference>
+    <Reference Include="NHibernate.Burrow.WebUtil">
+      <HintPath>..\..\lib\NHibernate\NHibernate.Burrow.WebUtil.dll</HintPath>
+    </Reference>
+    <Reference Include="NHibernate.ByteCode.Castle">
+      <HintPath>..\..\lib\NHibernate\NHibernate.ByteCode.Castle.dll</HintPath>
+    </Reference>
+    <Reference Include="NHibernate.Caches.SysCache">
+      <HintPath>..\..\lib\NHibernate\NHibernate.Caches.SysCache.dll</HintPath>
+    </Reference>
+    <Reference Include="NHibernate.Search">
+      <HintPath>..\..\lib\NHibernate\NHibernate.Search.dll</HintPath>
+    </Reference>
+    <Reference Include="NHibernate.Validator">
+      <HintPath>..\..\lib\NHibernate\NHibernate.Validator.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Mvc, Version=4.0.0.1, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Binders\TRDModelBinder.cs" />
+    <Compile Include="Controllers\CalendarController.cs" />
+    <Compile Include="Controllers\TRDController.cs" />
+    <Compile Include="Domain\TrdMetadata.cs" />
+    <Compile Include="Models\TRDModel.cs" />
+    <Compile Include="Models\TreeEntityType.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Registrars\InitialValuesRegistrar.cs" />
+    <Compile Include="Serializers\CalendarSerializer.cs" />
+    <Compile Include="Services\ITrdService.cs" />
+    <Compile Include="Services\TrdService.cs" />
+    <Compile Include="TRDModule.cs" />
+    <Compile Include="TRDRoutes.cs" />
+    <Compile Include="Utils\TrdUtil.cs" />
+    <Compile Include="Workflow\Actions\CalculateDateWithHolidaysAction.cs" />
+    <Compile Include="Workflow\Actions\DeleteTimerAction.cs" />
+    <Compile Include="Workflow\Actions\SetTimerAction.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Areas\TRD\Views\Calendar\Upload.cshtml" />
+    <None Include="Areas\TRD\Views\TRD\AgnReport.cshtml" />
+    <None Include="Areas\TRD\Views\TRD\Upload.cshtml" />
+    <None Include="Areas\TRD\Views\Web.config" />
+    <None Include="Content\Css\xonomy-3.5.0\LICENSE" />
+    <None Include="Content\Css\xonomy-3.5.0\README.md" />
+    <None Include="Content\Css\xonomy-3.5.0\xonomy.pdf" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\Css\xonomy-3.5.0\add.png" />
+    <Content Include="Content\Css\xonomy-3.5.0\bin_closed.png" />
+    <Content Include="Content\Css\xonomy-3.5.0\bullet_arrow_down.png" />
+    <Content Include="Content\Css\xonomy-3.5.0\bullet_arrow_up.png" />
+    <Content Include="Content\Css\xonomy-3.5.0\callout.gif" />
+    <Content Include="Content\Css\xonomy-3.5.0\draghandle.gif" />
+    <Content Include="Content\Css\xonomy-3.5.0\exclamation.png" />
+    <Content Include="Content\Css\xonomy-3.5.0\jquery-1.10.2.min.js" />
+    <Content Include="Content\Css\xonomy-3.5.0\loader.gif" />
+    <Content Include="Content\Css\xonomy-3.5.0\magnifier.png" />
+    <Content Include="Content\Css\xonomy-3.5.0\minus.gif" />
+    <Content Include="Content\Css\xonomy-3.5.0\plus.gif" />
+    <Content Include="Content\Css\xonomy-3.5.0\sitemap.png" />
+    <Content Include="Content\Css\xonomy-3.5.0\tag.png" />
+    <Content Include="Content\Css\xonomy-3.5.0\xonomy.css" />
+    <Content Include="Content\Javascript\mainXonomy.js" />
+    <Content Include="Content\Javascript\xonomy.js" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\TRD-6409\src\Adapting.Common\Adapting.Common.csproj">
+      <Project>{4583253c-e00d-4f11-96ee-0d196c8bfe35}</Project>
+      <Name>Adapting.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\TRD-6409\src\Adapting.Core.Web\Adapting.Core.Web.csproj">
+      <Project>{afef50fe-f61a-4f0a-ab16-0cb332582d5d}</Project>
+      <Name>Adapting.Core.Web</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\TRD-6409\src\Adapting.Core\Adapting.Core.csproj">
+      <Project>{5a94453a-1afc-429e-82ca-7506dfcd0bcd}</Project>
+      <Name>Adapting.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\..\TRD-6409\src\Adapting.Document\Adapting.Document.csproj">
+      <Project>{8f663bc3-838b-45d7-8fca-d5aa4217f2cf}</Project>
+      <Name>Adapting.Document</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

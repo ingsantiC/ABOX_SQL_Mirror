@@ -1,0 +1,70 @@
+﻿@model Adapting.Document.Models.FolderFormViewModel
+
+@using Microsoft.Web.Mvc
+@using Adapting.Core.Metadata
+@using Adapting.Document.Domain
+@using Adapting.Core.Contents
+@using Adapting.Core.Web.Extensions
+@using Adapting.Core.Web.Helpers
+        
+@{
+    Layout = "~/Views/Shared/_TwoColumn.cshtml";
+}
+
+@section Head{
+    @Html.Include().Scripts(new[] { "PopupLib.js" }).Join().Compress().Render()
+    <script type="text/javascript">
+
+        function ChangeFolderType() {
+            if (confirm('@(new MvcHtmlString(Html.Resource("Messages, AreYouSureChangeFolderType")))')) {
+                $("#form").submit();
+            }
+        }  
+    </script>
+}
+<div id="Previsualizar">
+        <a href="#" class="vermas">@Html.Resource("Core, Preview")</a>
+</div>
+    @using (Html.BeginForm("ChangeFolderType", "Folders", FormMethod.Post, new { id = "form", name = "form"}))
+    {
+    @Html.HiddenFor(x => x.Id)
+    <div class="tabs">
+        <ul>
+            <li><a href="#tabBasicData" id="atabBasicData" class="selected">
+                @Html.Resource("Core, BasicData")</a></li></ul>
+    </div>
+    <div id="tabBasicData" class="tab-content">
+        <table class="grid">
+            <tr>
+                <td class="tcolumna1">
+                    @Html.Resource("Core, CurrentEntity", new []{Html.Resource("Document, FolderType") })
+                </td>
+                <td class="tcolumna2">
+                    @Model.Item.EntityType.Name.SingleString
+                </td>
+            </tr>
+            <tr>
+                <td class="tcolumna1">
+                    @Html.Resource("Core, NewEntityParameter", new[] { Html.Resource("Document, FolderType").ToLower() })
+                </td>
+            
+                <td class="tcolumna2">                                                
+                     @Html.DropDownList("FolderType",new SelectList(Model.AllFolderTypes,"Id", "Name.SingleString",
+                                                      Model.Item.EntityType == null
+                                                          ? Guid.Empty
+                                                          : Model.Item.EntityType.Id))
+                    @Html.ValidationMessage("FolderType")
+                </td>
+                </tr>           
+        </table>
+    </div>
+    <div id="Caccionesficha">
+        @Html.AntiForgeryToken()
+        @Html.Hidden("accept",Html.Resource("Core, Accept"))
+        @Html.Hidden("cancel",Html.Resource("Core, Cancel"))
+        @Html.Hidden("selectedTab", Model.SelectedTab)
+        @Html.Hidden("actionToRedirect", "")
+        @Html.Button("saveButton", Html.Resource("Core, Change"), HtmlButtonType.Button, "javaScript:ChangeFolderType();")
+        @Html.ActionLink(Html.Resource("Core, Cancel"),"Show","Folders",new{Id=Model.Item.Code},null)
+    </div>
+    }

@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.2" assembly="Adapting.Core" namespace="Adapting.Core.Portal">
+  <class name="MenuEntry" table="MenuEntry">
+    <id name="Id" column="id" unsaved-value="00000000-0000-0000-0000-000000000000">
+      <generator class="guid.comb" />
+    </id>
+    
+    <discriminator column="entryType" not-null="true" type="string" />
+
+    <property name="Name" type="Adapting.Common.Culture.CultureStringUserType, Adapting.Common" not-null="true">
+      <column name="name" sql-type="Text"/>
+    </property>
+
+    <property name="Active" column="active" not-null="true" />
+    <property name="Position" column="position" not-null="true" />
+    <property name="Parameters" column="parameters" />
+    <property name="Target" column="target" not-null="false" />
+    <many-to-one class="MenuEntry" name="Parent" column="parentId" update="false" insert="false" lazy="false" />
+
+    <bag name="ChildEntries" table="MenuEntry" cascade="all" inverse="false" order-by="position" lazy="false">
+      <key column="parentId" />
+      <one-to-many class="MenuEntry" />
+    </bag>
+    
+    <!--<many-to-one class="Menu" name="Menu" column="idMenu" />-->
+            
+    <subclass name="RootMenuEntry" discriminator-value="Root" />    
+    <subclass name="ActionMenuEntry" discriminator-value="Action">
+      <property name="ControllerName" column="controllerName" not-null="false" />
+      <property name="ActionName" column="actionName" not-null="false" />
+      <property name="Url" column="url" not-null="false" />      
+    </subclass>   
+  </class>
+</hibernate-mapping>

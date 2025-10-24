@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<workflow xmlns="urn:workflow-configuration">
+  <states>
+    <state name="Pending" initial="true"/>    
+    <state name="Published">
+        <role code="__SUP__">          
+            <permission>View</permission>
+            <permission>Edit</permission>           
+				</role>
+        <role code="__ADM__">
+            <permission>View</permission>
+				</role>
+		</state>
+    <state name="Archived" />
+    <state name="Record" />
+  </states>
+	<transitions>
+		<transition name="Publish">
+			<initialState>Pending</initialState>
+			<finalState>Published</finalState>
+      <roles>
+        <role>__REG__</role>
+      </roles>
+      <guard type="Test">
+        <param name="param1">Parámetro 1</param>
+      </guard>
+      <actions>
+				<action type="ShowMessage">
+						<param name="message">Ejecutada acción 1 de la transición Publicar. </param>
+				</action>
+				<action type="ShowMessage2">
+						<param name="message2">Ejecutada acción 2 de la transición Publicar. </param>
+				</action>
+			</actions>
+		</transition>
+		<transition name="Archive">
+      <initialState>Published</initialState>
+			<finalState>Archived</finalState>
+      <roles>
+        <role>__SUP__</role>
+        <role>__ADM__</role>
+        <role>__PART__</role>
+      </roles>
+			<actions>
+				<action type="ShowMessage">
+						<param name="message">Noticia archivada! (Message from xml)</param>
+				</action>
+			</actions>
+		</transition>
+    <transition name="ToRecord">
+      <initialState>Archived</initialState>
+      <finalState>Record</finalState>
+      <actions>
+        <action type="ShowMessage">
+            <param name="message">Record creado! (Message from xml)</param>
+        </action>
+      </actions>
+    </transition>
+  </transitions>
+</workflow>

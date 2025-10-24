@@ -1,0 +1,62 @@
+﻿@model Adapting.AboxReport.Models.AboxReportTypeFormViewModel
+           
+@using Adapting.Network.Web.Helpers;
+
+@using MvcContrib.Pagination;
+@using MvcContrib.UI.Grid;
+@using MvcContrib;
+
+@using Microsoft.Web.Mvc;
+
+@using Adapting.Common.Interfaces;
+@using Adapting.Core.Web.Extensions;
+@using Adapting.AboxReport.Domain; 
+@using Adapting.AboxReport.Helpers; 
+
+@{  
+   Layout = "~/Views/Shared/_ThreeColumn.cshtml";
+}
+
+@section Head{
+    @Html.Include().Scripts(new[] { "ListFunctions.js", "adapting.common.js", "adapting.aboxreport.aboxreporttype.metadata.js"}).Join().Compress().Render()
+
+    <script type="text/javascript">
+
+        var metadataUtils = adapting.aboxreport.aboxreporttype.metadata;
+
+        $(document).ready(
+            function () {                
+                metadataUtils.onReady({ showPopupMetadataSelectorUrl: '@Url.Action("ShowPopupMetadataSelector", new { entityCode = Model.Item.Entity })',
+                    loadMetadataUrl: '@Url.Action("LoadMetadata", "AboxReportTypes")',
+                    id: $('#Id').val()
+                });
+            }
+        );        
+
+    </script>     
+}
+
+@Html.Tabs(Model.LeftTabsActions, "tabs")
+@Html.Tabs(Model.RigthTabsActions, "tabs1") 
+
+<div id="tabBasicData" class="tab-content">
+
+   @using (Html.BeginForm("MultipleMetadataDelete", "AboxReportTypes", FormMethod.Post, new { id = "form" }))
+   {
+      @Html.Hidden("Id", Model.Item.Id)   
+             
+     <div id="AjaxGrid">
+
+     </div>
+       
+   } 
+
+</div>
+
+@section OtherActionsContent{
+    @Html.DrawActionBox(Url, Model.RelatedActions)
+}
+
+<div id="PopupMetadataSelector" title="@Html.Resource("AboxReport, SelectMetadata")"> 
+
+</div>

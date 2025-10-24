@@ -1,0 +1,32 @@
+<xml>
+  <entities>
+    <organization>
+      <Name>[E01031] Relojerias Hnos.Sanchis, S.L.</Name>
+      <Description>relojería de lujo</Description>
+      <Code>org1</Code>
+      <DateCreated>02/11/2011 12:35:25</DateCreated>
+      <DateModified>02/11/2011 12:35:25</DateModified>
+      <Users>user1, user2, user1</Users>
+      <OrganizationGroups>ogroup1, ogroup2, ogroup2</OrganizationGroups>
+      <OrganizationType>RootOrganizationType</OrganizationType>
+      <Enabled>1</Enabled>      
+      <Parent>rootOrganization</Parent>
+      <Metadata>
+        <campo1>valór1</campo1>
+        <campo2>valor2</campo2>
+      </Metadata>
+    </organization>
+    <organization>
+      <Name>[A54541] Clínica Romero, S.L.</Name>
+      <Description>especialistas</Description>
+      <Code>newOrg</Code>
+      <DateCreated>02/11/2011 12:35:25</DateCreated>
+      <DateModified>02/11/2011 12:35:25</DateModified>
+      <Users></Users>
+      <OrganizationGroups></OrganizationGroups>
+      <OrganizationType>RootOrganizationType</OrganizationType>
+      <Enabled>1</Enabled>
+      <Parent>rootOrganization</Parent>
+    </organization>    
+  </entities>
+</xml>

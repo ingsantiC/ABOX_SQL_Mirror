@@ -1,0 +1,61 @@
+﻿@model Adapting.Network.Models.BannerFormViewModel
+
+@using Adapting.Core.Web.Extensions
+@using Adapting.Network.Web.Helpers
+@using Microsoft.Web.Mvc
+
+@{   
+    Layout = "~/Views/Shared/_ThreeColumn.cshtml";
+}
+
+
+@section Head{                     
+    @Html.Include().Scripts(new[] { "PopupLib.js", "ListFunctions.js", "Tabfunctions.js", "PopupFiles.js"}).Join().Compress().Render()      
+ }
+
+@Html.Tabs(Model.LeftTabsActions,"tabs")
+@Html.Tabs(Model.RigthTabsActions,"tabs1")
+    
+    <div id="" class="tab-content">
+       
+         @using (Html.BeginForm("AddFile", "Banners", FormMethod.Post, new { id = "form" }))
+         { 
+           @Html.Hidden("hBannerId", Model.Id)
+           <div id="ListContent">
+                <div class="listadoentabs">
+                     <div class="Caccioneslistado">
+                                               
+                        @Html.DrawMultipleActions(Url, Model.DownloadFileListModel.ButtonActions, Model.DownloadFileListModel.DropDownActions, Model.DownloadFileListModel.Items.Count(), "Caccionesmultiples")
+                        
+                        <div class="Caccionesindependientes">
+                           @Html.Button("newFile", Html.Resource("Core, AssociateFile"), HtmlButtonType.Button, string.Format("SelectFile('{0}')", Url.Action("SaveFile", "Banners", new { Id = Model.Item.Id })))
+                           @Html.Button("newImage", Html.Resource("Core, AssociateImage"), HtmlButtonType.Button, string.Format("SelectImage('{0}')", Url.Action("SaveFile", "Banners", new { Id = Model.Item.Id })))
+                        </div>
+                    </div> 
+                                    
+                    <div id="ajaxSchemasGrid">
+                        @{ Html.RenderPartial("FileGrid", Model.DownloadFileListModel); }
+                    </div>
+                    <div class="Caccioneslistado">
+                   
+                        @Html.DrawMultipleActions(Url, Model.DownloadFileListModel.ButtonActions, Model.DownloadFileListModel.DropDownActions, Model.DownloadFileListModel.Items.Count(), "Caccionesmultiples")
+
+                        <div class="Caccionesindependientes">
+                          @Html.Button("newFile", Html.Resource("Core, AssociateFile"), HtmlButtonType.Button, string.Format("SelectFile('{0}')", Url.Action("SaveFile", "Banners", new { Id = Model.Item.Id })))
+                           @Html.Button("newImage", Html.Resource("Core, AssociateImage"), HtmlButtonType.Button, string.Format("SelectImage('{0}')", Url.Action("SaveFile", "Banners", new { Id = Model.Item.Id })))
+                        </div>
+                    </div>         
+                </div>
+            </div>  
+      }
+    </div>
+    
+@{ Html.RenderPartial("ViewEntitySuperiorActions", Model); }
+    
+    <div id="PopupFiles" title="@Html.Resource("Core, SelectFiles")"></div>
+    <div id="PopupImages" title="@Html.Resource("Core, SelectImages")"></div>
+
+
+@section OtherActionsContent{
+    @Html.DrawRelatedActionBox(Model.RelatedActions)
+}

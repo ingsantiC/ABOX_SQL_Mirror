@@ -1,0 +1,45 @@
+﻿@model FolderFormViewModel
+
+@using Adapting.Document.Models
+@using Adapting.Document.Helpers
+@using Adapting.Document.Domain
+
+<script type="text/javascript">
+
+    function RequestActionConfirmationFolderForm(message, action, notItemSelectedMessage) {
+        if (confirm(message)) {
+            if ($('#form').length > 0) {
+                SubmitFormAction(action);
+            }
+            else {
+                location.href = action;
+            }
+        }
+    }
+
+    function ExecuteActionFolderForm(action, notItemSelectedMessage) {
+        if ($('#form').length > 0) {
+            SubmitFormAction(action);
+        }
+        else {
+            location.href = action;
+        }
+    }
+
+    function SubmitFormAction(action) {
+        $('#form').attr("action", action);
+        $('#form').submit();
+    }    
+</script>
+
+<div id="Caccionesficha">
+    
+    @Html.Hidden("selectedTab", Model.SelectedTab)       
+    @Html.DrawViewActions(Url, Model.ButtonActions, Model.Item as Folder, "FolderForm")
+
+    @if (Model.CancelAction != null) 
+    {
+        @Html.ActionLink(Model.CancelAction.ActionName, Model.CancelAction.Action, Model.CancelAction.RouteValues)
+    } 
+
+</div>

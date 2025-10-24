@@ -1,0 +1,66 @@
+﻿@model Adapting.Network.Models.ContactFormViewModel
+
+@using Adapting.Core.Web.Extensions;
+@using Adapting.Network.Web.Helpers;
+@using Microsoft.Web.Mvc
+
+@{    
+    Layout = "~/Views/Shared/_ThreeColumn.cshtml";
+}
+
+  
+    @Html.Tabs(Model.LeftTabsActions,"tabs") 
+    @Html.Tabs(Model.RigthTabsActions,"tabs1")  
+    
+    <div id="tabBasicData" class="tab-content">
+     <table class="grid">
+            <tr>
+                <td class="tcolumna1" style="width:100px;">@Html.Resource("Core, Origen"):</td>
+                <td class="tcolumna2">@Html.Resource(string.Format("Core,{0}",Model.Item.Origen))</td>
+            </tr>
+            <tr>
+                <td class="tcolumna1" style="width:100px;">@Html.Resource("Core, Email"):</td>
+                <td class="tcolumna2">@Model.Item.Email</td>
+            </tr>
+            <tr>
+                <td class="tcolumna1" >@Html.Resource("Core, FirstName"):</td>
+                <td class="tcolumna2">@Model.Item.FirstName</td>
+            </tr>
+            <tr>
+                <td class="tcolumna1">@Html.Resource("Core, LastName"):</td>
+                <td class="tcolumna2">@Model.Item.LastName</td>
+            </tr>
+            <tr>
+                <td class="tcolumna1">@Html.Resource("Core, Company"):</td>
+                <td class="tcolumna2">@Model.Item.Organization</td>
+            </tr>
+            <tr>
+                <td class="tcolumna1">@Html.Resource("Core, Location"):</td>
+                <td class="tcolumna2">@Model.Item.Location</td>
+            </tr>
+            <tr>
+                <td class="tcolumna1">@Html.Resource("Core, Province"):</td>
+                <td class="tcolumna2">@Model.Item.Province</td>
+            </tr>
+            <tr>
+                <td class="tcolumna1">@Html.Label(Model.Item, "Country", Html.Resource("Core, Country")) :</td>
+                <td class="tcolumna2">@Model.Item.Country</td>
+            </tr>
+            <tr>
+                <td class="tcolumna1">@Html.Resource("Core, BirthdayDate"):</td>
+                <td class="tcolumna2">@(Model.Item.BirthdayDate == null ? string.Empty : Model.Item.BirthdayDate.Value.ToLocalTime().ToShortDateString())</td>
+            </tr>
+             <tr>
+                <td class="tcolumna1">LOPD :</td>
+                <td class="tcolumna2">@(Model.Item.LOPD ? Html.Image("~/Content/Images/approve.png", Html.Resource("Core, Yes")) : Html.Image("~/Content/Images/reject.png", Html.Resource("Core, No")))</td>
+            </tr>
+        </table>
+    </div>
+
+    @Html.Partial("ViewActions", Model)
+    
+
+    @section OtherActionsContent{
+      @Html.DrawRelatedActionBox(Model.RelatedActions)  
+    }
+

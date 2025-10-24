@@ -1,0 +1,89 @@
+﻿@using Adapting.Network.Web.Helpers
+@using Adapting.Core.Web.Extensions
+@using Adapting.Common.Messaging
+@using Adapting.Document.Helpers
+@using System.Globalization
+@using System.Threading
+@model Adapting.Network.Models.Forms.FormFieldFormViewModel
+
+@{    
+    Layout = "~/Views/Shared/_ThreeColumn.cshtml";
+}
+
+@Html.Tabs(Model.LeftTabsActions,"tabs")
+@Html.Tabs(Model.RigthTabsActions,"tabs1")
+    
+    <div id="tabBasicData" class="tab-content">
+    
+    <table class="grid">
+        <tr>
+            <td class="tcolumna1">@Html.Resource("Core, Type"):</td>
+            <td class="tcolumna2">@Html.Resource("Core, " + Model.Item.Type)</td>
+        </tr>
+        <tr>
+            <td class="tcolumna1" style="width:100px;">@Html.Resource("Core, Name"):</td>
+            <td class="tcolumna2">@Model.Item.Name.SingleString</td>
+        </tr> 
+        <tr>
+            <td class="tcolumna1">@Html.Resource("Core, Code"):</td>
+            <td class="tcolumna2">@Model.Item.Code</td>
+        </tr>
+        <tr>
+            <td class="tcolumna1">@Html.Resource("Core, Compulsory"):</td>
+            <td class="tcolumna2">@(Model.Item.Compulsory ? Html.Resource("Core, Yes") : Html.Resource("Core, No"))</td>
+        </tr>
+        <tr>
+            <td class="tcolumna1">@Html.Resource("Core, Description"):</td>
+            <td class="tcolumna2">@MvcHtmlString.Create(HttpUtility.HtmlDecode(Model.Item.Description.SingleString))</td>
+        </tr>
+        @if (Model.Item.Type == TemplateFieldType.Check || Model.Item.Type == TemplateFieldType.Radio || Model.Item.Type == TemplateFieldType.DropDownList)
+           {
+        <tr>
+            <td class="tcolumna1">@Html.Resource("Core, Value"):</td>
+            <td class="tcolumna2">@MvcHtmlString.Create(Html.ViewFormFieldsValues(Model.Item,"group"))</td>
+        </tr>
+        } 
+         @switch (Model.Item.Type)
+           {
+               case TemplateFieldType.Text:
+               case TemplateFieldType.Memo:
+               case TemplateFieldType.Decimal:
+               case TemplateFieldType.Int:
+               case TemplateFieldType.Coin:
+                     
+                    <tr>
+                        <td class="tcolumna1">@Html.Resource("Core, Range"):</td>
+                        <td class="tcolumna2">
+                            @{
+                                decimal value;
+                                @(decimal.TryParse(Model.Item.MinValue, NumberStyles.Any, CultureInfo.InvariantCulture, out value) ? value.ToString(Thread.CurrentThread.CurrentCulture.NumberFormat) :                                                                                                                                                                                "")
+                            }-
+                                @(decimal.TryParse(Model.Item.MaxValue, NumberStyles.Any, CultureInfo.InvariantCulture, out value) ?
+                                value.ToString(Thread.CurrentThread.CurrentCulture.NumberFormat):
+                                "")
+                        </td>
+                    </tr>
+                    
+                     break;
+               case TemplateFieldType.Date:
+                     
+                    <tr>
+                        <td class="tcolumna1">@Html.Resource("Core, Range"):</td>
+                        <td class="tcolumna2">
+                            @{
+                                DateTime valueData;
+                                @(DateTime.TryParse(Model.Item.MinValue, CultureInfo.InvariantCulture, DateTimeStyles.None, out valueData) ? valueData.ToString(Thread.CurrentThread.CurrentCulture.DateTimeFormat.ShortDatePattern) : "")
+                            } -
+                                @(DateTime.TryParse(Model.Item.MaxValue, CultureInfo.InvariantCulture, DateTimeStyles.None, out valueData) ? valueData.ToString(Thread.CurrentThread.CurrentCulture.DateTimeFormat.ShortDatePattern) : "")
+                            
+                        </td>
+                    </tr>
+                    break;
+           }
+              
+    </table> 
+       </div> <!-- Fin #tabBasicData -->                         
+
+   
+      @{Html.RenderPartial("ViewActions", Model);}
+

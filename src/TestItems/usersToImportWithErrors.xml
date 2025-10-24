@@ -1,0 +1,44 @@
+<xml>
+  <entities>
+    <user>
+      <UserName>mferreira</UserName>
+      <Email>m.ferreira@adapting.com</Email>
+      <FirstName>María</FirstName>
+      <LastName>Ferreira</LastName>
+      <Enabled>1</Enabled>
+      <DefaultLanguage>es-ES</DefaultLanguage>
+      <AllowMailing>1</AllowMailing>
+      <Organizations />
+      <Roles>ADV,ADV</Roles>
+      <UserGroups />
+      <UserType>INT</UserType>
+    </user>
+    <user>
+      <UserName>jgomez</UserName>
+      <Email></Email>
+      <FirstName>Jaime</FirstName>
+      <LastName>Gómez</LastName>
+      <Enabled>1</Enabled>
+      <DefaultLanguage>es-ES</DefaultLanguage>
+      <LogOnExpirationDate>blablabla de 2011</LogOnExpirationDate>
+      <AllowMailing>1</AllowMailing>
+      <Organizations />
+      <Roles>RES,</Roles>
+      <UserGroups />
+      <UserType>INT</UserType>
+    </user>
+    <user>
+      <UserName></UserName>
+      <Email>j.lopez@adapting.com</Email>
+      <FirstName>Jose</FirstName>
+      <LastName>López</LastName>
+      <Enabled>1</Enabled>
+      <DefaultLanguage>es-ES</DefaultLanguage>
+      <AllowMailing>1</AllowMailing>
+      <Organizations>org1,</Organizations>
+      <Roles>ADV,</Roles>
+      <UserGroups />
+      <UserType>INT</UserType>
+    </user>
+  </entities>
+</xml>

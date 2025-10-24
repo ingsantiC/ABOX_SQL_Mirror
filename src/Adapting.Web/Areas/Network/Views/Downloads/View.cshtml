@@ -1,0 +1,92 @@
+﻿@model DownloadFileFormModel 
+@using Adapting.Core.Web.Extensions;
+@using Adapting.Network.Web.Helpers;
+@using Adapting.News;
+@using Adapting.Core.Web.Helpers;
+@using Adapting.Network.Models.Contents
+@using Adapting.Core.Contents
+@using Adapting.Network
+@{    
+    Layout = "~/Views/Shared/_ThreeColumn.cshtml";
+}
+@Html.Hidden("Id", Model.Id)
+<div class="tabs">
+    <ul>
+        <li><a href="#tabBasicData" id="atabBasicData" class="tabgrande selected">@Html.Resource("Core,BasicData")</a></li></ul>
+</div>
+<div id="tabBasicData" class="tab-content">
+    <table class="grid">
+        <tr>
+            <td class="tcolumna1">@Html.Resource("Core, Code"):
+            </td>
+            <td class="tcolumna2">@Model.Item.Code
+            </td>
+        </tr>
+        <tr>
+            <td class="tcolumna1">@Html.Resource("Core, Parent")
+            </td>
+            <td class="tcolumna2">
+                @if (Model.Item.Parent != null)
+                {
+                    @Model.Item.Category.Title.SingleString;
+                }
+                else
+                {
+                    @Html.Resource("Core, None")
+                }
+            </td>
+        </tr>
+        <tr>
+            <td class="tcolumna1">@Html.Resource("Core, File")
+            </td>
+            <td class="tcolumna2">
+                @if (Model.Item.FileType == DownloadsType.Image)
+                {
+                    @Html.FileImageActionLink(Model.Item, "GetFile", "File", new { id = Model.Item.Id, repository = NetworkModule.DownloadsRepository, area = "Network" })
+
+                }
+                @Html.ActionLink(Model.Item.Name, "GetFile", "File", new { id = Model.Item.Id, repository = NetworkModule.DownloadsRepository, area = "Network" }, new { })
+            </td>
+        </tr>
+        <tr>
+            <td class="tcolumna1">@Html.Resource("Core, Size")
+            </td>
+            <td class="tcolumna2">
+                @Model.Item.Size.ParseFileSize()
+            </td>
+        </tr>
+        <tr>
+            <td class="tcolumna1">@Html.Resource("Core, MimeType")
+            </td>
+            <td class="tcolumna2">
+                @Model.Item.MimeType
+            </td>
+        </tr>
+        <tr>
+            <td class="tcolumna1" style="width: 100px;">@Html.Resource("News, Alt"):
+            </td>
+            <td class="tcolumna2">@Model.Item.Alt.SingleString
+            </td>
+        </tr>
+        <tr>
+            <td class="tcolumna1">@Html.Resource("Core, Description"):
+            </td>
+            <td class="tcolumna2">@MvcHtmlString.Create(HttpUtility.HtmlDecode(Model.Item.Description))
+            </td>
+        </tr>
+        @if (!Model.IsNew() && Model.Item.FileType == DownloadsType.Image)
+        {
+            <tr>
+                <td class="tcolumna1">@Html.Resource("News, Preview")
+                </td>
+                <td class="tcolumna2">
+                    @Html.ShowImage(Model.Item.Id, NetworkModule.DownloadsRepository, Model.Item.Name)
+                </td>
+            </tr>                            
+        }
+    </table>
+</div>
+@Html.Partial("ViewActions", Model)
+@section OtherActionsContent{
+    @Html.DrawRelatedActionBox(Model.RelatedActions)
+}

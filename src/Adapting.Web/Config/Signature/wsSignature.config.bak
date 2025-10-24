@@ -1,0 +1,15 @@
+<config>
+    <url>http://172.16.34.25:8911/api/sign/pdf</url>
+    <visible>true</visible>
+    <stamp>false</stamp>
+    <ltv>false</ltv>	
+    <environment>true</environment>
+    <reason>Firma documento oficial</reason>
+    <location>Bogota D.C</location>
+    <userws>gse</userws>
+    <passwordws>123456789</passwordws>
+    <identifier>44453</identifier>
+    <passwordcert>BSDG35ORHY</passwordcert>
+    <usertsa>830063506</usertsa> 
+    <passwordtsa>xhkIoEQCLzcNIfcoM2ROhhuRPsd1rNNyy8SY9O8E4URNK6ih2rTc3dd7W3PoZv30DSSXDipcWN0CgQ9u+DWgeXNJXCrPB3d9SZ7SRSb75hs=</passwordtsa>
+</config>

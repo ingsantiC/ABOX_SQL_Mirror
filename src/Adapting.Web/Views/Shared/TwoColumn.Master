@@ -1,0 +1,31 @@
+﻿<%@ Master Language="C#" MasterPageFile="~/Views/Shared/Site.Master" Inherits="System.Web.Mvc.ViewMasterPage" %>
+
+<asp:Content ID="ContentHeader" ContentPlaceHolderID="MasterHead" runat="server">
+    <asp:ContentPlaceHolder ID="Head" runat="server" />
+</asp:Content>
+
+<asp:Content ContentPlaceHolderID="ContentWrapper" ID="twoColumnWrapper" runat="server">
+      <div id="Ccontenidocontenido2columnas">
+        
+        <% // TODO :: esta capa solo se utiliza en el document y en los tipos %>
+        <asp:ContentPlaceHolder ID="LocationWrapper" runat="server" />
+          <script type="text/javascript">   
+
+              $(document).ready(function () {
+             
+
+        });
+
+
+          </script>
+        
+        <div id="Ctextocontenido">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server" />  
+        </div>
+      </div>
+</asp:Content> 
+<asp:Content ContentPlaceHolderID="MenuPlaceHolder" ID="MenuWrapper" runat="server">
+    <div id="Cmenu1">
+        <asp:ContentPlaceHolder ID="OtherActionsContent" runat="server" />
+    </div><!-- fin #Cmenu1 --> 
+</asp:Content> 

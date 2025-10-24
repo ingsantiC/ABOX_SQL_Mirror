@@ -1,0 +1,49 @@
+﻿.popup-result-h
+{
+    display: flex;
+    text-align: center;
+    
+}
+
+.popup-h-content {
+    text-align: center;
+}
+
+.popup-h-content,p {
+    text-align: center;
+}
+
+.popup-result-left
+{
+    flex: 1;
+    
+}
+
+.popup-result-right 
+{
+    flex: 1;
+}
+
+.popup-centerArrow 
+{
+    width: 4rem;
+    font-size: 4rem;
+    padding-left: 4px;
+    padding-right: 4px;
+}
+
+.popup-after {
+    margin-bottom: 10px;
+}
+
+.popup-before {
+    margin-bottom: 10px;
+}
+
+.popup-h-content {
+    /*text-align: justify;*/
+}
+
+span.highlight {
+    background-color: yellow;
+}

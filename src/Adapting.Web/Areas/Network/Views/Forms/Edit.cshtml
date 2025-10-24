@@ -1,0 +1,126 @@
+﻿@using Adapting.Core.Web.Extensions
+@using Adapting.Network.Web.Helpers
+@using Adapting.Core.Membership
+@using Microsoft.Web.Mvc
+@using System.Threading
+@using Adapting.Common.Culture
+@model Adapting.Network.Models.Forms.FormFormViewModel
+
+@{
+    Layout = "~/Views/Shared/_ThreeColumn.cshtml";
+}
+
+@section Head{
+    @Html.Include().Scripts(new[] { "EditFunctions.js", "PopupLib.js", "Tabfunctions.js" }).Join().Compress().Render()
+    
+    @Html.AddScript(Url.Content("~/Content/CodeMirror/codemirror.js"))
+    
+    <link rel="stylesheet" href="@Url.Content("~/Content/CodeMirror/style.css")" type="text/css" />  
+                 
+        <script type="text/javascript">
+            $(document).ready(function () {
+                var editor = CodeMirror.fromTextArea('xmlContent', {
+                    height: "330px",
+                    parserfile: "parsexml.js",
+                    stylesheet: '@Url.Content("~/Content/CodeMirror/xmlcolors.css")',
+                    path: '@Url.Content("~/Content/CodeMirror/")',
+                    continuousScanning: 500,
+                    lineNumbers: true,
+                    content: document.getElementById("xmlContent").value
+                });
+            });
+        </script>
+}
+
+@using (Html.BeginForm("Save", "Forms", new { }, FormMethod.Post, new { id = "form", name = "form", enctype = "multipart/form-data" }))
+        {
+    
+    @Html.Tabs(Model.LeftTabsActions,"tabs")
+    
+    if (!Model.IsNew())
+    { 
+        @Html.Tabs(Model.RigthTabsActions,"tabs1")
+    }
+    
+    @Html.HiddenFor(x => x.Id)
+
+            <div id="tabBasicData" class="tab-content">
+                <table class="grid">
+                    <tr>
+                        <td class="tcolumna1" style="width: 100px;">
+                            @Html.Resource("Core, Name")*:
+                        </td>
+                        <td class="tcolumna2">
+                            @{ Html.RenderAction("CreateLocalizationPopup", "Dialogs", new {area = "Network", labelName = "name", value = Model.Item.Name ?? new CultureString(Thread.CurrentThread.CurrentCulture.Name, ""), cultures = Model.Cultures, hideOtherCultures = false}); }
+                            @Html.ValidationMessage("name")
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="tcolumna1">
+                            @Html.Resource("Core, Code")*:
+                        </td>
+                        <td class="tcolumna2">
+                            @Html.UniqueCodeTextbox("code", Model.Item.Code, Url.Action("IsCodeAvailable"), new { size = "106" })
+                            @Html.ValidationMessage("code")
+                        </td>
+                    </tr>
+           
+                    @if (User.IsInRole(Role.SuperUser) || User.IsInRole(Role.Partner))
+                    {
+                        <tr>
+                            <td class="tcolumna1">
+                                @Html.Label(Model.Item, "IsProtected", Html.Resource("Core, Protected"))
+                            </td>
+                            <td class="tcolumna2">
+                                @Html.CheckBox("isProtected", Model.Item.IsProtected)&nbsp;                  
+                                @Html.HelpTooltip("IsProtectedHelp", 0)
+                            </td>                
+                        </tr>
+                    }
+                    else {
+                        @Html.Hidden("isProtected", Model.Item.IsProtected)
+                    }
+                    <tr>
+                        <td class="tcolumna1">
+                            @Html.Resource("Core, Description"):
+                        </td>
+                        <td class="tcolumna2">
+                            @Html.LocalizedContent("description", Model.Item.Description, Model.Cultures)
+                        </td>
+                    </tr>
+            
+                    <tr>
+                        <td class="tcolumna1">@Html.Resource("Core, ConfigurationFile") *:</td>
+                        <td class="tcolumna2">
+                            @if (!Model.IsNew() && Model.Item.FormActionFile != null)
+                            {
+                                <span id="workflowXmlFile">
+                                    @Html.FileImageActionLink(Model.Item.FormActionFile, "GetFile", "File", new { id = Model.Item.FormActionFile.Id, repository = Adapting.Network.NetworkModule.FormActionRepository })
+                                    @Html.ActionLink(Model.Item.FormActionFile.Name, "GetFile", "File", new { id = Model.Item.FormActionFile.Id, repository = Adapting.Network.NetworkModule.FormActionRepository }, new {})
+                                    &nbsp;                            
+                                    (<a href="#" onclick="$('#xmldiv').show()">@Html.Resource("Core, OnLineEdit")</a>)
+                                    <br />
+                                </span>
+                            }
+                            <input type="file" id="formActionFile" name="formActionFile" value="@(Model.Item.FormActionFile == null ? string.Empty : Model.Item.FormActionFile.Path)"/>&nbsp;
+                            @Html.ValidationMessage("formActionFile")
+                        </td>
+                    </tr>      
+                </table>
+            </div>
+
+        <br />        
+        <div id="xmldiv" class="xmleditor" style="display:none">                
+                @Html.TextArea("xmlContent", Model.XmlContent, 40, 100, new { style = "display:none" })       
+        </div>
+        <br />
+    <!-- Fin #tabBasicData -->
+    <div id="Caccionesficha">
+        @Html.AntiForgeryToken()
+        @Html.Hidden("actionToRedirect", "")
+        @Html.Hidden("params", "")
+        @Html.Button("saveCloseButton", Html.Resource("Core, Save"), HtmlButtonType.Submit, "saveCloseMethod(\'" + Url.Action("List", "Forms", new { }) + "')")
+        @Html.SubmitButton("saveButton", Html.Resource("Core, SaveAndContinue"))
+        @Html.ActionLink(Html.Resource("Core, Cancel"), "List", "Forms", new { }, null)
+    </div>
+}

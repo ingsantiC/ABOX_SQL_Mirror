@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.2" assembly="Adapting.Document" namespace="Adapting.Document.Domain">
+
+  <subclass extends="Adapting.Core.Metadata.EntityTypeBase, Adapting.Core" name="DocumentType" discriminator-value="document" >
+    
+    <many-to-one class="Adapting.Document.Domain.DocumentType, Adapting.Document" name="Parent" column="parentId" update="false" insert="false" />
+
+    <property name="Versionable" column="versionable" />
+
+    <property name="Image" column="urlIconType" />
+    
+    <bag name="Children" table="EntityTypes" inverse="false" lazy="false">
+      <key column="parentId" />
+      <one-to-many class="DocumentType" />
+    </bag>
+    
+  </subclass>
+  
+  <!--<subclass extends="Adapting.Network.Core.CustomFields.EntityTypeBase, Adapting.Network.Core" name="DocumentType" discriminator-value="document" >
+    
+      <join table="DocumentTypes">
+        <key column="id"/>
+        <many-to-one class="Adapting.Document.Domain.DocumentType, Adapting.Document" name="Parent" column="parentId" update="false" insert="false" />
+        <bag name="Children" table="DocumentTypes" inverse="false" lazy="false">
+          <key column="parentId" />
+          <one-to-many class="DocumentType" />
+        </bag>
+      </join>
+    
+  </subclass> -->
+  
+</hibernate-mapping>

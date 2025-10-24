@@ -1,0 +1,69 @@
+﻿<%@ Import Namespace="Adapting.Core.Web.Models"%>
+<%@ Master Language="C#" Inherits="System.Web.Mvc.ViewMasterPage" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" >
+<head id="Head1" runat="server">
+    <title>Popup</title>
+        <script type="text/javascript">
+            function MoreFolderDetailAjax() {
+
+                //Mas información en carpetas y expedientes del explorador, para que funcione debe tener un atributo llamado "moredetails"
+                $("[moredetails] > a[Id] > img").parent().tooltipster({
+                    animation: "fade",
+                    delay: 500,
+                    theme: "my-custom-theme",
+                    position: "top-right",
+                    content: $("<strong> Cargando...<strong>"),
+                    functionBefore: function (origin, continueTooltip) {
+
+                        // we'll make this function asynchronous and allow the tooltip to go ahead and show the loading notification while fetching our data
+                        continueTooltip();
+
+                        var id = origin.attr("Id");
+
+                        if (id.indexOf("_") > -1) {
+                            id = id.split("_")[1];
+                        }
+
+                        var method = origin.parent().attr("Moredetails");
+                        if (method.indexOf("/") === -1) {
+                            method = "Document/Documents/GetMinFolderInfo";
+                        }
+
+                        // next, we want to check if our data has already been cached
+                        if (origin.data("ajax") !== "cached") {
+                            $.ajax({
+                                type: "POST",
+                                url: AppConfig.baseUrl + method,
+                                data: "Id=" + id,
+                                dataType: "json",
+                                success: function (data) {
+                                    origin.tooltipster("content", $(data.reason)).data("ajax", "cached");
+                                }
+                            });
+                        }
+                    }
+                });
+            }
+        </script>
+    <asp:ContentPlaceHolder ID="ScriptSetup" runat="server" />
+    
+    <script type="text/javascript">
+        AppConfig = new Object();
+        AppConfig.baseUrl = '<% var u = Url.Content("~"); if (!u.EndsWith("/")) { u = u + "/"; } Response.Write(u); %>';
+    </script>
+</head>
+<body>
+    <asp:ContentPlaceHolder ID="ContentBody" runat="server" />
+    
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $(".Cmessage").hide().fadeIn();            
+        });
+    </script>
+
+     <%= new ScriptContainer(Html.ViewContext.HttpContext).ToString() %> 
+</body>
+</html>

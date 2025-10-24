@@ -1,0 +1,421 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" Inherits="System.Web.Mvc.ViewMasterPage<BaseViewModel>" %>
+
+<%@ Import Namespace="Adapting.Core.Web.Settings" %>
+<%@ Import Namespace="Adapting.Core.Membership" %>
+<%@ Import Namespace="Adapting.Core.Web.Models" %>
+<%@ Import Namespace="Adapting.Network.Web.Helpers" %>
+<%@ Import Namespace="Adapting.Core.Tasks" %>
+<%@ Import Namespace="Adapting.Document" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <% var menutype = "dropdownsf";
+       if (!string.IsNullOrEmpty(ConfigurationManager.AppSettings["menuType"]) && ConfigurationManager.AppSettings["menuType"].ToLower() == "basic")
+       {
+           menutype = "basic";
+       } %>
+    <%Response.CacheControl = "no-cache"; %>
+    <%Response.Expires = -1; %>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title><%= Html.MetaTitle(Model) %> :: abox</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="<%= Url.Content("~/Content/Javascript/fullcalendar/fullcalendar.min.css") %>" type="text/css" />
+    <link rel="stylesheet" href="<%= Url.Content("~/Content/FancyBox/jquery.fancybox-1.3.4.css") %>" type="text/css" />
+    <link rel="stylesheet" href="<%= Url.Content("~/Content/Css/print.css") %>" type="text/css" media="print" />
+    <link rel="stylesheet" href="<%= Url.Content("~/Content/Css/tooltipster.css") %>" type="text/css" />
+    <link rel="stylesheet" href="<%= Url.Content("~/Content/css/dropzone.css") %>" type="text/css" />
+    <link rel="shortcut icon" href="<%= Html.Theming().Image("favicon.ico") %>" />
+    <%= Html.Include().Css(new[] { "common.css", "templates.css" }).Render() %>
+    <%= Html.Theming().ThemeCSS() %>
+    <%=Html.MetaTags(Model) %>
+
+    <!-- Scripts -->
+    <%= Html.Include().Scripts(new[] { "jquery-1.7.0.min.js" }).Render() %>
+    <script type="text/javascript" src="<%= Url.Content("~/Content/Syncfusion/javascript/jquery-1.11.3.min.js")%>"></script>
+    <%= Html.Include().Scripts(new[] { "jquery-1.7.0.min.js", "adapting.common.js", "MenuFunctions.js", "CookieFunctions.js", "ContactPopupLib.js", "GlobalHtmlFunctions.js" }).Join().Compress().Render()%>
+    <%= Html.Include().Scripts(new[] { "jquery.signalR-1.1.3.min.js", "jquery.tooltipster.min.js"}).Render()%>
+    <%= Html.Include().Scripts(new[] { "jquery.validate.js", "jquery.tooltip.min.js", "jquery.metadata.js" }).Join().Render() %>
+    <%= Html.Include().Scripts(new[] { "jquery-ui-1.8.20.custom.min.js" }).Render() %>
+    <script type="text/javascript" src='<%= ResolveClientUrl("~/signalr/hubs") %>'></script>
+    <script type="text/javascript" src="<%=Url.Content("~/Content/Javascript/fullcalendar/lib/moment.min.js")%>"></script>
+    <script type="text/javascript" src="<%=Url.Content("~/Content/Javascript/fullcalendar/fullcalendar.js")%>"></script>
+    <script type="text/javascript" src="<%=Url.Content("~/Content/Javascript/fullcalendar/lang/es.js")%>"></script>
+    <script type="text/javascript" src="<%=Url.Content("~/Content/FancyBox/jquery.fancybox-1.3.4.js")%>"></script>
+    <script type="text/javascript" src="<%=Url.Content("~/Content/Javascript/dropzone_4_2.js")%>"></script>
+
+    <%= Html.Include().Scripts(new[] { "PopupLib.js", "FancyBoxLib.js"}).Render()%>
+    <% if (false)
+       { %>
+            <script type="text/javascript" src="~/Content/Javascript/jquery-1.6.1-vsdoc.js"></script>
+    <% } %>
+    <script type="text/javascript" src="<%= Url.Content("~/Content/Syncfusion/javascript/jquery.easing.1.3.min.js") %>"></script>
+    <script type="text/javascript" src="<%= Url.Content("~/Content/Syncfusion/javascript/jsrender.min.js") %>"></script>
+    <script type="text/javascript" src="<%= Url.Content("~/Content/Syncfusion/javascript/ej.web.all.min.js") %>"></script>
+    <link rel="stylesheet" href="<%= Url.Content("~/Content/Syncfusion/css/default-theme/ej.web.all.min.css") %>" type="text/css" />
+
+    
+        <% if (menutype == "dropdownsf")
+           { %>
+                <%--Sfusion menu--%>
+                <script type="text/javascript">
+                    jQuery(function ($) {
+                        $("#ModuleTabs").ejMenu();
+
+                        /*ej.base.enableRipple(true);
+                        // Registering Syncfusion license key
+                        //ej.base.registerLicense('ORg4AjUWIQA/Gnt2VVhhQlFaclhJXGFWfVJpTGpQdk5xdV9DaVZUTWY/P1ZhSXxRdkxjX35WcXRUQWlcWUA=');
+                        var menuOptions = {
+                            beforeOpen: function (arg) {
+                                if (arg.parentItem?.properties?.items.length > 15) {
+                                    ej.base.closest(arg.element, '.e-menu-wrapper').style.cssText = 'overflow-y: scroll; overflow-x: hidden; height:450px';
+                                }
+                            },
+
+                        }; //options
+
+                        // Initialize Menu component.
+                        var menuObj = new ej.navigations.Menu(menuOptions, '#ModuleTabs');*/
+                    });
+
+                    $(document).ready(function () {
+                        /*Se le coloca la flecha para menus que tengan mas de 2 niveles*/
+                        $(".aschild:not(:has(>span))").append('<span class="e-icon e-arrowhead-right"></span>');
+                        /*Se marca como activo toda la rama del arbol del menú*/
+
+                        var menuactive = getCookie("LastMenuClick");
+                        if (menuactive != null && menuactive.length) {
+                            if ($("#li" + menuactive).length) {
+                                $("#li" + menuactive).addClass("liactivo");
+                            } else {
+                                if ($("#" + menuactive).length) {
+                                    $("#" + menuactive).addClass("liactivo");
+                                }
+                            }
+                        }
+
+                        if (!$("#EselectorSfusion .liactivo").length) {
+                            if ($("#EselectorSfusion .liactivotemp").length) {
+                                $("#EselectorSfusion .liactivotemp").addClass("liactivo");
+                            }
+                        } else {
+                            $("#EselectorSfusion .liactivo").last().parents("li:not(.liactivo)").addClass("liactivo");
+                        }
+                        var Code;
+                        if ($('#datodocumento2').attr('id')) {
+                            Code = $('#datodocumento2').attr('id');
+                            Code = $('#' + Code).html().replace(/\s+/g, '').split("<span>");
+                            Code = Code[0];
+                        } else if ($('#datocasefolder2').attr('id')) {
+                            Code = $('#datocasefolder2').attr('id');
+                            Code = $('#' + Code).html().replace(/\s+/g, '').split("<span>");
+                            Code = Code[0];
+                        }
+                        var URLdomain = window.location.host;
+                        var urlprotocol = location.protocol;
+                        var base = AppConfig.baseUrl;
+                        if (Code) {
+                            $.ajax({
+                                url: urlprotocol + "//" + URLdomain + base +"Core/StaticPermissions/GetColorAssignPermissions",
+                                type: "post",
+                                data: { Code: Code },
+                                dataType: "json",
+                                success: function (data) {
+                                    if (!(data == "")) {
+                                        $("#Permisos").css({ 'background-color': data.split(',')[0]});
+                                        if (data.split(',')[1]=="True") {
+                                            location.reload();
+                                        }
+                                    }
+                                },
+                                error: function (response) {
+                                }
+                            });
+                        }
+                    });
+
+                </script>
+        <%
+           }
+        %>
+    
+
+    <script type="text/javascript">
+        AppConfig = new Object();
+        AppConfig.baseUrl = '<% var u = Url.Content("~"); if (!u.EndsWith("/")) { u = u + "/"; } Response.Write(u); %>';
+        AppConfig.currentTheme = '<%= Html.Theming().ThemeUrl() %>';
+
+        $(function () {
+            $("#ajax-indicator").ajaxStart(function () {
+                $(this).show();
+            });
+            $("#ajax-indicator").ajaxStop(function () {
+                $(this).hide();
+            });
+            $.ajaxSetup({
+                // Disable caching of AJAX responses */
+                cache: false
+            });
+
+        });
+
+        function tooltips(){
+            //Mas información en carpetas y expedientes del explorador, para que funcione el div debe tener un atributo llamado "moredetails"
+            //Actualmente esto funciona con la vista "SubFolderList.ascx" en icono de info.
+            $("[moredetails] > a[Id] ,[moredetails] > img[Id]").tooltipster({
+                animation: "fade",
+                interactive: true,
+                delay: 500,
+                theme: "my-custom-theme",
+                position: "top-right",
+                content: $("<strong> Cargando...<strong>"),
+                functionBefore: function (origin, continueTooltip) {
+
+                    // we'll make this function asynchronous and allow the tooltip to go ahead and show the loading notification while fetching our data
+                    continueTooltip();
+
+                    var method = origin.parent().attr("Moredetails");
+                    if (method.indexOf("/") === -1) {
+                        method = "Document/Documents/GetMinFolderInfo";
+                    }
+
+                    if (method.substring(0, 1) === "/") {
+                        method = method.substring(1, method.length);
+                    }
+
+                    // next, we want to check if our data has already been cached
+                    if (origin.data("ajax") !== "cached") {
+                        $.ajax({
+                            type: "POST",
+                            url: AppConfig.baseUrl + method,
+                            data: "Id=" + origin.attr("Id"),
+                            dataType: "json",
+                            success: function (data) {
+                                origin.tooltipster("content", $(data.reason)).data("ajax", "cached");
+                                if (typeof tooltipsterReady !== 'undefined' && typeof tooltipsterReady === 'function') {
+                                    tooltipsterReady(data, origin, continueTooltip);
+                                }
+                            }
+                        });
+                    }
+                }
+            });
+        }
+
+        $(document).ready(function () {
+            tooltips();
+
+            // Para proteger de los clicks repetitivos.
+
+            $("form").submit(function () {
+
+                var target = $(this).attr("target");
+
+                if (target != "_blank") {
+                    $(":submit").attr("disabled", true);
+                    $(":button").attr("disabled", true);
+                }
+
+            });
+        });
+
+        $(window).unload(function () {
+
+            $(":submit").attr("disabled", false);
+            $(":button").attr("disabled", false);
+        });
+        
+    </script>
+    <%= Html.Include().Scripts(new[] { "adapting.template.myspace.js" }).Render()%>
+    <asp:ContentPlaceHolder ID="MasterHead" runat="server" />
+</head>
+<body>
+<% var menutype = "dropdownsf";
+   if (!string.IsNullOrEmpty(ConfigurationManager.AppSettings["menuType"]) && ConfigurationManager.AppSettings["menuType"].ToLower() == "basic")
+   {
+       menutype = "basic";
+   }%>
+    <div id="contentscollector">
+    </div>
+    <div id="contenedor">
+        <div id="envoltorio">
+            <div id="encabezado">
+                <div id="Econtenido">
+                    <div id="Elogo">
+                        <%=Html.SiteViewLogo(Url) %>
+                    </div>
+                </div>
+                <div id="Emenu">
+                    <% if (menutype == "dropdownsf")
+                       { %>
+                            <div id="EselectorSfusion">
+                                <span id="Epowered"><a href="http://www.adapting.com" rel="external">
+                                    <%= Html.Image(Html.Theming().Image("Epowered.png"), "Powered by Adapting") %>
+                                </a></span>
+                                    <%= Html.ModuleTabsSyncfusion(Url) %>
+                            </div>
+                    <% }
+                       else
+                       { %>
+                            <div id="Eselector">
+                                <span id="Epowered"><a href="http://www.adapting.com" rel="external">
+                                    <%= Html.Image(Html.Theming().Image("Epowered.png"), "Powered by Adapting") %>
+                                </a></span>
+                                    <%= Html.ModuleTabs(Url) %>
+                            </div>
+                    <% } %>
+                    
+                    <div id="Ebusqueda">
+                        <% using (Html.BeginForm("Search", "Search", new { area = "Network" }, FormMethod.Get))
+                           { %>
+                        <% Html.RenderAction("LoadUserSearchBox", "Search", new { area = "Network", module = "Document", entity = "document" });%>
+                        <% } %>
+                        <%--<span id="vermasEbusqueda">
+                            <%= Html.ActionLink(Html.Resource("Core, GotoEntity", Html.Resource("Core, AdvancedSearch")), "AdvancedSearch", "Search", new { area = "Network", module = "Document", entity = "document" }, new { Class = "vermas", Title = Html.Resource("Core, GotoEntity", Html.Resource("Core, AdvancedSearch")) })%>
+                        </span>--%>
+                        <script type="text/javascript">
+                            var defaultText = '<%= Html.Resource("Core, SearchName")+"..." %>';
+                            $('#query').focus(function () { if ($(this).val() == defaultText) $(this).val(''); });
+                        </script>
+                    </div>
+                    <div id="Efecha">
+                        <%=DateTime.Now.ToLongDateString() %>&nbsp;&middot;&nbsp;<%=DateTime.Now.ToShortTimeString() %>
+                    </div>
+                    <% if (GlobalSettings.Current.EnableCaptureDownloads)
+                       { %>
+                    <div id="Ecapture">
+                        <%= Html.DialogMessage("Capture", "Abox Capture", Html.Image(Html.Theming().Image("ima_capturadora.png"), "Descárguese las capturadoras para abox!").ToHtmlString(), Url.Action("ShowCaptureDownloads", "Dialogs", new { area = "Network" }))%>
+                    </div>
+                    <%} %>
+                    <div id="Epersonal">
+                        <% if (Request.IsAuthenticated)
+                           {%>
+                        <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server" />
+                        <% Html.RenderAction("Show", "UserDataComponent", new { area = "" }); %>
+                        <%}
+                           else
+                           { %>
+                        <div id="Edatos">
+                            <asp:ContentPlaceHolder ID="ContentPlaceHolder2" runat="server" />
+                            <ul>
+                                <li>
+                                    <%= Html.ActionLink(Html.Resource("Core, Login"), "Index", "Login", new {area = "Network"}, null) %></li>
+                            </ul>
+                        </div>
+                        <% } %>
+                    </div>
+                    <% if (GlobalSettings.Current.ShowCultureSelector)
+                       { %>
+                    <div id="Ecultures">
+                        <% Html.RenderAction("ShowDropDownList", "Culture", new { area = "Network" }); %>
+                    </div>
+                    <% } %>
+
+                    <div id="EAlternativeSpaceMenu">
+                        <div id="wrap_menu" >
+				            <div id="label"><%= Html.Resource("Core, MySpace")%></div>
+					        <div id="custom">
+						        <ul>
+							        <li>
+                                        <%= Html.ActionLink(" ", "List", "Documents", new { area = "Document", author = this.ViewContext.HttpContext.User.Identity.Name }, new { Class = "document", rel = "tooltip_miespacio", title = Html.Resource("Core, MyDocuments") }) %>
+                                    </li>
+							        <li>
+                                        <%= Html.ActionLink(" ", "List", "CaseFolders", new { area = "Document", author = this.ViewContext.HttpContext.User.Identity.Name }, new { Class = "casefolder", rel = "tooltip_miespacio", title = Html.Resource("Core, MyCaseFolders") }) %>
+                                    </li>
+							        <li>
+                                        <%= Html.ActionLink(" ", "List", "SavedSearches", new { area = "Network", author = this.ViewContext.HttpContext.User.Identity.Name }, new { Class = "search", rel = "tooltip_miespacio", title= Html.Resource("Core, MySearches") }) %>
+                                    </li>
+                                        <%  if (DocumentSettings.Current.HasTasks)
+                                        { %>
+                                            <li>
+                                                <%= Html.ActionLink(" ", "List", "Tasks", new { area = "Network", state = TaskState.CompletedNotArchived }, new { Class = "complete_task", rel = "tooltip_miespacio", title= Html.Resource("Core, MyCompletedTasks") }) %>
+                                            </li>
+                                            <li>
+                                                <%= Html.ActionLink(" ", "List", "Tasks", new { area = "Network", state = TaskState.PendingNotArchived }, new { Class = "task", rel = "tooltip_miespacio", title= Html.Resource("Core, MyTasks") }) %>
+                                            </li>
+							                <li>
+                                                <%= Html.ActionLink(" ", "List", "Tasks", new { area = "Network", showAll = "true", author = this.ViewContext.HttpContext.User.Identity.Name }, new { Class = "all_task", rel = "tooltip_miespacio", title= Html.Resource("Core, MyCreatedTasks")}) %>
+                                            </li>
+                                        <% } %>
+						        </ul>
+					        </div>
+		                </div> <!-- End #wrap_menu -->
+                    </div>
+                </div>
+            </div>
+            <div id="cuerpo">
+                <div id="Cmenu">
+                    <% if (menutype == "basic")
+                        { %>
+                            <div id="Cselector">
+                            <% if (Request.IsAuthenticated)
+                                { %>
+                                    <asp:ContentPlaceHolder ID="PlaceHolderCselector" runat="server" />
+                                    <% Html.RenderAction("ShowLeftMenu", "MenuComponent", new {area = ""}); %>
+                                <% 
+                                } %> 
+                            </div>
+                        <% } %>
+							<% if (GlobalSettings.Current.ShowMySpace && Request.IsAuthenticated)
+                           { %>
+                        <div id="Cpersonal">
+                            <% Html.RenderAction("UserMenu", "HomeDocument", new {area = ""}); %>
+                        </div>
+                        <% } %> 
+                                          
+                        <% if (this.ViewContext.HttpContext.User.IsInRole(Role.SuperUser) || this.ViewContext.HttpContext.User.IsInRole(Role.Partner))
+                           { %>
+                        <div id="Cpartner">
+                            <% Html.RenderPartial("PartnerMenu"); %>
+                        </div>
+                        <% } %>
+                    </div>
+                <div id="Ccontenido">
+                    <div id="Cencabezadocontenido">
+                        <%= Html.MessageBox(TempData) %>
+                        <%= Html.EntityLogo() %>
+                        <div id="Crastrodemigas">
+                            <%= Html.BreadCrumb() %> &raquo; <%= Html.SubPageTitle() %>
+                        </div>
+                        <%--<%= Html.PageTitle() %>--%>
+                        <%--<%= Html.AdminPageTitle() %>--%>
+                    </div>
+                    <asp:ContentPlaceHolder ID="ContentWrapper" runat="server" />
+                </div>
+                <!-- fin #Ccontenido -->
+                <asp:ContentPlaceHolder ID="MenuPlaceHolder" runat="server" />
+            </div>
+            <!-- fin #cuerpo -->
+            <div style="display: none;" id="ajax-indicator">
+                <span>Cargando...</span></div>
+            <div id="pie">
+                <span id="footerVersion">&copy;&nbsp;<%= DateTime.Now.Year %> abox <%= Html.ShowVersion() %></span>
+                <span><a href="http://www.adapting.com"><%= Resources.Core.PoweredBy %></a><a href="http://www.adapting.com"><%=Html.Image(Html.Theming().Image("Ppowered.png"), Resources.Core.PoweredBy)%></a></span>
+                <span><%= Html.DialogMessage("LegalAdvice", Resources.Core.LegalAdvice,Resources.Core.LegalAdvice, Url.Action("ShowLegalAdvice", "Dialogs", new { area = "Network" }))%></span><span><a href="#" id="contactLink"><%= Resources.Core.Contact %></a></span>
+                <div id="ContactPopup" title="<%=Html.Resource("Core, FormContact") %>"></div>
+            </div>
+        </div>
+    <%= Html.Hidden("toReference", Html.Resource("Core, ToReference")) %>
+    <%= Html.Hidden("accept", Html.Resource("Core, Accept")) %>
+    <%= Html.Hidden("cancel", Html.Resource("Core, Cancel")) %>
+    <%= Html.Hidden("MessageToConfirmAction", Html.Resource("Messages, MessageToConfirmAction"))%> 
+
+    <script type="text/javascript">
+        var timerId;        
+        
+        $(document).ready(function () {
+            $(".Cmessage").hide().fadeIn();
+            
+            $("#contactLink").live("click", function() {
+                OpenContactPopup();
+            });
+            
+            <%= Html.DrawContentsCollector() %>
+            $("#ui-datepicker-div").hide();
+        });       
+    </script>    
+    <%= new ScriptContainer(Html.ViewContext.HttpContext).ToString() %>
+</div>
+</body>
+</html>

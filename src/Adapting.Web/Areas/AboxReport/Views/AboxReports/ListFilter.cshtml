@@ -1,0 +1,30 @@
+﻿@model Adapting.AboxReport.Models.AboxReportFilter
+
+@using Adapting.Core.Web.Extensions;
+
+
+    @Html.Hidden("pageSize", Model.PageSize)
+    <table id="filterTable" class="grid dosfields">
+        <tbody>
+        <tr>
+            <td class="tcolumna1"><label for="filterString">@Html.Resource("Core, Name")</label></td>
+            <td class="tcolumna2">@Html.TextBox("NameString")</td>
+            
+            <td class="tcolumna1"><label for="filterString">@Html.Resource("AboxReport, AboxReportType")</label></td>
+            <td class="tcolumna2">@Html.TextBox("TypeString")</td>
+        </tr>       
+            
+        <tr>
+            @if (Model.Categories.Count > 0)
+           { 
+               <td class="tcolumna1"><label for="filterCategory">@Html.Resource("Core, Category")</label></td>
+               <td class="tcolumna2">@Html.DropDownList("category", new SelectList(Model.Categories, "Id", "Name.SingleString", Model.CurrentCategory), "Seleccione una categoría...")</td>
+                
+               <td class="tcolumna1"></td>
+               <td class="tcolumna2"></td>
+            }
+
+        </tr>             
+
+        </tbody>
+    </table>      

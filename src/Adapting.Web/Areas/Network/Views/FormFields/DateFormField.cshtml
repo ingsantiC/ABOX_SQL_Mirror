@@ -1,0 +1,23 @@
+﻿@using Adapting.Core.Web.Extensions
+@using System.Threading
+@using System.Globalization
+@model Adapting.Network.Models.Forms.FormFieldFormViewModel
+<div>
+    <table class="grid">
+        <tr>
+            <td class="tcolumna1">@Html.Resource("Core, RangeOf", Html.Resource("Core, Dates").ToLower()):
+            </td>
+            <td class="tcolumna2">
+                @{
+                    DateTime dateResult;
+                    @(Html.DatePicker("minValue", DateTime.TryParse(Model.Item.MinValue, CultureInfo.InvariantCulture, DateTimeStyles.None, out dateResult) ? dateResult.ToString(Thread.CurrentThread.CurrentCulture.DateTimeFormat.ShortDatePattern) : ""))
+                    @Html.ValidationMessage("minValue")
+                }
+                -
+                @(Html.DatePicker("maxValue", DateTime.TryParse(Model.Item.MaxValue, CultureInfo.InvariantCulture, DateTimeStyles.None, out dateResult) ? dateResult.ToString(Thread.CurrentThread.CurrentCulture.DateTimeFormat.ShortDatePattern) : ""))
+                @Html.Resource("Core, For") - @Html.Resource("Core, To")
+                @Html.ValidationMessage("maxValue")
+            </td>
+        </tr>
+    </table>
+</div>

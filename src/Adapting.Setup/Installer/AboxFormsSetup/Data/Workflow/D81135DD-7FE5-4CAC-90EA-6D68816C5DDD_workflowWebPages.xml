@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<workflow xmlns="urn:workflow-configuration">
+  <states>    
+    <state name="Draft" initial="true" />
+    <state name="Published">            
+          <role code="__ALL__">          
+              <permission>Access</permission>
+          </role>        
+    </state>
+    <state name="Archived">
+    <role code="__ALL__">          
+              <permission>None</permission>
+          </role>
+  </state>
+  </states>
+  <transitions>
+    <transition name="Publish">
+      <initialState>Draft</initialState>
+      <finalState>Published</finalState>    
+      <roles>
+        <role>__ADM__</role>        
+      </roles>
+    <actions>
+      <action type="ShowMessage">
+          <param name="message">La pagina web ha sido publicada, ahora es visible para todos.</param>
+      </action>
+    </actions>    
+    </transition>
+    <transition name="Archive">
+      <initialState>Published</initialState>
+      <finalState>Archived</finalState>
+      <roles>
+        <role>__ADM__</role>        
+      </roles>     
+    </transition>    
+    <transition name="Unarchive">
+      <initialState>Archived</initialState>
+      <finalState>Published</finalState>
+        <roles>
+            <role>__ADM__</role>
+        </roles>        
+    </transition>
+  </transitions>
+</workflow>

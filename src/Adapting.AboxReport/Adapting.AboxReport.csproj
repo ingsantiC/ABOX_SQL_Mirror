@@ -1,0 +1,206 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{A2CA1283-99B7-4514-BB8C-95F26B1BDBB1}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Adapting.AboxReport</RootNamespace>
+    <AssemblyName>Adapting.AboxReport</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\..\bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>..\..\bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Castle.Core">
+      <HintPath>..\..\lib\Castle\Castle.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Castle.Windsor">
+      <HintPath>..\..\lib\Castle\Castle.Windsor.dll</HintPath>
+    </Reference>
+    <Reference Include="FluentNHibernate">
+      <HintPath>..\..\lib\FluentNHibernate\FluentNHibernate.dll</HintPath>
+    </Reference>
+    <Reference Include="itextsharp">
+      <HintPath>..\..\lib\itextsharp\itextsharp.dll</HintPath>
+    </Reference>
+    <Reference Include="Lucene.Net, Version=2.9.4.1, Culture=neutral, PublicKeyToken=85089178b9ac3181, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\NHibernate\Lucene.Net.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.ServiceLocation">
+      <HintPath>..\..\lib\Microsoft.Practices\Microsoft.Practices.ServiceLocation.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.Mvc">
+      <HintPath>..\..\lib\MvcFutures\Microsoft.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="MvcContrib, Version=3.0.51.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\MvcContrib\MvcContrib.dll</HintPath>
+    </Reference>
+    <Reference Include="NHibernate">
+      <HintPath>..\..\lib\NHibernate\NHibernate.dll</HintPath>
+    </Reference>
+    <Reference Include="NHibernate.Search">
+      <HintPath>..\..\lib\NHibernate\NHibernate.Search.dll</HintPath>
+    </Reference>
+    <Reference Include="NHibernate.Validator">
+      <HintPath>..\..\lib\NHibernate\NHibernate.Validator.dll</HintPath>
+    </Reference>
+    <Reference Include="nunit.framework, Version=2.5.7.10213, Culture=neutral, PublicKeyToken=96d09a1eb7f44a77, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\nunit\nunit.framework.dll</HintPath>
+    </Reference>
+    <Reference Include="Quartz">
+      <HintPath>..\..\lib\Quartz\Quartz.dll</HintPath>
+    </Reference>
+    <Reference Include="Sanford.StateMachineToolkit, Version=6.2.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\EventRegistrar\lib\Sanford\Sanford.StateMachineToolkit.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.Mvc, Version=4.0.0.1, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL" />
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.Web.WebPages, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\GlobalAssemblyInfo.cs">
+      <Link>Properties\GlobalAssemblyInfo.cs</Link>
+    </Compile>
+    <Compile Include="AboxReportModule.cs" />
+    <Compile Include="AboxReportRegistrar.cs" />
+    <Compile Include="AboxReportRoutes.cs" />
+    <Compile Include="AboxReportSettings.cs" />
+    <Compile Include="Binders\AboxReportFilterModelBinder.cs" />
+    <Compile Include="Binders\MetadataFilterModelBinder.cs" />
+    <Compile Include="Binders\MetadataSelectorPopupViewModelBinder.cs" />
+    <Compile Include="Binders\AboxReportCategoriesFormViewModelBinder.cs" />
+    <Compile Include="Binders\AboxReportCategoriesListViewModelBinder.cs" />
+    <Compile Include="Binders\AboxReportCategoryFilterModelBinder.cs" />
+    <Compile Include="Controllers\AboxReportCategoriesController.cs" />
+    <Compile Include="Domain\AboxReportCategory.cs" />
+    <Compile Include="Domain\Mappings\AboxReportCategoryMap.cs" />
+    <Compile Include="Domain\AboxReportTypeField.cs" />
+    <Compile Include="Domain\IReportCommon.cs" />
+    <Compile Include="Domain\Mappings\AboxReportTypeFieldMap.cs" />
+    <Compile Include="Domain\Mappings\RowOrderMap.cs" />
+    <Compile Include="Domain\ObjectWithPropertiesComparer.cs" />
+    <Compile Include="Domain\ReportGroup.cs" />
+    <Compile Include="Domain\RowOrder.cs" />
+    <Compile Include="Domain\StaticContentWorkflowLogs.cs" />
+    <Compile Include="Domain\WorkflowInfo.cs" />
+    <Compile Include="Helpers\AboxReportHelper.cs" />
+    <Compile Include="Helpers\CsvFileResult.cs" />
+    <Compile Include="Helpers\CurrentReport.cs" />
+    <Compile Include="Helpers\PdfFileResult.cs" />
+    <Compile Include="Helpers\XmlFileResult.cs" />
+    <Compile Include="Models\AboxReportListViewModel.cs" />
+    <Compile Include="Binders\AboxReportTypeFormViewModelBinder.cs" />
+    <Compile Include="Binders\AboxReportTypeListViewModelBinder.cs" />
+    <Compile Include="Binders\AboxReportListViewModelBinder.cs" />
+    <Compile Include="Controllers\AboxReportTypesController.cs" />
+    <Compile Include="Controllers\AboxReportsController.cs" />
+    <Compile Include="Domain\AboxReport.cs" />
+    <Compile Include="Domain\AboxReportType.cs" />
+    <Compile Include="Domain\Mappings\AboxReportMap.cs" />
+    <Compile Include="Domain\Mappings\AboxReportTypeMap.cs" />
+    <Compile Include="IAboxReportSettings.cs" />
+    <Compile Include="Models\AboxReportFormViewModel.cs" />
+    <Compile Include="Models\AboxReportManagement.cs" />
+    <Compile Include="Models\AboxReportTypeFormViewModel.cs" />
+    <Compile Include="Models\AboxReportTypeListViewModel.cs" />
+    <Compile Include="Models\ListFieldViewModel.cs" />
+    <Compile Include="Models\ListStaticContentViewModel.cs" />
+    <Compile Include="Models\MetadataFilter.cs" />
+    <Compile Include="Models\MetadataSelectorPopupViewModel.cs" />
+    <Compile Include="Domain\ObjectWithProperties.cs" />
+    <Compile Include="Models\AboxReportFilter.cs" />
+    <Compile Include="Models\AboxReportCategoriesFormViewModel.cs" />
+    <Compile Include="Models\AboxReportCategoriesListViewModel.cs" />
+    <Compile Include="Models\AboxReportCategoryFilter.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Registrars\SettingsRegistrar.cs" />
+    <Compile Include="Scheduler\ExecuteReportAutomaticJob.cs" />
+    <Compile Include="Serializers\AboxReportExportSerializer.cs" />
+    <Compile Include="Serializers\AboxReportImportSerializer.cs" />
+    <Compile Include="Serializers\XmlAboxReportSerializer.cs" />
+    <Compile Include="Services\AboxReportsService.cs" />
+    <Compile Include="Services\IAboxReportsService.cs" />
+    <Compile Include="Services\IReportGenerator.cs" />
+    <Compile Include="Services\IReportService.cs" />
+    <Compile Include="Services\ISortReportService.cs" />
+    <Compile Include="Services\ReportGenerator.cs" />
+    <Compile Include="Services\ReportService.cs" />
+    <Compile Include="Services\SortReportService.cs" />
+    <Compile Include="Utils\AboxReportUtil.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Presentations\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Binders\AboxReportFormViewModelBinder.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Adapting.Common\Adapting.Common.csproj">
+      <Project>{4583253C-E00D-4F11-96EE-0D196C8BFE35}</Project>
+      <Name>Adapting.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Adapting.Core.Web\Adapting.Core.Web.csproj">
+      <Project>{AFEF50FE-F61A-4F0A-AB16-0CB332582D5D}</Project>
+      <Name>Adapting.Core.Web</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Adapting.Core\Adapting.Core.csproj">
+      <Project>{5A94453A-1AFC-429E-82CA-7506DFCD0BCD}</Project>
+      <Name>Adapting.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Adapting.Document\Adapting.Document.csproj">
+      <Project>{8F663BC3-838B-45D7-8FCA-D5AA4217F2CF}</Project>
+      <Name>Adapting.Document</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Adapting.Network\Adapting.Network.csproj">
+      <Project>{1824D757-CAB3-436B-9328-614EB9A2662F}</Project>
+      <Name>Adapting.Network</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

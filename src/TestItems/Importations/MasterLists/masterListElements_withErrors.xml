@@ -1,0 +1,25 @@
+<xml>
+  <entities>
+    <masterlistelement>
+      <Code></Code>
+      <Value>España</Value>
+      <Position>1</Position>
+      <MasterList>Countries</MasterList>
+      <ChildList>States</ChildList>
+    </masterlistelement>
+    <masterlistelement>
+      <Code>GRM</Code>
+      <Value>Alemania</Value>
+      <Position>2</Position>
+      <MasterList></MasterList>
+      <ChildList></ChildList>
+    </masterlistelement>
+    <masterlistelement>
+      <Code>FR</Code>
+      <Value>Francia</Value>
+      <Position>3</Position>
+      <MasterList>Countries</MasterList>
+      <ChildList>invalidChidlList</ChildList>
+    </masterlistelement>
+  </entities>
+</xml>

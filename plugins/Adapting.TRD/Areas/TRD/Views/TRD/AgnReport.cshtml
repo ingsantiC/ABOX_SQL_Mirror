@@ -1,0 +1,105 @@
+﻿@using Adapting.Core.Web.Extensions
+@using System.Web.Mvc
+@using System.Web.Mvc.Html
+@using Microsoft.Web.Mvc
+@using Adapting.TRD.Models
+
+@{
+    Layout = "~/Views/Shared/_TwoColumn.cshtml";
+}
+
+@using (Html.BeginForm("DownloadAgnReport", ViewContext.RouteData.GetRequiredString("controller"), FormMethod.Post, new { id = "form", name = "form", enctype = "multipart/form-data" }))
+{
+
+    <script>
+        $(document).ready(function () {
+            var combo = document.getElementById("uiVersion");
+            contenido = combo.options[combo.selectedIndex].text;
+            console.log(contenido)
+            $("#uiVersion").change(function () {
+                var combo = document.getElementById("uiVersion");
+                contenido = combo.options[combo.selectedIndex].text;
+                $.ajax({
+                    type: "POST",
+                    url: AppConfig.baseUrl + "TRD/TRD/TvdReportCombo",
+                    data: { version: contenido },
+                    dataType: "Json",
+                    success: function (result) {
+                        $("#uidDocumentType").remove();
+                        $("#borrar").append(result);
+
+
+                    }
+
+                });
+
+            });
+            var i = 0;
+            function move() {
+                if (i == 0) {
+                    i = 1;
+                    var id = setInterval(frame, 1000);
+                    function frame() {
+                        $(".form-control").change(function () {
+                            $("#saveButton").prop('disabled', false);
+
+                        });
+                    }
+                }
+            }
+            move();
+
+        });
+
+
+    </script>
+    bool isCcd = ViewBag.isCcd;
+    bool isTvd = ViewBag.isTvd;
+    <div class="tabs">
+        <ul>
+            <li>
+                <a href="#tabBasicData" id="atabBasicData" class="tabgrande selected">
+                    @ViewBag.Titlepage@*Html.Resource("TRD,AgnReport")*@
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <div id="tabBasicData" class="tab-content">
+
+        <table class="grid">
+            @if (isTvd)
+            {
+                <tr>
+                    <td class="tcolumna1">
+                        @*Html.Resource("Core", "Process")*@Version:
+                    </td>
+                    <td class="tcolumna2">
+                        @Html.DropDownList("uiVersion", null, htmlAttributes: new { @class = "form-control", onchange = "$('#saveButton').attr('disabled', false);" })
+                    </td>
+                </tr>
+            }
+
+            <tr>
+                <td class="tcolumna1">
+                    @*Html.Resource("Core", "Process")*@Procesos:
+                </td>
+                <td id="borrar" class="tcolumna2">
+                    @Html.DropDownList("uidDocumentType", null, htmlAttributes: new { @class = "form-control", onchange = "$('#saveButton').attr('disabled', false);" })
+                </td>
+            </tr>
+
+
+
+        </table>
+        @Html.Hidden("isCcd", isCcd)
+        @Html.Hidden("isTvd", isTvd)
+
+    </div>
+
+    <div id="Caccionesficha">
+        @Html.AntiForgeryToken()
+        @Html.Hidden("actionToRedirect", "")
+        @Html.SubmitButton("saveButton", /*Html.Resource("Core, Generate")*/"Generar")
+    </div>
+}

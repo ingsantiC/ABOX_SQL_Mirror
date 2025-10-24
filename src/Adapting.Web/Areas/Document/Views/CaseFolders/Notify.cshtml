@@ -1,0 +1,83 @@
+﻿@model Adapting.Document.Models.CaseFolderNotifyFormViewModel
+
+@using Adapting.Core.Membership
+@using Adapting.Document.Domain
+@using Adapting.Core.Web.Extensions
+@using Microsoft.Web.Mvc
+
+@{
+    Layout = "~/Views/Shared/_TwoColumn.cshtml";
+}
+
+@section Head{
+    @Html.Include().Scripts(new[] { "EditFunctions.js", "PopupLib.js", "ListFunctions.js" }).Join().Compress().Render()
+}
+
+@using (Html.BeginForm("SendNotification", "CaseFolders", FormMethod.Post, new { id = "form" }))
+    {
+        @Html.Hidden("url", Url.Action("Show","CaseFolders", new{ id = Model.Item == null ? string.Empty : Model.Item.Code}))
+        @Html.HiddenFor(x => x.Id)
+        
+        <input type="hidden" value="@Model.CaseFolderIdsToNotify" id="ids_check" name="ids_check"/>
+        
+    <div class="tabs">
+        <ul>
+            <li><a href="#tabBasicData" id="atabBasicData" class="selected">
+                @Html.Resource("Core,BasicData")</a></li></ul>
+    </div>
+    <div id="tabBasicData" class="tab-content">
+        <table class="grid">
+            <tr>
+                <td class="tcolumna1" style="width: 100px;">
+                    @Html.Resource("Core, Subject")
+                </td>
+                <td class="tcolumna2">
+                    @Html.TextBox("subject", Model.Subject, new { size = 106 })
+                    @Html.ValidationMessage("subject")
+                </td>
+            </tr>
+            <tr>
+                <td class="tcolumna1" style="width: 100px;">
+                    @Html.Resource("Core, Message")
+                </td>
+                <td class="tcolumna2">
+                    @Html.TextArea("customMessage", Model.CustomMessage, new { cols = 103 })
+                </td>
+            </tr>
+            <tr>
+                <td class="tcolumna1" style="width: 100px;">
+                    @Html.Resource("Core, Users")
+                </td>
+                <td class="tcolumna2">
+                    @(Html.ModalPopup<User, Guid>("hUsers", Url.Action("ShowAuthorizedUsersPopup", "Users", new { content = Model.Item != null ? Model.Item.Id : Guid.Empty, area = "Network", selectedIdsToChoose = Model.CaseFolderIdsToNotify }), Html.Resource("Core, Users"), Model.Recipients, DialogTypeResult.LabelCount, false, Html.Resource("Core, Edit"), true))
+                    @Html.ValidationMessage("recipients")
+                </td>
+            </tr>
+            <tr>
+                <td class="tcolumna1">@Html.Resource("Document, CaseFolders")</td>
+                <td class="tcolumna2">
+                    @if (Model.CaseFoldersToNotify.Any())
+                    {
+                        foreach (var document in Model.CaseFoldersToNotify)
+                        {
+                            @document.Title.SingleString<br />
+                        }
+                    }
+                    else
+                    {
+                        if (Model.Item != null)
+                        {
+                            @Model.Item.Title.SingleString
+                        }
+                    }
+                </td>
+        </table>
+    </div>
+    <div id="Caccionesficha">
+        @Html.AntiForgeryToken()
+        @Html.Hidden("actionToRedirect", "")
+        @Html.SubmitButton("Send", Html.Resource("Document, Send"))
+	    @Html.ActionLink(Html.Resource("Core,BackTo", Html.Resource("Document, Browser").ToLower()), Model.Item != null && Model.Item.Parent != null && Model.Item.Parent.GetType() == typeof(CaseFolder) ? "CaseFolderExplore" : "Explore", "Browser", new { Id = Model.Item != null && Model.Item.Parent != null ? Model.Item.Parent.Id : Guid.Empty }, new { })
+    </div>    
+    }
+

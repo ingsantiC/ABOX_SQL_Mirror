@@ -1,0 +1,68 @@
+﻿@model Adapting.News.Models.WebPageAnnexListViewModel
+@using MvcContrib.Pagination;
+@using Adapting.Network.Web.Helpers;
+@using Adapting.Core.Web.Extensions;
+@using Microsoft.Web.Mvc;
+@{
+    Layout = "~/Views/Shared/_ThreeColumn.cshtml";
+}
+
+@section Head{
+    @Html.Include().Scripts(new[] { "ListFunctions.js", "PopupLib.js", "PopupLinkLib.js", "PopupSelectFolderLib.js", "workflow-tooltip.js" }).Join().Compress().Render()
+}
+
+@section LocationWrapper{
+    @{Html.RenderPartial("News", "WebPageHeader", Model.WebPage);}
+}
+
+@Html.Tabs(Model.LeftTabsActions, "tabs")
+@Html.Tabs(Model.RigthTabsActions, "tabs1")
+
+@using (Html.BeginForm("MultipleDelete", "WebPageAnnexes", FormMethod.Post, new { id = "form", name = "form" }))
+{
+     
+
+    @Html.Hidden("Id", Model.WebPage.Id)
+                
+    <div id="tabBasicData" class="tab-content">
+        <div class="listadoentabs">
+            <div id="ListContent">
+                @Html.Hidden("itemId", Model.WebPage.Id)
+                @Html.Hidden("Code", Model.WebPage.Code)
+                
+                <div class="Caccioneslistado">
+                    @Html.DrawMultipleActions(Url, Model.ButtonActions, Model.DropDownActions, Model.Items.Count(), "Caccionesmultiples")
+                    <div class="Caccionesindependientes">
+                        @if (Model.CanEditWebPage)
+                        {
+                            @Html.Button("newAnnexe",
+                                            Html.Resource("Core, New") + " " + Html.Resource("Document, annex").ToLower(),
+                                                                           HtmlButtonType.Button, string.Format("location.href='{0}'", Url.Action("New", "WebPageAnnexes", new { itemId = Model.WebPage.Code })))
+                        }
+                    </div>
+                </div>
+                @{Html.RenderPartial("WebPageAnnexesGrid", Model);}
+                <div class="Caccioneslistado">
+                    @Html.DrawMultipleActions(Url, Model.ButtonActions, Model.DropDownActions, Model.Items.Count(), "Caccionesmultiples")
+                    <div class="Caccionesindependientes">
+                        @if (Model.CanEditWebPage)
+                        { 
+                            @Html.Button("newAnnexe",
+                                           Html.Resource("Core, New") + " " + Html.Resource("Document, annex").ToLower(),
+                                           HtmlButtonType.Button, string.Format("location.href='{0}'", Url.Action("New", "WebPageAnnexes", new { itemId = Model.WebPage.Code })))
+                        }
+                    </div>
+                </div>
+                @if (Model.Items.Count() > 0)
+                {
+                    @Html.ExtendedPager(Model.Items.AsPagination(Model.ListInfo.Page, Model.ListInfo.PageSize), Html.Resource("Document, Annexes"), false, false)
+                }
+            </div>
+        </div>
+    </div>
+}
+@Html.ActionLink(Html.Resource("Core,Cancel"), "List", "WebPages")
+<!-- tab-content -->
+@section OtherActionsContent{
+    @Html.DrawRelatedActionBox(Model.RelatedActions)
+}

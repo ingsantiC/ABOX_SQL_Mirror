@@ -1,0 +1,82 @@
+﻿@model Adapting.AboxReport.Models.MetadataSelectorPopupViewModel
+
+@using Adapting.Core.Web;
+@using Adapting.Core.Contents;
+@using Adapting.Core.Web.Extensions;
+@using Adapting.Network.Web.Helpers;
+@using Adapting.Core.Web.Settings;
+@using Adapting.Common.Culture;
+
+@using Microsoft.Web.Mvc;
+@using MvcContrib.UI.Grid;
+@using MvcContrib.Pagination;
+
+@using System.Web.Mvc.Html;
+@using System.Web.Mvc;
+@using System.Web;
+@using System.Threading;
+
+@{  
+   Layout = "~/Views/Shared/_CheckListPopup.cshtml";
+}
+
+@section ScriptSetup{
+
+    @Html.Include().Scripts(new[] { "jquery.autocomplete.min.js", "ListFunctions.js", "adapting.aboxreport.aboxreporttype.popupmetadataselector.js" }).Join().Compress().Render()
+
+    <script type="text/javascript">
+
+        var popupMetadataSelectorUtils = adapting.aboxreport.aboxreporttype.popupmetadataselector;
+        
+        $(document).ready(
+            function () {
+                popupMetadataSelectorUtils.onReady({ loadSchemasMetadataUrl: '@Url.Action("LoadSchemasMetadata", "AboxReportTypes")', id: $('#Id').val()});
+            }
+        );    
+        
+    </script> 
+}
+
+@section ItemList{
+
+    <div id="PopupMetadataSelectorFiltros" class="Filtros">
+        <fieldset id="PopupMetadataSelectorFiltroscampos1">
+
+            @Html.Hidden("pageSize")
+            @Html.Hidden("entityCode", Model.EntityCode)   
+
+            <table id="filterTable" class="grid dosfields">
+                <tbody>
+                <tr>
+                    <td class="tcolumna1"><label for="filterString">@Html.Resource("Core, Schemas")</label></td>
+                    <td class="tcolumna2">@Html.DropDownList("schemas", Model.Schemas, "-- " + Html.Resource("AboxReport, SelectASchema") + " --", new { onchange = "popupMetadataSelectorUtils.getSchemaFields('" + @Url.Action("LoadSchemasMetadata", "AboxReportTypes") + "', this.value);" })</td>                  
+                </tr>            
+               </tbody>
+            </table>        
+
+        </fieldset>         
+
+    </div>    
+
+    <div id="AjaxMetadataGrid">        
+
+    </div>
+
+}
+
+@section SelectedList{
+    
+    <div id="PopupMetadataSelector-picker-target-list" class="picker-target-list">
+
+    @foreach (var field in Model.Selected)
+    {
+        <span class="row" id="@("target-element_" + field.Id)">@field.Name.ToString()</span>            
+    }
+
+</div>
+
+}
+
+@section SelectedComands{
+    
+}

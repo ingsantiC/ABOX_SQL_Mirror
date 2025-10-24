@@ -1,0 +1,226 @@
+﻿@model Adapting.Document.Models.DocumentFormViewModel
+@using Adapting.Network.Web.Helpers;
+@using Adapting.Core.Web.Extensions;
+@using Microsoft.Web.Mvc
+@using Adapting.Document.Domain
+@using System.Threading
+@using Adapting.Common.Culture
+
+@{
+    Layout = "~/Views/Shared/_ThreeColumn.cshtml";
+}
+@section Head{
+    @Html.Include().Scripts(new[] { "ListFunctions.js", "PopupLib.js", "PopupTemplates.js", "TabFunctions.js", "FormMetadataEvents.js" }).Join().Compress().Render()
+    <script type="text/javascript">
+        var blockF5 = false;
+        
+        //Funcion que evita que el F5 recarge el proceso evitando que se creen registros duplicados
+        document.onkeydown = function (e) {
+            tecla = (document.all) ? e.keyCode : e.which;
+            if (blockF5) {
+                if (tecla === 116) {
+                    alert("Opcion Deshabilitado mientras exista un proceso en ejecucion");
+                    return false;
+                }
+            }
+
+        }
+        function getParameterByName(name, url) {
+            name = name.replace(/[\[]/, "\\[").replace(/[\]]/, "\\]");
+            var regex = new RegExp("[\\?&]" + name + "=([^&#]*)"),
+                results = regex.exec(url ? url : window.location.href);
+            return results == null ? "" : decodeURI(results[1]).replace(/\+/g, " ");
+        }
+
+        $(document).ready(function () {
+            $('.OnSubmit').on('submit', function (e) {
+                blockF5 = true;
+            });
+            $('#downLink').click(function () {
+
+                var templateId = $('#template').val();
+                $.ajax({
+                    url: AppConfig.baseUrl + "Core/Templates/ValidateIfExistFile",
+                    data: "templateId=" + templateId,
+                    type: "post",
+                    success: function (data) {
+                        console.log(data.exist);
+                        if (data.exist) {
+                            window.location.href = AppConfig.baseUrl + "Core/Templates/GetFile?templateId=" + templateId;
+                        } else {
+                            alert("No se encontró el fichero de la plantilla seleccionada.");
+                        }
+                    }
+                });
+            });
+
+            $("#tabMetadata").removeClass("hidden_tabcontent");
+            $("#tabMetadata").addClass("visible_tabcontent");
+            $("#localizationtabs-description").removeClass("hidden_tabcontent");
+
+            $('#alternar-descripcion-ej5').toggle(
+                // Primer click
+                function (e) {
+                    $('.Description').hide();
+                    $(this).text('@Html.Raw(Html.Resource("Core, AddEntity", Html.Resource("Core, Description")))');
+                    e.preventDefault();
+                }, // Separamos las dos funciones con una coma
+
+                // Segundo click
+                function (e) {
+                    $('.Description').show();
+                    $(this).text('@Html.Raw(Html.Resource("Core, HideField"))');
+                    e.preventDefault();
+                }
+            );
+
+            //ocultar descripcion cuando el parametro description=none ó false
+            var description = getParameterByName("description");
+            if ( description == "none" || description == "false") {
+                $('#alternar-descripcion-ej5').click();
+            }
+
+            //ocutal campo Titulo si viene en la URL
+            var previousTitle = getParameterByName("title", document.referrer);
+            if (previousTitle && $("div.error")[0]) { window.history.replaceState({}, "realURL", document.referrer) }
+            var hiddenTitle = getParameterByName("title").toLowerCase();
+            if (hiddenTitle == "none" || hiddenTitle == "false") {
+                $("#title").attr("hidden", "false");
+            }
+        })
+
+        
+    </script>
+}
+@using (Html.BeginForm("CreateDocument", "Documents", new { hDocumentTypeId = Model.Item.EntityType.Id }, FormMethod.Post, new { id = "form", name = "form", enctype = "multipart/form-data", Class ="OnSubmit" }))
+{
+    <script type="text/javascript">
+       
+    $(document).ready(function () {
+        $("head title").html('@Model.Item.EntityType.Name.SingleString - @Html.Resource("Document, CreateDocumentOfType", "")')
+        var base = AppConfig.baseUrl;
+        $('#downLink').find('img').attr('src', base + 'Content/Images/downloadv.png')
+    })
+        
+        
+        //$('#downLink > img').attr('src',base+'Content/Images/downloadv.png')
+    </script>
+
+    <div id="formMetadataTemplate" class="formMetadataTemplate">
+        @Html.ValidationMessage("hFolderId")
+        <table style="width: 100%; padding-top: 10px">
+            <tr>
+                <td class="tcolumna1" style="width: 100px;">
+                    @Html.Resource("Core, Template")*:
+                </td>
+                <td class="tcolumna2">
+                    @Html.DropDownList("template", new SelectList(((DocumentType)Model.Item.EntityType).FormTemplates.OrderByDescending(x => x.IsDefault).ThenBy(x => x.Name), "Id", "Name"))
+                    <a id="downLink" style="cursor: pointer; margin-left: 5px"><img title="Descargar plantilla"></a>
+                    @Html.ValidationMessage("template")
+                </td>
+            </tr>
+            <tr>
+                <td class="tcolumna1" style="width: 100px;">
+                    @Html.Resource("Core, UpTemplate")*:
+                </td>
+                <td class="tcolumna2">
+                    <input type="file" id="dynamicTemplateUpload" name="dinamicTemplateUpload" />
+                    @Html.HelpTooltip("DynamicTemplateHelp", 0)
+                </td>
+            </tr>
+            <tr style="@((Model.Item.EntityType != null && (Model.Item.EntityType as DocumentType).Versionable) ? "" : "display:none;")">
+                <td class="tcolumna1">
+                    @Html.Resource("Document, Version")
+                    @Html.HelpTooltip("WrongVersion", 0)
+                </td>
+                <td class="tcolumna2">
+                    @Html.TextBox("versionTextBox", "1.0")
+                    @Html.ValidationMessage("version")
+                </td>
+            </tr>
+            <tr id="title">
+                <td class="tcolumna1">
+                    @Html.Label(Model.Item, "Title", Html.Resource("Document, Title"))
+                </td>
+                <td class="tcolumna2">
+                    @{ var hiddenTitle = Request.QueryString["title"];
+                        var valueTitle = "";
+                        if (!string.IsNullOrEmpty(hiddenTitle) && (hiddenTitle.ToLower() == "none" || hiddenTitle.ToLower() == "false" || hiddenTitle.ToLower() == "true"))
+                        {
+                            valueTitle = Model.Item.EntityType.Name.SingleString;
+                        }
+                        else
+                        {
+                            valueTitle = Model.Item.Title.SingleString;
+                        }
+                    }
+                    @{Html.RenderAction("CreateLocalizationPopup", "Dialogs", new { area = "Network", labelName = "title", value = new CultureString(Thread.CurrentThread.CurrentCulture.Name, valueTitle), cultures = Model.Cultures, hideOtherCultures = false }); }
+                    <br />
+                    @Html.ValidationMessage("Title")
+                </td>
+            </tr>
+
+            <tr id="clase">
+                @{if (Model.Item.Class != null)
+                    {
+                        <td class="tcolumna1">
+                            @Html.Resource("Core, Class")
+                        </td>
+
+                        <td class="tcolumna2">
+
+                            @{var list = Model.GetClassByMode(Model.Item.EntityType.Class.Mode.ToString(), Html);
+                                if (list.Count != 1)
+                                {
+                                    @Html.DropDownList("Class", list);
+                                }
+                                else
+                                {
+                                    @Html.Label(list.FirstOrDefault().Text);
+                                    @Html.Hidden("class", list.FirstOrDefault().Value);
+                                }
+                            }
+                        </td>
+                  }
+                }
+            </tr>
+
+            <tr>
+                <td colspan="1" class="tcolumna1">
+                    <strong><a href="#" id="alternar-descripcion-ej5">@Html.Resource("Core, HideField")</a></strong>
+                </td>
+            </tr>
+            <tr class="Description">
+                <td colspan="0" class="tcolumna1">
+                    <strong>@Html.Resource("Core, Description")</strong>
+                    @Html.HelpTooltip(Html.Resource("Core,DescriptionHelp"), 50, false, "helpFieldHelp", Html.Resource("Core,DescriptionHelp"))
+                </td>
+            </tr>
+            <tr class="Description">
+                <td colspan="2" class="tcolumna2">
+                    @Html.LocalizedContent("description", Model.Item.Description, Model.Cultures)
+                    @Html.ValidationMessage("description")
+                </td>
+            </tr>
+
+        </table>
+    </div>
+    @*Html.Hidden("Holder", Model.Holder)*@
+    @Html.Hidden("Holder", Model.Holder)
+    @Html.Hidden("caseFolderId", Model.CaseFolderId)
+    @Html.Hidden("caseFolderElementId", Model.CaseFolderElementId)
+    @Html.Hidden("hFolderId", Model.Item.Folder != null ? Model.Item.Folder.Id.ToString() : string.Empty)
+    @Html.Hidden("createdByForm", true)
+    @Html.Hidden("GoUrl", Model.GoUrl)
+    @Html.Hidden("hSaveAndContinue", false)
+    <div id="formMetadata" class="formMetadata">
+        @Html.CreateFormFromEntityType(Model.Item.EntityType, Model.Item)
+    </div>
+
+
+
+    @Html.SubmitButton("saveButton", Html.Resource("Core, CreateDocument"))
+    @Html.SubmitButton("saveAndContinueButton", Html.Resource("Core, createButtonAndContinue"), new { onclick = "$('#hSaveAndContinue').val(true); return true;" })
+
+}
+@{Html.RenderPartial("ViewEntitySuperiorActions", Model);}

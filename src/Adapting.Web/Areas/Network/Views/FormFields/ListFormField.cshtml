@@ -1,0 +1,69 @@
+﻿@using Adapting.Core.Web.Extensions
+@using Adapting.Document.Helpers
+@using Adapting.Network.Web.Helpers
+@model Adapting.Network.Models.Forms.FormFieldFormViewModel
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+        $("#ulListElements").sortable();
+        $("#form").submit(function () {
+            document.getElementById("listOrder").value = $("#ulListElements").sortable('toArray').toString();
+        });
+    });
+
+
+    function CreateListElement(elementValue, type, cultureValues) {
+
+        var numElements = $("#listElementsCount").val();
+        numElements++;
+
+        $("#ulListElements").append("<li id=\"liElement" + numElements + "\" class=\"item\"><span id=\"liElement" + numElements + "Content\"></span></li>");
+
+        switch (type) {
+            case "Check":
+                $("#liElement" + numElements + "Content").append("<input type=\"checkbox\" name=\"check" + numElements + "\" id=\"check" + numElements + "\"> ");
+                break;
+            case "Radio":
+                $("#liElement" + numElements + "Content").append("<input type=\"radio\" name=\"radio\" id=\"radio\"> ");
+                break;
+        }
+
+        //$("#liElement" + numElements + "Content").append("<input type=\"text\" class=\"LocalizationValue\" size=\"50\" name=\"listElement" + numElements + "\" id=\"listElement" + numElements + "\">");
+
+        $("#liElement" + numElements + "Content").load(AppConfig.baseUrl + "Dialogs/CreateEmptyLocalizationPopup", { labelName: "listElement" + numElements, cultures: cultureValues });
+
+        var imgDelete = " <img src=\"/Content/Images/delete.png\" alt=\"Borrar elemento\" onclick=\"RemoveListElement('" + numElements + "');\" />";
+
+        $("#liElement" + numElements).append(imgDelete);
+
+        $("#listElementsCount").val(numElements);
+    }
+
+    function RemoveListElement(numElement) {
+
+        $("#liElement" + numElement).remove();
+
+    }   
+</script>
+
+<div id="divListElements">
+    <table class="grid">
+        <tr>
+            <td class="tcolumna1">
+                @Html.Resource("Core, Value")
+            </td>
+            <td class="tcolumna2">
+                @Html.Hidden("listOrder","") 
+                @Html.Hidden("listElementsCount",Model.ListValues.Count)
+                @Html.Hidden("typeFormField",Model.Item.Type)
+                <ul id="ulListElements" style="cursor: hand; cursor: pointer;" class="dragdroplist">
+                    @MvcHtmlString.Create(Html.EditFormFieldsValues(Model.ListValues, Model.Item.Type, Model.Cultures))
+                </ul>
+                
+                <br />
+                <a href="#" onclick="javascript:CreateListElement('','@Model.Item.Type','@Model.Cultures.ParseArrayStringToString()')">@Html.Resource("Core, AddEntity", Html.Resource("Core, Value").ToLower())</a>
+            </td>
+        </tr>
+    </table>
+</div>

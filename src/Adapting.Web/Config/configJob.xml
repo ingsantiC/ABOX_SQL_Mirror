@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ConfigJob>
+	<rowConfig name="RebuildIndex">
+		<maxRow>50</maxRow> <!-- Número de elementos a procesar en cada lote -->
+		<numberOfIndex>5</numberOfIndex> <!-- Numero de Lotes -->
+	</rowConfig>
+</ConfigJob>

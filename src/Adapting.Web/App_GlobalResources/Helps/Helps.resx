@@ -1,0 +1,425 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ConfirmPasswordHelp" xml:space="preserve">
+    <value>En este campo debe repetir la contraseña introducida antes, para garantizar la seguridad</value>
+  </data>
+	<data name="IsactiveMenu" xml:space="preserve">
+    <value>Booleano para activar o desactivar el menu seleccionado. Si se selecciona estara inactivo de lo contrario activo</value>
+  </data>
+	<data name="TrdData" xml:space="preserve">
+    <value>Para una correcta carga, se deben cargar las entidades en el orden de la lista.</value>
+  </data>
+  <data name="GeneratePasswordHelp" xml:space="preserve">
+    <value>Genera una contraseña aleatoria</value>
+  </data>
+  <data name="AdminDocument" xml:space="preserve">
+    <value>Descripción del producto Document</value>
+  </data>
+  <data name="UserNameHelp" xml:space="preserve">
+    <value>Código que utilizará el usuario para identificarse en la aplicación</value>
+  </data>
+  <data name="InvalidFilenameCharacters" xml:space="preserve">
+    <value>Caracteres no válidos: \/:*?"&lt;&gt;| </value>
+  </data>
+  <data name="MetadataHelp" xml:space="preserve">
+    <value>Es una estructura configurable de metadatos que pueden heredar tanto los usuarios como las organizaciones</value>
+  </data>
+  <data name="RoleUserTypes" xml:space="preserve">
+    <value>Aviso: Al eliminar un tipo de usuario se desvincularán del rol aquellos usuarios que no pertenezcan a tipos de usuario asignados a dicho rol</value>
+  </data>
+  <data name="PasswordHelp" xml:space="preserve">
+    <value>La contraseña debe estar comprendida entre  {0} y {1} caracteres. Puede contener números o letras. Si se deja en blanco no se modificará la contraseña existente.</value>
+  </data>
+  <data name="AdminWorkflow" xml:space="preserve">
+    <value>Descripción del producto Workflow</value>
+  </data>
+  <data name="AdminELearning" xml:space="preserve">
+    <value>Descripción del producto Campus</value>
+  </data>
+  <data name="SiteViewsHelp" xml:space="preserve">
+    <value>Son las diferentes páginas web donde se puede presentar la aplicación a la vista de usuario</value>
+  </data>
+  <data name="ArticleTitle" xml:space="preserve">
+    <value>En este campo debe poner el titular de la noticia, que será mostrado siempre como primer identificador de la noticia.</value>
+  </data>
+  <data name="DocumentTypeVersionable" xml:space="preserve">
+    <value>Marque esta casilla si desea poder crear versiones de los documentos de este tipo documental</value>
+  </data>
+  <data name="OrganizationsHelp" xml:space="preserve">
+    <value>Se puede agrupar usuarios de forma jerárquica siguiendo un organigrama, para cualquier tipo de organización</value>
+  </data>
+  <data name="CaseFolderHelp" xml:space="preserve">
+    <value>Descripción del expediente</value>
+  </data>
+  <data name="FolderHelp" xml:space="preserve">
+    <value>Descripción de carpetas</value>
+  </data>
+  <data name="AdminCMS" xml:space="preserve">
+    <value>Gestiona los contenidos dinámicos de la plataforma</value>
+  </data>
+  <data name="BrowserHelp" xml:space="preserve">
+    <value>Descripción del explorador</value>
+  </data>
+  <data name="AdminNetwork" xml:space="preserve">
+    <value>Descripción del Core</value>
+  </data>
+  <data name="AdminERegistros" xml:space="preserve">
+    <value>Descripción del producto eRecords</value>
+  </data>
+  <data name="AdminCore" xml:space="preserve">
+    <value>Gestiona las entidades y utilidades horizontales de la plataforma</value>
+  </data>
+  <data name="AdminEFactura" xml:space="preserve">
+    <value>Descripción del producto eFactura</value>
+  </data>
+  <data name="DocumentHelp" xml:space="preserve">
+    <value>Descripción de documentos</value>
+  </data>
+  <data name="DocumentTypesHelp" xml:space="preserve">
+    <value>Descripción tipo documental</value>
+  </data>
+  <data name="CaseFolderTypesHelp" xml:space="preserve">
+    <value>Descripción tipos expedientes</value>
+  </data>
+  <data name="SchemasHelp" xml:space="preserve">
+    <value>Descripción esquemas de metadatos</value>
+  </data>
+  <data name="UsersHelp" xml:space="preserve">
+    <value>Son las personas que  tienen permisos especiales en  la aplicación tras acreditarse mediante un identificador y un password.</value>
+  </data>
+  <data name="RolesHelp" xml:space="preserve">
+    <value>Representan el papel desempeñado por los usuarios en la aplicación</value>
+  </data>
+  <data name="AdminECommerce" xml:space="preserve">
+    <value>Descripción ECommerce</value>
+  </data>
+  <data name="CodeFormHelp" xml:space="preserve">
+    <value>El valor de este campo es el que relaciona el campo del formulario con el campo definido en la plantilla. Debe nombrarse igual en formulario y plantilla. </value>
+  </data>
+  <data name="WorkflowEntityTypesHelp" xml:space="preserve">
+    <value>Si un workflow esta asociado a un tipo, todos los tipos hijos heredarán este workflow</value>
+  </data>
+  <data name="LockedTypes" xml:space="preserve">
+    <value>Si un tipo está bloqueado, no se le podrán asignar {0}, pero si a sus tipos descendientes</value>
+  </data>
+  <data name="WorkflowAvailableHelp" xml:space="preserve">
+    <value>Indica si el workflow estará accesible para asociarlo a un tipo</value>
+  </data>
+  <data name="WorkflowFrozenHelp" xml:space="preserve">
+    <value>Indica si se puede continuar ejecutando el workflow. No se efectuarán cambios de estado hasta que se vuelva a descongelar</value>
+  </data>
+  <data name="UserTypeModeHelp" xml:space="preserve">
+    <value>Indica si los usuarios de este tipo serán pasivos (solo consumidores de contenidos) o activos (con capacidad de gestión)</value>
+  </data>
+  <data name="DocumentTypeRecord" xml:space="preserve">
+    <value>Indica si los nuevos documentos de este tipo deben tratarse como Records</value>
+  </data>
+  <data name="DocumentLockedTypes" xml:space="preserve">
+    <value>Si un tipo está bloqueado, no se le podrán asignar documentos, pero si a sus tipos descendientes</value>
+  </data>
+  <data name="FileSearchHelp" xml:space="preserve">
+    <value>Busca el término en el contenido del anexo principal del documento, se buscara en los ficheros que tienen un filtro registrado en el Index Server del servidor. Se puede buscar solamente los primeros 16.000 caracteres del fichero.</value>
+  </data>
+  <data name="MetadataSearchHelp" xml:space="preserve">
+    <value>Busca el término en todos los metadatos buscables de tipo texto</value>
+  </data>
+  <data name="SpecificMetadataSearchHelp" xml:space="preserve">
+    <value>Busca los contenidos en los que el valor del metadato sea el término introducido. Los metadatos enlaces a roles funcionan con un OR entre ellos.</value>
+  </data>
+  <data name="TableFormatDefinition" xml:space="preserve">
+    <value>Especifica la estructura de la tabla definiendo sus columnas. La notación a emplear es: "Nombre columna;Tamaño columna;Longitud máxima del campo#". &lt;br /&gt;&lt;br /&gt;Ejemplo:&lt;br /&gt;Nº Pedido;12;15#&lt;br /&gt;Pedido;10;15#&lt;br /&gt;Descripción;12;50</value>
+  </data>
+  <data name="ExtraRecipientsHelp" xml:space="preserve">
+    <value>Direcciones de correo complementarias a las que se enviará el email. Por favor, introduzca una dirección de correo por cada fila.</value>
+  </data>
+  <data name="DocumentsCounterHelp" xml:space="preserve">
+    <value>No se tienen en cuenta los documentos archivados, ni los permisos ni los contenidos de las subcarpetas</value>
+  </data>
+  <data name="ImportEntitiesOverwrite" xml:space="preserve">
+    <value>Si marca esta casilla se actualizarán los datos de las entidades cuyo código ya exista en el sistema</value>
+  </data>
+  <data name="Versionable" xml:space="preserve">
+    <value>Si marca esta casilla los documentos de este tipo se podrán versionar</value>
+  </data>
+  <data name="IsProtectedHelp" xml:space="preserve">
+    <value>Si la entidad esta protegida no podrá se editada o borrada. Tan solo roles especiales pueden establecer esta propiedad.</value>
+  </data>
+  <data name="EntityTypeSearchHelp" xml:space="preserve">
+    <value>Busca los contenidos del tipo seleccionado. En el caso de que el tipo tenga realcionado un Workflow dicho Workflow aparecerá seleccionado. El Contiene busca sobre el código del tipo.</value>
+  </data>
+  <data name="AsociatedList" xml:space="preserve">
+    <value>Establece la lista relacionada cuando el usuario elija este elemento de la lista.</value>
+  </data>
+  <data name="CodeRole" xml:space="preserve">
+    <value>Tenga precaución al modificar el código de un rol. Podría estar asociado a un workflow.</value>
+  </data>
+  <data name="ArticleLockedTypes" xml:space="preserve">
+    <value>Si un tipo está bloqueado, no se le podrán asignar noticias, pero si a sus tipos descendientes</value>
+  </data>
+  <data name="DocumentMode" xml:space="preserve">
+    <value>Al pasar el documento por registro de entrada o salida, se asignará un nuevo código al documento. Esta acción es irreversible.</value>
+  </data>
+  <data name="MailingSeparatedMailsHelp" xml:space="preserve">
+    <value>Introduzca una dirección de email por línea</value>
+  </data>
+  <data name="InheritPermissions" xml:space="preserve">
+    <value>Al ser un contenido raíz, se eliminaran los permisos</value>
+  </data>
+  <data name="NumSubfoldersOnBrowser" xml:space="preserve">
+    <value>Número de subcarpetas que se muestran por defecto al entrar al mostrar un arbol de carpetas.</value>
+  </data>
+  <data name="CaseFolderElementPrerequisite" xml:space="preserve">
+    <value>Seleccione un elemento para indicar que este documento no se puede adjuntar hasta que el elemento indicado se adjunte al expediente.</value>
+  </data>
+  <data name="SiteViewNotificationsAlert" xml:space="preserve">
+    <value>Los enlaces de las notificaciones y mailings enviados apuntarán al sitio web por defecto de abox.</value>
+  </data>
+  <data name="ThemeColorHelp" xml:space="preserve">
+    <value>Indique los colores a utilizar para personalizar la web. Si el tema requiere más de dos colores abox obtiene los degradados requeridos entre los colores indicados automáticamente.</value>
+  </data>
+  <data name="NoEditMasterList" xml:space="preserve">
+    <value>No se permite modificar la lista maestra en un metadato ya creado. Si desea cambiarla, borre este metadato, y cree uno nuevo con la lista correcta</value>
+  </data>
+  <data name="NonActionMenuHelp" xml:space="preserve">
+    <value>Únicamente mostrará el menú cargando la home del sitio web actual</value>
+  </data>
+  <data name="OnSpecificStateHelp" xml:space="preserve">
+    <value>Indicar el nombre del estado en el que se archivará la tarea. Se pueden indicar varios estados separados por comas.</value>
+  </data>
+  <data name="CaseFolderLockedTypes" xml:space="preserve">
+    <value>Si un tipo está bloqueado, no se le podrán asignar expedientes. Pero sí a sus tipos descendientes</value>
+  </data>
+  <data name="Error404ConfigurationHelp" xml:space="preserve">
+    <value>Para editar los textos del error 404 se deben editar las etiquetas NotFoundTitle y NotFoundBody del recurso de idiomas del Core</value>
+  </data>
+  <data name="Error500ConfigurationHelp" xml:space="preserve">
+    <value>En la página de Test básicos se puede ver también el contenido de esta página de error y se explica como configurarla</value>
+  </data>
+  <data name="Error500BodyHelp" xml:space="preserve">
+    <value>Este texto se puede editar en la etiqueta Error500Body del recurso de idiomas del Core</value>
+  </data>
+  <data name="Error500ImageHelp" xml:space="preserve">
+    <value>La imagen se cambia indicando el nombre de la imagen en el formulario de parametrización y guardandola en la carpeta Content/Images</value>
+  </data>
+  <data name="helpShowInForm" xml:space="preserve">
+    <value>Indica si el esquema se va a mostrar el formulario de alta de un contenido desde un tipo.</value>
+  </data>
+  <data name="CultureStringSearchHelp" xml:space="preserve">
+    <value>&amp;quot;Igual a&amp;quot; significa que el campo contiene exactamente la cadena buscada.</value>
+  </data>
+  <data name="StringSearchHelp_FileExtension" xml:space="preserve">
+    <value>Busca las extensiones sin el punto. Además si desea colocar varias extensiones las puede separar por comas ej: "pdf, doc"</value>
+  </data>
+  <data name="StringSearchHelp_AnnexesFileNames" xml:space="preserve">
+    <value>Se puede usar la palabra clave d.v.e que indica el vacío.</value>
+  </data>
+  <data name="DocumentModeDontChangeCode" xml:space="preserve">
+    <value>Si cambia el modo del documento no se cambiará el código del mismo.</value>
+  </data>
+  <data name="OnlyFormsHelp" xml:space="preserve">
+    <value>Indica si el tipo documental solo admite anexo principal generado por formulario.</value>
+  </data>
+  <data name="WrongVersion" xml:space="preserve">
+    <value>La versión debe tener al menos un carácter alfanumérico. Si utiliza punto de separación debe tener al menos un carácter antes y uno después de dicho punto.</value>
+  </data>
+  <data name="WorkflowStateSearchHelp" xml:space="preserve">
+    <value>Sólo se considera el código/s del estado/s, pero no el workflow como tal. Si se quiere filtrar por workflow, utilizar el selector de tipos.</value>
+  </data>
+  <data name="DocumenttypeAutocomplete" xml:space="preserve">
+    <value>Digite parte del código o nombre del tipo documental y seleccione el deseado en el listado filtrado que se le muestra debajo. Recuerde que no todos los tipos documentales están disponibles en todas las carpetas.</value>
+  </data>
+  <data name="RebuildIndexesDateCriteria" xml:space="preserve">
+    <value>Si no se selecciona se reindexará por fecha de modificación.</value>
+  </data>
+  <data name="OrderChildrenByDateHelp" xml:space="preserve">
+    <value>Ordenar subcarpetas y expedientes por fecha de modificación</value>
+  </data>
+  <data name="ExactCaseFolderCodeHelp" xml:space="preserve">
+    <value>Pulsando el botón \u0022Buscar\u0022 se puede encontrar un expediente por el código exacto desde cualquier ubicacion. \nY al persionar \u0022Enter\u0022 se filtrará por nombre o código aproximado desde la carpeta donde se esta ubicado.</value>
+  </data>
+  <data name="CaseFolderTypesLargeImageHelp" xml:space="preserve">
+    <value>Tamaño de imagen recomendado: 32x32 px</value>
+  </data>
+  <data name="CaseFolderTypesSmallImageHelp" xml:space="preserve">
+    <value>Tamaño de imagen recomendado: 16x16 px</value>
+  </data>
+  <data name="DocumentTypesIconHelp" xml:space="preserve">
+    <value>Tamaño de imagen recomendado: 16x16 px</value>
+  </data>
+  <data name="MotiveActionHelp" xml:space="preserve">
+    <value>Escriba el motivo por el cual se realiza la acción</value>
+  </data>
+  <data name="UploadFileHelp" xml:space="preserve">
+    <value>{0}:&lt;br/&gt;{1}.&lt;br/&gt;&lt;br/&gt;{2}:&lt;br/&gt;{3}</value>
+    <comment>maxFileSize,valueMaxFileSize,supportedExtensions,valueSupportedExtensions</comment>
+  </data>
+  <data name="AboxSignTokenHelp" xml:space="preserve">
+    <value>Para poder firmar se requiere el componente Abox-Signer instalado en su terminal. Se firmará el anexo principal con estampado cronológico (opcional).</value>
+  </data>
+  <data name="InfoUploadFileHelp" xml:space="preserve">
+    <value>Arrastre y suelte el fichero en el control. Puede eliminarlo arrastrando otro encima</value>
+  </data>
+  <data name="UploadFileHelpFormat" xml:space="preserve">
+    <value>{0}.&amp;#10;{1}: {2}.&amp;#10;{3}: {4}</value>
+    <comment>messageInfo,maxFileSize,valueMaxFileSize,supportedExtensions,valueSupportedExtensions</comment>
+  </data>
+  <data name="StatesWithoutEditionHelp" xml:space="preserve">
+    <value>Incluir estados (expresión regular) separados por coma. P.ej. "Published, Process[1-9].*"</value>
+  </data>
+  <data name="StorageTypeHelp" xml:space="preserve">
+    <value>Expecializa los expedientes en volumenes de almacenamiento, eliminando el check-list.</value>
+  </data>
+  <data name="NotAssignChildrenHelp" xml:space="preserve">
+    <value>Los permisos se aplicarán solo al contenido actual, no se propagarán a los contenidos hijos</value>
+  </data>
+  <data name="DeactivationDateHelp" xml:space="preserve">
+    <value>Fecha de desactivación del ususario. Si deja en blanco no se desactivará automáticamente.</value>
+  </data>
+  <data name="PlaceHoldersBeforeDocumentsHelp" xml:space="preserve">
+    <value>Esta funcionalidad no se tiene en cuenta para series Almacenamiento ni cuando se parametriza ordenación por holder</value>
+  </data>
+  <data name="SubfolderStructureHelp" xml:space="preserve">
+    <value>Debe añadir el esquema: Automatismos de carpeta (folderData) al tipo para poder configurar la automatización.</value>
+  </data>
+  <data name="BasicInfoFileActionFile" xml:space="preserve">
+    <value>Los campos a utilizar son:\nAction: Define la acción a realizar(Update, Create, Delete).\nEntity: Define las entidades(DocumentType,CaseFolderType, DocumentModel).\nType: Tipo de carpeta(code/id),(DocumentModel).\nName: Nombre de la entidad.\nCode: Código de la entidad que se va a modificar.\nNewCode: Nuevo código de la entidad.\nParent: Padre(código/id) de la entidad.\nDescription: Descripción de la entidad.\nFolderDefault: Carpeta por default del tipo.\n&lt;b&gt;Record:&lt;/b&gt; Define si el tipo es record(true/false).\nVersionable: Define si el tipo es versinable (true/false).\nOnlyForms: Define si solo admite anexo principal generado por formulario. (true/false).\nOrderChildrenByDate: Define si se ordena por fecha de modificación las subcarpetas y expedientes (true/false).\nAreHoldersBeforeDocuments: Ubicar los holders antes que los documentos del expediente(true/false).\nIsStorageType: Serie de almacenamiento(true/false).\nIsProtected: Define si la entidad está protegida.\nIsLocked: Define si la entidad está bloqueada.</value>
+  </data>
+  <data name="BasicInfoInitialValueFile" xml:space="preserve">
+    <value>Archivo de Valores iniciales, este archivo remplazara el archivo actual de la TRD.</value>
+  </data>
+  <data name="BasicInfoOrganizationalChangeFile" xml:space="preserve">
+    <value>Los campos a utilizar son:\nAction: Define la acción a realizar (Update, Create, Delete).\nName: Nombre de la organización.\nCode: Código de la organización que se va a modificar.\nNewCode: Nuevo código de la organización.\nParent: Define el padre de la organización(code/id).\nType: Define el tipo de la organización(code/id), solo se utiliza cuando la accion es Create.\nEnabledOrg: Define el estado de la organización.\nDescription: Descripción de la organización.</value>
+  </data>
+  <data name="DynamicTemplateHelp" xml:space="preserve">
+    <value>Permite cargar un fichero que será utilizado como plantilla para generar el anexo. La  extensión debe ser doc, docx, xls o xlsx</value>
+  </data>
+  <data name="AnonimoVersionTip" xml:space="preserve">
+    <value>Esta version se codifica y se activa automaticamente</value>
+  </data>
+    <data name="KeywordFilterEntityType" xml:space="preserve">
+    <value>Valor opcional, puede ser una expersion regular</value>
+  </data>
+  <data name="UpdateClosedCasefolder" xml:space="preserve">
+    <value>Indica si el importador debe editar el expediente cuando está cerrado. "True": Editar el expediente y "False": Impedir que se edite.  </value>
+  </data>
+  <data name="searchhelpsimple" xml:space="preserve">
+    <value>Escoja la entidad que se quiere buscar en el COMBO DE LA DERECHA y a continuación digite un CODIGO válido y presione la tecla ENTER para comenzar la búsqueda. Si CODIGO no existe en FONDO ACTIVO, la búsqueda puede demorarse más rastreando el FONDO INACTIVO</value>
+  </data>
+</root>

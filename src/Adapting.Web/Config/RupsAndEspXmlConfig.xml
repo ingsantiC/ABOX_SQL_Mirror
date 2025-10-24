@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ConfigJob>
+	<StartTime>05</StartTime> <!-- Solo la  en firmato Hora Militar de 2 digitos-->
+	<!-- Conexion de la base de datos -->
+	<Host>172.16.1.185</Host>
+	<Port>2230</Port>
+	<ServiceName>dbsui</ServiceName>
+	<User>CONSULTA_ORFEO</User>
+	<Password>C0l0mb1a_Abr2021</Password>
+</ConfigJob>

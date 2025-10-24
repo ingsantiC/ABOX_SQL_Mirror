@@ -1,0 +1,32 @@
+<xml>
+  <entities>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Name></Name>
+      <Code>01.01</Code>
+      <Language>es-ES</Language>
+      <Parent>02</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>01/12/2009 0:00:00</DateCreated>
+      <DateModified>01/12/2009 0:00:00</DateModified>
+    </folder>
+    <folder>
+      <EntityType>RootFolderType</EntityType>
+      <Author>super</Author>
+      <Description />
+      <Name></Name>
+      <Code></Code>
+      <Language>es-ES</Language>
+      <Parent>02</Parent>
+      <MetaTitle />
+      <MetaDescription />
+      <MetaKeyWords />
+      <DateCreated>01/12/2009 0:00:00</DateCreated>
+      <DateModified>01/12/2009 0:00:00</DateModified>
+    </folder>
+  </entities>
+</xml>

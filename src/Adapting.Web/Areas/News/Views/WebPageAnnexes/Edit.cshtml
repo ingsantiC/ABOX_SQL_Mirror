@@ -1,0 +1,100 @@
+﻿@model Adapting.News.Models.WebPageAnnexFormViewModel
+
+@using Adapting.Common.Culture;
+@using System.Threading;
+@using Adapting.Core.Web;
+@using Adapting.Core.Contents;
+@using Adapting.Core.Web.Extensions;
+@using Adapting.Network.Web.Helpers;
+@using Adapting.Core.Web.Settings;
+@using Microsoft.Web.Mvc;
+@using System.Web.Mvc.Html;
+@using Adapting.News;
+@using Adapting.News.Domain;
+@using Adapting.Core.Web.Helpers;
+@using Adapting.Common.Util;
+
+
+@{
+    Layout = "~/Views/Shared/_ThreeColumn.cshtml";
+}
+
+@section Head{
+    @Html.Include().Scripts(new[] { "SwfUploadFunctions.js" }).Join().Compress().Render()
+}
+
+@section LocationWrapper{
+    @{Html.RenderPartial("News", "WebPageHeader", Model.WebPage);}
+}
+
+
+
+@Html.Tabs(Model.LeftTabsActions, "tabs")
+@Html.Tabs(Model.RigthTabsActions, "tabs1")
+
+@using (Html.BeginForm("Save", "WebPageAnnexes", FormMethod.Post, new { id = "form", name = "form", enctype = "multipart/form-data" }))
+{          
+                
+          @Html.HiddenFor(x => x.Id)
+          @Html.Hidden("itemId", Model.WebPage.Code)
+        <div id="tabBasicData" class="tab-content">
+        
+        <table class="grid" id="uploadFileTable" style="display:block">
+            <caption>@Html.Resource("Core, New")&nbsp;@Html.Resource("Document, Annex")</caption>
+            <tr>
+                <td width="70%">
+                    <table>
+                        <tr>
+                            <td class="tcolumna1">@Html.Resource("Core, File")</td>
+                            <td class="tcolumna2">
+                            @if (!Model.IsNew())
+                            {
+                                @Html.FileImageActionLink(Model.Item, "GetFile", "File", new { id = Model.Item.Id, repository = NewsModule.NewsRepository, area = "Network" })
+                                @Html.ActionLink(Model.Item.Name, "GetFile", "File", new { id = Model.Item.Id, repository = NewsModule.NewsRepository, area = "Network" }, new { })
+		                        <br />
+                            } 
+                                @{Html.RenderPartial("SwfUploader", Model.UploadFileForm);}
+                                @Html.ValidationMessage("mainFile")
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="tcolumna1">@Html.Label(Model.Item, "Name", Html.Resource("Core, Name"))</td>
+                            <td class="tcolumna2">
+                                @Html.TextBox("fileName", Model.Item.Name, new { size = "50", maxlength = "250" })
+                                @Html.ValidationMessage("fileName")
+                            </td>
+                        </tr>  
+                        <tr>
+                            <td class="tcolumna1">@Html.Label(Model.Item, "Language", Html.Resource("Core, Language"))</td>
+                            <td class="tcolumna2">
+                                @Html.DropDownList("language", Model.AvailableLanguages, Html.Resource("Core, SelectLanguage"))
+                            </td>
+                        </tr>  
+                        <tr>
+                            <td class="tcolumna1">@Html.Label(Model.Item, "Description", Html.Resource("Core, Description"))</td>
+                            <td class="tcolumna2">                                
+                                @Html.TextArea("description", Model.Item.Description, new { cols = "80" })
+                            </td>
+                        </tr>                    
+                    </table>
+                </td>
+                <td width="30%">
+                    <b>@Html.Resource("Document, MaxFileSize"):</b>
+                    <br/>
+                    @Model.MaxFileSize MB
+                    <br/><br/>
+                    <b>@Html.Resource("Document, SupportedExtensions"):</b><br/>
+                    @Model.SupportedExtensions
+                </td>
+            </tr>
+        </table>
+        
+        </div>
+        
+        <div id="Caccionesficha">
+            @Html.AntiForgeryToken()
+            @Html.Button("saveCloseButton", Html.Resource("Core, Save"), HtmlButtonType.Button, string.Format("javaScript:SubmitFormWithSwfUpload(\'{0}\',this,\'{1}\',\'{2}\');", string.Empty, MessageType.Info, Html.Resource("Core, WaitUploadingFile")))
+
+            @Html.ActionLink(Html.Resource("Core, Cancel"), "List", "WebPageAnnexes", new { itemId = Model.WebPage.Code }, null)
+        </div>
+    }    

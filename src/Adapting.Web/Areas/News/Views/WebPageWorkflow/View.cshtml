@@ -1,0 +1,42 @@
+﻿@model Adapting.News.Models.WebPageWorkflowFormViewModel
+
+@using Adapting.Network.Web.Helpers
+@using Adapting.Core.Web.Extensions
+
+@{
+    Layout = "~/Views/Shared/_ThreeColumn.cshtml";
+}
+
+@section Head{
+   @Html.Include().Scripts(new[] { "TabFunctions.js", "workflow-tooltip.js" }).Join().Compress().Render()
+}
+
+@section LocationWrapper{
+    @{Html.RenderPartial("News", "WebPageHeader", Model.Item);}
+}
+
+
+@Html.Tabs(Model.LeftTabsActions, "tabs")
+@Html.Tabs(Model.RigthTabsActions, "tabs1")
+@Html.Hidden("Code", Model.WebPageCode)
+
+    
+
+@using (Html.BeginForm("View", "WebPageWorkflow", FormMethod.Get, new { id = "form", name = "form" }))
+{  
+    <div id="tabBasicData" class="tab-content">
+       @Html.Hidden("ids_check", Model.Item.Id)
+       @{Html.RenderPartial("WebPageWorkflowView",Model);}
+    </div>
+}  
+
+
+@{Html.RenderPartial("ViewActions", Model);}
+
+
+
+
+@section OtherActionsContent {
+   @Html.DrawRelatedActionBox(Model.RelatedActions)
+}
+

@@ -1,0 +1,18 @@
+﻿@using Adapting.Network.Presentations
+@model Adapting.Network.Models.Forms.FormFormViewModel
+
+@{
+    Layout = "~/Views/Shared/_ThreeColumn.cshtml";
+}
+
+
+@using (Html.BeginForm("Save", "FormEntries", new {}, FormMethod.Post, new { name = "form", enctype = "multipart/form-data" }))
+{
+    @Html.Hidden("formId", Model.Item.Id)
+    @Html.HiddenFor(x => x.Id)
+    
+    @MvcHtmlString.Create(PresentationExtensions.FormPresentation(Html,Model.Item,false))
+    
+    <br />
+}
+

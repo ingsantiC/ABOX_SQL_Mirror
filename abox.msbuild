@@ -1,0 +1,487 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="lib\Targets\Adapting.targets"/>
+  <Import Project="lib/Targets/Microsoft.CodeContracts.targets" />
+
+  <!-- Versionado (http://code.dblock.org/ShowPost.aspx?Id=19) -->
+  <PropertyGroup>
+    <ProductName>abox</ProductName>
+    <CompanyName>Adapting S.L.</CompanyName>
+    <Copyright>Copyright 2021 © Adapting S.L.</Copyright>
+    <Trademark>All Rights Reserved</Trademark>
+    <Major>5</Major>
+    <Minor>3</Minor>
+    <Build>0</Build>
+  </PropertyGroup>
+
+  <PropertyGroup><!-- Ver página 41 del manual de Code Contracts -->
+    <CodeContractsEnableRuntimeChecking>True</CodeContractsEnableRuntimeChecking>
+	<CodeContractsAssemblyMode>1</CodeContractsAssemblyMode>
+	<CodeContractsRuntimeCheckingLevel>Preconditions</CodeContractsRuntimeCheckingLevel>
+	<CodeContractsRuntimeThrowOnFailure>True</CodeContractsRuntimeThrowOnFailure>
+	<CodeContractsRuntimeOnlyPublicSurface>True</CodeContractsRuntimeOnlyPublicSurface>
+	<CodeContractsRuntimeCallSiteRequires>False</CodeContractsRuntimeCallSiteRequires>
+	<CodeContractsReferenceAssembly>DoNotBuild</CodeContractsReferenceAssembly>
+	<CodeContractsEmitXMLDocs>True</CodeContractsEmitXMLDocs>
+	<CodeContractsRunCodeAnalysis>True</CodeContractsRunCodeAnalysis>
+	<CodeContractsNonNullObligations>False</CodeContractsNonNullObligations>
+	<CodeContractsBoundsObligations>False</CodeContractsBoundsObligations>
+    <CodeContractsArithmeticObligations>False</CodeContractsArithmeticObligations>
+	<CodeContractsRedundantAssumptions>False</CodeContractsRedundantAssumptions>
+	<CodeContractsRunInBackground>False</CodeContractsRunInBackground>
+  </PropertyGroup>
+  
+  <!-- Referencias a los proyectos -->
+  <ItemGroup>
+    <ProjectReference Include="src\Adapting.Common\Adapting.Common.csproj"></ProjectReference>
+    <ProjectReference Include="src\Adapting.Common.XmlRpc\Adapting.Common.XmlRpc.csproj"></ProjectReference>
+    <ProjectReference Include="src\Adapting.Core\Adapting.Core.csproj"></ProjectReference>
+    <ProjectReference Include="src\Adapting.Core.TestHelpers\Adapting.Core.TestHelpers.csproj"></ProjectReference>
+    <ProjectReference Include="src\Adapting.Core.Web\Adapting.Core.Web.csproj"></ProjectReference>
+    <ProjectReference Include="src\Adapting.Network\Adapting.Network.csproj"></ProjectReference>
+    <ProjectReference Include="src\Adapting.News\Adapting.News.csproj"></ProjectReference>
+    <ProjectReference Include="src\Adapting.Document\Adapting.Document.csproj"></ProjectReference>
+    <ProjectReference Include="src\Adapting.Document.WebServices\Adapting.Document.WebServices.csproj"></ProjectReference>
+    <ProjectReference Include="src\Adapting.Web\Adapting.Web.csproj"></ProjectReference>
+    <ProjectReference Include="src\Adapting.Mailing\Adapting.Mailing.csproj"></ProjectReference>
+	<ProjectReference Include="src\Adapting.AboxReport\Adapting.AboxReport.csproj"></ProjectReference>
+	<ProjectReference Include="src\Adapting.Setup\Updater\AboxFormsUpdater\AboxFormsUpdater.csproj"></ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <TestProjectReference Include="src\Adapting.Common.Tests\Adapting.Common.Tests.csproj"></TestProjectReference>
+    <TestProjectReference Include="src\Adapting.Core.Tests\Adapting.Core.Tests.csproj"></TestProjectReference>
+    <TestProjectReference Include="src\Adapting.Network.Tests\Adapting.Network.Tests.csproj"></TestProjectReference>
+    <TestProjectReference Include="src\Adapting.News.Tests\Adapting.News.Tests.csproj"></TestProjectReference>
+    <TestProjectReference Include="src\Adapting.Document.Tests\Adapting.Document.Tests.csproj"></TestProjectReference>
+    <TestProjectReference Include="src\Adapting.Document.WebServices.Tests\Adapting.Document.WebServices.Tests.csproj"></TestProjectReference>
+    <TestProjectReference Include="src\Adapting.Web.Tests\Adapting.Web.Tests.csproj"></TestProjectReference>
+    <TestProjectReference Include="src\Adapting.Mailing.Tests\Adapting.Mailing.Tests.csproj"></TestProjectReference>
+	<TestProjectReference Include="src\Adapting.Setup\Adapting.CommonSetup.Tests\Adapting.CommonSetup.Tests.csproj"></TestProjectReference>
+  </ItemGroup>
+
+  <!-- Dlls a incluir en los tests -->
+  <ItemGroup>
+    <TestAssembly Include="bin\Debug\Adapting.Common.Tests.dll"></TestAssembly>
+    <TestAssembly Include="bin\Debug\Adapting.Core.Tests.dll"></TestAssembly>
+    <TestAssembly Include="bin\Debug\Adapting.Network.Tests.dll"></TestAssembly>
+    <TestAssembly Include="bin\Debug\Adapting.News.Tests.dll"></TestAssembly>
+    <TestAssembly Include="bin\Debug\Adapting.Document.Tests.dll"></TestAssembly>
+    <TestAssembly Include="bin\Debug\Adapting.Document.WebServices.Tests.dll"></TestAssembly>
+    <TestAssembly Include="bin\Debug\Adapting.Web.Tests.dll"></TestAssembly>
+    <TestAssembly Include="bin\Debug\Adapting.Mailing.Tests.dll"></TestAssembly>
+    <!--<TestAssembly Include="bin\Debug\*.Tests.dll"></TestAssembly>-->
+  </ItemGroup>
+  
+  <Target Name="Clean">
+    <RemoveDir Directories="$(MSBuildProjectDirectory)\bin\Debug;$(MSBuildProjectDirectory)\bin\Release" ContinueOnError="true" />
+  </Target>
+  
+  <Target Name="Build">
+    <CallTarget Targets="BuildProject" />
+    <CallTarget Targets="AspxCompile" />
+    <CallTarget Targets="Test" />
+    <!--<CallTarget Targets="TestReport" />-->
+  </Target>
+  
+  <Target Name="BuildProject">
+    <CallTarget Targets="Clean" />
+    <CallTarget Targets="AssemblyVersion" />
+    <MSBuild Projects="@(ProjectReference);@(TestProjectReference)" ToolsVersion="4.0" StopOnFirstFailure="true"
+             Properties="SolutionDir=$(MSBuildStartupDirectory)\"/>
+  </Target>
+
+  <Target Name="BuildProjectRelease">
+    <CallTarget Targets="Clean" />
+    <CallTarget Targets="AssemblyVersion" />
+    <MSBuild Projects="@(ProjectReference)" ToolsVersion="4.0" StopOnFirstFailure="true"
+             Properties="Configuration=Release;SolutionDir=$(MSBuildStartupDirectory)\"/>
+  </Target>
+  
+  <!-- Ver http://mark-dot-net.blogspot.com/2010/07/running-nunit-tests-on-net-4-assemblies.html -->
+  <Target Name="Test" DependsOnTargets="BuildProject">
+    <NUnit
+      Assemblies="@(TestAssembly)"
+      ToolPath="tools\NUnit\bin\net-4.0\"
+      OutputXmlFile="$(MSBuildStartupDirectory)\nunit_report.xml" />
+  </Target>
+  
+  <!-- Compilación Vistas -->
+  <PropertyGroup>
+    <MvcBuildViews>true</MvcBuildViews>
+  </PropertyGroup>
+  
+  <Target Name="AspxCompile" Condition="'$(MvcBuildViews)'=='true'" DependsOnTargets="BuildProject">
+    <Message Text="Compilando vistas en: src\Adapting.Web" />
+    <AspNetCompiler VirtualPath="/TestApp" PhysicalPath="$(MSBuildStartupDirectory)\src\Adapting.Web" />
+  </Target>
+
+  <!-- Publicación WEB http://codingcockerel.co.uk/2008/05/18/how-to-publish-a-web-site-with-msbuild/ -->
+  <PropertyGroup>
+    <OutputFolder>$(MSBuildProjectDirectory)\publish</OutputFolder>
+    <TempFolder>$(MSBuildProjectDirectory)\temp\</TempFolder>
+    <BinFolder>$(MSBuildProjectDirectory)\publish\bin</BinFolder>
+    <DeploymentFolder>D:\wwwroot\ecm</DeploymentFolder>
+    <VirtualDirectory>ecm</VirtualDirectory>
+  </PropertyGroup>
+
+  <Target Name="PublishSite">
+    <CallTarget Targets="AssemblyVersion" />
+    <Message Text="Publicando en carpeta: $(OutputFolder)" />
+    <RemoveDir Directories="$(OutputFolder);$(BinFolder);$(TempFolder)" ContinueOnError="true" />
+    <MSBuild
+      Projects="src\Adapting.Web\Adapting.Web.csproj"
+      Targets="ResolveReferences;_WPPCopyWebApplication"
+      Properties="Configuration=Release;WebProjectOutputDir=$(OutputFolder);OutDir=$(TempFolder);SolutionDir=$(MSBuildStartupDirectory)\"
+      StopOnFirstFailure="true" />
+    <RemoveDir Directories="$(TempFolder)" ContinueOnError="true" />
+  </Target>
+
+  <Target Name="Deploy">
+    <CallTarget Targets="PublishSite" />
+    <!--<RemoveDir Directories="$(DeploymentFolder)" ContinueOnError="true" />-->
+    <ItemGroup>
+      <DeploymentFiles Include="$(OutputFolder)\**\*.*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(DeploymentFiles)" DestinationFolder="$(DeploymentFolder)\%(RecursiveDir)" />
+    <!--<WebDirectoryDelete VirtualDirectoryName="$(VirtualDirectory)" ContinueOnError="true" />-->
+    <!--<WebDirectoryCreate VirtualDirectoryName="$(VirtualDirectory)" VirtualDirectoryPhysicalPath="$(DeploymentFolder)" />-->
+  </Target>
+  
+ 
+  <!-- Code coverage -->
+  <!-- ver: http://weblogs.asp.net/lkempe/archive/2008/04/29/run-ncover-through-msbuild-in-team-city.aspx -->
+  <UsingTask TaskName="NCoverExplorer.MSBuildTasks.NCover" AssemblyFile="lib\Tasks\NCoverExplorer.MSBuildTasks.dll" />
+  <UsingTask TaskName="NCoverExplorer.MSBuildTasks.NCoverExplorer" AssemblyFile="lib\Tasks\NCoverExplorer.MSBuildTasks.dll" />
+  <PropertyGroup>
+    <NCoverPath>tools\NCover</NCoverPath>
+    <NCoverExplorerPath>tools\NCoverExplorer</NCoverExplorerPath>
+    <NUnitPath>tools\NUnit\bin\net-4.0</NUnitPath>
+    <TestsFolder>$(MSBuildProjectDirectory)</TestsFolder>
+    <CoverageAssemblies>Adapting.Common.dll;Adapting.Core.dll;Adapting.Core.Web.dll;Adapting.Network.dll;Adapting.News.dll;Adapting.Document.dll</CoverageAssemblies>
+    <CoverageFiles>output\coverage\coverage_common.xml</CoverageFiles>
+    <!--;output\coverage\coverage_core.xml;output\coverage\coverage_network.xml;output\coverage\coverage_document.xml;output\coverage\coverage_news.xml</CoverageFiles>-->
+  </PropertyGroup>
+  
+  <Target Name="Coverage">
+    
+    <MakeDir Directories="$(MSBuildProjectDirectory)\output;$(MSBuildProjectDirectory)\output\coverage" />
+    <NCover ToolPath="$(NCoverPath)"
+            WorkingDirectory="$(MSBuildProjectDirectory)"
+            CommandLineExe="$(NUnitPath)\nunit-console-x86.exe"
+            CommandLineArgs="bin\Debug\Adapting.Common.Tests.dll"
+            AssemblyList="$(CoverageAssemblies)"
+            CoverageFile="output\coverage\coverage_common.xml"
+            LogFile="output\coverage\coverage_common.log"
+            />
+    <NCover ToolPath="$(NCoverPath)"
+            WorkingDirectory="$(MSBuildProjectDirectory)"
+            CommandLineExe="$(NUnitPath)\nunit-console-x86.exe"
+            CommandLineArgs="bin\Debug\Adapting.Core.Tests.dll"
+            AssemblyList="$(CoverageAssemblies)"
+            CoverageFile="output\coverage\coverage_core.xml"
+            LogFile="output\coverage\coverage_core.log"
+            />
+    <NCover ToolPath="$(NCoverPath)"
+            WorkingDirectory="$(MSBuildProjectDirectory)"
+            CommandLineExe="$(NUnitPath)\nunit-console-x86.exe"
+            CommandLineArgs="bin\Debug\Adapting.Network.Tests.dll"
+            AssemblyList="$(CoverageAssemblies)"
+            CoverageFile="output\coverage\coverage_network.xml"
+            LogFile="output\coverage\coverage_network.log"
+            />
+    <NCover ToolPath="$(NCoverPath)"
+            WorkingDirectory="$(MSBuildProjectDirectory)"
+            CommandLineExe="$(NUnitPath)\nunit-console-x86.exe"
+            CommandLineArgs="bin\Debug\Adapting.Document.Tests.dll"
+            AssemblyList="$(CoverageAssemblies)"
+            CoverageFile="output\coverage\coverage_document.xml"
+            LogFile="output\coverage\coverage_document.log"
+            />
+    <NCover ToolPath="$(NCoverPath)"
+            WorkingDirectory="$(MSBuildProjectDirectory)"
+            CommandLineExe="$(NUnitPath)\nunit-console-x86.exe"
+            CommandLineArgs="bin\Debug\Adapting.News.Tests.dll"
+            AssemblyList="$(CoverageAssemblies)"
+            CoverageFile="output\coverage\coverage_news.xml"
+            LogFile="output\coverage\coverage_news.log"
+            />
+    <NCover ToolPath="$(NCoverPath)"
+            WorkingDirectory="$(MSBuildProjectDirectory)"
+            CommandLineExe="$(NUnitPath)\nunit-console-x86.exe"
+            CommandLineArgs="bin\Debug\Adapting.Common.Tests.dll"
+            AssemblyList="$(CoverageAssemblies)"
+            CoverageFile="output\coverage\coverage_common.xml"
+            LogFile="output\coverage\coverage_common.log"
+            />
+    <NCover ToolPath="$(NCoverPath)"
+            WorkingDirectory="$(MSBuildProjectDirectory)"
+            CommandLineExe="$(NUnitPath)\nunit-console-x86.exe"
+            CommandLineArgs="bin\Debug\Adapting.Mailing.Tests.dll"
+            AssemblyList="$(CoverageAssemblies)"
+            CoverageFile="output\coverage\coverage_mailing.xml"
+            LogFile="output\coverage\coverage_mailing.log"
+            />
+    <!-- HTML Summary -->
+    <NCoverExplorer ToolPath="$(NCoverExplorerPath)"
+                ProjectName="$(ProjectName)"
+                OutputDir="$(TestsFolder)"
+                CoverageFiles="$(CoverageFiles)"
+                SatisfactoryCoverage="80"
+                ReportType="ModuleClassSummary"
+                HtmlReportName="output\coverage\coverageSummary.html" />
+    <!-- Full HTML Report -->
+    <NCoverExplorer ToolPath="$(NCoverExplorerPath)"
+                    ProjectName="$(ProjectName)"
+                    OutputDir="$(TestsFolder)"
+                    CoverageFiles="$(CoverageFiles)"
+                    SatisfactoryCoverage="80"
+                    ReportType="ModuleClassFunctionSummary"
+                    HtmlReportName="output\coverage\coverage.html" />
+  </Target>
+  
+  <!-- NDepend -->
+  <!-- ver: http://www.ndepend.com/Doc_CI_TeamCity.aspx -->
+  <!-- NOTA :: Desactivado en TeamCity porque sin licencia muestra un cuadro de diálogo. Ejecutar en local o comprar licencia (cuando haya $$$) -->
+  <UsingTask TaskName="NDependTask" AssemblyFile="lib\Tasks\NDepend.Build.MSBuild.dll" />
+  <Target Name="CodeMetrics" DependsOnTargets="BuildProject">
+    <PropertyGroup>
+      <NDependPath>$(MSBuildProjectDirectory)\tools\NDepend</NDependPath>
+      <NDependProjectFilePath>$(MSBuildProjectDirectory)\abox.ndproj</NDependProjectFilePath>
+      <NDependInDirs>"$(MSBuildProjectDirectory)\bin\Debug";"$(ProgramFiles)\Microsoft ASP.NET\ASP.NET MVC 3\Assemblies";"$(ProgramFiles)\Microsoft ASP.NET\ASP.NET Web Pages\v1.0\Assemblies";"$(Windir)\Microsoft.NET\Framework\v4.0.30319"</NDependInDirs>
+      <NDpendOutputDir>$(MSBuildProjectDirectory)\output\ndepend</NDpendOutputDir>
+    </PropertyGroup>
+    <MakeDir Directories="$(MSBuildProjectDirectory)\output;$(MSBuildProjectDirectory)\output\ndepend" />
+    <Message Text="$(MSBuildProjectDirectory)\abox.ndproj" />
+    <NDependTask NDependConsoleExePath="$(NDependPath)"
+                 ProjectFilePath="$(NDependProjectFilePath)"
+                 InDirsDotComaSeparated="$(NDependInDirs)"
+                 OutDir="$(NDpendOutputDir)" />
+  </Target>
+  
+  <!-- Sandcastle & Doxygen Documentation -->
+  <!-- Requiere Sandcastle, Html Help Compiler (hhc.exe) y Doxygen instalados -->
+  <Target Name="docs">
+    <PropertyGroup>
+      <DocPath>$(MSBuildProjectDirectory)\doc</DocPath>
+      <DocAssemblies>
+        $(MSBuildProjectDirectory)\bin\Debug\Adapting.Common.dll;
+        $(MSBuildProjectDirectory)\bin\Debug\Adapting.Common.XmlRpc.dll;
+        $(MSBuildProjectDirectory)\bin\Debug\Adapting.Core.dll;
+        $(MSBuildProjectDirectory)\bin\Debug\Adapting.Core.Web.dll;
+        $(MSBuildProjectDirectory)\bin\Debug\Adapting.Network.dll;
+        $(MSBuildProjectDirectory)\bin\Debug\Adapting.News.dll;
+        $(MSBuildProjectDirectory)\bin\Debug\Adapting.Document.dll;
+      </DocAssemblies>
+      <DocComments>
+        $(MSBuildProjectDirectory)\bin\Debug\Adapting.Common.xml;
+        $(MSBuildProjectDirectory)\bin\Debug\Adapting.Common.XmlRpc.xml;
+      </DocComments>
+      <DocReferences>
+        $(MSBuildProjectDirectory)\bin\Debug\Adapting.Common.dll;
+        $(MSBuildProjectDirectory)\lib\Microsoft.Practices\Microsoft.Practices.EnterpriseLibrary.Validation.dll;
+        $(MSBuildProjectDirectory)\lib\Microsoft.Practices\Microsoft.Practices.EnterpriseLibrary.Common.dll;
+        $(MSBuildProjectDirectory)\lib\NHibernate\NHibernate.dll;
+        $(MSBuildProjectDirectory)\lib\NHibernate\NHibernate.Burrow.dll;
+        $(MSBuildProjectDirectory)\lib\NHibernate\NHibernate.Search.dll;
+        $(MSBuildProjectDirectory)\lib\NHibernate\NHibernate.Validator.dll;
+        $(MSBuildProjectDirectory)\lib\NHibernate\Lucene.Net.dll;
+        $(MSBuildProjectDirectory)\lib\Castle\Castle.MicroKernel.dll;
+        $(MSBuildProjectDirectory)\lib\Castle\Castle.Windsor.dll;
+        $(MSBuildProjectDirectory)\lib\Castle\Castle.Core.dll;
+        $(MSBuildProjectDirectory)\lib\Microsoft.Practices\Microsoft.Practices.ServiceLocation.dll;
+        $(MSBuildProjectDirectory)\lib\log4net\log4net.dll;
+        $(MSBuildProjectDirectory)\lib\MvcContrib\MvcContrib.dll;
+        $(MSBuildProjectDirectory)\lib\Sanford\Sanford.StateMachineToolkit.dll;
+        $(MSBuildProjectDirectory)\lib\FluentNHibernate\FluentNHibernate.dll;
+        $(MSBuildProjectDirectory)\lib\OpenXml\DocumentFormat.OpenXml.dll;
+        $(MSBuildProjectDirectory)\lib\itextsharp\itextsharp.dll;
+		$(MSBuildProjectDirectory)\lib\SharpSvn\x86\SharpSvn.dll;
+      </DocReferences>
+    </PropertyGroup>
+    <RemoveDir Directories="$(DocPath)\assembly;$(DocPath)\comments;$(DocPath)\vs2005;" ContinueOnError="true" />
+    <MakeDir Directories="$(DocPath)" />
+    <SandCastle
+      SandCastleRoot="C:\Program Files (x86)\Sandcastle"
+      TopicStyle="vs2005"
+      WorkingDirectory="$(DocPath)"
+      Assemblies="$(DocAssemblies)"
+      Comments="$(DocComments)"
+      References="$(DocReferences)"
+      ChmName="EcmNetwork"
+      />
+      <!--HxName="EcmNetwork"-->
+  </Target>
+
+  <Target Name="docswsnetwork">
+    <PropertyGroup>
+      <DocPath>$(MSBuildProjectDirectory)\doc</DocPath>
+      <DocAssemblies>
+        $(MSBuildProjectDirectory)\bin\Debug\Adapting.Network.WebServices.dll;
+      </DocAssemblies>
+      <DocComments>
+        $(MSBuildProjectDirectory)\bin\Debug\Adapting.Network.WebServices.XML;
+      </DocComments>
+      <DocReferences>
+        $(MSBuildProjectDirectory)\bin\Debug\Adapting.Common.dll;
+        $(MSBuildProjectDirectory)\bin\Debug\Adapting.Common.XmlRpc.dll;
+        $(MSBuildProjectDirectory)\bin\Debug\Adapting.Core.dll;
+        $(MSBuildProjectDirectory)\bin\Debug\Adapting.Network.dll;
+        $(MSBuildProjectDirectory)\bin\Debug\Adapting.Document.dll;
+      </DocReferences>
+    </PropertyGroup>
+    <RemoveDir Directories="$(DocPath)\assembly;$(DocPath)\comments;$(DocPath)\vs2005;" ContinueOnError="true" />
+    <MakeDir Directories="$(DocPath)" />
+    <SandCastle
+      SandCastleRoot="C:\Program Files (x86)\Sandcastle"
+      TopicStyle="vs2005"
+      WorkingDirectory="$(DocPath)"
+      Assemblies="$(DocAssemblies)"
+      Comments="$(DocComments)"
+      References="$(DocReferences)"
+      ChmName="NetworkWebServices"
+      />
+  </Target>
+  <Target Name="docsws">
+    <PropertyGroup>
+      <DocPath>$(MSBuildProjectDirectory)\doc</DocPath>
+      <DocAssemblies>
+        $(MSBuildProjectDirectory)\bin\Debug\Adapting.Document.WebServices.dll;
+      </DocAssemblies>
+      <DocComments>
+        $(MSBuildProjectDirectory)\bin\Debug\Adapting.Document.WebServices.xml;
+      </DocComments>
+      <DocReferences>
+        $(MSBuildProjectDirectory)\bin\Debug\Adapting.Common.dll;
+        $(MSBuildProjectDirectory)\bin\Debug\Adapting.Common.XmlRpc.dll;
+        $(MSBuildProjectDirectory)\bin\Debug\Adapting.Core.dll;
+        $(MSBuildProjectDirectory)\bin\Debug\Adapting.Network.dll;
+        $(MSBuildProjectDirectory)\bin\Debug\Adapting.Document.dll;
+      </DocReferences>
+    </PropertyGroup>
+    <RemoveDir Directories="$(DocPath)\assembly;$(DocPath)\comments;$(DocPath)\vs2005;" ContinueOnError="true" />
+    <MakeDir Directories="$(DocPath)" />
+    <SandCastle
+      SandCastleRoot="C:\Program Files (x86)\Sandcastle"
+      TopicStyle="vs2005"
+      WorkingDirectory="$(DocPath)"
+      Assemblies="$(DocAssemblies)"
+      Comments="$(DocComments)"
+      References="$(DocReferences)"
+      ChmName="DocumentWebServices"
+      />
+  </Target>
+  
+  <Target Name="docs2">
+    <PropertyGroup>
+      <DocPath>$(MSBuildProjectDirectory)\doc\doxygen</DocPath>
+      <DoxygenToolPath>tools\doxygen</DoxygenToolPath>
+    </PropertyGroup>
+    <RemoveDir Directories="$(DocPath)\doxygen" ContinueOnError="true" />
+    <MakeDir Directories="$(DocPath);$(DocPath)\doxygen" />
+    <Exec
+      WorkingDirectory="$(MSBuildProjectDirectory)"
+      Command="$(DoxygenToolPath)\doxygen.exe ecm.doxygen.conf"
+      />
+  </Target>
+
+  <!-- PACKAGING -->
+  <Target Name="PackageSite" DependsOnTargets="PublishSite">
+    <ItemGroup>
+      <PublishFiles Include="$(OutputFolder)\**" />
+    </ItemGroup>
+    <Message Text="Packaging Site found in @(PublishFiles) to ecm-$(Major).$(Minor).$(Build).$(Revision)-web.zip working in $(OutputFolder)\" />
+    <Delete Files="abox-$(Major).$(Minor).$(Build).$(Revision)-web.zip" ContinueOnError="true" />
+    <Zip
+      Files="@(PublishFiles)"
+      ZipFileName="abox-$(Major).$(Minor).$(Build).$(Revision)-web.zip"
+      WorkingDirectory="$(OutputFolder)"
+      />
+  </Target>
+  
+  <ItemGroup>
+    <ZipFiles Include="bin\Debug\*.dll" Exclude="bin\Debug\Adapting.*.dll" />
+    <ZipFiles Include="bin\Debug\*.xml" Exclude="bin\Debug\Adapting.*.xml;bin\Debug\workflow.*;bin\Debug\*.cfg.xml" />
+    <ZipFiles Include="bin\Debug\*\*.*" Exclude="bin\Debug\Scripts\*" />
+    <ZipFiles Include="bin\Debug\Adapting.Common.*.*" Exclude="bin\Debug\*.config" />
+    <ZipFiles Include="bin\Debug\Adapting.Core.*.*" Exclude="bin\Debug\*.config" />
+    <ZipFiles Include="bin\Debug\Adapting.Network.*" Exclude="bin\Debug\*.config" />
+    <ZipFiles Include="bin\Debug\Adapting.Web.dll;bin\Debug\Adapting.Web.pdb" />
+  </ItemGroup>
+
+  <Target Name="PackageDebugBin" DependsOnTargets="BuildProject">
+    <Delete Files="abox-$(Major).$(Minor).$(Build).$(Revision)-lib.zip" ContinueOnError="true" />
+    <Zip
+      Files="@(ZipFiles)"
+      ZipFileName="abox-$(Major).$(Minor).$(Build).$(Revision)-lib.zip"
+      WorkingDirectory="bin\Debug\"
+      />
+  </Target>
+
+  <PropertyGroup>
+    <SdkOutput>$(MSBuildProjectDirectory)\SDK</SdkOutput>
+  </PropertyGroup>
+  
+  <ItemGroup>
+    <RootFiles 
+      Include="*.*" 
+      Exclude="*.zip;Create*.bat;*.log;*.xml;*.suo;*.user;*.ReSharper;*.conf;*.fxcop;*.msbuild;abox trunk.sln" />
+    <GlobalFiles Include="src\GlobalAssemblyInfo.cs" />
+    <LibFiles
+      Include="lib\**"
+      Exclude="lib\**\.svn\**" />
+    <DbFiles 
+      Include="scripts\**" 
+      Exclude="scripts\**\.svn\**;scripts\**\*.bak;scripts\*.user" />
+    <WebProjectFiles
+      Include="src\Adapting.Web\**"
+      Exclude="src\Adapting.Web\**\.svn\**;src\Adapting.Web\bin\**;src\Adapting.Web\obj\**;src\Adapting.Web\Data\**;src\Adapting.Web\Indexes\**;src\Adapting.Web\**\*.bak;src\Adapting.Web\*.user" />
+    <AdaptingLibs
+      Include="bin\Release\**\Adapting.*"
+      Exclude="bin\Release\**\*.pdb"/>
+  </ItemGroup>
+
+  <Target Name="CopyWebSDK" DependsOnTargets="BuildProjectRelease">
+    <RemoveDir Directories="$(SdkOutput)" ContinueOnError="true" />
+    <Copy SourceFiles="@(RootFiles)"
+          DestinationFolder="$(SdkOutput)\%(RecursiveDir)" />
+    <Copy SourceFiles="@(GlobalFiles)"
+          DestinationFolder="$(SdkOutput)\src\%(RecursiveDir)" />
+    <Copy SourceFiles="@(LibFiles)"
+          DestinationFolder="$(SdkOutput)\lib\%(RecursiveDir)" />
+    <Copy SourceFiles="@(DbFiles)"
+          DestinationFolder="$(SdkOutput)\scripts\%(RecursiveDir)" />
+    <Copy SourceFiles="@(WebProjectFiles)"
+          DestinationFolder="$(SdkOutput)\src\Adapting.Web\%(RecursiveDir)" />
+    <Copy SourceFiles="@(AdaptingLibs)"
+          DestinationFolder="$(SdkOutput)\lib\Adapting\%(RecursiveDir)" />
+  </Target>
+
+  <Target Name="PrepareSDK" DependsOnTargets="CopyWebSDK">
+    <FileUpdate
+      Files="$(SdkOutput)\src\Adapting.Web\Adapting.Web.csproj"
+      Regex="&lt;ProjectReference Include=.*(Adapting.*)\.csproj.*\r\n.*\r\n.*\r\n.*ProjectReference&gt;"
+      ReplacementText="&lt;Reference Include=&quot;$1&quot;&gt;&lt;SpecificVersion&gt;False&lt;/SpecificVersion&gt;&lt;HintPath&gt;..\..\lib\Adapting\$1.dll&lt;/HintPath&gt;&lt;/Reference&gt;"
+      SingleLine="false" MultiLine="false" />
+	<FileUpdate
+      Files="$(SdkOutput)\src\Adapting.Web\Adapting.Web.csproj"
+      Regex="&lt;UseIIS&gt;True&lt;/UseIIS&gt;"
+      ReplacementText="&lt;UseIIS&gt;False&lt;/UseIIS&gt;" />
+  </Target>
+  
+  <Target Name="PackageSDK" DependsOnTargets="PrepareSDK">
+    <ItemGroup>
+	  <SdkFiles Include="$(SdkOutput)\**" />
+    </ItemGroup>
+	<Message Text="Packaging SDK found in @(SdkFiles) to ecm-$(Major).$(Minor).$(Build).$(Revision)-sdk.zip working in $(SdkOutput)\" />
+    <Delete Files="abox-$(Major).$(Minor).$(Build).$(Revision)-sdk.zip" ContinueOnError="true" />
+    <Zip
+      Files="@(SdkFiles)"
+      ZipFileName="abox-$(Major).$(Minor).$(Build).$(Revision)-sdk.zip"
+      WorkingDirectory="$(SdkOutput)\"
+      />
+  </Target>
+  
+  <Target Name="Package">
+	<CallTarget Targets="PackageSite;PackageSDK" />
+  </Target>
+</Project>

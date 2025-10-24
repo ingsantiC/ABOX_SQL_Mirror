@@ -1,0 +1,247 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <style type="text/css">
+
+body {
+background-color: #f5f5f5;
+}
+.zd-email-vr {
+background-image: url({Url}/Content/Mailing/hr_vr_spacer.gif);
+background-repeat: repeat-y;
+background-position: center top;
+}
+.zd-email-hr {
+background-image: url({Url}/Content/Mailing/hr_vr_spacer.gif);
+background-repeat: repeat-x;
+background-position: left center;
+}
+
+.Estilo2 {
+	color: #999999;
+	font-size: 9px;
+	font-family: Arial, Helvetica, sans-serif;
+}
+.Estilo6 {
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 9px;
+	color: #333333;
+}
+.Estilo11 {font-family: Arial, Helvetica, sans-serif; font-size: 9px; color: #666666; }
+.Estilo12 {
+	font-family: Arial, Helvetica, sans-serif;
+	font-weight: bold;
+	font-size: 16px;
+	color: rgb(43, 121, 170);
+}
+.Estilo15 {font-family: Arial, Helvetica, sans-serif; font-weight: bold; font-size: 16px; color: #63B3E6; }
+.imgborder {
+border: 0px solid rgb(226, 222, 223);
+}
+.tabladestacado1{
+	background-color: #FFFFFF;
+	border:none;
+	
+}
+.tabladestacado2{
+background-color: #FFFFFF;
+border:none;
+cellpadding:0px;
+cellspacing:0px;
+}
+.tabladocumento{
+background-color: #FFFFFF;
+border:none;
+width:100%;
+}
+.html_editor{
+background-color: #FFFFFF;
+border:none;
+width:100%;
+}
+.pie{
+background-color: #FFFFFF;
+border:none;
+width:100%;
+}
+.Estilo16 {
+	font-family: Arial, Helvetica, sans-serif;
+	font-weight: bold;
+	font-size: 12px;
+	color: #666666;
+}
+</style>
+</head>
+<body style="color: rgb(0, 0, 0);">
+    <table border="0" cellpadding="35" cellspacing="0" width="99%">
+        <tbody>
+            <tr>
+                <td align="center">
+                    <table width="650" border="0" cellpadding="13" cellspacing="0" bgcolor="#FFFFFF">
+                        <tbody>
+                            <tr>
+                                <!--Contenido q esta en notepad++ --->
+                                <td style="background-color: rgb(255, 255, 255); background-repeat: no-repeat; background-position: left top;" align="center" bgcolor="#ffffff">
+                                    <table border="0" cellpadding="0" cellspacing="0" width="614">
+                                        <tbody>
+                                            <tr>
+                                                <td>
+                                                    <table border="0" cellpadding="0" cellspacing="0" width="614">
+                                                        <tbody>
+                                                            <tr>
+                                                                <td width="300" height="28" align="left" valign="top">
+                                                                    <span class="Estilo16">{SendDate} </span>
+                                                                </td>
+                                                                <td width="319" height="28" align="right" valign="top">
+                                                                    <span style="font-family: Arial,Helvetica,sans-serif; font-size: 11px; color: rgb(103, 103, 103);">
+                                                                        <a moz-do-not-send="true" href="#" style="color: rgb(43, 121, 170); text-decoration: none;">
+                                                                            version web</a></span>
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td height="60" colspan="2" align="left" valign="top">
+                                                                    <a href="{Url}">
+                                                                        <img height="80" width="619" longdesc="#" alt="Adapting Newsletter" src="{Url}/Content/Mailing/banner_superior.jpg" moz-do-not-send="true">
+
+                                                                </td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="zd-email-hr" height="32">
+                                                    &nbsp;
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <table border="0" cellpadding="0" cellspacing="0" width="614">
+                                                        <tbody>
+                                                            <tr>
+                                                                <td valign="top">
+                                                                    <table width="401" border="0" align="left" cellpadding="0" cellspacing="0">
+                                                                        <tbody>
+                                                                            <tr>
+                                                                                <td valign="top">
+                                                                                    <!-- Zona Contenido principal -->
+                                                                                    {MainDescription}
+                                                                                </td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td class="zd-email-hr" height="32">
+                                                                                    &nbsp;
+                                                                                </td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td>
+                                                                                    {Contents1} 
+                                                                                </td>
+                                                                            </tr>
+                                                                        </tbody>
+                                                                    </table>
+                                                                </td>
+                                                                <td class="zd-email-vr" width="1">
+                                                                    &nbsp;
+                                                                </td>
+                                                                <td valign="top" width="200">
+                                                                    <!-- Zona destacados -->
+                                                                    {Highlights}
+                                                                </td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <!-- Contenido Zona Contents 2 -->
+                                                <td>
+													 {Contents2} 
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="zd-email-hr" height="20">
+                                    &nbsp;
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <!--Contenido Pie -->
+                                    <table class="pie">
+                                        <tbody>
+                                            <tr>
+                                                <td width="199" valign="top">
+                                                    <p align="center">
+                                                        <img src="{Url}/Content/Mailing/logo.png" border="0" /></a>
+                                                    </p>
+                                                </td>
+                                                <!-- background-image: url("foot_did_you_know.gif") -->
+                                                <td style="background-image: url("{URL}/Content/Mailing/foot_did_you_know.gif"); background-color: rgb(122, 150, 12); background-repeat: no-repeat; background-position: left top;"
+                                                    align="left" valign="top" width="425">
+                                                    <p class="Estilo2">
+                                                        {ClientAddress}
+                                                        <br />
+                                                        Tel&eacute;fono: {PhoneNumber} E-mail: <a href="mailto:{ClientMail}">
+                                                            {ClientMail}</a> | <a href="{ClientWeb}" target="_blank">{ClienWeb}</a></p>
+                                                    <p class="Estilo2">
+                                                        Usted est&aacute; inscrito usando la siguiente direcci&oacute;n de correo electr&oacute;nico:
+                                                        <a href="#">{UserMail}</a>. Si quiere, puede<a href="#"> modificar los
+                                                            datos de la suscripci&oacute;n</a> o <a href="{CancelSubscriptionLink}">cancelar la suscripci&oacute;n</a>
+                                                        completamente. {ClientName} respeta su privacidad y no vende o intercambia informaci&oacute;n
+                                                        personal. Para m&aacute;s informaci&oacute;n puede ver <a href="#">nuestra politica
+                                                            de privacidad</a>.
+                                                    </p>
+                                                    <table border="0" cellpadding="0" cellspacing="0" width="190">
+                                                        <tbody>
+                                                            <tr>
+                                                                <td>
+                                                                    <a moz-do-not-send="true" href="#">
+                                                                        <img moz-do-not-send="true" src="{Url}/Content/Mailing/social_twitter.gif" alt="twitter" border="0" height="31"
+                                                                            width="32" /></a>
+                                                                </td>
+                                                                <td>
+                                                                    <a moz-do-not-send="true" href="#">
+                                                                        <img moz-do-not-send="true" src="{Url}/Content/Mailing/social_linkedin.gif" alt="LinkedIn" border="0" height="31"
+                                                                            width="32" /></a>
+                                                                </td>
+                                                                <td>
+                                                                    <a moz-do-not-send="true" href="#">
+                                                                        <img moz-do-not-send="true" src="{Url}/Content/Mailing/social_flickr.gif" alt="flickr" border="0" height="31"
+                                                                            width="32" /></a>
+                                                                </td>
+                                                                <td>
+                                                                    <a moz-do-not-send="true" href="#">
+                                                                        <img moz-do-not-send="true" src="{Url}/Content/Mailing/socia_youtube.gif" alt="youTube" border="0" height="31"
+                                                                            width="32" /></a>
+                                                                </td>
+                                                                <td>
+                                                                    <a moz-do-not-send="true" href="#">
+                                                                        <img moz-do-not-send="true" src="{Url}/Content/Mailing/social_live.gif" alt="Live" border="0" height="31"
+                                                                            width="32" /></a>
+                                                                </td>
+                                                                <td>
+                                                                    <a moz-do-not-send="true" href="#">
+                                                                        <img moz-do-not-send="true" src="{Url}/Content/Mailing/social_facebook.gif" alt="facebook" border="0" height="31"
+                                                                            width="30" /></a>
+                                                                </td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

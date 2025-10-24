@@ -1,0 +1,42 @@
+﻿@using Adapting.Common.Interfaces
+@using Adapting.Core.Web.Extensions
+@using Adapting.Network.Helpers
+@using Adapting.Network.Web.Helpers
+@using Microsoft.Web.Mvc
+@using MvcContrib
+@using MvcContrib.UI.Grid
+@model Adapting.Network.Models.Forms.FormFieldListViewModel
+
+ <script type="text/javascript">
+     $(document).ready(function () {
+
+         $(".item_check").click(function () {
+
+             $(this).parents("tr").toggleClass("gridrow_selected");
+
+         });
+     });
+ 
+ </script>
+
+        @{
+            Html.Grid(Model.Items)
+                .Columns(column =>
+                             {
+                                 column.For(p => p.Position.ToString()).Named("#").Encode(false).HeaderAttributes(new Hash(style => "width:1%"));
+                                 column.For(p => Html.CheckThis(p.Id)).Named(Html.CheckAll()).Encode(false).HeaderAttributes(new Hash(Class => "tcolumnapeq"));
+                                 column.For(p => Model.Form.IsProtected
+                                                     ? Html.ActionLink(p.Name.SingleString, "Show", "FormFields", new {Id = p.Id}, null).ToHtmlString()
+                                                     : Html.EditViewLink(p.Name.SingleString, "Show", "Edit", "FormFields", new {Id = p.Id})
+                                     ).Encode(false).HeaderAttributes(new Hash(Class => "tcolumnagran", scope => "col")).Named(Html.Resource("Core, Name"));
+
+                                 // Muestra icono si el campo esta protegido
+                                 column.For(p => Html.Image(Url.Content("~/Content/Images/doclocked.png"), "Campo perteneciente a un formulario protegido")).HeaderAttributes(new Hash(Class => "tcolumnapeq", scope => "col")).CellCondition(x => x.Form.IsProtected).Encode(false);
+
+                                 column.For(p => p.Code).Named(Html.Resource("Core, Code"));
+                                 column.For(p => Html.Resource(string.Format("Core, {0}", p.Type))).Named(Html.Resource("Core, Format"));
+                                 column.For(p => Html.OrderingButtons(p.Id.ToString(), "&formId=" + Model.Form.Id, p, Model.Items.Cast<ISortable>())).Encode(false).HeaderAttributes(new Hash(style => "width:15%"));
+                             })
+                .Empty(string.Format("<span class=\"tdempty\" >{0}</span>", Html.Resource("Core, NoEntityFound", Html.Resource("Core, Fields").ToLower())))
+                .Render();
+        }

@@ -1,0 +1,46 @@
+﻿@model Adapting.Core.Models.Workflow.WorkflowConfirmationModel
+
+
+@{
+    Layout = "~/Views/Shared/_ThreeColumn.cshtml";
+}
+
+
+@using Adapting.Common.Util
+@using Adapting.Core.Web.Extensions
+@using Microsoft.Web.Mvc
+
+
+@section Head{
+	<title>@Model.TransitionName</title>
+	   @Html.AddScript(Url.Content("~/Content/Javascript/TabFunctions.js"))
+	<script type="text/javascript">
+	    $(document).ready(function () {
+	        $("#localizationtabs").tabs();
+	    });
+    </script>
+}
+
+
+    La página <b>@Model.ItemName</b> pasará de <b>@Html.Resource("Workflow, " + Model.CurrentState).SanitizeWorkflow()</b> a <b>@Html.Resource("Workflow, " + Model.NextState).SanitizeWorkflow()</b>. ¿Desea continuar?
+    <br />
+        
+@using (Html.BeginForm("ExecuteWorkflow", "WebPageWorkflow", FormMethod.Post, new { id = "form", name = "form" }))
+  {     
+      @Html.Hidden("itemId", Model.ItemId)
+      @Html.Hidden("transition", Model.TransitionName)
+      @Html.Hidden("urlReferer", Model.UrlReferer)
+      @Html.Hidden("state", Model.CurrentState)
+      
+      <br />            
+      
+      <p>Si lo desea, puede agregar un <b>comentario</b> al cambio de estado:<br />
+     
+      @Html.TextArea("comments", string.Empty, 3, 80, null)</p> 
+      
+      <br />       
+      
+      @Html.SubmitButton("submit", Html.Resource("Core, Continue"))
+      @Html.ActionLink("Cancelar", "Show", "WebPages", new { Id = Model.ItemCode }, null)
+  }
+

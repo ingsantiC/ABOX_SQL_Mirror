@@ -1,0 +1,63 @@
+﻿@model Adapting.AboxReport.Models.AboxReportCategoriesFormViewModel
+
+@using Adapting.Core.Web.Extensions;
+@using Adapting.Network.Web.Helpers;
+@using Adapting.AboxReport.Controllers;
+@using Adapting.Common.Culture;
+@using System.Threading;
+@using Adapting.Core.Web.Settings;
+@using Microsoft.Web.Mvc;
+
+
+@{
+    Layout = "~/Views/Shared/_TwoColumn.cshtml";
+}
+
+@section Head{
+ @Html.AddScript(
+    Url.Content("~/Content/Javascript/EditFunctions.js"), 
+    Url.Content("~/Content/Javascript/PopupLib.js"), 
+    Url.Content("~/Content/Javascript/ListFunctions.js"))
+}
+
+@using (Html.BeginForm("Save", ViewContext.RouteData.GetRequiredString("controller"), FormMethod.Post, new { id = "form" }))
+{
+    @Html.HiddenFor(x => x.Id)    
+    <div class="tabs">
+        <ul><li><a href="#tabBasicData" id="atabBasicData" class="tabgrande selected">@Html.Resource("Core,BasicData") </a></li></ul>
+    </div>
+    
+    <div id="tabBasicData" class="tab-content">    
+        <table class="grid" >
+            <tr>
+                <td class="tcolumna1">@Html.Label(Model.Item, "Code", Html.Resource("Core, code")):</td>
+                <td class="tcolumna2">
+                     @Html.UniqueCodeTextbox("code", Model.Item.Code, Url.Action("IsCodeAvailable", "AboxReportCategories", new { oldCode = Model.Item.Code ?? "" }))
+                     @Html.ValidationMessage("code")
+                </td>
+            </tr>
+            <tr>
+                <td class="tcolumna1" style="width:100px;">@Html.Label(Model.Item, "Name.SingleString", Html.Resource("Core, Name")) *:</td>
+                <td class="tcolumna2">                    
+                    @{ Html.RenderAction("CreateLocalizationPopup", "Dialogs", new { area = "Network", labelName = "name", value = Model.Item.Name ?? new CultureString(Thread.CurrentThread.CurrentCulture.Name, ""), cultures = GlobalSettings.Current.AvailableCultures, hideOtherCultures = false });}
+                    @Html.ValidationMessage("name")
+                </td>
+            </tr>
+
+            <tr>
+                <td class="tcolumna1">@Html.Label(Model.Item, "Description", Html.Resource("Core, description")) :</td>
+                <td class="tcolumna2">
+                    @Html.LocalizedContent("description", Model.Item.Description, Model.Cultures)
+                    @Html.ValidationMessage("description")
+                </td>
+            </tr>
+        </table> 
+    </div>        
+    <div id="Caccionesficha">
+        @Html.AntiForgeryToken()
+        @Html.Hidden("actionToRedirect", "")
+        @Html.Button("saveCloseButton", Html.Resource("Core, Save"), HtmlButtonType.Submit, string.Format("javaScript:saveCloseMethod(\'{0}\');", Url.Action("List")))
+        @Html.SubmitButton("saveButton", Html.Resource("Core, SaveAndContinue"))   
+        @Html.ActionLink(Html.Resource("Core,Cancel"), "List", "AboxReportCategories")	    
+    </div>
+}

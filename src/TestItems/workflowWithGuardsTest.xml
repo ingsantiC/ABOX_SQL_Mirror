@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<workflow xmlns="urn:workflow-configuration">
+	<states>
+      <state name="Pending" initial="true"/>
+      <state name="Approved" initial="true"/>
+      <state name="Archived">
+        <role code="__SUP__">
+          <permission>View</permission>    
+        </role>
+      </state>
+		  <state name="Rejected" />
+      <state name="Record" />
+  </states>
+	<transitions>
+		<transition name="Approve">
+			<initialState>Pending</initialState>
+			<finalState>Approved</finalState>
+      <roles>
+        <role>__REG__</role>
+      </roles>      
+      <guard type="FieldValueGreaterThan">
+          <param name="fieldCode">01234</param>
+          <param name="fieldValue">110</param>
+      </guard>
+			<actions>
+				<action type="SendMail">
+						<param name="message">Ejecutada acción 1 de la transición Aprovar. </param>
+				</action>
+				<action type="SendMail">
+						<param name="message2">Ejecutada acción 2 de la transición Aprovar. </param>
+				</action>
+			</actions>
+		</transition>
+		<transition name="Archive">
+			<initialState>Approved</initialState>
+			<finalState>Archived</finalState>
+      <roles>
+        <role>__ADM__</role>
+        <role>__PART__</role>
+        <role>__SUP__</role>
+      </roles>
+      <guard type="IsNotADocumentDraft" />
+			<actions>
+				<action type="SendMail">
+						<param name="message">Documento archivado! (Message from xml)</param>
+				</action>
+			</actions>
+		</transition>
+    <transition name="Reject">
+      <initialState>Pending</initialState>
+      <finalState>Rejected</finalState>
+      <roles>
+        <role>__ADM__</role>
+      </roles>
+      <actions>
+        <action type="SendMail">
+            <param name="message">Documento rechazado! (Message from xml)</param>
+        </action>
+      </actions>
+    </transition>
+    <transition name="ToRecord">
+      <initialState>Archived</initialState>
+      <finalState>Record</finalState>
+      <actions>
+        <action type="SendMail">
+            <param name="message">Record creado! (Message from xml)</param>
+        </action>
+      </actions>
+    </transition>
+  </transitions>  
+</workflow>

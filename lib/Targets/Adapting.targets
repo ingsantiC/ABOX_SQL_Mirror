@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="3.5" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildProjectDirectory)\lib\Tasks\MSBuild.Community.Tasks.Targets" />
+  
+  <Target Name="Version">
+    <Version Major="$(Major)" Minor="$(Minor)" Build="$(Build)">
+      <Output TaskParameter="Major" PropertyName="Major" />
+      <Output TaskParameter="Minor" PropertyName="Minor" />
+      <Output TaskParameter="Build" PropertyName="Build" />
+      <Output TaskParameter="Revision" PropertyName="Revision" />
+    </Version>
+    <SvnVersion LocalPath=".">
+      <Output TaskParameter="Revision" PropertyName="Revision" />
+    </SvnVersion>
+    <Message Text="Version: $(Major).$(Minor).$(Build).$(Revision)"/>
+    <CreateItem Include="Major" AdditionalMetadata="ReplacementValue=$(Major)">
+      <Output TaskParameter="Include" ItemName="AssemblyInfoTokens"/>
+    </CreateItem>
+    <CreateItem Include="Minor" AdditionalMetadata="ReplacementValue=$(Minor)">
+      <Output TaskParameter="Include" ItemName="AssemblyInfoTokens"/>
+    </CreateItem>
+    <CreateItem Include="Build" AdditionalMetadata="ReplacementValue=$(Build)">
+      <Output TaskParameter="Include" ItemName="AssemblyInfoTokens"/>
+    </CreateItem>
+    <CreateItem Include="Revision" AdditionalMetadata="ReplacementValue=$(Revision)">
+      <Output TaskParameter="Include" ItemName="AssemblyInfoTokens"/>
+    </CreateItem>
+    <CreateItem Include="Configuration" AdditionalMetadata="ReplacementValue=$(Configuration)">
+      <Output TaskParameter="Include" ItemName="AssemblyInfoTokens"/>
+    </CreateItem>
+    <CreateItem Include="ProductName" AdditionalMetadata="ReplacementValue=$(ProductName)">
+      <Output TaskParameter="Include" ItemName="AssemblyInfoTokens"/>
+    </CreateItem>
+    <CreateItem Include="CompanyName" AdditionalMetadata="ReplacementValue=$(CompanyName)">
+      <Output TaskParameter="Include" ItemName="AssemblyInfoTokens"/>
+    </CreateItem>
+    <CreateItem Include="Copyright" AdditionalMetadata="ReplacementValue=$(Copyright)">
+      <Output TaskParameter="Include" ItemName="AssemblyInfoTokens"/>
+    </CreateItem>
+    <CreateItem Include="Trademark" AdditionalMetadata="ReplacementValue=$(Trademark)">
+      <Output TaskParameter="Include" ItemName="AssemblyInfoTokens"/>
+    </CreateItem>
+    <CreateItem Include="ProductId" AdditionalMetadata="ReplacementValue=$(ProductId)">
+      <Output TaskParameter="Include" ItemName="AssemblyInfoTokens"/>
+    </CreateItem>
+  </Target>
+  
+  <Target Name="AssemblyVersion" DependsOnTargets="Version">
+    <AssemblyInfo
+      CodeLanguage="CS"
+      OutputFile="src/GlobalAssemblyInfo.cs"
+      AssemblyCompany="$(CompanyName)"
+      AssemblyProduct="$(ProductName)"
+      AssemblyCopyright="$(Copyright)"
+      AssemblyTrademark="$(Trademark)"
+      CLSCompliant="false"
+      AssemblyVersion="$(Major).$(Minor).$(Build).$(Revision)"
+      AssemblyFileVersion="$(Major).$(Minor).$(Build).$(Revision)" />
+  </Target>
+</Project>

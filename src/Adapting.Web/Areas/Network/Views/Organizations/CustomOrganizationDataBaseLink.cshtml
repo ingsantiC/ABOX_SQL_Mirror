@@ -1,0 +1,325 @@
+﻿@model Adapting.CustomOrganizationDataBaseLinkMetadata.Models.CustomOrganizationDataBaseLinkFormViewModel
+
+@using Adapting.Core.Contents;
+@using Adapting.Core.Web.Extensions;
+@using Adapting.Core.Web.Settings;
+@using Adapting.Core.Web.Helpers;
+@using Adapting.Core.Web;
+
+@using Adapting.Common.Culture;
+@using Adapting.Network.Web.Helpers;
+
+@using Microsoft.Web.Mvc;
+
+@using System.Threading;
+@using System.Web.Mvc.Html;
+
+@using Adapting.Core.Membership;
+@using Microsoft.Practices.ServiceLocation;
+@using Adapting.CustomOrganizationDataBaseLinkMetadata.Helpers;
+@using System.Reflection;
+@using System.Text.RegularExpressions;
+
+@*{
+       Layout = "~/Views/Shared/_TwoColumn.cshtml";
+    }*@
+
+@*section Head{
+       Html.Include().Scripts(new[] { "adapting.common.js", "adapting.extensions.fields.customOrganizationDataBaseLink.js", }).Join().Compress().Render()
+    }*@
+
+@*using (Html.BeginForm("Save", ViewContext.RouteData.GetRequiredString("controller"), FormMethod.Post, new { autocomplete="on", id = "form2", name = "form2", enctype = "multipart/form-data" }))
+    {*@
+
+<div id="tabBasicData">
+    <style>
+        .close-popup {
+            color: #686969;
+            font-size: 13px;
+            padding: 0px 3px;
+        }
+
+        .close-popup:hover {
+            border: 1px solid;
+            padding: 0px 2px;
+            border-radius: 4px;
+            background-color: #d6d3d3;
+        }
+    </style>
+    <script type="text/javascript">
+        $("#@(Model.FieldName + "orgForm")").ready(function () { 
+            code = "@Model.Item.Code";
+            selectField("TipoPers").change(function () {
+                selectField("TipoIdent").val("");
+                TipoPersona();
+            });
+            TipoPersona();
+
+            selectField("TipoIdent").change(function () {                
+                TipoDeIdentificacion();
+					try {
+                    selectField("NIT")[0].value = "000000";
+                } catch (e) {
+                }
+            });
+            TipoDeIdentificacion();
+
+            selectField("NIT").keyup(function () {
+				var tp = selectField("TipoIdent").children("option:selected").text();
+                if (!tp.includes("NUMERO PASAPORTE")) {
+                    this.value = this.value.replace(/\D+/g, "");
+                }
+                // this.value = this.value.replace(/\D+/g, "");
+                if ($(this).is(":visible")) selectField("code").val(this.value);
+            });
+
+            $("#@(Model.FieldName + "orgForm") td").css("padding", "8px");
+            $("#@(Model.FieldName + "orgForm") input").css("width", "350px");
+            $("#@(Model.FieldName + "orgForm") td.tcolumna1").css("width", "150px");
+
+        });
+        function TipoPersona() {
+            var tp = selectField("TipoPers").children("option:selected").text();
+            selectField("TipoIdent").children("option").show();
+            if (tp.includes("JURIDICA")) {
+                selectField("TipoIdent").children("option").hide();
+                selectField("TipoIdent").children("option").filter(function () {
+                    return $(this).text().includes('NUMERO IDENTIFICACION TRIBUTARIA') || $(this).text().includes('SIN IDENTIFICACION');
+                }).show();
+            }
+            if (tp.includes("NATURAL")) {
+                selectField("TipoIdent").children("option").filter(function () {
+                    return $(this).text().includes('NUMERO IDENTIFICACION TRIBUTARIA');
+                }).hide();
+            }
+        }
+        function TipoDeIdentificacion() {
+            var tp = selectField("TipoIdent").children("option:selected").text();
+            if (tp.includes("SIN IDENTIFICACION")) {
+                selectField("NIT").parents("tr:first").hide();
+                selectField("NIT").val("000000");
+                selectField("code").val(code);
+            } else {
+                selectField("NIT").parents("tr:first").show();
+
+            }
+        }
+        function selectField(code) {
+            return $("#@(Model.FieldName + "orgForm")").find("[name$='" + code + "']:first");
+        }
+        function mayus(e) {
+            e.value = e.value.toUpperCase();
+        }
+    </script>
+    <table class="grid gridForm" style="width: 99%;padding: 1px;">
+
+        <thead>
+            @{ var _authorizationService = ServiceLocator.Current.GetInstance<IAuthorizationService>();}
+            @if (Model.Item != null && Guid.Empty != Model.Item.Id)
+            {
+                <tr>
+                    <th style="text-align:center;border-radius: 10px;height: 15px;" colspan="3">Editar Organización<a href="@string.Format("javaScript:customOrganizationDataBaseLinkField.onCancelButtonClick(\'{0}\');",@Model.FieldName)" style="float: right;text-decoration: none;"><span class="close-popup">X</span></a></th>
+                </tr>
+            }
+            else
+            {
+                <tr>
+                    <th style="text-align:center;border-radius: 10px;height: 15px;" colspan="3">Nueva Organización<a href="@string.Format("javaScript:customOrganizationDataBaseLinkField.onCancelButtonClick(\'{0}\');",@Model.FieldName)" style="float: right;text-decoration: none;"><span class="close-popup">X</span></a></th>
+                </tr>
+            }
+
+        </thead>
+
+        <tr>
+
+            <td class="tcolumna1">@Html.Label(Model.Item, "code", Html.Resource("Core, Code"))*:</td>
+
+            <td class="tcolumna2">
+                @CustomOrganizationDataBaseLinkHelper.TextBoxNotEditable(Model.FieldName + "_code", Model.Item.Code, "45", "", true)
+
+                @*Html.TextBox(Model.FieldName + "_code", Model.Item.Code, new { size = "45" })*@
+                @Html.ValidationMessage(Model.FieldName + "_validationMessage_code")
+            </td>
+
+        </tr>
+
+        <tr>
+
+            <td class="tcolumna1">@Html.Label(Model.Item, "name", Html.Resource("Core, Name"))*:</td>
+
+            <td class="tcolumna2">
+
+                @CustomOrganizationDataBaseLinkHelper.TextBox(Model.FieldName + "_name", Model.Item.Name, "45", "")
+
+                @*Html.TextBox(Model.FieldName + "_name", Model.Item.Name, new { size = "45" })*@
+                @Html.ValidationMessage(Model.FieldName + "_validationMessage_name")
+                @Html.Hidden(Model.FieldName + "generatedCode", Model.Item.Code, new { id = Model.FieldName + "generatedCode" })
+            </td>
+
+        </tr>
+
+        @{
+            if (Model.FieldValues.Count() >= 1)
+            {
+                <tr>
+                    <!--td class="tcolumna2" colspan="3">------------------------------------------------------------------------------------------------------</td-->
+                </tr>
+            }
+
+            for (int index = 0; index < Model.FieldValues.Count(); index++)
+            {
+                var fieldValue = Model.FieldValues[index];
+
+                <tr>
+
+                    @{
+
+                        if (fieldValue.Field.Compulsory)
+                        {
+                            <td class="tcolumna1">@fieldValue.Field.Name.ToString()*:</td>
+                        }
+                        else
+                        {
+                            <td class="tcolumna1">@fieldValue.Field.Name.ToString():</td>
+                        }
+
+                    }
+
+                            <td class="tcolumna2">
+                                @*fieldValue.Field.DrawHtml(fieldValue.Field, fieldValue, Model.Item)*@
+
+                                @{
+                                    var listValue = !string.IsNullOrEmpty(fieldValue.Value) ? fieldValue.RawValue : string.IsNullOrEmpty(fieldValue.Field.RawDefaultValue) ? "" : fieldValue.Field.RawDefaultValue;
+                                    if (fieldValue.Field.Type == "List")
+                                    {
+                                        @Html.DropDownList(Model.FieldName + "_" + fieldValue.Field.Code, new SelectList(fieldValue.Field.ListElements, "Id", "Value.SingleString", listValue), "Seleccione valor por defecto")
+                                    }
+                                    else if (fieldValue.Field.Type == "MasterList")
+                                    {
+                                        @Html.AddScript(Url.Content("~/Content/Javascript/adapting.common.js"), Url.Content("~/Content/Javascript/adapting.extensions.fields.masterList.js"));
+                                        <script type="text/javascript">
+
+                                    var masterList = adapting.extensions.fields.masterList;
+                                            $("#@(Model.FieldName + "orgForm")").ready(function () {
+                                                @{
+                                                    var regFilterAllList = string.Empty;
+                                                    if (!string.IsNullOrEmpty(fieldValue.Field.MinValue))
+                                                    {
+                                                        var userService = ServiceLocator.Current.GetInstance<IUserService>();
+                                                        var user = userService.GetUser(HttpContext.Current.User.Identity.Name);
+                                                        var fieldUser = user.Content.GetFieldValue(fieldValue.Field.MinValue);
+                                                        if (fieldUser != null && !string.IsNullOrEmpty(fieldUser.Value))
+                                                        {
+                                                            regFilterAllList = fieldUser.Value;
+                                                        }
+                                                    }
+
+                                                    var fieldName = Model.FieldName + "_" + fieldValue.Field.Code;
+                                                    var url = Url.Content("~/Core/MasterListElements/GetMasterListElementsJson");
+                                                    var showChildLists = fieldValue.Field.ShowChildLists.ToString().ToLower();
+                                                    var isNew = "false";
+                                                    var isOtherUser = (!_authorizationService.IsAllAccessUser(HttpContext.Current.User)).ToString().ToLower();
+
+                                                    var count = 0;
+                                                    var currentList = fieldValue.Field.MasterList;
+                                                    foreach (var val in listValue.Split(','))
+                                                    {
+                                                        count++;
+                                                        if (count > 1)
+                                                        {
+                                                            var result = currentList.ListElements.SingleOrDefault(x => x.Id.ToString() == listValue.Split(',')[count - 2] && x.ChildList != null);
+                                                            currentList = result.ChildList;
+                                                        }
+                                                        @Html.Raw("masterList.createAutocomplete(\"f" + fieldName + "_" + count + "\",\"" + url + "\",\"" + regFilterAllList + "\",\"" + currentList.Code + "\", \"" + showChildLists + "\"," + isNew + "," + isOtherUser + ");")
+                                                    }
+                                                }
+                                            });
+                                        </script>
+                                        <div id="@("container_f"+Model.FieldName + "_" + fieldValue.Field.Code)" style="display: inline-block">
+                                            @Html.Hidden(Model.FieldName + "_" + fieldValue.Field.Code, listValue, new { id = Model.FieldName + "_" + fieldValue.Field.Code })
+                                            @{
+                                                count = 0;
+                                                var currentListElement = new Adapting.Core.Metadata.MasterListElement();
+                                                currentList = fieldValue.Field.MasterList;
+                                                foreach (var val in listValue.Split(','))
+                                                {
+                                                    count++;
+                                                    if (count > 1)
+                                                    {
+                                                        var result = currentList.ListElements.SingleOrDefault(x => x.Id.ToString() == listValue.Split(',')[count - 2] && x.ChildList != null);
+                                                        currentList = result.ChildList;
+                                                        currentListElement = currentList.ListElements.FirstOrDefault(x => x.Id.ToString() == val);
+                                                    }
+                                                    else
+                                                    {
+                                                        currentListElement = currentList.ListElements.SingleOrDefault(x => x.Id.ToString() == val);
+                                                    }
+
+                                                    @Html.TextBox("f" + Model.FieldName + "_" + fieldValue.Field.Code + "_" + count, currentListElement != null ? currentListElement.Value.SingleString : string.Empty, new { placeholder = currentListElement != null ? currentListElement.MasterList.Name : fieldValue.Field.MasterList.Name, size = "45" });
+                                                    @Html.Hidden("f" + Model.FieldName + "_" + fieldValue.Field.Code + "_" + count + "_Value", currentListElement != null ? currentListElement.Id.ToString() : string.Empty)
+                                                }
+                                            }
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        @CustomOrganizationDataBaseLinkHelper.TextBox(Model.FieldName + "_" + fieldValue.Field.Code, fieldValue.Value, "45", fieldValue.Field.DefaultValue, fieldValue.Field.MinValue, fieldValue.Field.MaxValue)
+                                    }
+
+                                    if (!string.IsNullOrEmpty(fieldValue.Field.Description.SingleString))
+                                    {
+                                        //se esta usando substring en la descripcion por que trae la etiquta <p>
+                                        @Html.Image("~/Content/Images/help.png", HttpUtility.HtmlDecode(Regex.Replace(fieldValue.Field.Description.SingleString, @"<(\/?)p>", "")), new { heigth = 12, width = 12 });
+                                    }
+                                }
+
+
+                                @*fieldValue.Field.DrawHtml(Html, fieldValue.Field, fieldValue, Model.Item.Content)
+
+        @*Html.TextBox(Model.FieldName + "_" + fieldValue.Field.Code, fieldValue.Value, new { size = "45"})*@
+                                @Html.ValidationMessage(Model.FieldName + "_validationMessage_" + fieldValue.Field.Code)
+
+
+                            </td>
+
+                </tr>
+            }
+        }
+
+    </table>
+
+</div>
+
+<br />
+
+<div id="Caccionesficha">
+
+    <table class="grid gridButton">
+
+        <tr>
+
+            <!--td style="width:100px;"></td-->
+
+            <td style="text-align:center">
+                @Html.AntiForgeryToken()
+                @{ if ((!Model.Item.Enabled && Model.Item.Id == Guid.Empty) && _authorizationService.CheckAccess(HttpContext.Current.User, new[] { "Organization_New" }))
+                    {
+                        @Html.Button("guardarOrganization", Html.Resource("Core, Save"), HtmlButtonType.Button, string.Format("javaScript:customOrganizationDataBaseLinkField.saveOrganization(\'" + Model.FieldName + "\', \'" + Model.Item.Id + "\' , \'" + Model.organizationType + "\', \'" + Model.organizationParent + "\' );"))
+                    }
+
+                    if ((Model.Item.Enabled && Model.Item.Id != Guid.Empty) && _authorizationService.CheckAccess(HttpContext.Current.User, new[] { "Organization_Edit" }))
+                    {
+                        @Html.Button("guardarOrganization", Html.Resource("Core, Save"), HtmlButtonType.Button, string.Format("javaScript:customOrganizationDataBaseLinkField.saveOrganization(\'" + Model.FieldName + "\', \'" + Model.Item.Id + "\' , \'" + Model.organizationType + "\', \'" + Model.organizationParent + "\' );"))
+                    }
+                }
+
+                <a href="@string.Format("javaScript:customOrganizationDataBaseLinkField.onCancelButtonClick(\'{0}\');",@Model.FieldName)">@Html.Resource("Core, Continue")</a>
+            </td>
+
+        </tr>
+
+    </table>
+
+</div>
+
+@*}*@

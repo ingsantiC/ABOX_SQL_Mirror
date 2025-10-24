@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.2" assembly="Adapting.Core" namespace="Adapting.Core.Membership">
+  <subclass extends="Adapting.Core.Metadata.EntityTypeBase, Adapting.Core" name="OrganizationType" discriminator-value="organization" >
+    <many-to-one class="OrganizationType" name="Parent" column="parentId" update="false" insert="false" />
+
+    <bag name="Children" table="EntityTypes" inverse="false" lazy="false">
+      <key column="parentId" />
+      <one-to-many class="OrganizationType" />
+    </bag>
+
+    <bag name="Organizations" table="Organizations" inverse="true">
+      <key column="idOrganizationType" />
+      <one-to-many class="Organization" />
+    </bag>
+    
+  </subclass>  
+</hibernate-mapping>

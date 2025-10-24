@@ -1,0 +1,116 @@
+﻿@model Adapting.AboxReport.Models.AboxReportListViewModel
+@using Adapting.Network.Web.Helpers;
+@using MvcContrib.Pagination;
+@using MvcContrib.UI.Grid;
+@using MvcContrib;
+@using Adapting.Core.Web.Extensions;
+@using Microsoft.Web.Mvc;
+@using Adapting.AboxReport.Domain; 
+@using Adapting.AboxReport.Helpers; 
+
+@{  
+   Layout = "~/Views/Shared/_ThreeColumn.cshtml";
+}
+ 
+@section Head{
+    @Html.Include().Scripts(new[] { "ListFunctions.js"}).Join().Compress().Render()
+}
+
+    @using (Html.BeginForm("List", "AboxReports", FormMethod.Get, new { Id = "formFilter" }))
+    {
+        <div id="Filtros">
+            <fieldset id="Filtroscampos1">
+                @{ Html.RenderPartial("ListFilter", Model.Filter);}
+                @Html.SubmitButton("Apply", Html.Resource("Core, ApplyFilter"))
+            
+                @if (Model.Filter.IsActive)
+                {
+                    @Html.Button("Remove", Html.Resource("Core, ResetFilter"), HtmlButtonType.Button, "resetFilter();location.href='ResetFilter'");
+                } 
+            </fieldset>
+        </div>
+        <table id="list2" class="scroll" cellpadding="0" cellspacing="0">
+            <tr>
+                <td>
+                    &nbsp;
+                </td>
+            </tr>
+        </table>
+        <div id="pager2" class="scroll" style="text-align: center;">
+        </div>
+    }
+
+    @using (Html.BeginForm("MultipleDelete", "AboxReports", FormMethod.Post, new { id = "form" }))
+    {
+      <div id="ListContent">
+      <div class="Caccioneslistado">
+
+           @Html.DrawMultipleActions(Url, Model.ButtonActions, Model.DropDownActions, Model.Items.Count(), "Caccionesmultiples")
+
+          <div class="Caccionesindependientes">
+
+               @Html.Button("newAboxReport", string.Format("{0} {1}", Html.Resource("AboxReport, NewF"), Html.Resource("AboxReport, Report")), HtmlButtonType.Button, "location.href='" + Url.Action("New") + "'")
+
+          </div>
+
+      </div>
+
+       @Html.ExtendedPager(Model.Items.AsPagination(Model.ListInfo.Page, Model.ListInfo.PageSize), Html.Resource("AboxReport, AboxReport"), true, false)         
+
+       @{ Html.Grid(Model.Items.AsPagination(Model.ListInfo.Page, Model.ListInfo.PageSize))
+
+              .Columns(column =>
+              {
+                  column.For(p => Html.CheckThis(p.Id)).Named(Html.CheckAll()).Encode(false).HeaderAttributes(Class => "tcolumnapeq");
+
+                  column.For(p => Html.EditViewLink(p.Name, "Show", "Edit", "AboxReports", new { Id = p.Id }, new { Id = p.Id }) + (Html.ImageActionLink(Url.Content("~/Content/Images/folder_info.gif"), p.Name, "Show", "AboxReports", new { Id = p.Id }))
+                                      ).Encode(false).HeaderAttributes(new Hash(Class => "tcolumnagran", scope => "col")).Named(Html.OrderbyLink(Html.Resource("AboxReport, Name"), "Name"));
+
+                  column.For(p => p.Code).Named(Html.OrderbyLink(Html.Resource("AboxReport, Code"), "code"));
+
+                  column.For(p => Html.ActionLink(string.IsNullOrEmpty(p.SavedSearch.Name) ? Html.Resource("Core, EmptyName") : p.SavedSearch.Name, "Show", "SavedSearches", new { Id = p.SavedSearch.Id, area = "Network" }, null)).Named(Html.OrderbyLink(Html.Resource("AboxReport, Search"), "savedsearch"));
+
+                  column.For(p => Html.ActionLink(p.AboxReportType.Name, "Show", "AboxReportTypes", new { Id = p.AboxReportType.Id }, null)).Named(Html.OrderbyLink(Html.Resource("AboxReport, AboxReportType"), "aboxreporttype"));
+
+                  column.For(p => (p.AboxReportCategory != null) ? p.AboxReportCategory.Name.ToString() : "").Named(Html.Resource("Core, Category")).HeaderAttributes(new Hash(Class => "tcolumnamed"));
+
+                  column.For(p => Html.Image(Url.Content("~/Content/Images/restart.png"),"Automático")).CellCondition(x => x.AutomaticGenerate);
+                  
+                  column.For(p => Html.ImageActionLink(Url.Content("~/Content/Images/DuplicateReport.png"), 
+                                                       "Duplicar", 
+                                                       "DuplicateReport", 
+                                                       "AboxReports", 
+                                                       new { p.Id, area = "AboxReport" }))
+                                                       .HeaderAttributes(new Hash(Class => "tcolumnapeq"));
+                  
+                  column.For(p => AboxReportHelper.PreviewImageLink(Html, Url.Content("~/Content/Images/search.png"), p));         
+                  
+              })
+
+              .Empty(string.Format("<span class=\"tdempty\" >{0}</span>", Html.Resource("AboxReport, NoAboxReport")))
+
+              .Render(); } 
+
+      <div class="Caccioneslistado">
+
+           @Html.DrawMultipleActions(Url, Model.ButtonActions, Model.DropDownActions, Model.Items.Count(), "Caccionesmultiples")
+
+          <div class="Caccionesindependientes">
+
+               @Html.Button("newAboxReport", string.Format("{0} {1}", Html.Resource("AboxReport, NewF"), Html.Resource("AboxReport, Report")), HtmlButtonType.Button, "location.href='" + Url.Action("New") + "'")
+
+          </div>
+
+      </div> 
+
+       @Html.ExtendedPager(Model.Items.AsPagination(Model.ListInfo.Page, Model.ListInfo.PageSize), Html.Resource("AboxReport, Report"), false, false)
+
+      </div>
+
+    } 
+
+  @section OtherActionsContent{
+
+     @Html.DrawActionBox(Url, Model.RelatedActions)
+
+   }

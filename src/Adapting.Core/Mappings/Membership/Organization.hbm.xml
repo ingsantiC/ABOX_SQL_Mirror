@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.2" assembly="Adapting.Core" namespace="Adapting.Core.Membership">
+  <class name="Organization" table="Organizations">
+    <id name="Id" column="id">
+      <generator class="native" />
+    </id>
+
+    <property name="Name" column="name" />
+    <property name="Description">
+      <column name="description" sql-type="Text"/>
+    </property>
+    <property name="DateCreated" column="dateCreated" />
+    <property name="DateModified" column="dateModified" />
+    
+    <many-to-one class="OrganizationType" name="OrganizationType" column="idOrganizationType" />    
+    
+    <bag name="Users" table="UsersOrganizations" inverse="true">
+      <key column="organizationId" />
+      <many-to-many column="userId" class="User" />
+    </bag>
+
+    <bag name="OrganizationGroups" table="OrganizationsOrganizationGroups" inverse="false">
+      <key column="organizationId" />
+      <many-to-many column="organizationGroupId" class="OrganizationGroup" />
+    </bag>
+
+    <bag name="Roles" table="RolesOrganizations" inverse="false">
+      <key column="organizationId" />
+      <many-to-many column="roleId" class="Role" />
+    </bag>
+    
+    <!--<bag name="FieldValues" inverse="false">
+      <key column="organizationId" />
+      <one-to-many class="Adapting.Network.Core.CustomFields.FieldValue, Adapting.Network.Core" />
+    </bag>-->
+
+    <many-to-one name="Content" class="OrganizationContent" column="contentId" unique="true" cascade="all" />
+
+    <bag name="Children" table="Organizations" inverse="false" lazy="false">
+      <key column="parentId" />
+      <one-to-many class="Organization" />
+    </bag>
+    <many-to-one class="Organization" name="Parent" column="parentId" update="false" insert="false" />
+    
+  </class>
+</hibernate-mapping>

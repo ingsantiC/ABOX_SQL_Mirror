@@ -1,0 +1,50 @@
+﻿@using Adapting.Network.Models
+@using Adapting.Core.Web.Extensions
+@using Adapting.Network.Web.Helpers
+@using Microsoft.Web.Mvc
+@using MvcContrib.Pagination
+@using MvcContrib.UI.Grid
+@using Adapting.Core.Contents
+@using Adapting.Network
+@using Adapting.Core.Web.Helpers
+@model BannerFileListViewModel
+@{
+    Layout = "~/Views/Shared/_ThreeColumn.cshtml";
+}
+@section Head{
+    @Html.Include().Scripts(new[] { "PopupLib.js", "ListFunctions.js", "Tabfunctions.js", "PopupFiles.js" }).Join().Compress().Render()
+}
+@Html.Tabs(Model.LeftTabsActions, "tabs")
+@Html.Tabs(Model.RigthTabsActions, "tabs1")
+<div id="" class="tab-content">
+    @using (Html.BeginForm("List", "BannerFiles", FormMethod.Post, new { id = "form" }))
+    {
+
+        <div id="ListContent" class="listadoentabs">
+            <div class="Caccioneslistado">
+                @Html.DrawMultipleActions(Url, Model.ButtonActions, Model.DropDownActions, Model.Items.Count(), "Caccionesmultiples")
+                <div class="Caccionesindependientes">
+                    @Html.Button("newFile", Html.Resource("Core, NewEntity",Html.Resource("Core, Banner")), HtmlButtonType.Button, "location.href='" + Url.Action("New", "BannerFiles", new { area = "Network", banner = Model.Banner != null ? Model.Banner.Id : Guid.Empty }) + "';")
+                </div>
+            </div>
+            @{ Html.Grid(Model.Items.AsPagination(Model.ListInfo.Page, Model.ListInfo.PageSize))
+               .Columns(column =>
+                            {
+                                column.For(p => Html.CheckThis(p.Id)).Named(Html.CheckAll()).Encode(false).HeaderAttributes(Class => "tcolumnapeq");
+                                column.For(p => Html.EditViewLink(p.Title.SingleString, "Show", "Edit", "BannerFiles", new { Id = p.Id })).Named(Html.OrderbyLink(Html.Resource("Core, Name"), "Name")).Encode(false);
+                                column.For(p => p.Link).Named(Html.Resource("Core, Url"));
+                                column.For(p => p.DownloadFile != null && p.DownloadFile.FileType == DownloadsType.Image ? Html.Image(p.DownloadFile.Id, NetworkModule.DownloadsRepository).Titled(p.DownloadFile.Alt.SingleString).MaxDimensions(50).Render() : MvcHtmlString.Create(string.Empty)).Named("");
+                                column.For(p => Html.ParseDate(p.DateCreated.ToLocalTime())).Named(Html.OrderbyLink(Html.Resource("Core, DateCreated"), "DateCreated"));
+                            })
+               .Empty(string.Format("<span class=\"tdempty\" >{0}</span>", Html.Resource("Core, NoBanners")))
+               .Render(); }
+            <div class="Caccioneslistado">
+                @Html.DrawMultipleActions(Url, Model.ButtonActions, Model.DropDownActions, Model.Items.Count(), "Caccionesmultiples")
+                <div class="Caccionesindependientes">
+                    @Html.Button("newFile", Html.Resource("Core, NewEntity", Html.Resource("Core, Banner")), HtmlButtonType.Button, "location.href='" + Url.Action("New", "BannerFiles", new { area = "Network", banner = Model.Banner != null ? Model.Banner.Id : Guid.Empty }) + "';")
+                </div>
+            </div>
+        </div>
+                 
+    }
+</div>

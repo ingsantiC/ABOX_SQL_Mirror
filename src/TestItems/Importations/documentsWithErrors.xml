@@ -1,0 +1,34 @@
+<xml >
+  <entities>
+    <document>
+      <Title>Factura Proveedor 1</Title>
+      <Author>amoreno</Author>
+      <Description />
+      <EntityType>invalidCode</EntityType>
+      <Folder>invalidInbox</Folder>
+      <WorkflowState>Pending</WorkflowState>
+      <WorkflowStateDate>09/11/2010 13:17:44</WorkflowStateDate>
+      <MainFile>FacturaProveedor2.pdf</MainFile>
+      <Keywords />
+      <Mode>Normal</Mode>
+      <VersionSerieId>0dfcfe37-c101-41f0-8ad4-edb59972b4d5</VersionSerieId>
+      <VersionLabel>1.0</VersionLabel>
+      <VersionDetail>Original document</VersionDetail>
+      <IsActiveVersion>1</IsActiveVersion>
+      <HasRelations>0</HasRelations>
+      <IsArchived>0</IsArchived>
+      <IsLocked>0</IsLocked>
+      <LockedBy />
+      <IsRecord>0</IsRecord>
+      <RecordDateCreated />
+      <RecordAuthor />
+      <RecordDateHashChecked />
+      <WorkflowName>Básico</WorkflowName>
+      <Code>DOC-0017</Code>
+      <Language>es-ES</Language>
+      <DateCreated>09/11/2010 13:17:44</DateCreated>
+      <DateModified>09/11/2010 13:17:44</DateModified>
+      <Metadata />
+    </document>
+  </entities>
+</xml>

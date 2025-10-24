@@ -1,0 +1,114 @@
+﻿@model BaseViewModel
+@using Adapting.Core.Web.Extensions
+@using Adapting.Network.Web.Helpers
+@using Adapting.Core.Web.Settings
+@using Adapting.Core.Membership
+@using Adapting.Core.Web.Models
+@using Microsoft.Web.Mvc
+@using Adapting.Core.Web.Helpers
+@using Adapting.Document
+@using Adapting.Core.Tasks
+@using System.Configuration
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    @{Response.CacheControl = "no-cache";}
+    @{Response.Expires = -1;}
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+
+    <title>@Html.MetaTitle(Model) :: abox</title>
+    @Html.MetaTags(Model)
+    <link rel="shortcut icon" href="@Html.Theming().Image("favicon.ico")" />
+    @Html.Include().Css(new[] { "common.css", "templates.css" }).Render()
+    <link rel="stylesheet" href="@Url.Content("~/Content/Css/tooltipster.css")" type="text/css" />
+    @Html.Theming().ThemeCSS()
+    <link rel="stylesheet" href="@Url.Content("~/Content/Css/print.css")" type="text/css" media="print" />
+    @Html.Include().Scripts(new[] { "jquery-1.7.0.min.js", "jquery.tooltipster.min.js" }).Render()
+    @Html.Include().Scripts(new[] { "jquery-ui-1.8.20.custom.min.js" }).Render()
+    @Html.Include().Scripts(new[] { "jquery.validate.js", "jquery.tooltip.min.js", "jquery.metadata.js" }).Join().Render()
+  
+    <script type="text/javascript" src="@Url.Content("~/Content/FancyBox/jquery.fancybox-1.3.4.js")"></script>
+    
+    <link rel="stylesheet" href="@Url.Content("~/Content/css/dropzone.css")" type="text/css" />
+    <script type="text/javascript" src="@Url.Content("~/Content/Javascript/dropzone_4_2.js")"></script>
+
+    <link rel="stylesheet" href="@Url.Content("~/Content/Syncfusion/css/default-theme/ej.web.all.min.css")" type="text/css" />
+    <script type="text/javascript" src="@Url.Content("~/Content/Syncfusion/javascript/jquery.easing.1.3.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/Syncfusion/javascript/jsrender.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/Syncfusion/javascript/ej.web.all.min.js")"></script>
+
+    <script type="text/javascript">
+    AppConfig = new Object();
+    AppConfig.baseUrl = '@{ var u = Url.Content("~"); if (!u.EndsWith("/")) { u = u + "/"; } }@u';
+    AppConfig.currentTheme = '@Html.Theming().ThemeUrl()';
+
+    $(function () {
+        $("#ajax-indicator").ajaxStart(function () {
+            $(this).show();
+        });
+        $("#ajax-indicator").ajaxStop(function () {
+            $(this).hide();
+        });
+        $.ajaxSetup({
+            // Disable caching of AJAX responses */
+            cache: false
+        });
+    });
+
+    $(document).ready(function () {
+        $(".Cmessage").hide().fadeIn();
+        // Para proteger de los clicks repetitivos.
+        $("form").submit(function () {
+            var target = $(this).attr("target");
+            if (target != "_blank") {
+                $(":submit").attr("disabled", true);
+                $(":button").attr("disabled", true);
+            }
+
+        });
+    });
+
+    $(window).unload(function () {
+        $(":submit").attr("disabled", false);
+        $(":button").attr("disabled", false);
+    });
+
+    </script>
+    @RenderSection("MasterHead")
+</head>
+<body>
+    <div id="contentscollector">
+    </div>
+    <div id="contenedor">
+        <div id="envoltorio">
+            <div id="encabezado">
+                <div id="Econtenido">
+                    <div id="Elogo">
+                        @Html.SiteViewLogo(Url)
+                    </div>
+                </div>
+            </div>
+            <div id="cuerpo">
+                @RenderSection("MasterImage", false)
+                
+                <div id="Ccontenido">
+                    <div id="Cencabezadocontenido">
+                        @Html.MessageBox(TempData)
+                    </div>
+                    @RenderBody()
+                </div>
+                <!-- fin #Ccontenido -->
+            </div>
+            <!-- fin #cuerpo -->
+            <div style="display: none;" id="ajax-indicator">
+                <span>Cargando...</span></div>
+            <div id="pie">
+                <span id="footerVersion">&copy;&nbsp;@DateTime.Now.Year Abox </span>
+                <span><a href="http://www.adapting.com">@Resources.Core.PoweredBy</a> <a href="http://www.adapting.com">@Html.Image(Html.Theming().Image("Ppowered.png"), Resources.Core.PoweredBy)</a></span>
+                </div>
+            </div>
+        </div>
+    @{ var sc = new ScriptContainer(Html.ViewContext.HttpContext).Render(); }@sc
+     @{ var sc1 = new ScriptContainer(Html.ViewContext.HttpContext, "formscripts").RenderInFunction(); }@sc1
+</body>
+</html>

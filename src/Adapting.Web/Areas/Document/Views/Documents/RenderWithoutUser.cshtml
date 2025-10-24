@@ -1,0 +1,21 @@
+﻿@model RenderViewModel
+           
+
+@using Adapting.Core.Web.Models
+@using Adapting.Core.Web.Extensions
+@using Adapting.Network.Helpers
+@using Adapting.Core.Web.Settings
+
+
+@{
+    Layout = "~/Views/Shared/_WithoutColumn.cshtml";
+}
+
+
+@section Head{
+    @Html.Include().Scripts(new[] {"RenderFunctions.js" }).Join().Compress().Render()
+}
+
+
+@Model.Body
+

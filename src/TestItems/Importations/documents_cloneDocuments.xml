@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<xml xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<entities>
+		<document>
+			<Title>Factura enero 2010</Title>
+			<Author>amoreno</Author>
+			<EntityType>RootDocumentType</EntityType>
+			<Folder>Inbox</Folder>
+			<WorkflowState>Pending</WorkflowState>
+			<WorkflowStateDate>09/11/2010 13:17:44</WorkflowStateDate>
+			<Keywords>ASFA,</Keywords>
+			<MainFile>clonedocuments</MainFile>
+			<Mode>Normal</Mode>
+			<VersionSerieId>0dfcfe37-c101-41f0-8ad4-edb59972b4d5</VersionSerieId>
+			<VersionLabel>1</VersionLabel>
+			<VersionDetail>Original document</VersionDetail>
+			<IsActiveVersion>1</IsActiveVersion>
+			<IsArchived>0</IsArchived>
+			<IsLocked>0</IsLocked>
+			<IsRecord>0</IsRecord>
+			<WorkflowName>B�sico</WorkflowName>
+			<Code>DOC-0017B2</Code>
+			<Language>es-ES</Language>
+			<DateCreated>09/11/2010 13:17:44</DateCreated>
+			<DateModified>09/11/2010 13:17:44</DateModified>
+		</document>
+	</entities>
+</xml>

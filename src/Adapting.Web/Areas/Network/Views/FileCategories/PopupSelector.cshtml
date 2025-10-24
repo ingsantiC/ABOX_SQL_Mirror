@@ -1,0 +1,39 @@
+﻿@using Adapting.Network.Models.Contents
+@using Adapting.Core.Contents
+@using Adapting.Common.Util
+@using Adapting.Core.Web.Settings
+@using Adapting.Network.Web.Helpers
+@using Adapting.Core.Web.Extensions
+
+@model  StaticContentCategoryFormViewModel
+            
+@{
+    Layout = "~/Views/Shared/_SelectPopup.cshtml";
+}
+
+@section ScriptSetup{
+@Html.Include().Scripts(new[] { "jquery-ui-treeview.js", "jquery.treeview.async.js", "BrowserFileCategoryLib.js" }).Join().Compress().Render()
+    
+    <script type="text/javascript">
+        $("#popupbrowser a").live("click", function() {
+            var id = $(this).parents("li").attr("id");
+            var name = $(this).text();
+            ClosePopup(id, name);
+            return false;
+        });
+
+        function ClosePopup(typeId, typeName) {
+            $("#parentId").val(typeId);
+            $("#txtparentId").empty();
+            $("#txtparentId").append(typeName);
+            $('#uploadFileTable').attr("style", "diplay:block");
+            $('#PopupparentId').dialog("close");
+        }
+    </script>
+}
+
+@section Content{
+
+ @(Html.RenderTree<StaticContentCategory, Guid>("popupbrowser", "tipodoc", "filetree treeview-famfamfam", GlobalSettings.Current.ExplorerMaxLevel, Model.SelectedItem, Model.RootCategories, c => ("<a href=\"javascript:ClosePopup('" + c.Id + "','" + c.Title.SingleString.RemoveQuotes() + "');\">" + c.Title.SingleString) + "</a>"))
+
+}

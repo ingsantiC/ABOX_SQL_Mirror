@@ -1,0 +1,88 @@
+<xml>
+  <entities>
+    <document>
+      <Title>Factura proveedor 1234</Title>
+      <Author>amoreno</Author>
+      <Description>Factura del tercer trimestre</Description>
+      <EntityType>subfactura</EntityType>
+      <Folder>Inbox</Folder>
+      <WorkflowState>Pending</WorkflowState>
+      <WorkflowStateDate>09/11/2010 13:17:44</WorkflowStateDate>
+      <MainFile>FacturaProveedor2.pdf</MainFile>
+      <Keywords />
+      <Mode>Normal</Mode>
+      <VersionSerieId>0dfcfe37-c101-41f0-8ad4-edb59972b4d5</VersionSerieId>
+      <VersionLabel>1.0</VersionLabel>
+      <VersionDetail>Original document</VersionDetail>
+      <IsActiveVersion>1</IsActiveVersion>
+      <IsArchived>0</IsArchived>
+      <IsLocked>0</IsLocked>
+      <LockedBy />
+      <IsRecord>0</IsRecord>
+      <RecordDateCreated />
+      <RecordAuthor />
+      <RecordDateHashChecked />
+      <WorkflowName>Basico</WorkflowName>
+      <Code>DOC-0017</Code>
+      <Language>es-ES</Language>
+      <Metadata>
+        <_deviceCode>wordToAbox</_deviceCode>
+        <_deviceName>word to abox</_deviceName>
+        <_deviceVersion>1.2</_deviceVersion>
+        <_transactionSignature />
+        <_captureIp>123.213.21.21</_captureIp>
+        <_captureMac />
+        <_captureDate>09/02/2011 0:00:00</_captureDate>
+        <_originalFormat />
+        <_fileResolution />
+        <_digitalCert />
+        <_copyrightAuthor />
+        <_codeGenerator>DocumentCodeGenerator</_codeGenerator>
+      </Metadata>
+      <DateCreated>09/11/2010 13:17:44</DateCreated>
+      <DateModified>15/02/2011 14:55:41</DateModified>
+    </document>
+    <document>
+      <Title>Factura proveedor 5678</Title>
+      <Author>amoreno</Author>
+      <Description>Factura del segundo trimestre</Description>
+      <EntityType>albaran</EntityType>
+      <Folder>Inbox</Folder>
+      <WorkflowState>Pending</WorkflowState>
+      <WorkflowStateDate>09/11/2010 13:17:44</WorkflowStateDate>
+      <MainFile>FacturaProveedor2.pdf</MainFile>
+      <Keywords />
+      <Mode>Normal</Mode>
+      <VersionSerieId>0dfcfe37-c101-41f0-8ad4-edb59972b4d5</VersionSerieId>
+      <VersionLabel>1.0</VersionLabel>
+      <VersionDetail>Original document</VersionDetail>
+      <IsActiveVersion>1</IsActiveVersion>
+      <IsArchived>0</IsArchived>
+      <IsLocked>0</IsLocked>
+      <LockedBy />
+      <IsRecord>0</IsRecord>
+      <RecordDateCreated />
+      <RecordAuthor />
+      <RecordDateHashChecked />
+      <WorkflowName>Basico</WorkflowName>
+      <Code>DOC-0016</Code>
+      <Language>es-ES</Language>
+      <Metadata>
+        <_deviceCode>wordToAbox</_deviceCode>
+        <_deviceName>word to abox</_deviceName>
+        <_deviceVersion>1.2</_deviceVersion>
+        <_transactionSignature />
+        <_captureIp>123.213.21.21</_captureIp>
+        <_captureMac />
+        <_captureDate>09/02/2011 0:00:00</_captureDate>
+        <_originalFormat />
+        <_fileResolution />
+        <_digitalCert />
+        <_copyrightAuthor />
+        <_codeGenerator>DocumentCodeGenerator</_codeGenerator>
+      </Metadata>
+      <DateCreated>09/11/2010 13:17:44</DateCreated>
+      <DateModified>15/02/2011 14:55:41</DateModified>
+    </document>
+  </entities>
+</xml>

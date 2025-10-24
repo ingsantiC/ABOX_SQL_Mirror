@@ -1,0 +1,103 @@
+﻿@model Adapting.Core.Models.Workflow.WorkflowFormViewModel
+
+
+@using Adapting.Core.Web.Extensions;
+@using Adapting.Network.Web.Helpers;
+@using Microsoft.Web.Mvc;
+@using Adapting.Network.Models.Portal;
+@using Adapting.Document.Helpers;
+@using Adapting.Core.Web.Settings;
+
+@{
+    Layout = "~/Views/Shared/_ThreeColumn.cshtml";
+}
+
+@section Head {
+    <script src="@Url.Content("~/Content/Javascript/TrdVersion.js")"></script>
+    @Html.Include().Scripts(new[] { "jquery.signalR-1.1.3.min.js", "jquery.tooltipster.min.js" }).Render()
+    <script type="text/javascript" src='@Href("~/signalr/hubs")'></script>
+    @Html.AddScript(Url.Content("~/Content/Javascript/jquery-ui-treeview.js"),
+    Url.Content("~/Content/JavaScript/jquery.treeview.async.js"),
+    Url.Content("~/Content/Javascript/ListFunctions.js"),
+    Url.Content("~/Content/Javascript/BrowserTrdEntitiesLib.js"),
+    Url.Content("~/Content/Javascript/TrdEntity.js"))
+
+    @Html.Include().Scripts(new[] { "PopupLib.js", "PopupLinkLib.js", "PopupSelectFolderLib.js", "workflow-tooltip.js", "PopupRebuildDocumentLib.js" }).Join().Compress().Render()
+
+    <script src="@Url.Content("~/Content/Javascript/diff_match_patch.js")"></script>
+    <script src="@Url.Content("~/Content/Javascript/Historico.js")"></script>
+
+    <link rel="Stylesheet" href="@Url.Content("~/Content/Css/EventLogHistorico.css")" type="text/css">
+
+    <style>
+        .trdversion__log {
+            margin: 0 1rem;
+            overflow-y: scroll;
+            height: 31rem;
+            border: 1px solid;
+            padding: 1rem 0 1rem 1rem;
+        }
+
+        .result_trdA > div {
+            margin-bottom: 1em;
+        }
+
+            .result_trdA > div > div {
+                margin-left: 2em;
+            }
+
+                .result_trdA > div > div:first-of-type {
+                    margin-top: 0.2em;
+                }
+
+                .result_trdA > div > div > textarea {
+                    padding: 0.5em;
+                }
+    </style>
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+
+
+           
+
+        });
+
+        
+
+    </script>
+}
+
+
+@Html.Tabs(Model.LeftTabsActions, "tabs")
+@Html.Tabs(Model.RigthTabsActions, "tabs1")
+<div style="display: flex; flex-direction: column;">
+    <div class="tab-content">
+
+        <hr />
+        <br />
+        @if (Model.Events.Count() > 0)
+        {
+            Html.RenderPartial("StaticContentEventLog", new EventLogListViewModel { Username = "", Title = "", Items = Model.Events });
+        }
+        else
+        {
+            <p>
+                &nbsp;@Html.Resource("Document, HistoricEmpty")
+            </p>
+        }
+        <br />
+        <br />
+        &nbsp;&nbsp;@Html.ImageActionLink("~/Content/Images/exportpdf.png", Html.Resource("Document, HistoryReport"), "ExportHistoryToPdf", "Workflow", Html.Resource("Document, HistoryReport"), new { Id = Model.Item.Id }, new { rel = "external" })
+        @Html.ActionLink(Html.Resource("Document, HistoryReport"), "ExportHistoryToPdf", "Workflow", new { Id = Model.Item.Id }, new { rel = "external" })
+    </div>
+    <div id="Caccionesficha">
+       
+        @Html.ActionLink(@Html.Resource("Core, BackToList"), "List", "TrdVersions", null, null)
+    </div>
+
+</div>
+
+
+
+<br />

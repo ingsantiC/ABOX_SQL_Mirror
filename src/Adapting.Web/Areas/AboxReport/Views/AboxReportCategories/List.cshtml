@@ -1,0 +1,63 @@
+﻿@model Adapting.AboxReport.Models.AboxReportCategoriesListViewModel
+           
+@using Adapting.Network.Web.Helpers;
+@using MvcContrib.Pagination;
+@using MvcContrib.UI.Grid;
+@using Adapting.Core.Web.Extensions;
+@using Microsoft.Web.Mvc;
+
+@{   
+    Layout = "~/Views/Shared/_ThreeColumn.cshtml";
+}
+
+@section Head{
+ @Html.AddScript(Url.Content("~/Content/Javascript/ui.datepicker-es.js"), Url.Content("~/Content/Javascript/ListFunctions.js"))
+}
+
+@using (Html.BeginForm("List", "AboxReportCategories", FormMethod.Get))
+{
+    <div id="Filtros">
+        <fieldset id="Filtroscampos1">
+            @{ Html.RenderPartial("ListFilter", Model.Filter); }
+            @Html.Hidden("orderBy", !string.IsNullOrEmpty(Model.ListInfo.SortColumn)?string.Format("{0},{1}",Model.ListInfo.SortColumn,Model.ListInfo.SortAscending.ToString().ToLower()):"")
+            @Html.Button("ApplyFilter", Html.Resource("Core, ApplyFilter"), HtmlButtonType.Submit, "")
+            
+        </fieldset>
+    </div>
+    }
+
+     @using (Html.BeginForm("MultipleDelete", "Roles", FormMethod.Post, new { id = "form" }))
+     {
+        <div id="ListContent">
+        <div class="Caccioneslistado">
+            @Html.DrawMultipleActions(Url, Model.ButtonActions, Model.DropDownActions, Model.Items.Count(), "Caccionesmultiples")
+            <div class="Caccionesindependientes">
+                @Html.Button("newCategory", string.Format("{0} {1}", Html.Resource("Core, NewF"), Html.Resource("Core, category")), HtmlButtonType.Button, "location.href='" + Url.Action("New") + "'")
+            </div>
+        </div>
+        @Html.ExtendedPager(Model.Items.AsPagination(Model.ListInfo.Page, Model.ListInfo.PageSize), Html.Resource("Core, Categories"), true, false)
+        
+        @{ Html.Grid(Model.Items.AsPagination(Model.ListInfo.Page, Model.ListInfo.PageSize))
+               .Columns(column =>
+                            {
+                                column.For(p => Html.CheckThis(p.Id)).Named(Html.CheckAll()).Encode(false).HeaderAttributes(Class => "tcolumnapeq");
+                                column.For(p => Html.EditViewLink(p.Name.SingleString, "Show", "Edit", "AboxReportCategories", new { Id = p.Id })).Named(Html.OrderbyLink(Html.Resource("Core, Name"), "Name")).Encode(false);
+                                column.For(p => p.Code).Named(Html.OrderbyLink(Html.Resource("Core, Code"), "Code"));
+                            })
+               .Empty(string.Format("<span class=\"tdempty\" >{0}</span>", Html.Resource("Core, NoCategories")))
+               .Render(); }
+
+        <div class="Caccioneslistado">
+            @Html.DrawMultipleActions(Url, Model.ButtonActions, Model.DropDownActions, Model.Items.Count(), "Caccionesmultiples")
+            <div class="Caccionesindependientes">
+                @Html.Button("newCategory", string.Format("{0} {1}", Html.Resource("Core, NewF"), Html.Resource("Core, category")), HtmlButtonType.Button, "location.href='" + Url.Action("New") + "'")
+            </div>
+        </div>
+
+        @Html.ExtendedPager(Model.Items.AsPagination(Model.ListInfo.Page, Model.ListInfo.PageSize), Html.Resource("Core, Categories"), false, false)
+        </div>
+    }
+
+     @section OtherActionsContent{
+      @Html.DrawRelatedActionBox(Model.RelatedActions)  
+    }

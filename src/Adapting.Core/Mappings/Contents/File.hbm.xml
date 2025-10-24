@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.2" assembly="Adapting.Core" namespace="Adapting.Core.Contents">
+  <joined-subclass name="File" extends="StaticContent" table="FileContents">
+    <key column="contentId" />
+    <property name="Name" column="name" not-null="true"/>
+    <property name="Code" column="code" />
+    <property name="Description" >
+      <column name="description" sql-type="Text"/>
+    </property>
+    <property name="MimeType" column="mimetype" not-null="true"/>
+    <property name="Size" column="size" />
+    <property name="Path" column="path" />
+  </joined-subclass>
+ </hibernate-mapping>

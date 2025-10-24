@@ -1,0 +1,1777 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>9.0.30729</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{90A10891-9619-4D69-90B6-F24AAF4BE49E}</ProjectGuid>
+    <ProjectTypeGuids>{E53F8FEA-EAE0-44A6-8774-FFD645390401};{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Adapting.Web</RootNamespace>
+    <AssemblyName>Adapting.Web</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <MvcBuildViews>False</MvcBuildViews>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <OldToolsVersion>3.5</OldToolsVersion>
+    <UpgradeBackupLocation />
+    <TargetFrameworkProfile />
+    <UseIISExpress>false</UseIISExpress>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PackageAsSingleFile>true</PackageAsSingleFile>
+    <ExcludeApp_Data>false</ExcludeApp_Data>
+    <ExcludeGeneratedDebugSymbol>false</ExcludeGeneratedDebugSymbol>
+    <DeployEncryptKey>La contraseña de cifrado se usa solamente si alguno de los valores de implementación está marcado como seguro</DeployEncryptKey>
+    <DeployIisAppPath>Abox</DeployIisAppPath>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Adapting.Common">
+      <HintPath>..\..\lib\abox\Adapting.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Adapting.Core, Version=2.3.3.1562, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\abox\Adapting.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Adapting.Core.Web, Version=2.3.3.1562, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\abox\Adapting.Core.Web.dll</HintPath>
+    </Reference>
+    <Reference Include="Antlr3.Runtime, Version=3.1.0.39271, Culture=neutral, PublicKeyToken=3a9cab8f8d22bfb7, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\NHibernate\Antlr3.Runtime.dll</HintPath>
+    </Reference>
+    <Reference Include="Castle.Core, Version=1.0.3.0, Culture=neutral, PublicKeyToken=407dd0808d44fbdc, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\Castle\Castle.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Castle.Windsor, Version=2.5.1.0, Culture=neutral, PublicKeyToken=407dd0808d44fbdc, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\Castle\Castle.Windsor.dll</HintPath>
+    </Reference>
+    <Reference Include="Common.Logging, Version=1.2.0.0, Culture=neutral, PublicKeyToken=af08829b84f0328e">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\Quartz\Common.Logging.dll</HintPath>
+    </Reference>
+    <Reference Include="DocumentFormat.OpenXml, Version=2.0.4330.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\OpenXml\DocumentFormat.OpenXml.dll</HintPath>
+    </Reference>
+    <Reference Include="Elmah, Version=1.1.11517.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\Elmah\Elmah.dll</HintPath>
+    </Reference>
+    <Reference Include="Iesi.Collections, Version=1.0.1.0, Culture=neutral, PublicKeyToken=aa95f207798dfdb4, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\NHibernate\Iesi.Collections.dll</HintPath>
+    </Reference>
+    <Reference Include="Ionic.Zip, Version=1.9.1.5, Culture=neutral, PublicKeyToken=edbe51ad942a3f5c, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\Ionic.Zip\Ionic.Zip.dll</HintPath>
+    </Reference>
+    <Reference Include="itextsharp, Version=4.1.2.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\itextsharp\itextsharp.dll</HintPath>
+    </Reference>
+    <Reference Include="FluentNHibernate">
+      <HintPath>..\..\lib\FluentNHibernate\FluentNHibernate.dll</HintPath>
+    </Reference>
+    <Reference Include="log4net, Version=1.2.10.0, Culture=neutral, PublicKeyToken=1b44e1d426115821, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\log4net\log4net.dll</HintPath>
+    </Reference>
+    <Reference Include="LogicNP.CryptoLicensing, Version=5.0.0.0, Culture=neutral, PublicKeyToken=4a3c0a4c668b48b4">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\CryptoLicensing\LogicNP.CryptoLicensing.dll</HintPath>
+    </Reference>
+    <Reference Include="Lucene.Net, Version=2.3.1.3, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\NHibernate\Lucene.Net.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.Practices.ServiceLocation, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\Microsoft.Practices\Microsoft.Practices.ServiceLocation.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.Mvc, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\MvcFutures\Microsoft.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="MvcContrib, Version=0.0.1.214, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\MvcContrib\MvcContrib.dll</HintPath>
+    </Reference>
+    <Reference Include="MvcContrib.Castle, Version=3.0.51.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\MvcContrib\MvcContrib.Castle.dll</HintPath>
+    </Reference>
+    <Reference Include="MvcContrib.FluentHtml, Version=1.5.996.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\MvcContrib\MvcContrib.FluentHtml.dll</HintPath>
+    </Reference>
+    <Reference Include="NHibernate, Version=2.1.0.1001, Culture=neutral, PublicKeyToken=aa95f207798dfdb4, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\NHibernate\NHibernate.dll</HintPath>
+    </Reference>
+    <Reference Include="NHibernate.Burrow, Version=0.0.0.0, Culture=neutral, PublicKeyToken=c80d456c374f948f, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\NHibernate\NHibernate.Burrow.dll</HintPath>
+    </Reference>
+    <Reference Include="NHibernate.Burrow.WebUtil, Version=0.0.0.0, Culture=neutral, PublicKeyToken=e2284a17e88d4b1f, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\NHibernate\NHibernate.Burrow.WebUtil.dll</HintPath>
+    </Reference>
+    <Reference Include="NHibernate.ByteCode.Castle, Version=2.1.0.2002, Culture=neutral, PublicKeyToken=aa95f207798dfdb4, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\NHibernate\NHibernate.ByteCode.Castle.dll</HintPath>
+    </Reference>
+    <Reference Include="NHibernate.Caches.SysCache, Version=2.1.0.4000, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\NHibernate\NHibernate.Caches.SysCache.dll</HintPath>
+    </Reference>
+    <Reference Include="NHibernate.Search">
+      <HintPath>..\..\lib\NHibernate\NHibernate.Search.dll</HintPath>
+    </Reference>
+    <Reference Include="NHibernate.Validator, Version=1.0.0.4000, Culture=neutral, PublicKeyToken=70154e18752585bd, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\NHibernate\NHibernate.Validator.dll</HintPath>
+    </Reference>
+    <Reference Include="nunit.framework, Version=2.4.8.0, Culture=neutral, PublicKeyToken=96d09a1eb7f44a77, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\nunit\nunit.framework.dll</HintPath>
+    </Reference>
+    <Reference Include="Quartz, Version=1.0.3.3, Culture=neutral, PublicKeyToken=f6b8c98a402cc8a4, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\Quartz\Quartz.dll</HintPath>
+    </Reference>
+    <Reference Include="Remotion.Data.Linq, Version=1.13.41.2, Culture=neutral, PublicKeyToken=cab60358ab4081ea, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\NHibernate\Remotion.Data.Linq.dll</HintPath>
+    </Reference>
+    <Reference Include="Sanford.StateMachineToolkit, Version=6.2.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\Sanford\Sanford.StateMachineToolkit.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.ServiceModel">
+      <RequiredTargetFramework>3.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.ServiceModel.Web">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.Web.DataVisualization" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions.Design" />
+    <Reference Include="System.Web.Helpers, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL" />
+    <Reference Include="System.Web.Mvc, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Program Files (x86)\Microsoft ASP.NET\ASP.NET MVC 3\Assemblies\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Web.WebPages, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Web.Mobile" />
+    <Reference Include="System.Xml.Linq" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_GlobalResources\Configuration.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Configuration.resx</DependentUpon>
+    </Compile>
+    <Compile Include="App_GlobalResources\Configuration.en.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Configuration.en.resx</DependentUpon>
+    </Compile>
+    <Compile Include="App_GlobalResources\Core.de.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Core.de.resx</DependentUpon>
+    </Compile>
+    <Compile Include="App_GlobalResources\Core.en.designer.cs">
+      <DependentUpon>Core.en.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="App_GlobalResources\Core.es-CO.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Core.es-CO.resx</DependentUpon>
+    </Compile>
+    <Compile Include="App_GlobalResources\Core.fr.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Core.fr.resx</DependentUpon>
+    </Compile>
+    <Compile Include="App_GlobalResources\Core1.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Core.resx</DependentUpon>
+    </Compile>
+    <Compile Include="App_GlobalResources\Documents\Document.de.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Document.de.resx</DependentUpon>
+    </Compile>
+    <Compile Include="App_GlobalResources\Documents\Document.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Document.resx</DependentUpon>
+    </Compile>
+    <Compile Include="App_GlobalResources\Documents\Document.en.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Document.en.resx</DependentUpon>
+    </Compile>
+    <Compile Include="App_GlobalResources\Documents\Document.fr.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Document.fr.resx</DependentUpon>
+    </Compile>
+    <Compile Include="App_GlobalResources\Helps\Helps.de.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Helps.de.resx</DependentUpon>
+    </Compile>
+    <Compile Include="App_GlobalResources\Helps\Helps.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Helps.resx</DependentUpon>
+    </Compile>
+    <Compile Include="App_GlobalResources\Helps\Helps.en.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Helps.en.resx</DependentUpon>
+    </Compile>
+    <Compile Include="App_GlobalResources\Helps\Helps.fr.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Helps.fr.resx</DependentUpon>
+    </Compile>
+    <Compile Include="App_GlobalResources\Mailing\Mailing.de.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Mailing.de.resx</DependentUpon>
+    </Compile>
+    <Compile Include="App_GlobalResources\Mailing\Mailing.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Mailing.resx</DependentUpon>
+    </Compile>
+    <Compile Include="App_GlobalResources\Mailing\Mailing.en.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Mailing.en.resx</DependentUpon>
+    </Compile>
+    <Compile Include="App_GlobalResources\Mailing\Mailing.fr.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Mailing.fr.resx</DependentUpon>
+    </Compile>
+    <Compile Include="App_GlobalResources\Messages.de.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Messages.de.resx</DependentUpon>
+    </Compile>
+    <Compile Include="App_GlobalResources\Messages.en.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Messages.en.resx</DependentUpon>
+    </Compile>
+    <Compile Include="App_GlobalResources\Messages.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Messages.resx</DependentUpon>
+    </Compile>
+    <Compile Include="App_GlobalResources\Messages.fr.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Messages.fr.resx</DependentUpon>
+    </Compile>
+    <Compile Include="App_GlobalResources\News\News.de.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>News.de.resx</DependentUpon>
+    </Compile>
+    <Compile Include="App_GlobalResources\News\News.en.designer.cs">
+      <DependentUpon>News.en.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="App_GlobalResources\News\News.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>News.resx</DependentUpon>
+    </Compile>
+    <Compile Include="App_GlobalResources\News\News.fr.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>News.fr.resx</DependentUpon>
+    </Compile>
+    <Compile Include="App_GlobalResources\Workflow.de.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Workflow.de.resx</DependentUpon>
+    </Compile>
+    <Compile Include="App_GlobalResources\Workflow.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Workflow.resx</DependentUpon>
+    </Compile>
+    <Compile Include="App_GlobalResources\Workflow.en.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Workflow.en.resx</DependentUpon>
+    </Compile>
+    <Compile Include="App_GlobalResources\Workflow.fr.designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Workflow.fr.resx</DependentUpon>
+    </Compile>
+    <Compile Include="BootStrapper.cs" />
+    <Compile Include="Default.aspx.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Areas\Network\Views\StaticContents\View.aspx.cs">
+      <DependentUpon>View.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Areas\Network\Views\StaticContents\View.aspx.designer.cs">
+      <DependentUpon>View.aspx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="..\Adapting.DB\Create Scripts\C04-SchemaMailing.sql">
+      <Link>Scripts\C04-SchemaMailing.sql</Link>
+    </Content>
+    <Content Include="..\Adapting.DB\Delete Scripts\D04-SchemaMailing.sql">
+      <Link>Scripts\D04-SchemaMailing.sql</Link>
+    </Content>
+    <Content Include="..\Adapting.DB\Load Basic Data\B01-LoadBasicCoreData.sql">
+      <Link>Scripts\B01-LoadBasicCoreData.sql</Link>
+    </Content>
+    <Content Include="..\Adapting.DB\Load Basic Data\B10-LoadBasicCMSData.sql">
+      <Link>Scripts\B10-LoadBasicCMSData.sql</Link>
+    </Content>
+    <Content Include="..\Adapting.DB\Load Basic Data\B20-LoadBasicDocumentData.sql">
+      <Link>Scripts\B20-LoadBasicDocumentData.sql</Link>
+    </Content>
+    <Content Include="..\Adapting.DB\Load Basic Data\B30-LoadBasicMailingData.sql">
+      <Link>Scripts\B30-LoadBasicMailingData.sql</Link>
+    </Content>
+    <Content Include="..\Adapting.DB\Load Example Data\E30-LoadMailingData.sql">
+      <Link>Scripts\E30-LoadMailingData.sql</Link>
+    </Content>
+    <Content Include="..\Adapting.DB\Load Example Data\E99-loadDataTest.sql">
+      <Link>Scripts\E99-loadDataTest.sql</Link>
+    </Content>
+    <Content Include="Areas\Document\Views\CaseFolders\PopupLink.aspx" />
+    <Content Include="Areas\Document\Views\CaseFolderTypes\PopupCaseFolderTypes.aspx" />
+    <Content Include="Areas\Document\Views\DocumentHistory\StaticContentStatsFilter.ascx" />
+    <Content Include="Areas\Document\Views\Documents\ChangeDocumentType.aspx" />
+    <Content Include="Areas\Document\Views\Folders\PopupDestinationFolderCopySelection.aspx" />
+    <Content Include="Areas\Document\Views\Folders\Step1.aspx" />
+    <Content Include="Areas\Document\Views\FolderTypes\Edit.aspx" />
+    <Content Include="Areas\Document\Views\FolderTypes\List.aspx" />
+    <Content Include="Areas\Document\Views\FolderTypes\ListFilter.ascx" />
+    <Content Include="Areas\Document\Views\FolderTypes\Metadata.aspx" />
+    <Content Include="Areas\Document\Views\FolderTypes\View.aspx" />
+    <Content Include="Areas\Document\Views\Shared\DocumentNewHeader.ascx" />
+    <Content Include="Areas\Document\Views\Folders\PopupLink.aspx" />
+    <Content Include="Areas\Mailing\Views\Mailings\Contents.aspx" />
+    <Content Include="Areas\Network\Views\Contact\AuthorizedContactsPopup.aspx" />
+    <Content Include="Areas\Network\Views\ContentsCollector\Error.aspx" />
+    <Content Include="Areas\Network\Views\ContentsCollector\Show.ascx" />
+    <Content Include="Areas\Network\Views\ContentsCollector\Summary.aspx" />
+    <Content Include="Areas\Network\Views\License\Install.aspx" />
+    <Content Include="Areas\Network\Views\MasterListElements\Edit.aspx" />
+    <Content Include="Areas\Network\Views\MasterListElements\Grid.ascx" />
+    <Content Include="Areas\Network\Views\MasterListElements\List.aspx" />
+    <Content Include="Areas\Network\Views\MasterListElements\PopupMasterListElements.aspx" />
+    <Content Include="Areas\Network\Views\MasterListElements\View.aspx" />
+    <Content Include="Areas\Network\Views\TaskCategories\PopupTaskCategories.aspx" />
+    <Content Include="Areas\Network\Views\Tasks\Edit.aspx" />
+    <Content Include="Areas\Network\Views\Tasks\ListFilter.ascx" />
+    <Content Include="Areas\Network\Views\Tasks\View.aspx" />
+    <Content Include="Areas\Document\Views\Documents\ViewAndEditFlash.aspx" />
+    <Content Include="Areas\Network\Views\UserTypes\PopupUserTypes.aspx" />
+    <Content Include="Areas\Network\Views\Tools\ConfirmRebuildIndexes.aspx" />
+    <Content Include="Areas\News\Views\ArticleAnnexes\Edit.aspx" />
+    <Content Include="Areas\News\Views\ArticleAnnexes\List.aspx" />
+    <Content Include="Areas\News\Views\ArticleAnnexes\View.aspx" />
+    <Content Include="Areas\News\Views\ArticlePermission\View.aspx" />
+    <Content Include="Areas\News\Views\ArticleRelations\List.aspx" />
+    <Content Include="Areas\News\Views\Articles\PopupArticles.aspx" />
+    <Content Include="Areas\News\Views\ArticleTypes\Edit.aspx" />
+    <Content Include="Areas\News\Views\ArticleTypes\List.aspx" />
+    <Content Include="Areas\News\Views\ArticleTypes\ListFilter.ascx" />
+    <Content Include="Areas\News\Views\ArticleTypes\Metadata.aspx" />
+    <Content Include="Areas\News\Views\ArticleTypes\PopupArticleTypes.aspx" />
+    <Content Include="Areas\News\Views\ArticleTypes\View.aspx" />
+    <Content Include="Areas\News\Views\ArticleWorkflow\Confirmation.aspx" />
+    <Content Include="Areas\News\Views\ArticleWorkflow\View.aspx" />
+    <Content Include="Areas\News\Views\Categories\ListFilter.ascx" />
+    <Content Include="Areas\News\Views\Categories\PopupCategories.aspx" />
+    <Content Include="Areas\News\Views\CategoryPermission\View.aspx" />
+    <Content Include="Areas\News\Views\Events\Grid.ascx" />
+    <Content Include="Areas\News\Views\Gallery\SimplePopup.aspx" />
+    <Content Include="Areas\News\Views\Shared\ArticleAnnexesGrid.ascx" />
+    <Content Include="Areas\News\Views\Shared\ArticleHeader.ascx" />
+    <Content Include="Areas\News\Views\Shared\ArticleRelationsGrid.ascx" />
+    <Content Include="Areas\News\Views\Shared\ArticleWorkflowView.ascx" />
+    <Content Include="Areas\News\Views\WebPages\Gallery.ascx" />
+    <Content Include="Areas\News\Views\WebPages\PopupMenuWebPages.aspx" />
+    <Content Include="Areas\News\Views\WebPages\PopupWebPages.aspx" />
+    <Content Include="Content\CodeMirror\codemirror.js" />
+    <Content Include="Content\CodeMirror\style.css" />
+    <Content Include="Content\CodeMirror\editor.js" />
+    <Content Include="Content\CodeMirror\parsexml.js" />
+    <Content Include="Content\CodeMirror\select.js" />
+    <Content Include="Content\CodeMirror\stringstream.js" />
+    <Content Include="Content\CodeMirror\tokenize.js" />
+    <Content Include="Content\CodeMirror\undo.js" />
+    <Content Include="Content\CodeMirror\util.js" />
+    <Content Include="Content\CodeMirror\xmlcolors.css" />
+    <Content Include="Content\flexpaper\FlexPaperViewer.html" />
+    <Content Include="Content\flexpaper\FlexPaperViewer.swf" />
+    <Content Include="Content\flexpaper\js\flexpaper_flash.js" />
+    <Content Include="Content\flexpaper\js\flexpaper_flash_debug.js" />
+    <Content Include="Content\flexpaper\js\jquery.js" />
+    <Content Include="Content\flexpaper\js\swfobject\expressInstall.swf" />
+    <Content Include="Content\flexpaper\js\swfobject\swfobject.js" />
+    <Content Include="Content\Images\alert_max.png" />
+    <Content Include="Content\Images\arrow_left.png" />
+    <Content Include="Content\Images\arrow_up.png" />
+    <Content Include="Content\Images\calendar.png" />
+    <Content Include="Content\Images\Certificate_rojo.png" />
+    <Content Include="Content\Images\changeUserType.png" />
+    <Content Include="Content\Images\document_reference.png" />
+    <Content Include="Content\Images\eye.png" />
+    <Content Include="Content\Images\pencil.png" />
+    <Content Include="Content\Images\resetStats.png" />
+    <Content Include="Content\Images\tasksOwn.png" />
+    <Content Include="Content\Javascript\jquery.validate.unobtrusive.js" />
+    <Content Include="Content\Javascript\ListFunctions.js" />
+    <Content Include="Content\Javascript\MicrosoftAjax.js" />
+    <Content Include="Content\Javascript\PermissionReportLib.js" />
+    <Content Include="Content\Javascript\PopupLinkCaseFolderLib.js" />
+    <Content Include="Content\Javascript\PopupLinkFolderLib.js" />
+    <Content Include="Content\Javascript\SwfUploadFunctions.js" />
+    <Content Include="Content\Mailing\banner_superior.jpg" />
+    <Content Include="Content\Mailing\bg_top.gif" />
+    <Content Include="Content\Mailing\hr_vr_spacer.gif" />
+    <Content Include="Content\Mailing\ima_menu.jpg" />
+    <Content Include="Content\Mailing\logo.png" />
+    <Content Include="Content\Mailing\social_facebook.gif" />
+    <Content Include="Content\Mailing\social_flickr.gif" />
+    <Content Include="Content\Mailing\social_linkedin.gif" />
+    <Content Include="Content\Mailing\social_live.gif" />
+    <Content Include="Content\Mailing\social_twitter.gif" />
+    <Content Include="Content\Mailing\socia_youtube.gif" />
+    <Content Include="Content\swfupload\css\default.css" />
+    <Content Include="Content\swfupload\images\error.gif" />
+    <Content Include="Content\swfupload\images\SmallSpyGlassWithTransperancy_17x18.png" />
+    <Content Include="Content\swfupload\images\XPButtonNoText_160x22.png" />
+    <Content Include="Content\swfupload\js\handlers.js" />
+    <Content Include="Content\swfupload\images\page_white_add.png" />
+    <Content Include="Content\swfupload\js\swfupload.js" />
+    <Content Include="Content\Javascript\ui.datepicker-es.js" />
+    <Content Include="Content\swfupload\images\toobig.gif" />
+    <Content Include="Content\swfupload\images\uploadlimit.gif" />
+    <Content Include="Content\swfupload\images\zerobyte.gif" />
+    <Content Include="Content\swfupload\swfupload\swfupload.swf" />
+    <Content Include="Content\swfupload\swfupload\swfuploadbutton.swf" />
+    <Content Include="Default.aspx" />
+    <Content Include="hibernate.cfg.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Areas\News\Views\Articles\Edit.aspx" />
+    <Content Include="Areas\News\Views\Articles\List.aspx" />
+    <Content Include="Areas\News\Views\Articles\View.aspx" />
+    <Content Include="Areas\News\Views\Events\Edit.aspx" />
+    <Content Include="Areas\News\Views\Events\List.aspx" />
+    <Content Include="Areas\News\Views\Events\View.aspx" />
+    <Content Include="Areas\Network\Views\Fields\Edit.aspx" />
+    <Content Include="Areas\Network\Views\Fields\List.aspx" />
+    <Content Include="Areas\Network\Views\Fields\View.aspx" />
+    <Content Include="Areas\News\Views\Categories\Edit.aspx" />
+    <Content Include="Areas\News\Views\Categories\List.aspx" />
+    <Content Include="Areas\News\Views\Categories\View.aspx" />
+    <Content Include="Areas\Network\Views\Schemas\Edit.aspx" />
+    <Content Include="Areas\Network\Views\Schemas\List.aspx" />
+    <Content Include="Areas\Network\Views\Schemas\View.aspx" />
+    <Content Include="Areas\Network\Views\StaticContents\View.aspx" />
+    <Content Include="Global.asax" />
+    <Content Include="robots.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Views\Dialogs\CaptureDownloads.aspx" />
+    <Content Include="Views\Home\Index.aspx" />
+    <Content Include="Views\Login\Login.aspx" />
+    <Content Include="Views\LoginComponent\LoginComponent.aspx" />
+    <Content Include="Views\MenuComponent\MenuComponent.aspx" />
+    <Content Include="Views\Search\ArticleList.aspx" />
+    <Content Include="Views\Search\AuthorCriteria.ascx" />
+    <Content Include="Views\Search\ContactList.aspx" />
+    <Content Include="Views\Search\EventList.aspx" />
+    <Content Include="Views\Search\FolderCriteria.ascx" />
+    <Content Include="Views\Search\KeywordsCriteria.ascx" />
+    <Content Include="Views\Search\WebPageList.aspx" />
+    <Content Include="Views\Shared\SwfUploader.ascx" />
+    <Content Include="Views\Shared\ResetStats.aspx" />
+    <Content Include="Views\UserDataComponent\UserDataComponent.aspx" />
+    <Content Include="Areas\Network\Views\MenuEntries\Edit.aspx" />
+    <Content Include="Areas\Network\Views\MenuEntries\List.aspx" />
+    <Content Include="Areas\Network\Views\MenuEntries\View.aspx" />
+    <Content Include="Areas\Network\Views\Menus\Edit.aspx" />
+    <Content Include="Areas\Network\Views\Menus\List.aspx" />
+    <Content Include="Areas\Network\Views\Menus\View.aspx" />
+    <Content Include="Areas\Network\Views\OrganizationGroups\Edit.aspx" />
+    <Content Include="Areas\Network\Views\OrganizationGroups\List.aspx" />
+    <Content Include="Areas\Network\Views\OrganizationGroups\View.aspx" />
+    <Content Include="Areas\Network\Views\OrganizationTypes\Edit.aspx" />
+    <Content Include="Areas\Network\Views\OrganizationTypes\HierarchicalList.aspx" />
+    <Content Include="Areas\Network\Views\OrganizationTypes\View.aspx" />
+    <Content Include="Areas\Network\Views\Organizations\Edit.aspx" />
+    <Content Include="Areas\Network\Views\Organizations\List.aspx" />
+    <Content Include="Areas\Network\Views\Organizations\View.aspx" />
+    <Content Include="Areas\Network\Views\Roles\Edit.aspx" />
+    <Content Include="Areas\Network\Views\Roles\List.aspx" />
+    <Content Include="Areas\Network\Views\Roles\View.aspx" />
+    <Content Include="Areas\Network\Views\UserGroups\Edit.aspx" />
+    <Content Include="Areas\Network\Views\UserGroups\List.aspx" />
+    <Content Include="Areas\Network\Views\UserGroups\View.aspx" />
+    <Content Include="Areas\Network\Views\Users\Edit.aspx" />
+    <Content Include="Areas\Network\Views\Users\List.aspx" />
+    <Content Include="Areas\Network\Views\Users\View.aspx" />
+    <Content Include="Web.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Views\Web.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="App_GlobalResources\Core.resx">
+      <Generator>GlobalResourceProxyGenerator</Generator>
+      <SubType>Designer</SubType>
+      <LastGenOutput>Core1.designer.cs</LastGenOutput>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="App_GlobalResources\News\News.resx">
+      <Generator>GlobalResourceProxyGenerator</Generator>
+      <LastGenOutput>News.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\FckEditor\editor\css\behaviors\disablehandles.htc" />
+    <Content Include="Content\FckEditor\editor\css\fck_editorarea.css" />
+    <Content Include="Content\FckEditor\editor\css\fck_internal.css" />
+    <Content Include="Content\FckEditor\editor\css\images\fck_flashlogo.gif" />
+    <Content Include="Content\FckEditor\editor\dialog\common\fck_dialog_common.js" />
+    <Content Include="Content\FckEditor\editor\dialog\fck_about.html" />
+    <Content Include="Content\FckEditor\editor\dialog\fck_about\logo_fckeditor.gif" />
+    <Content Include="Content\FckEditor\editor\dialog\fck_flash.html" />
+    <Content Include="Content\FckEditor\editor\dialog\fck_flash\fck_flash.js" />
+    <Content Include="Content\FckEditor\editor\dialog\fck_image.html" />
+    <Content Include="Content\FckEditor\editor\dialog\fck_image\fck_image.js" />
+    <Content Include="Content\FckEditor\editor\dialog\fck_link.html" />
+    <Content Include="Content\FckEditor\editor\dialog\fck_link\fck_link.js" />
+    <Content Include="Content\FckEditor\editor\dialog\fck_paste.html" />
+    <Content Include="Content\FckEditor\editor\dialog\fck_table.html" />
+    <Content Include="Content\FckEditor\editor\fckconfig.js" />
+    <Content Include="Content\FckEditor\editor\fckdialog.html" />
+    <Content Include="Content\FckEditor\editor\fckeditor.html" />
+    <Content Include="Content\FckEditor\editor\fckeditor.js" />
+    <Content Include="Content\FckEditor\editor\images\spacer.gif" />
+    <Content Include="Content\FckEditor\editor\js\fckeditorcode_gecko.js" />
+    <Content Include="Content\FckEditor\editor\js\fckeditorcode_ie.js" />
+    <Content Include="Content\FckEditor\editor\lang\en.js" />
+    <Content Include="Content\FckEditor\editor\lang\zh-cn.js" />
+    <Content Include="Content\FckEditor\editor\plugins\insertcode\fckplugin.js" />
+    <Content Include="Content\FckEditor\editor\plugins\insertcode\fck_insertcode.html" />
+    <Content Include="Content\FckEditor\editor\skins\default\fck_dialog.css" />
+    <Content Include="Content\FckEditor\editor\skins\default\fck_editor.css" />
+    <Content Include="Content\FckEditor\editor\skins\default\fck_strip.gif" />
+    <Content Include="Content\FckEditor\editor\skins\default\images\toolbar.arrowright.gif" />
+    <Content Include="Content\FckEditor\editor\skins\default\images\toolbar.buttonarrow.gif" />
+    <Content Include="Content\FckEditor\editor\skins\default\images\toolbar.end.gif" />
+    <Content Include="Content\FckEditor\editor\skins\default\images\toolbar.separator.gif" />
+    <Content Include="Content\FckEditor\editor\skins\default\images\toolbar.start.gif" />
+    <Content Include="Content\FckEditor\fckconfig.js" />
+    <Content Include="Content\FckEditor\fckeditor.js" />
+    <Content Include="Content\Javascript\CalendarExtensions.js" />
+    <Content Include="Content\TinyMce\langs\en.js" />
+    <Content Include="Content\TinyMce\license.txt" />
+    <Content Include="Content\TinyMce\plugins\advhr\css\advhr.css" />
+    <Content Include="Content\TinyMce\plugins\advhr\editor_plugin.js" />
+    <Content Include="Content\TinyMce\plugins\advhr\editor_plugin_src.js" />
+    <Content Include="Content\TinyMce\plugins\advhr\js\rule.js" />
+    <Content Include="Content\TinyMce\plugins\advhr\langs\en_dlg.js" />
+    <Content Include="Content\TinyMce\plugins\advhr\rule.htm" />
+    <Content Include="Content\TinyMce\plugins\advimage\css\advimage.css" />
+    <Content Include="Content\TinyMce\plugins\advimage\editor_plugin.js" />
+    <Content Include="Content\TinyMce\plugins\advimage\editor_plugin_src.js" />
+    <Content Include="Content\TinyMce\plugins\advimage\image.htm" />
+    <Content Include="Content\TinyMce\plugins\advimage\img\sample.gif" />
+    <Content Include="Content\TinyMce\plugins\advimage\js\image.js" />
+    <Content Include="Content\TinyMce\plugins\advimage\langs\en_dlg.js" />
+    <Content Include="Content\TinyMce\plugins\advlink\css\advlink.css" />
+    <Content Include="Content\TinyMce\plugins\advlink\editor_plugin.js" />
+    <Content Include="Content\TinyMce\plugins\advlink\editor_plugin_src.js" />
+    <Content Include="Content\TinyMce\plugins\advlink\js\advlink.js" />
+    <Content Include="Content\TinyMce\plugins\advlink\langs\en_dlg.js" />
+    <Content Include="Content\TinyMce\plugins\advlink\link.htm" />
+    <Content Include="Content\TinyMce\plugins\autosave\editor_plugin.js" />
+    <Content Include="Content\TinyMce\plugins\autosave\editor_plugin_src.js" />
+    <Content Include="Content\TinyMce\plugins\bbcode\editor_plugin.js" />
+    <Content Include="Content\TinyMce\plugins\bbcode\editor_plugin_src.js" />
+    <Content Include="Content\TinyMce\plugins\compat2x\editor_plugin.js" />
+    <Content Include="Content\TinyMce\plugins\compat2x\editor_plugin_src.js" />
+    <Content Include="Content\TinyMce\plugins\contextmenu\editor_plugin.js" />
+    <Content Include="Content\TinyMce\plugins\contextmenu\editor_plugin_src.js" />
+    <Content Include="Content\TinyMce\plugins\directionality\editor_plugin.js" />
+    <Content Include="Content\TinyMce\plugins\directionality\editor_plugin_src.js" />
+    <Content Include="Content\TinyMce\plugins\emotions\editor_plugin.js" />
+    <Content Include="Content\TinyMce\plugins\emotions\editor_plugin_src.js" />
+    <Content Include="Content\TinyMce\plugins\emotions\emotions.htm" />
+    <Content Include="Content\TinyMce\plugins\emotions\img\smiley-cool.gif" />
+    <Content Include="Content\TinyMce\plugins\emotions\img\smiley-cry.gif" />
+    <Content Include="Content\TinyMce\plugins\emotions\img\smiley-embarassed.gif" />
+    <Content Include="Content\TinyMce\plugins\emotions\img\smiley-foot-in-mouth.gif" />
+    <Content Include="Content\TinyMce\plugins\emotions\img\smiley-frown.gif" />
+    <Content Include="Content\TinyMce\plugins\emotions\img\smiley-innocent.gif" />
+    <Content Include="Content\TinyMce\plugins\emotions\img\smiley-kiss.gif" />
+    <Content Include="Content\TinyMce\plugins\emotions\img\smiley-laughing.gif" />
+    <Content Include="Content\TinyMce\plugins\emotions\img\smiley-money-mouth.gif" />
+    <Content Include="Content\TinyMce\plugins\emotions\img\smiley-sealed.gif" />
+    <Content Include="Content\TinyMce\plugins\emotions\img\smiley-smile.gif" />
+    <Content Include="Content\TinyMce\plugins\emotions\img\smiley-surprised.gif" />
+    <Content Include="Content\TinyMce\plugins\emotions\img\smiley-tongue-out.gif" />
+    <Content Include="Content\TinyMce\plugins\emotions\img\smiley-undecided.gif" />
+    <Content Include="Content\TinyMce\plugins\emotions\img\smiley-wink.gif" />
+    <Content Include="Content\TinyMce\plugins\emotions\img\smiley-yell.gif" />
+    <Content Include="Content\TinyMce\plugins\emotions\js\emotions.js" />
+    <Content Include="Content\TinyMce\plugins\emotions\langs\en_dlg.js" />
+    <Content Include="Content\TinyMce\plugins\example\dialog.htm" />
+    <Content Include="Content\TinyMce\plugins\example\editor_plugin.js" />
+    <Content Include="Content\TinyMce\plugins\example\editor_plugin_src.js" />
+    <Content Include="Content\TinyMce\plugins\example\img\example.gif" />
+    <Content Include="Content\TinyMce\plugins\example\js\dialog.js" />
+    <Content Include="Content\TinyMce\plugins\example\langs\en.js" />
+    <Content Include="Content\TinyMce\plugins\example\langs\en_dlg.js" />
+    <Content Include="Content\TinyMce\plugins\fullpage\css\fullpage.css" />
+    <Content Include="Content\TinyMce\plugins\fullpage\editor_plugin.js" />
+    <Content Include="Content\TinyMce\plugins\fullpage\editor_plugin_src.js" />
+    <Content Include="Content\TinyMce\plugins\fullpage\fullpage.htm" />
+    <Content Include="Content\TinyMce\plugins\fullpage\js\fullpage.js" />
+    <Content Include="Content\TinyMce\plugins\fullpage\langs\en_dlg.js" />
+    <Content Include="Content\TinyMce\plugins\fullscreen\editor_plugin.js" />
+    <Content Include="Content\TinyMce\plugins\fullscreen\editor_plugin_src.js" />
+    <Content Include="Content\TinyMce\plugins\fullscreen\fullscreen.htm" />
+    <Content Include="Content\TinyMce\plugins\iespell\editor_plugin.js" />
+    <Content Include="Content\TinyMce\plugins\iespell\editor_plugin_src.js" />
+    <Content Include="Content\TinyMce\plugins\inlinepopups\editor_plugin.js" />
+    <Content Include="Content\TinyMce\plugins\inlinepopups\editor_plugin_src.js" />
+    <Content Include="Content\TinyMce\plugins\inlinepopups\skins\clearlooks2\img\alert.gif" />
+    <Content Include="Content\TinyMce\plugins\inlinepopups\skins\clearlooks2\img\button.gif" />
+    <Content Include="Content\TinyMce\plugins\inlinepopups\skins\clearlooks2\img\buttons.gif" />
+    <Content Include="Content\TinyMce\plugins\inlinepopups\skins\clearlooks2\img\confirm.gif" />
+    <Content Include="Content\TinyMce\plugins\inlinepopups\skins\clearlooks2\img\corners.gif" />
+    <Content Include="Content\TinyMce\plugins\inlinepopups\skins\clearlooks2\img\horizontal.gif" />
+    <Content Include="Content\TinyMce\plugins\inlinepopups\skins\clearlooks2\img\vertical.gif" />
+    <Content Include="Content\TinyMce\plugins\inlinepopups\skins\clearlooks2\window.css" />
+    <Content Include="Content\TinyMce\plugins\inlinepopups\template.htm" />
+    <Content Include="Content\TinyMce\plugins\insertdatetime\editor_plugin.js" />
+    <Content Include="Content\TinyMce\plugins\insertdatetime\editor_plugin_src.js" />
+    <Content Include="Content\TinyMce\plugins\layer\editor_plugin.js" />
+    <Content Include="Content\TinyMce\plugins\layer\editor_plugin_src.js" />
+    <Content Include="Content\TinyMce\plugins\media\css\content.css" />
+    <Content Include="Content\TinyMce\plugins\media\css\media.css" />
+    <Content Include="Content\TinyMce\plugins\media\editor_plugin.js" />
+    <Content Include="Content\TinyMce\plugins\media\editor_plugin_src.js" />
+    <Content Include="Content\TinyMce\plugins\media\img\flash.gif" />
+    <Content Include="Content\TinyMce\plugins\media\img\flv_player.swf" />
+    <Content Include="Content\TinyMce\plugins\media\img\quicktime.gif" />
+    <Content Include="Content\TinyMce\plugins\media\img\realmedia.gif" />
+    <Content Include="Content\TinyMce\plugins\media\img\shockwave.gif" />
+    <Content Include="Content\TinyMce\plugins\media\img\trans.gif" />
+    <Content Include="Content\TinyMce\plugins\media\img\windowsmedia.gif" />
+    <Content Include="Content\TinyMce\plugins\media\js\embed.js" />
+    <Content Include="Content\TinyMce\plugins\media\js\media.js" />
+    <Content Include="Content\TinyMce\plugins\media\langs\en_dlg.js" />
+    <Content Include="Content\TinyMce\plugins\media\media.htm" />
+    <Content Include="Content\TinyMce\plugins\nonbreaking\editor_plugin.js" />
+    <Content Include="Content\TinyMce\plugins\nonbreaking\editor_plugin_src.js" />
+    <Content Include="Content\TinyMce\plugins\noneditable\editor_plugin.js" />
+    <Content Include="Content\TinyMce\plugins\noneditable\editor_plugin_src.js" />
+    <Content Include="Content\TinyMce\plugins\pagebreak\css\content.css" />
+    <Content Include="Content\TinyMce\plugins\pagebreak\editor_plugin.js" />
+    <Content Include="Content\TinyMce\plugins\pagebreak\editor_plugin_src.js" />
+    <Content Include="Content\TinyMce\plugins\pagebreak\img\pagebreak.gif" />
+    <Content Include="Content\TinyMce\plugins\pagebreak\img\trans.gif" />
+    <Content Include="Content\TinyMce\plugins\paste\blank.htm" />
+    <Content Include="Content\TinyMce\plugins\paste\css\blank.css" />
+    <Content Include="Content\TinyMce\plugins\paste\css\pasteword.css" />
+    <Content Include="Content\TinyMce\plugins\paste\editor_plugin.js" />
+    <Content Include="Content\TinyMce\plugins\paste\editor_plugin_src.js" />
+    <Content Include="Content\TinyMce\plugins\paste\js\pastetext.js" />
+    <Content Include="Content\TinyMce\plugins\paste\js\pasteword.js" />
+    <Content Include="Content\TinyMce\plugins\paste\langs\en_dlg.js" />
+    <Content Include="Content\TinyMce\plugins\paste\pastetext.htm" />
+    <Content Include="Content\TinyMce\plugins\paste\pasteword.htm" />
+    <Content Include="Content\TinyMce\plugins\preview\editor_plugin.js" />
+    <Content Include="Content\TinyMce\plugins\preview\editor_plugin_src.js" />
+    <Content Include="Content\TinyMce\plugins\preview\example.html" />
+    <Content Include="Content\TinyMce\plugins\preview\jscripts\embed.js" />
+    <Content Include="Content\TinyMce\plugins\preview\preview.html" />
+    <Content Include="Content\TinyMce\plugins\print\editor_plugin.js" />
+    <Content Include="Content\TinyMce\plugins\print\editor_plugin_src.js" />
+    <Content Include="Content\TinyMce\plugins\safari\blank.htm" />
+    <Content Include="Content\TinyMce\plugins\safari\editor_plugin.js" />
+    <Content Include="Content\TinyMce\plugins\safari\editor_plugin_src.js" />
+    <Content Include="Content\TinyMce\plugins\save\editor_plugin.js" />
+    <Content Include="Content\TinyMce\plugins\save\editor_plugin_src.js" />
+    <Content Include="Content\TinyMce\plugins\searchreplace\css\searchreplace.css" />
+    <Content Include="Content\TinyMce\plugins\searchreplace\editor_plugin.js" />
+    <Content Include="Content\TinyMce\plugins\searchreplace\editor_plugin_src.js" />
+    <Content Include="Content\TinyMce\plugins\searchreplace\js\searchreplace.js" />
+    <Content Include="Content\TinyMce\plugins\searchreplace\langs\en_dlg.js" />
+    <Content Include="Content\TinyMce\plugins\searchreplace\searchreplace.htm" />
+    <Content Include="Content\TinyMce\plugins\spellchecker\css\content.css" />
+    <Content Include="Content\TinyMce\plugins\spellchecker\editor_plugin.js" />
+    <Content Include="Content\TinyMce\plugins\spellchecker\editor_plugin_src.js" />
+    <Content Include="Content\TinyMce\plugins\spellchecker\img\wline.gif" />
+    <Content Include="Content\TinyMce\plugins\style\css\props.css" />
+    <Content Include="Content\TinyMce\plugins\style\editor_plugin.js" />
+    <Content Include="Content\TinyMce\plugins\style\editor_plugin_src.js" />
+    <Content Include="Content\TinyMce\plugins\style\js\props.js" />
+    <Content Include="Content\TinyMce\plugins\style\langs\en_dlg.js" />
+    <Content Include="Content\TinyMce\plugins\style\props.htm" />
+    <Content Include="Content\TinyMce\plugins\table\cell.htm" />
+    <Content Include="Content\TinyMce\plugins\table\css\cell.css" />
+    <Content Include="Content\TinyMce\plugins\table\css\row.css" />
+    <Content Include="Content\TinyMce\plugins\table\css\table.css" />
+    <Content Include="Content\TinyMce\plugins\table\editor_plugin.js" />
+    <Content Include="Content\TinyMce\plugins\table\editor_plugin_src.js" />
+    <Content Include="Content\TinyMce\plugins\table\js\cell.js" />
+    <Content Include="Content\TinyMce\plugins\table\js\merge_cells.js" />
+    <Content Include="Content\TinyMce\plugins\table\js\row.js" />
+    <Content Include="Content\TinyMce\plugins\table\js\table.js" />
+    <Content Include="Content\TinyMce\plugins\table\langs\en_dlg.js" />
+    <Content Include="Content\TinyMce\plugins\table\merge_cells.htm" />
+    <Content Include="Content\TinyMce\plugins\table\row.htm" />
+    <Content Include="Content\TinyMce\plugins\table\table.htm" />
+    <Content Include="Content\TinyMce\plugins\template\blank.htm" />
+    <Content Include="Content\TinyMce\plugins\template\css\template.css" />
+    <Content Include="Content\TinyMce\plugins\template\editor_plugin.js" />
+    <Content Include="Content\TinyMce\plugins\template\editor_plugin_src.js" />
+    <Content Include="Content\TinyMce\plugins\template\js\template.js" />
+    <Content Include="Content\TinyMce\plugins\template\langs\en_dlg.js" />
+    <Content Include="Content\TinyMce\plugins\template\template.htm" />
+    <Content Include="Content\TinyMce\plugins\visualchars\editor_plugin.js" />
+    <Content Include="Content\TinyMce\plugins\visualchars\editor_plugin_src.js" />
+    <Content Include="Content\TinyMce\plugins\xhtmlxtras\abbr.htm" />
+    <Content Include="Content\TinyMce\plugins\xhtmlxtras\acronym.htm" />
+    <Content Include="Content\TinyMce\plugins\xhtmlxtras\attributes.htm" />
+    <Content Include="Content\TinyMce\plugins\xhtmlxtras\cite.htm" />
+    <Content Include="Content\TinyMce\plugins\xhtmlxtras\css\attributes.css" />
+    <Content Include="Content\TinyMce\plugins\xhtmlxtras\css\popup.css" />
+    <Content Include="Content\TinyMce\plugins\xhtmlxtras\del.htm" />
+    <Content Include="Content\TinyMce\plugins\xhtmlxtras\editor_plugin.js" />
+    <Content Include="Content\TinyMce\plugins\xhtmlxtras\editor_plugin_src.js" />
+    <Content Include="Content\TinyMce\plugins\xhtmlxtras\ins.htm" />
+    <Content Include="Content\TinyMce\plugins\xhtmlxtras\js\abbr.js" />
+    <Content Include="Content\TinyMce\plugins\xhtmlxtras\js\acronym.js" />
+    <Content Include="Content\TinyMce\plugins\xhtmlxtras\js\attributes.js" />
+    <Content Include="Content\TinyMce\plugins\xhtmlxtras\js\cite.js" />
+    <Content Include="Content\TinyMce\plugins\xhtmlxtras\js\del.js" />
+    <Content Include="Content\TinyMce\plugins\xhtmlxtras\js\element_common.js" />
+    <Content Include="Content\TinyMce\plugins\xhtmlxtras\js\ins.js" />
+    <Content Include="Content\TinyMce\plugins\xhtmlxtras\langs\en_dlg.js" />
+    <Content Include="Content\TinyMce\themes\advanced\about.htm" />
+    <Content Include="Content\TinyMce\themes\advanced\anchor.htm" />
+    <Content Include="Content\TinyMce\themes\advanced\charmap.htm" />
+    <Content Include="Content\TinyMce\themes\advanced\color_picker.htm" />
+    <Content Include="Content\TinyMce\themes\advanced\editor_template.js" />
+    <Content Include="Content\TinyMce\themes\advanced\editor_template_src.js" />
+    <Content Include="Content\TinyMce\themes\advanced\image.htm" />
+    <Content Include="Content\TinyMce\themes\advanced\img\colorpicker.jpg" />
+    <Content Include="Content\TinyMce\themes\advanced\img\icons.gif" />
+    <Content Include="Content\TinyMce\themes\advanced\js\about.js" />
+    <Content Include="Content\TinyMce\themes\advanced\js\anchor.js" />
+    <Content Include="Content\TinyMce\themes\advanced\js\charmap.js" />
+    <Content Include="Content\TinyMce\themes\advanced\js\color_picker.js" />
+    <Content Include="Content\TinyMce\themes\advanced\js\image.js" />
+    <Content Include="Content\TinyMce\themes\advanced\js\link.js" />
+    <Content Include="Content\TinyMce\themes\advanced\js\source_editor.js" />
+    <Content Include="Content\TinyMce\themes\advanced\langs\en.js" />
+    <Content Include="Content\TinyMce\themes\advanced\langs\en_dlg.js" />
+    <Content Include="Content\TinyMce\themes\advanced\link.htm" />
+    <Content Include="Content\TinyMce\themes\advanced\skins\default\content.css" />
+    <Content Include="Content\TinyMce\themes\advanced\skins\default\dialog.css" />
+    <Content Include="Content\TinyMce\themes\advanced\skins\default\img\buttons.png" />
+    <Content Include="Content\TinyMce\themes\advanced\skins\default\img\items.gif" />
+    <Content Include="Content\TinyMce\themes\advanced\skins\default\img\menu_arrow.gif" />
+    <Content Include="Content\TinyMce\themes\advanced\skins\default\img\menu_check.gif" />
+    <Content Include="Content\TinyMce\themes\advanced\skins\default\img\progress.gif" />
+    <Content Include="Content\TinyMce\themes\advanced\skins\default\img\tabs.gif" />
+    <Content Include="Content\TinyMce\themes\advanced\skins\default\ui.css" />
+    <Content Include="Content\TinyMce\themes\advanced\skins\o2k7\content.css" />
+    <Content Include="Content\TinyMce\themes\advanced\skins\o2k7\dialog.css" />
+    <Content Include="Content\TinyMce\themes\advanced\skins\o2k7\img\button_bg.png" />
+    <Content Include="Content\TinyMce\themes\advanced\skins\o2k7\img\button_bg_black.png" />
+    <Content Include="Content\TinyMce\themes\advanced\skins\o2k7\img\button_bg_silver.png" />
+    <Content Include="Content\TinyMce\themes\advanced\skins\o2k7\ui.css" />
+    <Content Include="Content\TinyMce\themes\advanced\skins\o2k7\ui_black.css" />
+    <Content Include="Content\TinyMce\themes\advanced\skins\o2k7\ui_silver.css" />
+    <Content Include="Content\TinyMce\themes\advanced\source_editor.htm" />
+    <Content Include="Content\TinyMce\themes\simple\editor_template.js" />
+    <Content Include="Content\TinyMce\themes\simple\editor_template_src.js" />
+    <Content Include="Content\TinyMce\themes\simple\img\icons.gif" />
+    <Content Include="Content\TinyMce\themes\simple\langs\en.js" />
+    <Content Include="Content\TinyMce\themes\simple\skins\default\content.css" />
+    <Content Include="Content\TinyMce\themes\simple\skins\default\ui.css" />
+    <Content Include="Content\TinyMce\themes\simple\skins\o2k7\content.css" />
+    <Content Include="Content\TinyMce\themes\simple\skins\o2k7\img\button_bg.png" />
+    <Content Include="Content\TinyMce\themes\simple\skins\o2k7\ui.css" />
+    <Content Include="Content\TinyMce\tiny_Config.js" />
+    <Content Include="Content\TinyMce\tiny_mce.js" />
+    <Content Include="Content\TinyMce\tiny_mce_gzip.js" />
+    <Content Include="Content\TinyMce\tiny_mce_popup.js" />
+    <Content Include="Content\TinyMce\tiny_mce_src.js" />
+    <Content Include="Content\TinyMce\utils\editable_selects.js" />
+    <Content Include="Content\TinyMce\utils\form_utils.js" />
+    <Content Include="Content\TinyMce\utils\mctabs.js" />
+    <Content Include="Content\TinyMce\utils\validate.js" />
+    <Content Include="Areas\News\Views\Articles\LastArticles.ascx" />
+    <Content Include="Areas\News\Views\Events\EventsCalendar.ascx" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Areas\News\Views\Articles\Feed.aspx" />
+    <Content Include="Content\Images\menuEntry_add.png" />
+    <Content Include="Content\Images\bullet_down.png" />
+    <Content Include="Content\Images\bullet_up.png" />
+    <Content Include="Areas\Network\Views\Configuration\AdminPanel.aspx" />
+    <Content Include="Content\Css\common.css" />
+    <Content Include="Content\Images\error.png" />
+    <Content Include="Content\Images\info.png" />
+    <Content Include="Views\Shared\AuthorizationDenied.aspx" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Adapting.Common.XmlRpc">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\abox\Adapting.Common.XmlRpc.dll</HintPath>
+    </Reference>
+    <Reference Include="Adapting.Document.WebServices">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\abox\Adapting.Document.WebServices.dll</HintPath>
+    </Reference>
+    <Reference Include="Adapting.Document">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\abox\Adapting.Document.dll</HintPath>
+    </Reference>
+    <Reference Include="Adapting.Mailing">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\abox\Adapting.Mailing.dll</HintPath>
+    </Reference>
+    <Reference Include="Adapting.Network">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\abox\Adapting.Network.dll</HintPath>
+    </Reference>
+    <Reference Include="Adapting.News">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\abox\Adapting.News.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="App_GlobalResources\Core.en.resx">
+      <Generator>GlobalResourceProxyGenerator</Generator>
+      <LastGenOutput>Core.en.designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="App_GlobalResources\News\News.en.resx">
+      <Generator>GlobalResourceProxyGenerator</Generator>
+      <LastGenOutput>News.en.designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Content\Images\ajax-loader.gif" />
+    <Content Include="Content\Javascript\jquery-ui-treeview.js" />
+    <Content Include="Content\Javascript\jquery.tooltip.min.js" />
+    <Content Include="Content\Javascript\jquery.validate.js" />
+    <Content Include="Areas\News\Views\Articles\PostComment.ascx" />
+    <Content Include="Areas\Network\Views\EventLog\List.aspx" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\Shared\Home.Master" />
+    <Content Include="Views\Shared\Site.Master" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="App_GlobalResources\Helps\Helps.resx">
+      <Generator>GlobalResourceProxyGenerator</Generator>
+      <LastGenOutput>Helps.Designer.cs</LastGenOutput>
+    </Content>
+    <Content Include="Content\Images\help.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="App_GlobalResources\Documents\Document.resx">
+      <Generator>GlobalResourceProxyGenerator</Generator>
+      <LastGenOutput>Document.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="App_GlobalResources\Documents\Document.en.resx">
+      <Generator>GlobalResourceProxyGenerator</Generator>
+      <LastGenOutput>Document.en.designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Content\Images\folder.png" />
+    <Content Include="Content\Javascript\CookieFunctions.js" />
+    <Content Include="Content\Javascript\MenuFunctions.js" />
+    <Content Include="Content\Javascript\TabFunctions.js" />
+    <Content Include="Content\Javascript\MicrosoftAjax.debug.js" />
+    <Content Include="Content\Javascript\MicrosoftMvcAjax.debug.js" />
+    <Content Include="Content\Javascript\MicrosoftMvcAjax.js" />
+    <Content Include="Areas\News\Views\Articles\ListFilter.ascx" />
+    <Content Include="Views\Dialogs\PopupRoles.aspx" />
+    <Content Include="Areas\Network\Views\EventLog\LastEventsLog.ascx" />
+    <Content Include="Areas\Network\Views\EventLog\ListFilter.ascx" />
+    <Content Include="Areas\Network\Views\NetworkStats\HomeStats.ascx" />
+    <Content Include="Views\Search\UserList.aspx" />
+    <Content Include="Views\Shared\MultipleActions.ascx" />
+    <Content Include="Views\Shared\SearchBox.ascx" />
+    <Content Include="Views\Dialogs\PopupUsers.aspx" />
+    <Content Include="Areas\Network\Views\Users\ListFilter.ascx" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="App_GlobalResources\Messages.resx">
+      <Generator>GlobalResourceProxyGenerator</Generator>
+      <LastGenOutput>Messages.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="App_GlobalResources\Messages.en.resx">
+      <Generator>GlobalResourceProxyGenerator</Generator>
+      <LastGenOutput>Messages.en.designer.cs</LastGenOutput>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="App_GlobalResources\Helps\Helps.en.resx">
+      <Generator>GlobalResourceProxyGenerator</Generator>
+      <LastGenOutput>Helps.en.designer.cs</LastGenOutput>
+    </Content>
+    <Content Include="Content\Images\bullet_arrow_bottom.png" />
+    <Content Include="Content\Images\bullet_arrow_down.png" />
+    <Content Include="Content\Images\bullet_arrow_top.png" />
+    <Content Include="Content\Images\bullet_arrow_up.png" />
+    <Content Include="Content\Images\file.gif" />
+    <Content Include="Content\Images\folder-closed.gif" />
+    <Content Include="Content\Images\folder.gif" />
+    <Content Include="Content\Javascript\DropDownModules.js" />
+    <Content Include="Content\Javascript\EditFunctions.js" />
+    <Content Include="Content\Javascript\FieldsFunctions.js" />
+    <Content Include="Content\Javascript\OrderFunctions.js" />
+    <Content Include="Content\Javascript\jquery.metadata.js" />
+    <Content Include="Content\Javascript\MasterListFunctions.js" />
+    <Content Include="Content\Javascript\PopupLib.js" />
+    <Content Include="Content\Javascript\PopupsPermission.js" />
+    <Content Include="Content\Javascript\ui.datepicker-fr.js" />
+    <Content Include="Views\Dialogs\PopupLocalization.aspx" />
+    <Content Include="Views\Dialogs\ScriptsLocalizationPopup.ascx" />
+    <Content Include="Views\Dialogs\ScriptsPopup.ascx" />
+    <Content Include="Areas\Network\Views\Account\Edit.aspx" />
+    <Content Include="Areas\Network\Views\Fields\Grid.ascx" />
+    <Content Include="Areas\Network\Views\Fields\BooleanField.ascx" />
+    <Content Include="Areas\Network\Views\Fields\DateField.ascx" />
+    <Content Include="Areas\Network\Views\Fields\DecimalField.ascx" />
+    <Content Include="Areas\Network\Views\Fields\ListField.ascx" />
+    <Content Include="Areas\Network\Views\Fields\MasterListField.ascx" />
+    <Content Include="Areas\Network\Views\Fields\MemoField.ascx" />
+    <Content Include="Areas\Network\Views\Fields\RangeField.ascx" />
+    <Content Include="Areas\Network\Views\StaticContentLog\ListFilter.ascx" />
+    <Content Include="Areas\Network\Views\AccessLog\List.aspx" />
+    <Content Include="Areas\Network\Views\AccessLog\ListFilter.ascx" />
+    <Content Include="Areas\Network\Views\EventLog\MyLastEventsLog.ascx" />
+    <Content Include="Areas\Network\Views\EventLog\View.aspx" />
+    <Content Include="Views\Search\RoleList.aspx" />
+    <Content Include="Areas\Network\Views\StaticPermissions\Step2.aspx" />
+    <Content Include="Areas\Network\Views\StaticPermissions\Step1.aspx" />
+    <Content Include="Areas\Network\Views\Permissions\ListFilter.ascx" />
+    <Content Include="Areas\Network\Views\Permissions\View.aspx" />
+    <Content Include="Areas\Network\Views\Permissions\Step2.aspx" />
+    <Content Include="Areas\Network\Views\Permissions\Step1.aspx" />
+    <Content Include="Areas\Network\Views\Permissions\Step3.aspx" />
+    <Content Include="Views\Dialogs\PopupOrganizations.aspx" />
+    <Content Include="Areas\Network\Views\Tools\RebuildIndexes.aspx" />
+    <Content Include="Views\Shared\ViewActions.ascx" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="..\Adapting.DB\Create Scripts\C01-SchemaNetwork.sql">
+      <Link>Scripts\C01-SchemaNetwork.sql</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\Adapting.DB\Create Scripts\C02-SchemaCMS.sql">
+      <Link>Scripts\C02-SchemaCMS.sql</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\Adapting.DB\Create Scripts\C03-SchemaDocument.sql">
+      <Link>Scripts\C03-SchemaDocument.sql</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\Adapting.DB\Delete Scripts\D01-SchemaNetwork.sql">
+      <Link>Scripts\D01-SchemaNetwork.sql</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\Adapting.DB\Delete Scripts\D02-SchemaCMS.sql">
+      <Link>Scripts\D02-SchemaCMS.sql</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\Adapting.DB\Delete Scripts\D03-SchemaDocument.sql">
+      <Link>Scripts\D03-SchemaDocument.sql</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\Adapting.DB\Load Example Data\E01-loadDataWithExamples.sql">
+      <Link>Scripts\E01-loadDataWithExamples.sql</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Views\Shared\ViewAndEdit.Master" />
+    <Content Include="Config\log4net.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Config\membership.config" />
+    <Content Include="Config\appSettings.config" />
+    <Content Include="Config\healthMonitoring.config" />
+    <Content Include="Content\Images\active_user.png" />
+    <Content Include="Content\Images\alarms.png" />
+    <Content Include="Content\Images\app.png" />
+    <Content Include="Content\Images\app_logo.png" />
+    <Content Include="Content\Images\attachment.png" />
+    <Content Include="Content\Images\bidirectionallink.png" />
+    <Content Include="Content\Images\casefolder.png" />
+    <Content Include="Content\Images\delete.png" />
+    <Content Include="Content\Images\doctype.png" />
+    <Content Include="Content\Images\documentlink.png" />
+    <Content Include="Content\Images\download.png" />
+    <Content Include="Content\Images\folder_info_big.png" />
+    <Content Include="Content\Images\eml.png" />
+    <Content Include="Content\Images\eml_logo.png" />
+    <Content Include="Content\Images\emptycasefolder.png" />
+    <Content Include="Content\Images\emptyfolder.png" />
+    <Content Include="Content\Images\exportcsv.png" />
+    <Content Include="Content\Images\exportword.png" />
+    <Content Include="Content\Images\exportxml.png" />
+    <Content Include="Content\Images\format.png" />
+    <Content Include="Content\Images\format_logo.png" />
+    <Content Include="Content\Images\html.png" />
+    <Content Include="Content\Images\html_logo.png" />
+    <Content Include="Content\Images\imagetype.png" />
+    <Content Include="Content\Images\imagetype_logo.png" />
+    <Content Include="Content\Images\inactive_user.png" />
+    <Content Include="Content\Images\newmenu.png" />
+    <Content Include="Content\Images\newOrganizationgroup.png" />
+    <Content Include="Content\Images\newsiteview.png" />
+    <Content Include="Content\Images\search.png" />
+    <Content Include="Content\Images\smartbrowser.png" />
+    <Content Include="Content\Images\tasks.png" />
+    <Content Include="Content\Images\text.png" />
+    <Content Include="Content\Images\text_logo.png" />
+    <Content Include="Content\Images\unidirectionallink.png" />
+    <Content Include="Content\Images\xml.png" />
+    <Content Include="Content\Images\xml_logo.png" />
+    <Content Include="Content\Images\zip.png" />
+    <Content Include="Content\Images\zip_logo.png" />
+    <Content Include="Content\Javascript\ui.datepicker-en-GB.js" />
+    <Content Include="Content\Javascript\ui.datepicker-en-US.js" />
+    <Content Include="Areas\Document\Views\CaseFolderHistory\View.aspx" />
+    <Content Include="Areas\Document\Views\DocumentAnnexes\Edit.aspx" />
+    <Content Include="Areas\Document\Views\DocumentAnnexes\List.aspx" />
+    <Content Include="Areas\Document\Views\DocumentAnnexes\View.aspx" />
+    <Content Include="Areas\Document\Views\Browser\Browser.aspx" />
+    <Content Include="Areas\Document\Views\Browser\BrowserFilter.ascx" />
+    <Content Include="Areas\Document\Views\Browser\CaseFolderBrowser.aspx" />
+    <Content Include="Areas\Document\Views\Browser\CaseFolderFilter.ascx" />
+    <Content Include="Areas\Document\Views\Browser\DocumentSelector.aspx" />
+    <Content Include="Areas\Document\Views\Browser\DocumentsMultipleActions.ascx" />
+    <Content Include="Areas\Document\Views\CaseFolderElements\Edit.aspx" />
+    <Content Include="Areas\Document\Views\CaseFolderElements\Grid.ascx" />
+    <Content Include="Areas\Document\Views\CaseFolderElements\List.aspx" />
+    <Content Include="Areas\Document\Views\CaseFolderElements\View.aspx" />
+    <Content Include="Areas\Document\Views\CaseFolders\Edit.aspx" />
+    <Content Include="Areas\Document\Views\CaseFolders\List.aspx" />
+    <Content Include="Areas\Document\Views\CaseFolders\Step1.aspx" />
+    <Content Include="Areas\Document\Views\CaseFolders\View.aspx" />
+    <Content Include="Areas\Document\Views\CaseFolderTypes\Edit.aspx" />
+    <Content Include="Areas\Document\Views\CaseFolderTypes\List.aspx" />
+    <Content Include="Areas\Document\Views\CaseFolderTypes\ListFilter.ascx" />
+    <Content Include="Areas\Document\Views\CaseFolderTypes\View.aspx" />
+    <Content Include="Areas\Document\Views\DocumentRelations\List.aspx" />
+    <Content Include="Areas\Document\Views\FolderHistory\View.aspx" />
+    <Content Include="Views\Shared\StaticContentEventLog.ascx" />
+    <Content Include="Areas\Network\Views\NetworkStats\StaticContentStats.ascx" />
+    <Content Include="Areas\Document\Views\Documents\Edit.aspx" />
+    <Content Include="Areas\Document\Views\Documents\List.aspx" />
+    <Content Include="Areas\Document\Views\Documents\New_Step1.aspx" />
+    <Content Include="Areas\Document\Views\Documents\PopupViewAndEdit.aspx" />
+    <Content Include="Areas\Document\Views\Documents\View.aspx" />
+    <Content Include="Areas\Document\Views\DocumentTypes\Edit.aspx" />
+    <Content Include="Areas\Document\Views\DocumentTypes\List.aspx" />
+    <Content Include="Areas\Document\Views\DocumentTypes\ListFilter.ascx" />
+    <Content Include="Areas\Document\Views\DocumentTypes\ListTitle.ascx" />
+    <Content Include="Areas\Document\Views\DocumentTypes\PopupDocumentTypeSelection.aspx" />
+    <Content Include="Areas\Document\Views\DocumentTypes\View.aspx" />
+    <Content Include="Areas\Document\Views\Folders\Edit.aspx" />
+    <Content Include="Areas\Document\Views\Folders\List.aspx" />
+    <Content Include="Areas\Document\Views\Folders\PopupFolderSelection.aspx" />
+    <Content Include="Areas\Document\Views\Folders\View.aspx" />
+    <Content Include="Areas\Document\Views\DocumentHistory\View.aspx" />
+    <Content Include="Areas\Document\Views\FormEntries\Edit.aspx" />
+    <Content Include="Areas\Document\Views\FormEntries\SaveForm.aspx" />
+    <Content Include="Areas\Document\Views\FormFields\DateFormField.ascx" />
+    <Content Include="Areas\Document\Views\FormFields\DecimalFormField.ascx" />
+    <Content Include="Areas\Document\Views\FormFields\Edit.aspx" />
+    <Content Include="Areas\Document\Views\FormFields\Grid.ascx" />
+    <Content Include="Areas\Document\Views\FormFields\IntFormField.ascx" />
+    <Content Include="Areas\Document\Views\FormFields\List.aspx" />
+    <Content Include="Areas\Document\Views\FormFields\ListFormField.ascx" />
+    <Content Include="Areas\Document\Views\FormFields\TextFormField.ascx" />
+    <Content Include="Areas\Document\Views\FormFields\View.aspx" />
+    <Content Include="Areas\Document\Views\Forms\Edit.aspx" />
+    <Content Include="Areas\Document\Views\Forms\List.aspx" />
+    <Content Include="Areas\Document\Views\Forms\View.aspx" />
+    <Content Include="Areas\Document\Views\FormUsers\List.aspx" />
+    <Content Include="Areas\Document\Views\Shared\CaseFolderHeader.ascx" />
+    <Content Include="Areas\Document\Views\Shared\DocumentHeader.ascx" />
+    <Content Include="Areas\Document\Views\Shared\FolderHeader.ascx" />
+    <Content Include="Areas\Document\Views\Shared\UploadFile.ascx" />
+    <Content Include="Areas\Document\Views\DocumentVersions\List.aspx" />
+    <Content Include="Areas\Document\Views\DocumentVersions\New.aspx" />
+    <Content Include="Areas\Document\Views\DocumentWorkflow\View.aspx" />
+    <Content Include="Areas\Document\Views\DocumentWorkflow\Confirmation.aspx" />
+    <Content Include="Areas\Network\Views\Configuration\Checks.aspx" />
+    <Content Include="Areas\Network\Views\Configuration\Entries.ascx" />
+    <Content Include="Areas\Network\Views\Fields\IntField.ascx" />
+    <Content Include="Areas\Network\Views\Roles\ListFilter.ascx" />
+    <Content Include="Areas\Network\Views\UserTypes\Edit.aspx" />
+    <Content Include="Areas\Network\Views\UserTypes\List.aspx" />
+    <Content Include="Areas\Network\Views\UserTypes\ListFilter.ascx" />
+    <Content Include="Areas\Network\Views\UserTypes\View.aspx" />
+    <Content Include="Areas\Network\Views\Workflow\Edit.aspx" />
+    <Content Include="Areas\Network\Views\Workflow\List.aspx" />
+    <Content Include="Areas\Network\Views\Workflow\View.aspx" />
+    <Content Include="Areas\Document\Views\HomeDocument\Index.aspx" />
+    <Content Include="Areas\Document\Views\DocumentStats\HomeStats.ascx" />
+    <Content Include="Views\Search\CaseFolderList.aspx" />
+    <Content Include="Views\Search\FolderList.aspx" />
+    <Content Include="Views\Shared\UserHome.Master" />
+    <Content Include="Content\Images\approve.png" />
+    <Content Include="Content\Images\assign.png" />
+    <Content Include="Content\Images\copylink.png" />
+    <Content Include="Content\Images\delegate.png" />
+    <Content Include="Content\Images\draggable.png" />
+    <Content Include="Content\Images\excel_logo.png" />
+    <Content Include="Content\Images\exportpdf.png" />
+    <Content Include="Content\Images\li_back.gif" />
+    <Content Include="Content\Images\newOrganization.png" />
+    <Content Include="Content\Images\newRole.png" />
+    <Content Include="Content\Images\newType.png" />
+    <Content Include="Content\Images\newUser.png" />
+    <Content Include="Content\Images\newUserGroup.png" />
+    <Content Include="Content\Images\notify.png" />
+    <Content Include="Content\Images\pdf_logo.png" />
+    <Content Include="Content\Images\powerpoint_logo.png" />
+    <Content Include="Content\Images\print.png" />
+    <Content Include="Content\Images\reject.png" />
+    <Content Include="Content\Images\sendmail.png" />
+    <Content Include="Content\Images\treeview-black-line.gif" />
+    <Content Include="Content\Images\treeview-black.gif" />
+    <Content Include="Content\Images\treeview-default-line.gif" />
+    <Content Include="Content\Images\treeview-default.gif" />
+    <Content Include="Content\Images\treeview-famfamfam-line.gif" />
+    <Content Include="Content\Images\treeview-famfamfam.gif" />
+    <Content Include="Content\Images\treeview-gray-line.gif" />
+    <Content Include="Content\Images\treeview-gray.gif" />
+    <Content Include="Content\Images\treeview-red-line.gif" />
+    <Content Include="Content\Images\treeview-red.gif" />
+    <Content Include="Content\Images\word_logo.png" />
+    <Content Include="Content\Images\ajax-loading.gif" />
+    <Content Include="Content\Images\empty_expecteddocument.png" />
+    <Content Include="Content\Javascript\jquery.treeview.async.js" />
+    <Content Include="Views\Culture\CultureDropDown.ascx" />
+    <Content Include="Views\Dialogs\PopupRolesPermissions.aspx" />
+    <Content Include="Areas\Network\Views\Menus\Grid.ascx" />
+    <Content Include="Areas\Network\Views\Menus\ListFilter.ascx" />
+    <Content Include="Areas\Network\Views\OrganizationGroups\ListFilter.ascx" />
+    <Content Include="Areas\Network\Views\Organizations\ListFilter.ascx" />
+    <Content Include="Areas\Network\Views\OrganizationTypes\ListFilter.ascx" />
+    <Content Include="Areas\Network\Views\OrganizationTypes\ListTitle.ascx" />
+    <Content Include="Areas\Network\Views\OrganizationTypes\NewTypeAction.ascx" />
+    <Content Include="Areas\Network\Views\UserGroups\ListFilter.ascx" />
+    <Content Include="Views\Search\Criteria.ascx" />
+    <Content Include="Views\Search\CustomFieldCriteria.ascx" />
+    <Content Include="Views\Search\DocumentList.aspx" />
+    <Content Include="Views\Search\Edit.aspx" />
+    <Content Include="Views\Search\OrganizationList.aspx" />
+    <Content Include="Views\Shared\SelectPopup.Master" />
+    <Content Include="Areas\Document\Views\Home\Document.aspx" />
+    <Content Include="Views\Shared\CheckListPopup.Master" />
+    <Content Include="Views\Shared\SchemasGrid.ascx" />
+    <Content Include="Content\Images\excel.png" />
+    <Content Include="Content\Images\pdf.png" />
+    <Content Include="Content\Images\powerpoint.png" />
+    <Content Include="Content\Images\word.png" />
+    <Content Include="Content\Images\alert.png" />
+    <Content Include="Content\Images\file-closed.gif" />
+    <Content Include="Content\Images\folder_info.gif" />
+    <Content Include="Content\Images\ok.png" />
+    <Content Include="Areas\Network\Views\Schemas\ListFilter.ascx" />
+    <Content Include="Views\Shared\TwoColumn.Master" />
+    <Content Include="Views\Shared\ThreeColumn.Master" />
+    <Content Include="Views\Shared\ViewEntitySuperiorActions.ascx" />
+    <Content Include="Views\Shared\ViewPermissions.ascx" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="App_GlobalResources\Workflow.resx">
+      <Generator>GlobalResourceProxyGenerator</Generator>
+      <LastGenOutput>Workflow.Designer.cs</LastGenOutput>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="App_GlobalResources\Workflow.en.resx">
+      <Generator>GlobalResourceProxyGenerator</Generator>
+      <LastGenOutput>Workflow.en.designer.cs</LastGenOutput>
+    </Content>
+    <Content Include="Areas\Document\Views\CaseFolderPermissions\View.aspx" />
+    <Content Include="Areas\Document\Views\Documents\Notify.aspx" />
+    <Content Include="Areas\Network\Views\Configuration\PartnerPanel.aspx" />
+    <Content Include="Areas\Network\Views\Configuration\Version.aspx" />
+    <Content Include="Areas\Document\Views\CaseFolderWorkflow\Confirmation.aspx" />
+    <Content Include="Areas\Document\Views\CaseFolderWorkflow\View.aspx" />
+    <Content Include="Areas\Document\Views\DocumentPermissions\View.aspx" />
+    <Content Include="Areas\Document\Views\FolderPermission\View.aspx" />
+    <Content Include="Areas\Document\Views\Shared\DocumentEdit.ascx" />
+    <Content Include="Areas\Document\Views\Documents\ViewAndEdit.aspx" />
+    <Content Include="Areas\Network\Views\Organizations\ListTitle.ascx" />
+    <Content Include="Areas\Network\Views\Organizations\PopupOrganizationSelector.aspx" />
+    <Content Include="Areas\Network\Views\Schemas\SchemasPopup.aspx" />
+    <Content Include="Content\Images\archive.png" />
+    <Content Include="Content\Images\casefolder_locked.png" />
+    <Content Include="Content\Images\doclocked.png" />
+    <Content Include="Content\Images\emptycasefolder_locked.png" />
+    <Content Include="Content\Images\emptyfolder_locked.png" />
+    <Content Include="Content\Images\folder_locked.png" />
+    <Content Include="Content\Images\important.png" />
+    <Content Include="Content\Images\newrol.png" />
+    <Content Include="Content\Images\newUsersGroup.png" />
+    <Content Include="Content\Javascript\HomeFunctions.js" />
+    <Content Include="Content\Javascript\jquery.autocomplete.min.js" />
+    <Content Include="Views\AdvancedDialogs\AuthorizedUserListFilter.ascx" />
+    <Content Include="Views\AdvancedDialogs\AuthorizedUsersPopup.aspx" />
+    <Content Include="Views\Search\FileCriteria.ascx" />
+    <Content Include="Views\Shared\PartnerMenu.ascx" />
+    <Content Include="Content\Javascript\pdfobject.js" />
+    <Content Include="Views\Dialogs\LegalAdvice.aspx" />
+    <Content Include="Content\Javascript\PopupSchemas.js" />
+    <Content Include="Areas\Document\Views\Browser\DocumentMultipleSelector.aspx" />
+    <Content Include="Areas\Document\Views\CaseFolderTypes\Metadata.aspx" />
+    <Content Include="Areas\Document\Views\DocumentTypes\Metadata.aspx" />
+    <Content Include="Areas\Document\Views\Browser\NoFolders.aspx" />
+    <Content Include="Areas\Document\Views\Keywords\Edit.aspx" />
+    <Content Include="Areas\Document\Views\Keywords\List.aspx" />
+    <Content Include="Areas\Document\Views\Keywords\ListFilter.ascx" />
+    <Content Include="Areas\Document\Views\Keywords\PopupKeywords.aspx" />
+    <Content Include="Areas\Document\Views\Keywords\View.aspx" />
+    <Content Include="Areas\Document\Views\Shared\DocumentsGrid.ascx" />
+    <Content Include="Areas\Network\Views\Organizations\PopupOrganizations.aspx" />
+    <Content Include="Areas\Network\Views\Roles\PopupRoles.aspx" />
+    <Content Include="Areas\Network\Views\Roles\PopupRolesPermissions.aspx" />
+    <Content Include="Areas\Network\Views\StaticContentLog\List.aspx" />
+    <Content Include="Areas\Network\Views\OrganizationTypes\Metadata.aspx" />
+    <Content Include="Areas\Network\Views\OrganizationTypes\PopupOrganizationtypeSelector.aspx" />
+    <Content Include="Areas\Network\Views\SiteViews\Change.aspx" />
+    <Content Include="Areas\Network\Views\SiteViews\Edit.aspx" />
+    <Content Include="Areas\Network\Views\SiteViews\List.aspx" />
+    <Content Include="Areas\Network\Views\SiteViews\ListFilter.ascx" />
+    <Content Include="Areas\Network\Views\SiteViews\SiteViewDropDownList.aspx" />
+    <Content Include="Areas\Network\Views\SiteViews\View.aspx" />
+    <Content Include="Areas\Network\Views\Users\PopupUsers.aspx" />
+    <Content Include="Areas\Network\Views\UserTypes\Metadata.aspx" />
+    <Content Include="Views\Search\CultureStringCriteria.ascx" />
+    <Content Include="Views\Search\DateTimeCriteria.ascx" />
+    <Content Include="Views\Search\EntityTypeCriteria.ascx" />
+    <Content Include="Views\Search\List.aspx" />
+    <Content Include="Views\Search\MetadataCriteria.ascx" />
+    <Content Include="Views\Search\OrganizationsCriteria.ascx" />
+    <Content Include="Views\Search\RolesCriteria.aspx" />
+    <Content Include="Views\Search\SpecificMetaDataCriteria.ascx" />
+    <Content Include="Views\Search\StringCritera.ascx" />
+    <Content Include="Views\Search\UserGroupList.aspx" />
+    <Content Include="Views\Search\UserGroupsCriteria.ascx" />
+    <Content Include="Views\Search\WorkflowStateCriteria.ascx" />
+    <Content Include="Views\Search\WorkflowStates.ascx" />
+    <Content Include="Views\Shared\Error.aspx" />
+    <Content Include="Areas\Network\Views\Tasks\Tasks.ascx" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="App_GlobalResources\Core.de.resx">
+      <Generator>GlobalResourceProxyGenerator</Generator>
+      <LastGenOutput>Core.de.designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_GlobalResources\Core.fr.resx">
+      <Generator>GlobalResourceProxyGenerator</Generator>
+      <LastGenOutput>Core.fr.designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="App_GlobalResources\Messages.de.resx">
+      <Generator>GlobalResourceProxyGenerator</Generator>
+      <LastGenOutput>Messages.de.designer.cs</LastGenOutput>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="App_GlobalResources\Messages.fr.resx">
+      <Generator>GlobalResourceProxyGenerator</Generator>
+      <LastGenOutput>Messages.fr.designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="App_GlobalResources\Workflow.de.resx">
+      <Generator>GlobalResourceProxyGenerator</Generator>
+      <LastGenOutput>Workflow.de.designer.cs</LastGenOutput>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="App_GlobalResources\Workflow.fr.resx">
+      <Generator>GlobalResourceProxyGenerator</Generator>
+      <LastGenOutput>Workflow.fr.designer.cs</LastGenOutput>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="App_GlobalResources\Documents\Document.de.resx">
+      <Generator>GlobalResourceProxyGenerator</Generator>
+      <LastGenOutput>Document.de.designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_GlobalResources\Documents\Document.fr.resx">
+      <Generator>GlobalResourceProxyGenerator</Generator>
+      <LastGenOutput>Document.fr.designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="App_GlobalResources\Helps\Helps.de.resx">
+      <Generator>GlobalResourceProxyGenerator</Generator>
+      <LastGenOutput>Helps.de.designer.cs</LastGenOutput>
+    </Content>
+    <Content Include="App_GlobalResources\Helps\Helps.fr.resx">
+      <Generator>GlobalResourceProxyGenerator</Generator>
+      <LastGenOutput>Helps.fr.designer.cs</LastGenOutput>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="App_GlobalResources\News\News.de.resx">
+      <Generator>GlobalResourceProxyGenerator</Generator>
+      <LastGenOutput>News.de.designer.cs</LastGenOutput>
+    </Content>
+    <Content Include="App_GlobalResources\News\News.fr.resx">
+      <Generator>GlobalResourceProxyGenerator</Generator>
+      <LastGenOutput>News.fr.designer.cs</LastGenOutput>
+    </Content>
+    <Content Include="Areas\Document\Views\Documents\QuickNew.aspx" />
+    <Content Include="Areas\Document\Views\Tags\Step1.aspx" />
+    <Content Include="Areas\Document\Views\Tags\Step2.aspx" />
+    <Content Include="Areas\Document\Views\Tags\Step3.aspx" />
+    <Content Include="Content\Images\datosdocumento-recordno_fondo.gif" />
+    <Content Include="Content\Images\datosdocumento-recordyes_fondo.gif" />
+    <Content Include="Content\Images\hashno.png" />
+    <Content Include="Content\Images\hashyes.png" />
+    <Content Include="Content\Images\pdf-signed.png" />
+    <Content Include="Content\Images\pdf-signed_logo.png" />
+    <Content Include="Areas\Document\Views\Home\Invoice.aspx" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="App_GlobalResources\Configuration.resx">
+      <Generator>GlobalResourceProxyGenerator</Generator>
+      <SubType>Designer</SubType>
+      <LastGenOutput>Configuration.designer.cs</LastGenOutput>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="App_GlobalResources\Configuration.en.resx">
+      <Generator>GlobalResourceProxyGenerator</Generator>
+      <LastGenOutput>Configuration.en.designer.cs</LastGenOutput>
+    </Content>
+    <Content Include="Areas\Document\Views\Browser\FiscalClosureFolderSelection.aspx" />
+    <Content Include="Areas\Document\Views\Browser\PopupCaseFolderMultipleSelector.aspx" />
+    <Content Include="Areas\Document\Views\CaseFolderRelations\List.aspx" />
+    <Content Include="Areas\Document\Views\CaseFolders\ListFilter.ascx" />
+    <Content Include="Areas\Document\Views\DocumentStats\Statistics.aspx" />
+    <Content Include="Areas\Document\Views\Documents\ListFilter.ascx" />
+    <Content Include="Areas\Document\Views\Documents\PopupLink.aspx" />
+    <Content Include="Areas\Document\Views\FiscalClosure\Confirmation.aspx" />
+    <Content Include="Areas\Document\Views\FiscalClosure\SelectCertificate.aspx" />
+    <Content Include="Areas\Document\Views\FiscalClosure\SelectFolders.aspx" />
+    <Content Include="Areas\Network\Views\Fields\CurrencyField.ascx" />
+    <Content Include="Areas\Network\Views\Fields\NifField.ascx" />
+    <Content Include="Areas\Network\Views\Fields\EmailField.ascx" />
+    <Content Include="Areas\Network\Views\Fields\FileField.ascx" />
+    <Content Include="Areas\Network\Views\Fields\ImageField.ascx" />
+    <Content Include="Areas\Network\Views\Fields\StringField.ascx" />
+    <Content Include="Areas\Network\Views\Fields\UrlField.ascx" />
+    <Content Include="Areas\Network\Views\Fields\VideoField.ascx" />
+    <Content Include="Areas\Network\Views\DataImporter\CaseFolderList.ascx" />
+    <Content Include="Areas\Network\Views\DataImporter\DocumentList.ascx" />
+    <Content Include="Areas\Network\Views\DataImporter\FolderList.ascx" />
+    <Content Include="Areas\Network\Views\DataImporter\OrganizationList.ascx" />
+    <Content Include="Areas\Network\Views\DataImporter\RoleList.ascx" />
+    <Content Include="Areas\Network\Views\DataImporter\UserGroupList.ascx" />
+    <Content Include="Areas\Network\Views\DataImporter\UserList.ascx" />
+    <Content Include="Areas\Network\Views\SavedSearches\Edit.aspx" />
+    <Content Include="Areas\Network\Views\SavedSearches\List.aspx" />
+    <Content Include="Areas\Network\Views\SavedSearches\ListFilter.ascx" />
+    <Content Include="Areas\Network\Views\SavedSearches\View.aspx" />
+    <Content Include="Areas\Network\Views\Tasks\HomeUserTasks.ascx" />
+    <Content Include="Areas\Network\Views\Tasks\List.aspx" />
+    <Content Include="Areas\Network\Views\DataImporter\Export.aspx" />
+    <Content Include="Areas\Network\Views\DataImporter\Import.aspx" />
+    <Content Include="Areas\Document\Views\FileImporter\Import.aspx" />
+    <Content Include="Areas\Network\Views\OrganizationTypes\List.aspx" />
+    <Content Include="Areas\Network\Views\Users\ChangeUserType.aspx" />
+    <Content Include="Areas\News\Views\Articles\ArticleList.ascx" />
+    <Content Include="Content\Images\casefolder_small.png" />
+    <Content Include="Content\Images\emptycasefolder_small.png" />
+    <Content Include="Content\Images\emptyfolder_small.png" />
+    <Content Include="Content\Images\folder_small.png" />
+    <Content Include="Content\Images\importer.gif" />
+    <Content Include="Content\Images\record.png" />
+    <Content Include="Content\Images\showHiddenSchema.png" />
+    <Content Include="Content\Javascript\jquery-1.4.1-vsdoc.js" />
+    <Content Include="Content\Javascript\jquery-1.4.1.js" />
+    <Content Include="Content\Javascript\jquery-1.4.1.min-vsdoc.js" />
+    <Content Include="Content\Javascript\jquery-1.4.1.min.js" />
+    <Content Include="Content\Javascript\jquery-ui-1.8.custom.min.js" />
+    <Content Include="Content\Javascript\jquery.bgiframe.min.js" />
+    <Content Include="Content\Javascript\jquery.validate-vsdoc.js" />
+    <Content Include="Content\Javascript\jquery.validate.min-vsdoc.js" />
+    <Content Include="Content\Javascript\jquery.validate.min.js" />
+    <Content Include="Content\Javascript\MicrosoftMvcValidation.debug.js" />
+    <Content Include="Content\Javascript\MicrosoftMvcValidation.js" />
+    <Content Include="Content\Javascript\PopupLinkLib.js" />
+    <Content Include="Content\Javascript\SiteViewsFunctions.js" />
+    <Content Include="Views\Dialogs\ScriptsLocalizationPopupHome.ascx" />
+    <Content Include="Areas\Document\Views\Shared\MySpaceBox.ascx" />
+    <Content Include="Areas\Document\Views\Shared\QuickNewBox.ascx" />
+    <Content Include="Areas\Document\Views\Shared\SubFolderList.ascx" />
+    <Content Include="Areas\Document\Views\HomeDocument\Extranet.aspx" />
+    <Content Include="Views\Search\CriteriaTable.ascx" />
+    <Content Include="Views\Search\Query.ascx" />
+    <Content Include="Views\Shared\UserMenu.ascx" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{B4F97281-0DBD-4835-9ED8-7DFB966E87FF}" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="..\Adapting.DB\Load Example Data\E10-LoadCMSData.sql">
+      <Link>Scripts\E10-LoadCMSData.sql</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\Adapting.DB\Load Example Data\E20-loadDocumentData.sql">
+      <Link>Scripts\E20-loadDocumentData.sql</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Areas\Document\Views\PermissionReport\Report.aspx" />
+    <Content Include="Areas\Network\Views\Fields\TableField.ascx" />
+    <Content Include="Areas\Network\Views\Images\View.aspx" />
+    <Content Include="Areas\Network\Views\Roles\PopupSingleRole.aspx" />
+    <Content Include="Content\Javascript\PopupSelectFolderLib.js" />
+    <Content Include="document-api.svc" />
+    <Content Include="Views\Search\SearchUserBox.ascx" />
+    <Content Include="Views\Shared\SearchEntriesList.ascx" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Areas\Document\Views\Documents\PrintView.aspx" />
+    <Content Include="Areas\Document\Views\DocumentTypes\PopupDocumentTypeSelectionChangeCode.aspx" />
+    <Content Include="Areas\Document\Views\Folders\PopupDestinationFolderSelection.aspx" />
+    <Content Include="Areas\Document\Views\Folders\PopupFolderSelectionChangeCode.aspx" />
+    <Content Include="Areas\Document\Views\PermissionReport\SelectEntity.aspx" />
+    <Content Include="Areas\Document\Views\Shared\DocumentAnnexesGrid.ascx" />
+    <Content Include="Areas\Document\Views\Shared\DocumentRelationsGrid.ascx" />
+    <Content Include="Areas\Document\Views\Shared\DocumentVersionsGrid.ascx" />
+    <Content Include="Areas\Document\Views\Shared\DocumentView.ascx" />
+    <Content Include="Areas\Document\Views\Shared\DocumentWorkflowView.ascx" />
+    <Content Include="Areas\Mailing\Views\Mailings\Edit.aspx" />
+    <Content Include="Areas\Mailing\Views\Mailings\List.aspx" />
+    <Content Include="Areas\Mailing\Views\Mailings\ListFilter.ascx" />
+    <Content Include="Areas\Mailing\Views\Mailings\MailList.aspx" />
+    <Content Include="Areas\Mailing\Views\Mailings\Preview.aspx" />
+    <Content Include="Areas\Mailing\Views\Mailings\SendConfirmation.aspx" />
+    <Content Include="Areas\Mailing\Views\Mailings\View.aspx" />
+    <Content Include="Areas\Network\Views\MasterLists\Edit.aspx" />
+    <Content Include="Areas\Network\Views\MasterLists\List.aspx" />
+    <Content Include="Areas\Network\Views\MasterLists\ListFilter.ascx" />
+    <Content Include="Areas\Network\Views\MasterLists\View.aspx" />
+    <Content Include="Areas\Network\Views\Organizations\PopupSingleOrganization.aspx" />
+    <Content Include="Areas\Network\Views\Schemas\Grid.ascx" />
+    <Content Include="Areas\Network\Views\Templates\Edit.aspx" />
+    <Content Include="Areas\Network\Views\Templates\List.aspx" />
+    <Content Include="Areas\Network\Views\Templates\ListFilter.ascx" />
+    <Content Include="Areas\Network\Views\Templates\View.aspx" />
+    <Content Include="Areas\Network\Views\Users\AuthorizedUsersPopup.aspx" />
+    <Content Include="Areas\Network\Views\Users\PopupSingleUser.aspx" />
+    <Content Include="Content\Css\print.css" />
+    <Content Include="Content\Images\archive-casefolder.gif" />
+    <Content Include="Content\Images\archive-casefolder.png" />
+    <Content Include="Content\Images\archive.gif" />
+    <Content Include="Content\Images\casefolder_completed.gif" />
+    <Content Include="Content\Images\casefolder_completed.png" />
+    <Content Include="Content\Images\closed.png" />
+    <Content Include="Content\Images\complete.png" />
+    <Content Include="Content\Images\copy.png" />
+    <Content Include="Content\Images\count.png" />
+    <Content Include="Content\Images\ERP.png" />
+    <Content Include="Content\Images\finish.png" />
+    <Content Include="Content\Images\init.png" />
+    <Content Include="Content\Images\move.png" />
+    <Content Include="Content\Images\OCR.png" />
+    <Content Include="Content\Images\pending-casefolder.png" />
+    <Content Include="Content\Images\pending-document.png" />
+    <Content Include="Content\Images\publish.png" />
+    <Content Include="Content\Images\restart.png" />
+    <Content Include="Content\Images\review.png" />
+    <Content Include="Content\Images\unarchive-casefolder.png" />
+    <Content Include="Content\Images\unarchive.png" />
+    <Content Include="Content\Images\version.png" />
+    <Content Include="Content\Images\workflow-action.png" />
+    <Content Include="Content\Javascript\BrowserDocumentTypeLib.js" />
+    <Content Include="Content\Javascript\BrowserFolderLib.js" />
+    <Content Include="Content\Javascript\BrowserOrganizationLib.js" />
+    <Content Include="Content\Javascript\ListElementsFunctions.js" />
+    <Content Include="Content\Mailing\banner_1.jpg" />
+    <Content Include="Content\Mailing\pie_abajo.gif" />
+    <Content Include="Content\Mailing\pie_arriba.gif" />
+    <Content Include="Content\Mailing\pie_dcha.gif" />
+    <Content Include="Content\Mailing\pie_izqda.gif" />
+    <Content Include="Content\Javascript\ui.tabs.js" />
+    <Content Include="Views\Login\RenewPassword.aspx" />
+    <Content Include="Views\Login\RequestPassword.aspx" />
+    <Content Include="Views\Shared\SinglePopupSelector.Master" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="App_GlobalResources\Mailing\Mailing.resx">
+      <Generator>GlobalResourceProxyGenerator</Generator>
+      <LastGenOutput>Mailing.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Areas\Network\Views\Configuration\MailTest.aspx" />
+    <Content Include="Content\Images\cunyoentrada.png" />
+    <Content Include="Content\Images\cunyosalida.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="App_GlobalResources\Mailing\Mailing.de.resx">
+      <Generator>GlobalResourceProxyGenerator</Generator>
+      <LastGenOutput>Mailing.de.designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_GlobalResources\Mailing\Mailing.en.resx">
+      <Generator>GlobalResourceProxyGenerator</Generator>
+      <LastGenOutput>Mailing.en.designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_GlobalResources\Mailing\Mailing.fr.resx">
+      <Generator>GlobalResourceProxyGenerator</Generator>
+      <LastGenOutput>Mailing.fr.designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Areas\Document\Views\Browser\CaseBrowserDocumentMultipleSelector.aspx" />
+    <Content Include="Areas\Network\Views\Fields\ListFieldView.ascx" />
+    <Content Include="Areas\Network\Views\Fields\MasterListFieldView.ascx" />
+    <Content Include="Content\Xsd\workflow.xsd">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Areas\Components\Views\" />
+    <Folder Include="Indexes\" />
+    <Folder Include="Models\" />
+    <Folder Include="Views\Components\Shared\" />
+    <Folder Include="Views\Document\" />
+    <Folder Include="Views\Errors\" />
+    <Folder Include="Views\Network\" />
+    <Folder Include="Views\News\" />
+    <Folder Include="Views\Search\Shared\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Areas\Document\Views\Web.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Areas\Mailing\Views\Web.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Areas\Network\Views\Web.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Areas\News\Views\Web.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\Shared\_Site.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\Shared\_TwoColumn.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\Shared\_ThreeColumn.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Areas\Network\Views\TaskCategories\View.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Areas\Network\Views\TaskCategories\Edit.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Areas\Network\Views\TaskCategories\List.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Areas\Network\Views\TaskCategories\ListFilter.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\Shared\_CheckListPopup.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\Shared\PopupAuthorizationDenied.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Adapting.SpainRefund.Extensions\Adapting.SpainRefund.Extensions.csproj">
+      <Project>{2B8C5843-A268-4E04-85FA-C123A227BF0B}</Project>
+      <Name>Adapting.SpainRefund.Extensions</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="App_GlobalResources\Core.es-CO.resx">
+      <Generator>GlobalResourceProxyGenerator</Generator>
+      <LastGenOutput>Core.es-CO.designer.cs</LastGenOutput>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Areas\Document\Views\CaseFolders\ChangeCaseFolderType.cshtml" />    
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Areas\Document\Views\CaseFolders\Notify.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Areas\Network\Views\Contact\ContactEdit.cshtml" />
+    <Content Include="Areas\Network\Views\Contact\ContactPopup.cshtml" />
+    <Content Include="Areas\Network\Views\Contact\Edit.cshtml" />
+    <Content Include="Areas\Network\Views\Contact\List.cshtml" />
+    <Content Include="Areas\Network\Views\Contact\ListFilter.cshtml" />
+    <Content Include="Areas\Network\Views\Contact\SendContact.cshtml" />
+    <Content Include="Areas\Network\Views\Contact\ShowComments.cshtml" />
+    <Content Include="Areas\Network\Views\Contact\View.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Areas\Network\Views\License\License.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Areas\News\Views\Gallery\Edit.cshtml" />
+    <Content Include="Areas\News\Views\Gallery\List.cshtml" />
+    <Content Include="Areas\News\Views\Gallery\ListFilter.cshtml" />
+    <Content Include="Areas\News\Views\Gallery\View.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Areas\News\Views\WebPageAnnexes\Edit.cshtml" />
+    <Content Include="Areas\News\Views\WebPageAnnexes\List.cshtml" />
+    <Content Include="Areas\News\Views\WebPageAnnexes\View.cshtml" />
+    <Content Include="Areas\News\Views\WebPagePermissions\View.cshtml" />
+    <Content Include="Areas\News\Views\WebPageRelations\List.cshtml" />
+    <Content Include="Areas\News\Views\WebPages\Edit.cshtml" />
+    <Content Include="Areas\News\Views\WebPages\List.cshtml" />
+    <Content Include="Areas\News\Views\WebPages\ListFilter.cshtml" />
+    <Content Include="Areas\News\Views\WebPages\Page.cshtml" />
+    <Content Include="Areas\News\Views\WebPages\RelatedContents.cshtml" />
+    <Content Include="Areas\News\Views\WebPages\View.cshtml" />
+    <Content Include="Areas\News\Views\WebPageTypes\Edit.cshtml" />
+    <Content Include="Areas\News\Views\WebPageTypes\List.cshtml" />
+    <Content Include="Areas\News\Views\WebPageTypes\ListFilter.cshtml" />
+    <Content Include="Areas\News\Views\WebPageTypes\Metadata.cshtml" />
+    <Content Include="Areas\News\Views\WebPageTypes\View.cshtml" />
+    <Content Include="Areas\News\Views\WebPageWorkflow\Confirmation.cshtml" />
+    <Content Include="Areas\News\Views\WebPageWorkflow\View.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\Search\ContactList_.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\Shared\_SimplePopup.cshtml" />
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  -->
+  <Target Name="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(ProjectDir)\..\$(ProjectName)" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>False</AutoAssignPort>
+          <DevelopmentServerPort>52153</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://spndocument-local</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>http://abox2-3-local.adapting.net</CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+</Project>

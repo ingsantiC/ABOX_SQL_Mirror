@@ -1,0 +1,262 @@
+﻿@model Adapting.AboxReport.Models.AboxReportFormViewModel
+
+
+@using Adapting.Common.Culture;
+@using Adapting.Common.Util;
+
+@using Adapting.AboxReport.Helpers;
+
+@using Adapting.Core.Web;
+@using Adapting.Core.Web.Extensions;
+@using Adapting.Core.Contents;
+@using Adapting.Core.Metadata;
+@using Adapting.Core.Web.Extensions;
+@using Adapting.Core.Web.Settings;
+@using Adapting.Core.Web.Helpers;
+
+@using Adapting.Document.Domain;
+@using Adapting.Document.Domain;
+
+@using Adapting.Network.Web.Helpers;
+
+@using System;
+@using System.Threading;
+@using System.Web.Mvc.Html;
+@using Microsoft.Web.Mvc;
+
+@{
+    Layout = "~/Views/Shared/_ThreeColumn.cshtml";
+}
+
+@Html.Tabs(Model.LeftTabsActions, "tabs")
+@Html.Tabs(Model.RigthTabsActions, "tabs1")
+
+<div id="tabBasicData" class="tab-content">
+
+    <table>
+
+        <tr>
+            <td class="tcolumna1">@Html.Resource("AboxReport, Code"):</td>
+            <td class="tcolumna2">@Model.Item.Code</td>
+        </tr>
+
+        <tr>
+            <td class="tcolumna1">@Html.Resource("AboxReport, Name"):</td>
+            <td class="tcolumna2">@Model.Item.Name</td>
+        </tr>
+
+        <tr>
+            <td class="tcolumna1">@Html.Resource("Core, Category"):</td>
+            <td class="tcolumna2">
+                @if (Model.Item.AboxReportCategory != null)
+                {
+                    @Model.Item.AboxReportCategory.Name.ToString();
+                }
+            </td>
+        </tr>
+
+        <tr>
+            <td class="tcolumna1">@Html.Resource("AboxReport, AboxReportType"):</td>
+            <td class="tcolumna2">@Model.Item.AboxReportType.Name</td>
+        </tr>
+
+        <tr>
+            <td class="tcolumna1">@Html.Resource("AboxReport, Search"):</td>
+            <td class="tcolumna2">@Model.Item.SavedSearch.Name</td>
+        </tr>
+
+        <tr>
+            <td class="tcolumna1">@Html.Resource("AboxReport, GroupBy"):</td>
+            @{
+                var groupBy = string.Empty;
+                if (Model.Item.RowsOrder != null && Model.Item.RowsOrder.Any(x => x.OrderName == "GroupBy"))
+                {
+                    groupBy = string.Format("{0} > {1}", Model.Item.RowsOrder.Where(x => x.OrderName == "GroupBy").First().AboxReportTypeField.Field.Schema.Name.SingleString,
+                                                        Model.Item.RowsOrder.Where(x => x.OrderName == "GroupBy").First().AboxReportTypeField.Field.Name.SingleString);
+                }
+
+                <td class="tcolumna2">@groupBy</td>
+            }
+        </tr>
+
+        <tr>
+            <td class="tcolumna1">@Html.Resource("AboxReport, Sort"):</td>
+            @{
+                var order1 = string.Empty;
+                var sortType1 = string.Empty;
+                if (Model.Item.RowsOrder != null && Model.Item.RowsOrder.Any(x => x.OrderName == "Order1"))
+                {
+                    order1 = string.Format("{0} > {1}", Model.Item.RowsOrder.Where(x => x.OrderName == "Order1").First().AboxReportTypeField.Field.Schema.Name.SingleString,
+                                                        Model.Item.RowsOrder.Where(x => x.OrderName == "Order1").First().AboxReportTypeField.Field.Name.SingleString);
+
+                    sortType1 = Model.Item.RowsOrder.Where(x => x.OrderName == "Order1").First().SortType;
+
+                    if (sortType1 == "ascendant")
+                    {
+                        sortType1 = "Ascendente";
+                    }
+                    else
+                    {
+                        sortType1 = "Descendente";
+                    }
+                }
+
+                <td class="tcolumna2">@order1  -  @sortType1</td>
+            }
+        </tr>
+
+        <tr>
+            <td class="tcolumna1"></td>
+            @{
+                var order2 = string.Empty;
+                var sortType2 = string.Empty;
+                if (Model.Item.RowsOrder != null && Model.Item.RowsOrder.Any(x => x.OrderName == "Order2"))
+                {
+                    order2 = string.Format("{0} > {1}", Model.Item.RowsOrder.Where(x => x.OrderName == "Order2").First().AboxReportTypeField.Field.Schema.Name.SingleString,
+                                                          Model.Item.RowsOrder.Where(x => x.OrderName == "Order2").First().AboxReportTypeField.Field.Name.SingleString);
+
+                    sortType2 = Model.Item.RowsOrder.Where(x => x.OrderName == "Order2").First().SortType;
+
+                    if (sortType2 == "ascendant")
+                    {
+                        sortType2 = "Ascendente";
+                    }
+                    else
+                    {
+                        sortType2 = "Descendente";
+                    }
+                }
+
+                <td class="tcolumna2">@order2  -  @sortType2</td>
+            }
+        </tr>
+
+        <tr>
+            <td class="tcolumna1"></td>
+            @{
+                var order3 = string.Empty;
+                var sortType3 = string.Empty;
+                if (Model.Item.RowsOrder != null && Model.Item.RowsOrder.Any(x => x.OrderName == "Order3"))
+                {
+                    order3 = string.Format("{0} > {1}", Model.Item.RowsOrder.Where(x => x.OrderName == "Order3").First().AboxReportTypeField.Field.Schema.Name.SingleString,
+                                                           Model.Item.RowsOrder.Where(x => x.OrderName == "Order3").First().AboxReportTypeField.Field.Name.SingleString);
+
+                    sortType3 = Model.Item.RowsOrder.Where(x => x.OrderName == "Order3").First().SortType;
+
+                    if (sortType3 == "ascendant")
+                    {
+                        sortType3 = "Ascendente";
+                    }
+                    else
+                    {
+                        sortType3 = "Descendente";
+                    }
+                }
+
+                <td class="tcolumna2">@order3  -  @sortType3</td>
+            }
+        </tr>
+
+        <tr>
+            <td class="tcolumna1">
+                @Html.Resource("AboxReport, CheckPermissions"):
+            </td>
+            <td class="tcolumna2">
+                @if (Model.Item.CheckPermissions)
+                {
+                    @Html.Resource("Core, Yes")
+                }
+                else
+                {
+                    @Html.Resource("Core, No")
+                }
+            </td>
+        </tr>
+
+        <tr>
+            <td class="tcolumna1">
+                @Html.Resource("AboxReport, AllowSelection"):
+            </td>
+            <td class="tcolumna2">
+                @if (Model.Item.AllowSelection)
+                {
+                    @Html.Resource("Core, Yes")
+                }
+                else
+                {
+                    @Html.Resource("Core, No")
+                }
+            </td>
+        </tr>
+        <tr>
+            <td class="tcolumna1">@Html.Resource("AboxReport, AutomaticGenerate"):</td>
+            <td class="tcolumna2">
+                @if (Model.Item.AutomaticGenerate)
+                {
+                    @Html.Resource("Core, Yes")
+                }
+                else
+                {
+                    @Html.Resource("Core, No")
+                }
+            </td>
+        </tr>
+        <tr>
+            <td class="tcolumna1">@Html.Label(Model.Item, "dayWeek", Html.Resource("AboxReport, dayWeek")):</td>
+            <td class="tcolumna2">@Html.DrawDaysWeekSelected(Model.ListDayWeek)</td>
+        </tr>
+        <tr>
+            <td class="tcolumna1">@Html.Label(Model.Item, "dayMonth", Html.Resource("AboxReport, dayMonth")):</td>
+            <td class="tcolumna2">@Html.DrawDaysMonthSelected(Model.ListDayMonth)</td>
+        </tr>
+        <tr>
+            <td class="tcolumna1">@Html.Label(Model.Item, "TypeAnnex", Html.Resource("AboxReport, TypeAnnex")):</td>
+            <td class="tcolumna2">@Html.Label(Model.Item, "TypeAnnex", Model.Item.TypeAnnex)</td>
+        </tr>
+        <tr>
+            <td class="tcolumna1">@Html.Resource("AboxReport, EditSearch"):</td>
+            <td class="tcolumna2">
+                @if (Model.Item.EditSearch)
+                {
+                    @Html.Resource("Core, Yes")
+                }
+                else
+                {
+                    @Html.Resource("Core, No")
+                }
+            </td>
+        </tr>
+        <tr>
+            <td class="tcolumna1">
+                @Html.Resource("Document, DocumentType"):
+            </td>
+            <td class="tcolumna2">
+                @if (Model.Item.DocumentType != null)
+                {
+                    @Model.Item.DocumentType.Name.ToString();
+                    @Html.Image("~/Content/Images/help.png", Html.Resource("AboxReport, AboxReportDocumentTypeHelp"))
+                }
+            </td>
+        </tr>
+
+        <tr>
+            <td class="tcolumna1">@Html.Resource("AboxReport, Logo"):</td>
+            <td class="tcolumna2">
+                @AboxReportHelper.ShowReportLogo(Html, "aboxReportLogo", "AboxReports", "AboxReport", (Model.Item != null) ? Model.Item.Id.ToString() : string.Empty, "AboxReportLogo", string.Empty)
+            </td>
+        </tr>
+
+        <tr>
+            <td class="tcolumna1">@Html.Resource("AboxReport, Description"):</td>
+            <td class="tcolumna2">@Model.Item.Description</td>
+        </tr>
+
+    </table>
+
+</div>
+
+@Html.Partial("ViewActions", Model)
+
+@section OtherActionsContent{
+    @Html.DrawRelatedActionBox(Model.RelatedActions)
+}

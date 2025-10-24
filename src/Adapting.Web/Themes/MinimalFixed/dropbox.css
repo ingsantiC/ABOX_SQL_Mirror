@@ -1,0 +1,18 @@
+.filetree span.dropbox, .filetree span.file, .filetree span.tipomanual { padding: 1px 0 1px 20px; display: block; }
+.filetree span.dropbox {
+	background-image: url(../../Content/images/dropbox-open.png);
+	background-position: 0 0;
+	background-repeat: no-repeat;
+}
+.filetree li.expandable span.dropbox { 
+	background-image: url(../../Content/Images/dropbox-close.png);
+	background-position: 0 0;
+	background-repeat: no-repeat;
+}
+
+#dropbox {
+background-image: url(../../Content/Images/dropbx_banner.JPG);
+	background-position: 0 0;
+	background-repeat: no-repeat;
+	height:70px;
+}

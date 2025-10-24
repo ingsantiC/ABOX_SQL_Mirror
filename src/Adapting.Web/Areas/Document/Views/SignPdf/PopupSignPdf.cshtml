@@ -1,0 +1,94 @@
+﻿@{
+    ViewBag.Title = "popup";
+}
+
+@using Adapting.Core.Web.Extensions;
+@using Microsoft.Web.Mvc;
+@model Adapting.Document.Models.SignPdfViewModel
+
+
+@Html.Include().Scripts(new[] { "jquery-ui-1.8.20.custom.min.js" }).Render()
+
+<link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/SignPdf/css/style.css")">
+<link rel="stylesheet" type="text/css" href="@Url.Content("~/Content/SignPdf/css/pdf_viewer.css")">
+
+<input id="idDocument" type="hidden" value="@Model.IdDocument">
+<input id="idField" type="hidden" value="@Model.IdField">
+<input id="sucessSignature" type="hidden" value="@Html.Resource("Core, SigninComplete")">
+
+<div class="wrapper" id="wrapper-pdf">
+    <div class="content">
+        <div class="content-header" style="display:none;">
+            <div class="title-header">
+                <h2>PrivyID FSD WEB Old System.pdf</h2>
+            </div>
+
+        </div><!-- .content-header -->
+        <div class="document-toolbar-container-sticky">
+            <div class="document-toolbar">
+                <div class="d-flex justify-content-between align-items">
+                    <div class="d-block text-primary title-pdf">
+                        <h2 title="@Model.MainFileName" id='titleFile'></h2>
+                    </div>
+                    <div class="d-block text-primary pdf-tools">
+                        <div class="text-primary pdf-pagination">
+                            <span class="go-page">
+                                <input type="button" class="btn-toolbar-rounded btn-sm" id="initial" value="|<">
+                                <input type="button" class="btn-toolbar-rounded btn-sm" id="previous" value="<">
+                                <input type="button" class="btn-toolbar-rounded btn-sm" id="next" value=">">
+                                <input type="button" class="btn-toolbar-rounded btn-sm" id="last" value=">|">
+                            </span>
+                            <strong style="color: white !important;">Page</strong> <span class="page-current" id="pageNumber">1</span>/<span class="page-of" id="page_count"></span>
+                        </div><!-- .d-block -->
+                    </div><!-- .d-block -->
+                </div><!-- .justify-content-between -->
+            </div><!-- .document-toolbar -->
+        </div><!-- .document-toolbar -->
+
+        <div class="d-block actions">
+            <!--<input type="button" id="firmar" value="Firmar Documento">-->
+            @if (@Model.SignatureType.ToLower().Contains("mecánica"))
+            {
+                <input type="button" id="sign" value="@Html.Resource("Core, AddSignature") @Html.Resource("Core, Mechanics")">
+            }
+            else
+            {
+                <input type="button" id="sign" value="@Html.Resource("Core, AddSignature") @Html.Resource("Core, Digital")">
+            }
+        </div>
+
+        <div class="container-fluid">
+            <div class="row" style="cursor: inherit;">
+                <div class="col-lg-12">
+                    <div class="document-container">
+                        <div class="document-render" id="documentRender">
+                            <div id="text-layer" class="textLayer"></div>
+                        </div><!-- .document-render -->
+                    </div><!-- .document-container -->
+                </div><!-- .col-## -->
+            </div><!-- .row -->
+        </div><!-- .container-fluid -->
+    </div><!-- .content -->
+</div><!-- .wrapper -->
+<div id="passwordsignDiv" style="position:absolute; float:right; top:93%; right:50%"><br /><input type="password" class="passwordsign" id="password" style="border-color:red;" placeholder="Introduzca una Contraseña" /></div>
+<script type="text/javascript">
+	var base64Img = "@Model.SignatureImageBase64";
+    var pdfData = "@Model.MainFileBase64";
+	var urlPdfWork = '@Url.Content("~/Content/SignPdf/lib/pdfjs/pdf.worker.min.js")';
+    var urlSign = '@Url.Content("~/Document/SignPdf/SavePdf")';
+    if ($("#sign").val().toLowerCase().includes("mecánica")) {
+        urlSign = '@Url.Content("~/Document/SignPdf/SavePdfMec")';
+        $("#passwordsignDiv").hide();
+    }
+	var title= "@Model.MainFileName";
+	var result = title.substring(0, 30);
+
+	document.getElementById("titleFile").innerHTML = result+"...";
+
+</script>
+
+<!--<script type="text/javascript" src="@Url.Content("~/Content/JavaScript/jquery-1.7.0.min.js")"></script>-->
+<script type="text/javascript" src="@Url.Content("~/Content/SignPdf/lib/pdfjs/pdf.min.js")"></script>
+<script type="text/javascript" src="@Url.Content("~/Content/SignPdf/lib/interact/interact.min.js")"></script>
+<script type="text/javascript" src="@Url.Content("~/Content/SignPdf/pdf.config.js")"></script>
+@*<script type="text/javascript" src="@Url.Content("~/Content/SignPdf/signature.config.js")"></script>*@

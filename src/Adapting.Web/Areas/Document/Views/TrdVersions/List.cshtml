@@ -1,0 +1,70 @@
+﻿@model Adapting.Document.Models.TrdVersionsListViewModel
+
+@using Adapting.Core.Web.Extensions;
+@using Adapting.Network.Web.Helpers;
+@using Microsoft.Web.Mvc;
+@using MvcContrib.UI.Grid;
+@using Adapting.Document.Utils;
+
+@{
+    Layout = "~/Views/Shared/_ThreeColumn.cshtml";
+}
+
+@section Head {
+    @Html.AddScript(Url.Content("~/Content/Javascript/ListFunctions.js"))
+}
+
+@Html.Hidden("MessageToConfirmAction", @Html.Resource("Messages, MessageToConfirmAction"))
+
+@{using (Html.BeginForm("MultipleDelete", "TrdVersions", FormMethod.Post, new { id = "form", name = "form", enctype = "multipart/form-data" }))
+    {
+        <div id="" class="tab-content">
+            <div id="ListContent" dzone="dropzoneJsVersions">
+                <div class="Caccioneslistado">
+                    @Html.DrawMultipleActions(Url, Model.ButtonActions, Model.DropDownActions, Model.Items.Count(), "Caccionesmultiples")
+                    <div class="Caccionesindependientes">
+                        <button name="newTrdVersion"
+                                onclick="window.open('@Url.Action("New", "TrdVersions")')"
+                                type="button">
+                            @Html.Resource("Core, NewF") @Html.Resource("Document, version").ToLower()
+                        </button>
+                    </div>
+                </div>
+
+
+                @{ Html.Grid(Model.Items)
+                          .Columns(column =>
+                          {
+                              column.For(p => !p.IsActive && !ToolsTrdVersion.HasBeenActivated(p) ? Html.CheckThis(p.Id) : Html.Image(Url.Content("~/Content/Images/doclocked.png")).ToHtmlString()).Named("").Encode(false).HeaderAttributes(Class => "tcolumnapeq");
+                              column.For(p => !p.IsActive && !ToolsTrdVersion.HasBeenActivated(p) ? Html.EditViewLink(p.Name, "Show", "Edit", "TrdVersions", new { Id = p.Id }) : Html.ActionLink(p.Name, "Show", "TrdVersions", new { Id = p.Id }, null).ToHtmlString())
+                              .Encode(false).Named(Html.Resource("Core, Name"));
+                             // Icono para indicar la versión activa
+                             //column.For(p => Html.Image(Url.Content("~/Content/Images/ok.png"), "Última versión pública")).CellCondition(x => x.Active).Encode(false);
+                             // Muestra icono si la versión ya fue activada
+                             column.For(p => p.IsActive ? Html.Image(Url.Content("~/Content/Images/ok.png"), "Última versión pública").ToHtmlString() :
+                         ToolsTrdVersion.HasBeenActivated(p) ? Html.Image(Url.Content("~/Content/Images/archive.png"), "La version ya fue activada").ToHtmlString() : "").HeaderAttributes(Class => "tcolumnapeq", scope => "col").Encode(false);
+                              column.For(p => p.VersionLabel).Named(Html.Resource("Document, Version"));
+                              column.For(p => p.ActivationDate.HasValue ?  DateTime.SpecifyKind(p.ActivationDate.Value, DateTimeKind.Utc).ToLocalTime(): p.ActivationDate).Named(Html.Resource("Core, ActivationDate"));
+                              column.For(p => p.DateCreated.ToLocalTime()).Named(Html.Resource("Core, DateCreated"));
+                              column.For(p => p.DateModified.ToLocalTime()).Named(Html.Resource("Core, DateModified"));
+                              column.For(p => ToolsTrdVersion.DeleteEstructureString(p.Description)).Named(Html.Resource("Core, Description"));
+                              column.For(p => p.StartDateOfPeriod.HasValue ? DateTime.SpecifyKind(p.StartDateOfPeriod.Value, DateTimeKind.Utc).ToLocalTime() : p.StartDateOfPeriod).Named(Html.Resource("Core, StartDatePeriod"));
+                              column.For(p => p.EndDateOfPeriod.HasValue ? DateTime.SpecifyKind(p.EndDateOfPeriod.Value, DateTimeKind.Utc).ToLocalTime() : p.EndDateOfPeriod).Named(Html.Resource("Core, EndDatePeriod"));
+                          })
+                          .Render(); }
+
+                <div class="Caccioneslistado">
+                    @Html.DrawMultipleActions(Url, Model.ButtonActions, Model.DropDownActions, Model.Items.Count(), "Caccionesmultiples")
+                    <div class="Caccionesindependientes">
+                        <button name="newTrdVersion"
+                                onclick="window.open('@Url.Action("New", "TrdVersions")')"
+                                type="button">
+                            @Html.Resource("Core, NewF") @Html.Resource("Document, version").ToLower()
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    }
+}

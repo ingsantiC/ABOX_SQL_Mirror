@@ -1,0 +1,89 @@
+﻿@model Adapting.Network.Models.Forms.FormListViewModel
+
+@using Adapting.Core.Web.Extensions
+@using Adapting.Network.Web.Helpers
+@using Microsoft.Web.Mvc
+@using MvcContrib.Pagination
+@using Adapting.Core.Membership
+@using Adapting.Network.Domain
+@using MvcContrib
+@using MvcContrib.UI.Grid
+
+@{   
+    Layout = "~/Views/Shared/_ThreeColumn.cshtml";
+}
+
+@section Head{
+   @Html.Include().Scripts(new[] { "ListFunctions.js" }).Join().Compress().Render()
+}
+
+
+@using (Html.BeginForm("List", "Forms", FormMethod.Get))
+      {
+    <div id="Filtros">
+        <fieldset id="Filtroscampos1">           
+            <table id="filterTable" class="grid dosfields">
+                <tbody>
+                    <tr>
+                        <td class="tcolumna1">
+                            <label for="searchString">
+                                @Html.Resource("Core, Name")</label>
+                        </td>
+                        <td class="tcolumna2">
+                            @Html.TextBox("filterString")
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            @Html.SubmitButton("Search", Html.Resource("Core, ApplyFilter"))
+            
+            @if (Model.Filter.IsActive)
+             {
+                @Html.Button("RemoveFilter", Html.Resource("Core, ResetFilter"), HtmlButtonType.Button, string.Format("resetFilter();location.href='{0}'", Url.Action("ResetFilter", new { area = "Network", paseSize = Model.ListInfo.PageSize })))
+            }
+            
+            @Html.Hidden("orderBy", !string.IsNullOrEmpty(Model.ListInfo.SortColumn)?string.Format("{0},{1}",Model.ListInfo.SortColumn,Model.ListInfo.SortAscending.ToString().ToLower()):"")
+         </fieldset>
+    </div>
+    }
+
+    @using (Html.BeginForm("MultipleDelete", "Forms", FormMethod.Post, new { id = "form" }))
+      { 
+    <div id="ListContent">
+        <div class="Caccioneslistado">
+            @Html.DrawMultipleActions(Url, Model.ButtonActions, Model.DropDownActions, Model.Items.Count(), "Caccionesmultiples")
+            <div class="Caccionesindependientes">
+                @Html.Button("newForm", Html.Resource("Core, NewEntity", Html.Resource("Document, Form").ToLower()), HtmlButtonType.Button, "location.href='" + Url.Action("New") + "'")
+            </div>
+        </div>
+        @Html.ExtendedPager(Model.Items.AsPagination(Model.ListInfo.Page, Model.ListInfo.PageSize), Html.Resource("Document, Forms"), true, Model.Filter.IsActive)
+        @{
+            Html.Grid(Model.Items.AsPagination(Model.ListInfo.Page, Model.ListInfo.PageSize))
+                .Columns(column =>
+                             {
+                                 column.For(p => Html.CheckThis(p.Id)).Named(Html.CheckAll()).Encode(false).HeaderAttributes(new Hash(Class => "tcolumnapeq"));
+                                 column.For(p => !p.IsProtected || (p.IsProtected && (this.ViewContext.HttpContext.User.IsInRole(Role.SuperUser) || this.ViewContext.HttpContext.User.IsInRole(Role.Partner)))
+                                                 ? Html.EditViewLink(p.Name.SingleString, "Show", "Edit", "Forms", new { Id = p.Id, selectedTab = FormTabs.BasicData })
+                                                 : Html.ActionLink(p.Name.SingleString, "Show", "Forms", new { Id = p.Id, selectedTab=FormTabs.BasicData }, null).ToHtmlString()
+                                                 ).Encode(false).Named(Html.OrderbyLink(Html.Resource("Core, Name"), "Name"));
+                                 column.For(p => p.Code).Named(Html.OrderbyLink(Html.Resource("Core, Code"), "Code"));
+                                 column.For(p => Html.ParseDate(p.DateModified.ToLocalTime())).Named(Html.OrderbyLink(Html.Resource("Core, DateModified"), "DateModified"));
+                             })
+                             .Empty(string.Format("<span class=\"tdempty\" >{0}</span>", Html.Resource("Core, NoEntityFound", Html.Resource("Document, Forms").ToLower())))
+                             .Render(); 
+            
+        }
+        <div class="Caccioneslistado">
+            @Html.DrawMultipleActions(Url, Model.ButtonActions, Model.DropDownActions, Model.Items.Count(), "Caccionesmultiples")
+            <div class="Caccionesindependientes">
+                @Html.Button("newForm", Html.Resource("Core, NewEntity", Html.Resource("Document, Form").ToLower()), HtmlButtonType.Button, "location.href='" + Url.Action("New") + "'")
+            </div>
+        </div>
+        @Html.ExtendedPager(Model.Items.AsPagination(Model.ListInfo.Page, Model.ListInfo.PageSize), Html.Resource("Document, Forms"), false, Model.Filter.IsActive)
+    </div>
+}
+
+
+     @section OtherActionsContent{
+      @Html.DrawRelatedActionBox(Model.RelatedActions)  
+    }

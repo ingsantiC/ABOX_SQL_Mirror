@@ -1,0 +1,159 @@
+﻿@model Adapting.Network.Models.LicensingViewModel
+
+@using Adapting.Core.Web.Extensions;
+@using Adapting.Common.Licensing;
+@using Microsoft.Web.Mvc;
+
+
+@{
+    Layout = "~/Views/Shared/_TwoColumn.cshtml";
+}
+     
+<fieldset>
+    <legend>@Html.Resource("Core, BasicInformation")</legend>
+
+    @if (Model.License == null || Model.License.Status == null) {
+        <span>No hay datos sobre la licencia.</span>
+    } else {
+
+        <table class="grid">
+            <tr>
+                <td class="tcolumna1" style="width:150px">@Html.Resource("Core, State"):</td>
+                <td class="tcolumna2">@(Model.License.Status == "Valid" ? Html.Image("~/Content/Images/approve.png", Html.Resource("Core, Valid")) : Html.Image("~/Content/Images/reject.png", Model.License.Status))</td>
+            </tr>
+            @{ if (Model.License.IsValid)   {                
+                <tr>
+                    <td class="tcolumna1">@Html.Resource("Core, ExpirationDate"):</td>
+                    <td class="tcolumna2">@String.Format("{0:g}", Model.License.ExpirationDate)</td>
+                </tr>
+                <tr>
+                    <td class="tcolumna1">@Html.Resource("Document, Version"):</td>
+                    <td class="tcolumna2">@Model.License.Version</td>
+
+                </tr>
+                <tr>
+                    <td class="tcolumna1">@Html.Resource("Core, LimitUsageDays"):</td>
+                    <td class="tcolumna2">@(Model.License.LimitUsageDays == -1 ? "Ilimitado" : Model.License.LimitUsageDays.ToString())</td>
+                </tr>                
+                <tr>
+                    <td class="tcolumna1">@Html.Resource("Core, MaxActiveUsers"):</td>
+                    <td class="tcolumna2">@(Model.License.MaxActiveUsers == -1 ? "Ilimitado" : Model.License.MaxActiveUsers.ToString())</td>
+                </tr>
+                <tr>
+                    <td class="tcolumna1">@Html.Resource("Core, MaxPassiveUsers"):</td>
+                    <td class="tcolumna2">@(Model.License.MaxPassiveUsers == -1 ? "Ilimitado" : Model.License.MaxPassiveUsers.ToString())</td>
+                </tr>
+                <tr>
+                    <td class="tcolumna1">@Html.Resource("Core, MaxWebSites"):</td>
+                    <td class="tcolumna2">@(Model.License.MaxWebSites == -1 ? "Ilimitado" : Model.License.MaxWebSites.ToString())</td>
+                </tr>
+                <tr>
+                    <td class="tcolumna1">@Html.Resource("Core, MaxActivations"):</td>
+                    <td class="tcolumna2">@(Model.License.MaxActivations > 100 ? "Ilimitado" : Model.License.MaxActivations.ToString())</td>
+                </tr> 
+                
+                <tr>
+                    <td class="tcolumna1">Bloqueado a la máquina:</td>
+                    <td class="tcolumna2">@(string.IsNullOrEmpty(Model.License.LockedToMachineCode) ? "Ninguna" : Model.License.LockedToMachineCode)</td>
+                </tr>               
+               }
+            }
+        </table>
+    }
+</fieldset>
+
+ @{ if (Model.License != null && Model.License.IsValid)
+    {   
+<fieldset>
+    <legend>@Html.Resource("Core, CustomerData")</legend>
+
+    <table class="grid">
+            <tr>
+                <td class="tcolumna1" style="width:150px">Partner:</td>
+                <td class="tcolumna2">@Model.License.Partner</td>
+                <td class="tcolumna1" style="width:150px">@Html.Resource("Core, InstallationCode"):</td>
+                <td class="tcolumna2">@Model.License.InstallationCode</td>
+            </tr>
+            <tr>
+                <td class="tcolumna1">@Html.Resource("Core, Name"):</td>
+                <td class="tcolumna2">@Model.License.Customer</td>
+                <td class="tcolumna1">@Html.Resource("Core, InstallationName"):</td>
+                <td class="tcolumna2">@Model.License.InstallationName</td>
+            </tr>
+            <tr>
+                <td class="tcolumna1">@(string.Format("{0} ({1})", Html.Resource("Core, City"), Html.Resource("Core, Country"))):</td>
+                <td class="tcolumna2">@Model.License.Location</td>
+                <td class="tcolumna1">@Html.Resource("Core, MachineCode"):</td>
+                <td class="tcolumna2">@Model.License.LocalMachineCode</td>
+            </tr>            
+    </table>
+</fieldset>
+    }
+}
+
+@{ if (Model.License != null && Model.License.IsValid)
+   {
+        <fieldset>
+           <legend>@Html.Resource("Core, ActiveFeatures")</legend>
+
+            <table class="grid">
+                <tr>
+                    <td class="tcolumna1" style="width:150px">Document:</td>
+                    <td class="tcolumna2">@(Model.License.IsFeatureEnabled(LicenseFeatures.Document) ? Html.Image("~/Content/Images/approve.png", Html.Resource("Core, Yes")) : Html.Image("~/Content/Images/reject.png", Html.Resource("Core, No")))</td>
+                
+                    <td class="tcolumna1" style="width:150px">WebManager:</td>
+                    <td class="tcolumna2">@(@Model.License.IsFeatureEnabled(LicenseFeatures.WebManager) ? Html.Image("~/Content/Images/approve.png", Html.Resource("Core, Yes")) : Html.Image("~/Content/Images/reject.png", Html.Resource("Core, No")))</td>
+                </tr>
+                <tr>
+                    <td class="tcolumna1">@Html.Resource("Core, NewEntity", Html.Resource("Document, Workflow").ToLower()):</td>
+                    <td class="tcolumna2">@(@Model.License.IsFeatureEnabled(LicenseFeatures.NewWorkflows) ? Html.Image("~/Content/Images/approve.png", Html.Resource("Core, Yes")) : Html.Image("~/Content/Images/reject.png", Html.Resource("Core, No")))</td>
+                
+                    <td class="tcolumna1">Shop:</td>
+                    <td class="tcolumna2">@(@Model.License.IsFeatureEnabled(LicenseFeatures.Shop) ? Html.Image("~/Content/Images/approve.png", Html.Resource("Core, Yes")) : Html.Image("~/Content/Images/reject.png", Html.Resource("Core, No")))</td>
+                </tr>
+                <tr>
+                    <td class="tcolumna1">Campus:</td>
+                    <td class="tcolumna2">@(@Model.License.IsFeatureEnabled(LicenseFeatures.Campus) ? Html.Image("~/Content/Images/approve.png", Html.Resource("Core, Yes")) : Html.Image("~/Content/Images/reject.png", Html.Resource("Core, No")))</td>
+               
+                    <td class="tcolumna1">API WebServices:</td>
+                    <td class="tcolumna2">@(@Model.License.IsFeatureEnabled(LicenseFeatures.ApiWsCapture) ? Html.Image("~/Content/Images/approve.png", Html.Resource("Core, Yes")) : Html.Image("~/Content/Images/reject.png", Html.Resource("Core, No")))</td>
+                </tr>
+                <tr>
+                    <td class="tcolumna1">@Html.Resource("Core, NewEntity", Html.Resource("Document, DocumentType").ToLower()):</td>
+                    <td class="tcolumna2">@(@Model.License.IsFeatureEnabled(LicenseFeatures.NewDocumentTypes) ? Html.Image("~/Content/Images/approve.png", Html.Resource("Core, Yes")) : Html.Image("~/Content/Images/reject.png", Html.Resource("Core, No")))</td>
+               
+                    <td class="tcolumna1">@Html.Resource("Core, NewEntity", Html.Resource("Core, PassiveUser").ToLower()):</td>
+                    <td class="tcolumna2">@(@Model.License.IsFeatureEnabled(LicenseFeatures.NewPassiveUsers) ? Html.Image("~/Content/Images/approve.png", Html.Resource("Core, Yes")) : Html.Image("~/Content/Images/reject.png", Html.Resource("Core, No")))</td>
+                </tr>
+                <tr>
+                    <td class="tcolumna1">@Html.Resource("Core, NewEntity", Html.Resource("Core, SiteView").ToLower()):</td>
+                    <td class="tcolumna2">@(@Model.License.IsFeatureEnabled(LicenseFeatures.NewSites) ? Html.Image("~/Content/Images/approve.png", Html.Resource("Core, Yes")) : Html.Image("~/Content/Images/reject.png", Html.Resource("Core, No")))</td>
+                
+                    <td class="tcolumna1">@Html.Resource("Core, MultiLanguage"):</td>
+                    <td class="tcolumna2">@(@Model.License.IsFeatureEnabled(LicenseFeatures.MultiLanguage) ? Html.Image("~/Content/Images/approve.png", Html.Resource("Core, Yes")) : Html.Image("~/Content/Images/reject.png", Html.Resource("Core, No")))</td>
+                </tr>
+            </table>
+     
+        </fieldset>   
+   }
+}
+ 
+@using (Html.BeginForm("Register", ViewContext.RouteData.GetRequiredString("controller"), FormMethod.Post, new { id = "form" }))
+{
+    @Html.ValidationSummary(true, "Debe especificar un código de registro.")
+    <div>
+        <fieldset>
+            <legend>Nuevo código de registro</legend>
+
+            <div class="editor-field">
+                @Html.TextAreaFor(m => m.LicenseCode, 3, 120, new { Class = "text-box multi-line" })
+                @Html.ValidationMessageFor(m => m.LicenseCode)
+            </div>
+            <br />
+            <p>
+                <input type="submit" value="Registrar" />
+            </p>
+        </fieldset>
+    </div>
+}
+

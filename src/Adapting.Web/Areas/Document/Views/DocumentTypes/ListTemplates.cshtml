@@ -1,0 +1,80 @@
+﻿@model Adapting.Document.Models.DocumentTypeFormViewModel
+           
+@using Adapting.Network.Web.Helpers;
+@using Adapting.Network.Helpers;
+@using Adapting.Core.Web.Extensions;
+@using Microsoft.Web.Mvc;
+@using MvcContrib
+@using Adapting.Core.Template
+@using MvcContrib.Pagination
+@using MvcContrib.UI.Grid
+
+@{   
+    Layout = "~/Views/Shared/_ThreeColumn.cshtml";
+}
+
+@section Head{
+    
+@Html.Include().Scripts(new[] { "ListFunctions.js", "PopupLib.js", "PopupTemplates.js" }).Join().Compress().Render()
+
+}
+
+@Html.Tabs(Model.LeftTabsActions,"tabs")
+@Html.Tabs(Model.RigthTabsActions,"tabs1")
+    
+    <div id="" class="tab-content">
+        
+         @using (Html.BeginForm("SaveTemplate", "DocumentTypes", FormMethod.Post, new { id = "form" }))
+         {
+           @Html.Hidden("formId", Model.Item.Id)
+           @Html.Hidden("templateEntity",TemplateEntity.Form)
+
+            <div id="ListContent">
+                <div class="listadoentabs">
+                
+                 <div class="Caccioneslistado">
+                   
+                    @Html.DrawMultipleActions(Url, Model.ButtonActions, Model.DropDownActions, Model.Item.FormTemplates.Count(), "Caccionesmultiples")
+
+                    <div class="Caccionesindependientes">
+                      @Html.Button("newTemplate", Html.Resource("Core, AddEntity", Html.Resource("Core, Template")), HtmlButtonType.Button, string.Format("SelectTemplate('{0}')", Url.Action("SaveTemplates", "DocumentTypes", new { area = "Document", Id = Model.Item.Id })))
+                    </div>
+                </div> 
+                
+                <div id="ajaxTemplatesGrid">
+                    @{ Html.Grid(Model.TemplateListViewModel.Items.ToList().AsPagination(Model.TemplateListViewModel.ListInfo.Page, Model.TemplateListViewModel.ListInfo.PageSize))
+                    .Columns(column =>
+                                 {
+                                     column.For(p => Html.CheckThis(p.Id).ToString()).Named(Html.CheckAll()).Encode(false).HeaderAttributes(new Hash(Class => "tcolumnapeq"));
+                                     column.For(p => Html.ActionLink(p.Name, "Show", "Templates", new {id = p.Id, area = "Network"}, null)).Encode(false).Named(Html.Resource("Core, Template"));
+                                     column.For(p => p.Code).Named(Html.OrderbyLink(Html.Resource("Core,Code"), "Code"));
+                                     column.For(p => p.DateCreated).Named(Html.OrderbyLink(Html.Resource("Core, Date"), "date"));
+                                     column.For(p => TemplateHelper.GetTemplateFileExtension(p.TemplateFiles)).Named(Html.OrderbyLink(Html.Resource("Core, TemplateExtension"), "extension"));
+                                 })
+                    .Empty(string.Format("<span class=\"tdempty\" >{0}</span>", Html.Resource("Document, NoTemplatesForForm")))
+                    .Render(); }
+
+                @Html.ExtendedPager(Model.TemplateListViewModel.Items.AsPagination(Model.TemplateListViewModel.ListInfo.Page, Model.TemplateListViewModel.ListInfo.PageSize), Html.Resource("Core, Templates"), false, false)
+                </div>
+                   
+                <div class="Caccioneslistado">
+                    @Html.DrawMultipleActions(Url, Model.ButtonActions, Model.DropDownActions, Model.Item.FormTemplates.Count(), "Caccionesmultiples")
+
+                    <div class="Caccionesindependientes">
+                      @Html.Button("newTemplate", Html.Resource("Core, AddEntity", Html.Resource("Core, Template")), HtmlButtonType.Button, string.Format("SelectTemplate('{0}')", Url.Action("SaveTemplates", "DocumentTypes", new { area = "Document", Id = Model.Item.Id })))
+                    </div>
+                </div> 
+            </div>
+           
+        </div> 
+         }       
+    </div>
+
+    @{Html.RenderPartial("ViewEntitySuperiorActions", Model);}
+    
+    
+    <div id="PopupTemplates" title="@Html.Resource("Core, SelectTemplates")"></div>
+
+     @section OtherActionsContent{
+      @Html.DrawRelatedActionBox(Model.RelatedActions)  
+    }

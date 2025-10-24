@@ -1,0 +1,73 @@
+﻿@model Adapting.Network.Models.ContactListViewModel
+           
+@using Adapting.Network.Web.Helpers;
+@using MvcContrib.Pagination;
+@using MvcContrib.UI.Grid;
+@using Adapting.Core.Web.Extensions;
+@using Microsoft.Web.Mvc;
+
+@{   
+    Layout = "~/Views/Shared/_ThreeColumn.cshtml";
+}
+
+@section Head{
+ @Html.AddScript(Url.Content("~/Content/Javascript/ui.datepicker-es.js"), Url.Content("~/Content/Javascript/ListFunctions.js"))
+}
+
+ @using (Html.BeginForm("Search", "Search", new { area="Network" }, FormMethod.Get))
+   {
+    <div id="Busqueda">
+        @Html.Hidden("module", "Network")
+        @{Html.RenderAction("LoadSearchBox", "Search", new { area = "Network", module = "Network", entity = "Contact" });}
+    </div>
+    }
+
+@using (Html.BeginForm("List", "Contact", FormMethod.Get)){
+    <div id="Filtros">
+        <fieldset id="Filtroscampos1">
+            @{ Html.RenderPartial("ListFilter", Model.Filter); }
+            @Html.Hidden("orderBy", !string.IsNullOrEmpty(Model.ListInfo.SortColumn)?string.Format("{0},{1}",Model.ListInfo.SortColumn,Model.ListInfo.SortAscending.ToString().ToLower()):"")           
+       
+            @Html.SubmitButton("Apply", Html.Resource("Core, ApplyFilter"))
+
+            @Html.Button("Remove", Html.Resource("Core, ResetFilter"), HtmlButtonType.Button, "resetFilter();location.href='ResetFilter'")
+         </fieldset>
+    </div>
+    }
+
+     @using (Html.BeginForm("MultipleDelete", "Contact", FormMethod.Post, new { id = "form" }))
+     {
+        <div id="ListContent">
+        <div class="Caccioneslistado">
+            @Html.DrawMultipleActions(Url, Model.ButtonActions, Model.DropDownActions, Model.Items.Count(), "Caccionesmultiples")
+            <div class="Caccionesindependientes">
+                @Html.Button("newContact", string.Format("{0} {1}", Html.Resource("Core, New"), Html.Resource("Core, Contact")), HtmlButtonType.Button, "location.href='" + Url.Action("New") + "'")
+            </div>
+        </div>
+        @Html.ExtendedPager(Model.Items.AsPagination(Model.ListInfo.Page, Model.ListInfo.PageSize), Html.Resource("Core, Contacts"), true, false)
+        
+        @{ Html.Grid(Model.Items.AsPagination(Model.ListInfo.Page, Model.ListInfo.PageSize))
+               .Columns(column =>
+                            {
+                                column.For(p => Html.CheckThis(p.Id)).Named(Html.CheckAll()).Encode(false).HeaderAttributes(Class => "tcolumnapeq");
+                                column.For(p => Html.EditViewLink(string.Format("{0} {1}",p.FirstName, p.LastName), "Show", "Edit", "Contact", new { Id = p.Id })).Named(Html.OrderbyLink(Html.Resource("Core, Name"), "Name")).Encode(false);
+                                column.For(p => p.Code).Named(Html.OrderbyLink(Html.Resource("Core, Code"), "Code"));
+                                column.For(p => Html.Resource(string.Format("Core,{0}", p.Origen))).Named(Html.Resource("Core, Origen"));
+                            })
+               .Empty(string.Format("<span class=\"tdempty\" >{0}</span>", Html.Resource("Core, NoContacts")))
+               .Render(); }
+
+        <div class="Caccioneslistado">
+            @Html.DrawMultipleActions(Url, Model.ButtonActions, Model.DropDownActions, Model.Items.Count(), "Caccionesmultiples")
+            <div class="Caccionesindependientes">
+                @Html.Button("newContact", string.Format("{0} {1}", Html.Resource("Core, New"), Html.Resource("Core, Contact")), HtmlButtonType.Button, "location.href='" + Url.Action("New") + "'")
+            </div>
+        </div>
+
+        @Html.ExtendedPager(Model.Items.AsPagination(Model.ListInfo.Page, Model.ListInfo.PageSize), Html.Resource("Core, Contacts"), false, false)
+        </div>
+    }
+
+     @section OtherActionsContent{
+      @Html.DrawRelatedActionBox(Model.RelatedActions)  
+    }

@@ -1,0 +1,64 @@
+﻿@model Adapting.Network.Models.ContactFormViewModel
+           
+@using Adapting.Core.Web.Extensions
+@using Adapting.Core.Web.Settings
+
+@{
+    Layout = "~/Views/Shared/_SimplePopup.cshtml";
+}
+
+@section Content{
+    @using (Html.BeginForm("SendContact", "Contact", new { }, FormMethod.Post, new { Id = "contactForm" }))
+    {
+
+        <table>
+            <tr>
+                <td class="tcolumna1">@Html.S("Name")*
+                </td>
+                <td class="tcolumna2">
+                    @Html.TextBox("firstName", null, new { size = "60", Class="contactName" })
+                    @Html.ValidationMessage("firstName")
+                </td>
+            </tr>
+            <tr>
+                <td class="tcolumna1">@Html.S("LastName")*
+                </td>
+                <td class="tcolumna2">
+                    @Html.TextBox("lastName", null, new { size = "60", Class = "contactName" })
+                    @Html.ValidationMessage("lastName")
+                </td>
+            </tr>
+            <tr>
+                <td class="tcolumna1">@Html.S("Email")*
+                </td>
+                <td class="tcolumna2">
+                    @Html.TextBox("email", null, new { size = "60", Class = "contactEmail" })
+                    @Html.ValidationMessage("email")
+                </td>
+            </tr>
+            <tr>
+                <td class="tcolumna1">@Html.S("Subject")
+                </td>
+                <td class="tcolumna2">@Html.TextBox("subject", null, new { size = "80", Class = "contactSubject" })
+                </td>
+            </tr>
+            <tr>
+                <td class="tcolumna1">@Html.S("Description")
+                </td>
+                <td class="tcolumna2">@Html.TextArea("body", null, 10, 80, null)
+                </td>
+            </tr>
+             <tr>
+                <td></td>
+                <td class="tcolumna2">
+                    @Html.CheckBox("lopd") &nbsp;
+                    @Html.Resource("Core, ReceiveNotificationsAccount")
+                </td>
+            </tr>
+        </table>
+        
+        <div class="clausula">
+            @Html.Resource("Core, LOPD", GlobalSettings.Current.Client, GlobalSettings.Current.Address)
+        </div>
+    }
+}

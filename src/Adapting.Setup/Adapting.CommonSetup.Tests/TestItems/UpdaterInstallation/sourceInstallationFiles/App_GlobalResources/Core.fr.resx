@@ -1,0 +1,1599 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Phone" xml:space="preserve">
+    <value>Téléphone</value>
+  </data>
+  <data name="Range" xml:space="preserve">
+    <value>Gamme</value>
+  </data>
+  <data name="String" xml:space="preserve">
+    <value>Texte court</value>
+  </data>
+  <data name="PerPage" xml:space="preserve">
+    <value>par page</value>
+  </data>
+  <data name="Type" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="ModifyBy" xml:space="preserve">
+    <value>Mise à jour par</value>
+  </data>
+  <data name="View" xml:space="preserve">
+    <value>Affichage</value>
+  </data>
+  <data name="SubMenuEntry" xml:space="preserve">
+    <value>Sous-entrée</value>
+  </data>
+  <data name="TypeName" xml:space="preserve">
+    <value>Tapez le nom de</value>
+  </data>
+  <data name="Parameters" xml:space="preserve">
+    <value>Paramètres</value>
+  </data>
+  <data name="Lock" xml:space="preserve">
+    <value>Lock</value>
+  </data>
+  <data name="Show" xml:space="preserve">
+    <value>Montrer</value>
+  </data>
+  <data name="Fields" xml:space="preserve">
+    <value>Domaines</value>
+  </data>
+  <data name="Visible" xml:space="preserve">
+    <value>Visible pour:</value>
+  </data>
+  <data name="AllGroups" xml:space="preserve">
+    <value>Tous les groupes ...</value>
+  </data>
+  <data name="Organizations" xml:space="preserve">
+    <value>Organisations</value>
+  </data>
+  <data name="Image" xml:space="preserve">
+    <value>Image</value>
+  </data>
+  <data name="Action" xml:space="preserve">
+    <value>Action</value>
+  </data>
+  <data name="Fax" xml:space="preserve">
+    <value>Fax</value>
+  </data>
+  <data name="Drop" xml:space="preserve">
+    <value>Déposez ici</value>
+  </data>
+  <data name="Init" xml:space="preserve">
+    <value>Initial</value>
+  </data>
+  <data name="Contact" xml:space="preserve">
+    <value>Contact</value>
+  </data>
+  <data name="Editable" xml:space="preserve">
+    <value>Modifiable par:</value>
+  </data>
+  <data name="LegalAdvice" xml:space="preserve">
+    <value>Conseils juridiques</value>
+  </data>
+  <data name="CreateDocument" xml:space="preserve">
+    <value>Créer un document</value>
+  </data>
+  <data name="None" xml:space="preserve">
+    <value>Aucun</value>
+  </data>
+  <data name="To" xml:space="preserve">
+    <value>Jusqu'à</value>
+  </data>
+  <data name="Flash" xml:space="preserve">
+    <value>Flash</value>
+  </data>
+  <data name="ShowIn" xml:space="preserve">
+    <value>Afficher dans</value>
+  </data>
+  <data name="Inactive" xml:space="preserve">
+    <value>Mobilité Réduite</value>
+  </data>
+  <data name="Url" xml:space="preserve">
+    <value>URL Web</value>
+  </data>
+  <data name="Username" xml:space="preserve">
+    <value>Nom d'utilisateur</value>
+  </data>
+  <data name="SubMenuEntries" xml:space="preserve">
+    <value>Sous-entrées</value>
+  </data>
+  <data name="UserType" xml:space="preserve">
+    <value>Type d'utilisateur</value>
+  </data>
+  <data name="AllSystem" xml:space="preserve">
+    <value>Tout le Core</value>
+  </data>
+  <data name="Domain" xml:space="preserve">
+    <value>Domaine</value>
+  </data>
+  <data name="AddEntry" xml:space="preserve">
+    <value>Ajouter une entrée</value>
+  </data>
+  <data name="UserTypes" xml:space="preserve">
+    <value>User types</value>
+  </data>
+  <data name="SwitchSiteView" xml:space="preserve">
+    <value>Switch view site</value>
+  </data>
+  <data name="Role" xml:space="preserve">
+    <value>Rôle</value>
+  </data>
+  <data name="NoTasks" xml:space="preserve">
+    <value>N tâches disponibles</value>
+  </data>
+  <data name="and" xml:space="preserve">
+    <value>et</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Sauver</value>
+  </data>
+  <data name="MoreFilters" xml:space="preserve">
+    <value>Autres filtres</value>
+  </data>
+  <data name="Notify" xml:space="preserve">
+    <value>Avertissez</value>
+  </data>
+  <data name="Continue" xml:space="preserve">
+    <value>Continuer</value>
+  </data>
+  <data name="ModifiedOrder" xml:space="preserve">
+    <value>Séquence correctement mis à jour</value>
+  </data>
+  <data name="SiteViewsDefinition" xml:space="preserve">
+    <value>Plusieurs sites peuvent être definées pour fins differents</value>
+  </data>
+  <data name="ShowEnabled" xml:space="preserve">
+    <value>Afficher permis</value>
+  </data>
+  <data name="Enable" xml:space="preserve">
+    <value>Activer</value>
+  </data>
+  <data name="New" xml:space="preserve">
+    <value>Nouveau</value>
+  </data>
+  <data name="SelectListRoles" xml:space="preserve">
+    <value>Sélectionnez dans la liste rôle</value>
+  </data>
+  <data name="Categories" xml:space="preserve">
+    <value>Catégories</value>
+  </data>
+  <data name="SearchIn" xml:space="preserve">
+    <value>Recherche dans</value>
+  </data>
+  <data name="BackToList" xml:space="preserve">
+    <value>Retour à la liste</value>
+  </data>
+  <data name="Workflow" xml:space="preserve">
+    <value>Workflow</value>
+  </data>
+  <data name="Schemas" xml:space="preserve">
+    <value>Schémas</value>
+  </data>
+  <data name="DefaultValue" xml:space="preserve">
+    <value>La valeur par défaut</value>
+  </data>
+  <data name="DateModified" xml:space="preserve">
+    <value>Dernière modification</value>
+  </data>
+  <data name="AlertDisable" xml:space="preserve">
+    <value>Utilisateurs sélectionnés seront désactivés. Voulez-vous continuer?</value>
+  </data>
+  <data name="SelectListSchemes" xml:space="preserve">
+    <value>Sélectionnez dans la liste de schémas de métadonnées</value>
+  </data>
+  <data name="NumSubLists" xml:space="preserve">
+    <value>Nb. de sous-listes:</value>
+  </data>
+  <data name="Print" xml:space="preserve">
+    <value>Imprimer</value>
+  </data>
+  <data name="Preferences" xml:space="preserve">
+    <value>Préférences</value>
+  </data>
+  <data name="UpPosition" xml:space="preserve">
+    <value>Déplacer vers le haut</value>
+  </data>
+  <data name="Parent" xml:space="preserve">
+    <value>Parent</value>
+  </data>
+  <data name="SearchItem" xml:space="preserve">
+    <value>Recherche {0}</value>
+  </data>
+  <data name="AllUserGroups" xml:space="preserve">
+    <value>Tous les groupes d'utilisateurs ...</value>
+  </data>
+  <data name="Format" xml:space="preserve">
+    <value>Format</value>
+  </data>
+  <data name="SeeMore" xml:space="preserve">
+    <value>Voir plus</value>
+  </data>
+  <data name="IntroduceWord" xml:space="preserve">
+    <value>Entrez un mot ...</value>
+  </data>
+  <data name="HideFilters" xml:space="preserve">
+    <value>Masquer les filtres</value>
+  </data>
+  <data name="Create" xml:space="preserve">
+    <value>Nouveau</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="NoRegistredActions" xml:space="preserve">
+    <value>Aucun recours enregistrés</value>
+  </data>
+  <data name="Hidden" xml:space="preserve">
+    <value>Hidden</value>
+  </data>
+  <data name="FollowingCriterias" xml:space="preserve">
+    <value>critères suivants</value>
+  </data>
+  <data name="Dates" xml:space="preserve">
+    <value>Dates</value>
+  </data>
+  <data name="MenuEntries" xml:space="preserve">
+    <value>Entrées du menu</value>
+  </data>
+  <data name="Up" xml:space="preserve">
+    <value>Vers le haut</value>
+  </data>
+  <data name="Yes" xml:space="preserve">
+    <value>Oui</value>
+  </data>
+  <data name="HighPriority" xml:space="preserve">
+    <value>Haut</value>
+  </data>
+  <data name="Unblocked" xml:space="preserve">
+    <value>Unlocked</value>
+  </data>
+  <data name="Users" xml:space="preserve">
+    <value>Utilisateurs</value>
+  </data>
+  <data name="BackTo" xml:space="preserve">
+    <value>Retour à la {0}</value>
+  </data>
+  <data name="Organization" xml:space="preserve">
+    <value>Organisation</value>
+  </data>
+  <data name="Contents" xml:space="preserve">
+    <value>Sommaire</value>
+  </data>
+  <data name="MoreActions" xml:space="preserve">
+    <value>Plus d'actions</value>
+  </data>
+  <data name="DropDownList" xml:space="preserve">
+    <value>Liste déroulante</value>
+  </data>
+  <data name="Coin" xml:space="preserve">
+    <value>Monnaie</value>
+  </data>
+  <data name="Deactivate" xml:space="preserve">
+    <value>Désactiver</value>
+  </data>
+  <data name="Theme" xml:space="preserve">
+    <value>Thème</value>
+  </data>
+  <data name="IndividualPermissions" xml:space="preserve">
+    <value>Des autorisations individuelles</value>
+  </data>
+  <data name="Found" xml:space="preserve">
+    <value>Trouvé</value>
+  </data>
+  <data name="SelectSchemes" xml:space="preserve">
+    <value>Sélectionner les schémas de métadonnées</value>
+  </data>
+  <data name="Value" xml:space="preserve">
+    <value>Valeur</value>
+  </data>
+  <data name="SelectListOrganizations" xml:space="preserve">
+    <value>Sélectionnez dans la liste organisation</value>
+  </data>
+  <data name="UserGroups" xml:space="preserve">
+    <value>Groupes d'utilisateurs</value>
+  </data>
+  <data name="ShowDisabled" xml:space="preserve">
+    <value>Personnes handicapées Voir</value>
+  </data>
+  <data name="ExportXml" xml:space="preserve">
+    <value>Exporter vers XML</value>
+  </data>
+  <data name="Hierarchy" xml:space="preserve">
+    <value>Hierarchy</value>
+  </data>
+  <data name="Filters" xml:space="preserve">
+    <value>Filtres</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="NumEntity" xml:space="preserve">
+    <value>N ° {0}</value>
+  </data>
+  <data name="InheritedPermissions" xml:space="preserve">
+    <value>Hérité des autorisations</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Recherche</value>
+  </data>
+  <data name="RememberMe" xml:space="preserve">
+    <value>Se souvenir de moi sur cet ordinateur</value>
+  </data>
+  <data name="SelectAll" xml:space="preserve">
+    <value>Sélectionner l'ensemble des</value>
+  </data>
+  <data name="ApplyFilter" xml:space="preserve">
+    <value>Appliquer le filtre</value>
+  </data>
+  <data name="SaveConfig" xml:space="preserve">
+    <value>Sauver la configuration</value>
+  </data>
+  <data name="DefaultRoute" xml:space="preserve">
+    <value>Route par défaut</value>
+  </data>
+  <data name="OrganizationTypes" xml:space="preserve">
+    <value>Types d'organisations</value>
+  </data>
+  <data name="NewFEntity" xml:space="preserve">
+    <value>Nouvelle {0}</value>
+  </data>
+  <data name="Photo" xml:space="preserve">
+    <value>Photo</value>
+  </data>
+  <data name="Administration" xml:space="preserve">
+    <value>Administration</value>
+  </data>
+  <data name="NotStarted" xml:space="preserve">
+    <value>Non commencé</value>
+  </data>
+  <data name="Roles" xml:space="preserve">
+    <value>Rôles</value>
+  </data>
+  <data name="NoItemSelected" xml:space="preserve">
+    <value>Désolé, vous devez vérifier certains éléments de la liste</value>
+  </data>
+  <data name="Source" xml:space="preserve">
+    <value>Source</value>
+  </data>
+  <data name="DeletePhoto" xml:space="preserve">
+    <value>Supprimer la photo</value>
+  </data>
+  <data name="Radio" xml:space="preserve">
+    <value>Radio</value>
+  </data>
+  <data name="Different" xml:space="preserve">
+    <value>Différent de</value>
+  </data>
+  <data name="MyTasks" xml:space="preserve">
+    <value>Mes tâches</value>
+  </data>
+  <data name="ListPublished" xml:space="preserve">
+    <value>Publié</value>
+  </data>
+  <data name="LastDays" xml:space="preserve">
+    <value>Dernière mise à jour {0}</value>
+  </data>
+  <data name="Menu" xml:space="preserve">
+    <value>Menu</value>
+  </data>
+  <data name="ViewAndEdit" xml:space="preserve">
+    <value>Afficher et modifier</value>
+  </data>
+  <data name="SelectFieldDuplicate" xml:space="preserve">
+    <value>Sélectionnez un champ à double de la liste</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>Mot de passe</value>
+  </data>
+  <data name="EventLog" xml:space="preserve">
+    <value>Événements registrées</value>
+  </data>
+  <data name="Disable" xml:space="preserve">
+    <value>Désactiver</value>
+  </data>
+  <data name="Values" xml:space="preserve">
+    <value>Valeurs</value>
+  </data>
+  <data name="SystemDefinition" xml:space="preserve">
+    <value>Gère la plate-forme d'entités de base et outils</value>
+  </data>
+  <data name="Criteria" xml:space="preserve">
+    <value>Critères</value>
+  </data>
+  <data name="NormalPriority" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="Activate" xml:space="preserve">
+    <value>Activer</value>
+  </data>
+  <data name="File" xml:space="preserve">
+    <value>Fichier</value>
+  </data>
+  <data name="ResetFilter" xml:space="preserve">
+    <value>Reset Filter</value>
+  </data>
+  <data name="Characters" xml:space="preserve">
+    <value>Personnages</value>
+  </data>
+  <data name="SelectLanguage" xml:space="preserve">
+    <value>Sélectionnez une langue</value>
+  </data>
+  <data name="CustomFields" xml:space="preserve">
+    <value>Champs personnalisés</value>
+  </data>
+  <data name="NetwokProductInfo" xml:space="preserve">
+    <value>Système d'information</value>
+  </data>
+  <data name="State" xml:space="preserve">
+    <value>État</value>
+  </data>
+  <data name="Articles" xml:space="preserve">
+    <value>Articles</value>
+  </data>
+  <data name="RangeOf" xml:space="preserve">
+    <value>Gamme {0}</value>
+  </data>
+  <data name="Step2Permissions" xml:space="preserve">
+    <value>Sélectionnez les rôles, les utilisateurs et / ou organisations à qui vous voulez attribuer des autorisations pour les entités sélectionnées:</value>
+  </data>
+  <data name="MasterList" xml:space="preserve">
+    <value>Liste principale</value>
+  </data>
+  <data name="Alltypes" xml:space="preserve">
+    <value>Tous les types</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>Langue</value>
+  </data>
+  <data name="Template" xml:space="preserve">
+    <value>Template</value>
+  </data>
+  <data name="Entities" xml:space="preserve">
+    <value>Entités</value>
+  </data>
+  <data name="ModifySearch" xml:space="preserve">
+    <value>Mise à jour de recherche</value>
+  </data>
+  <data name="Module" xml:space="preserve">
+    <value>Module</value>
+  </data>
+  <data name="AlertDelete" xml:space="preserve">
+    <value>Attention, supprimer action ne peut pas être annulée. Voulez-vous continuer?</value>
+  </data>
+  <data name="UnAvaliableTranslate" xml:space="preserve">
+    <value>La traduction n'est pas disponible {0}</value>
+  </data>
+  <data name="SaveAndContinue" xml:space="preserve">
+    <value>Sauvegarder et continuer l'édition</value>
+  </data>
+  <data name="MetadataSchemas" xml:space="preserve">
+    <value>Schémas de métadonnées</value>
+  </data>
+  <data name="Field" xml:space="preserve">
+    <value>Champ</value>
+  </data>
+  <data name="Schema" xml:space="preserve">
+    <value>Schema</value>
+  </data>
+  <data name="Words" xml:space="preserve">
+    <value>le mot/s</value>
+  </data>
+  <data name="AdvancedSearch" xml:space="preserve">
+    <value>Recherche avancée</value>
+  </data>
+  <data name="BasicData" xml:space="preserve">
+    <value>Données de base</value>
+  </data>
+  <data name="SelectKeyWord" xml:space="preserve">
+    <value>Sélectionner des mots clés</value>
+  </data>
+  <data name="NoPermissionsEntities" xml:space="preserve">
+    <value>Désolé, il n'ya pas d'entités à attribuer des autorisations</value>
+  </data>
+  <data name="PermissionDenied" xml:space="preserve">
+    <value>Désolé, vous ne disposez pas des autorisations pour exécuter cette action</value>
+  </data>
+  <data name="Events" xml:space="preserve">
+    <value>Evénements</value>
+  </data>
+  <data name="BasicDates" xml:space="preserve">
+    <value>Données de base</value>
+  </data>
+  <data name="AddCriteria" xml:space="preserve">
+    <value>Ajouter un critère</value>
+  </data>
+  <data name="UsersDefinition" xml:space="preserve">
+    <value>Dans cette partie active et passive aux utilisateurs disposant de touches d'accès sont gérés</value>
+  </data>
+  <data name="Total" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="AllOrganizations" xml:space="preserve">
+    <value>Toutes les organisations ...</value>
+  </data>
+  <data name="Contains" xml:space="preserve">
+    <value>Contient {0}</value>
+  </data>
+  <data name="StartDate" xml:space="preserve">
+    <value>Date de début</value>
+  </data>
+  <data name="AccessLog" xml:space="preserve">
+    <value>Fichiers journaux</value>
+  </data>
+  <data name="SelectEntity" xml:space="preserve">
+    <value>Sélectionnez un {0}</value>
+  </data>
+  <data name="SiteView" xml:space="preserve">
+    <value>Site web</value>
+  </data>
+  <data name="Duplicate" xml:space="preserve">
+    <value>Dupliquer</value>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="Section" xml:space="preserve">
+    <value>Schéma de métadonnées</value>
+  </data>
+  <data name="Blocked" xml:space="preserve">
+    <value>Verrouillé</value>
+  </data>
+  <data name="Compulsory" xml:space="preserve">
+    <value>Nécessaire</value>
+  </data>
+  <data name="DateCreated" xml:space="preserve">
+    <value>Créée le</value>
+  </data>
+  <data name="MenuEntry" xml:space="preserve">
+    <value>Menu d'entrée</value>
+  </data>
+  <data name="ExportPdf" xml:space="preserve">
+    <value>Exporter au format PDF</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Annuler</value>
+  </data>
+  <data name="Translate" xml:space="preserve">
+    <value>Traduire</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Modifier</value>
+  </data>
+  <data name="TaskExpirationDate" xml:space="preserve">
+    <value>Date d'expiration</value>
+  </data>
+  <data name="LastWeek" xml:space="preserve">
+    <value>La semaine dernière</value>
+  </data>
+  <data name="MoreLanguages" xml:space="preserve">
+    <value>Plus de langues</value>
+  </data>
+  <data name="Definition" xml:space="preserve">
+    <value>Définition</value>
+  </data>
+  <data name="OrganizationGroups" xml:space="preserve">
+    <value>Organisation des groupes</value>
+  </data>
+  <data name="Permission" xml:space="preserve">
+    <value>Autorisations</value>
+  </data>
+  <data name="Product" xml:space="preserve">
+    <value>Produit</value>
+  </data>
+  <data name="GoToList" xml:space="preserve">
+    <value>Aller à la liste</value>
+  </data>
+  <data name="LastAccess" xml:space="preserve">
+    <value>Last access</value>
+  </data>
+  <data name="EditEntity" xml:space="preserve">
+    <value>Mise à jour {0}</value>
+  </data>
+  <data name="AssignPermissions" xml:space="preserve">
+    <value>Attribuer des autorisations</value>
+  </data>
+  <data name="StaticPermissions" xml:space="preserve">
+    <value>Autorisations</value>
+  </data>
+  <data name="DownPosition" xml:space="preserve">
+    <value>Déplacer vers le bas</value>
+  </data>
+  <data name="SiteViews" xml:space="preserve">
+    <value>Sites web</value>
+  </data>
+  <data name="SearchUser" xml:space="preserve">
+    <value>Recherche d'utilisateur</value>
+  </data>
+  <data name="ThatHave" xml:space="preserve">
+    <value>qui ont</value>
+  </data>
+  <data name="RelatedMenus" xml:space="preserve">
+    <value>Relatif menus</value>
+  </data>
+  <data name="Size" xml:space="preserve">
+    <value>Taille</value>
+  </data>
+  <data name="Between" xml:space="preserve">
+    <value>Entre</value>
+  </data>
+  <data name="NotEmpty" xml:space="preserve">
+    <value>Désolé, ce champ ne peut pas être vide</value>
+  </data>
+  <data name="ExportCsv" xml:space="preserve">
+    <value>Exporter vers un fichier CSV</value>
+  </data>
+  <data name="Display" xml:space="preserve">
+    <value>Montrer</value>
+  </data>
+  <data name="Code" xml:space="preserve">
+    <value>Code</value>
+  </data>
+  <data name="RelatedLists" xml:space="preserve">
+    <value>Afficher les listes relatives</value>
+  </data>
+  <data name="OrganizationsGroup" xml:space="preserve">
+    <value> groupe d'organisation</value>
+  </data>
+  <data name="Searchable" xml:space="preserve">
+    <value>Searchable</value>
+  </data>
+  <data name="Priority" xml:space="preserve">
+    <value>Priorité</value>
+  </data>
+  <data name="Selected" xml:space="preserve">
+    <value>Sélectionné</value>
+  </data>
+  <data name="SelectListUser" xml:space="preserve">
+    <value>Sélectionnez dans la liste des utilisateurs</value>
+  </data>
+  <data name="EndDate" xml:space="preserve">
+    <value>Date de fin</value>
+  </data>
+  <data name="Login" xml:space="preserve">
+    <value>Connexion</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Copier</value>
+  </data>
+  <data name="of" xml:space="preserve">
+    <value>de</value>
+  </data>
+  <data name="MetadataSchema" xml:space="preserve">
+    <value>Schéma de métadonnées</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="List" xml:space="preserve">
+    <value>Liste</value>
+  </data>
+  <data name="Decimal" xml:space="preserve">
+    <value>Decimal</value>
+  </data>
+  <data name="Themes" xml:space="preserve">
+    <value>Thème</value>
+  </data>
+  <data name="Newsletters" xml:space="preserve">
+    <value>Lettres d'information</value>
+  </data>
+  <data name="Finished" xml:space="preserve">
+    <value>Terminé</value>
+  </data>
+  <data name="SelectList" xml:space="preserve">
+    <value>Sélectionnez une liste ...</value>
+  </data>
+  <data name="MyFrequentActions" xml:space="preserve">
+    <value>Mes actions fréquentes</value>
+  </data>
+  <data name="LastSystemActions" xml:space="preserve">
+    <value>Dernière Core actions</value>
+  </data>
+  <data name="Entity" xml:space="preserve">
+    <value>Entité</value>
+  </data>
+  <data name="CMS" xml:space="preserve">
+    <value>CMS</value>
+  </data>
+  <data name="SearchedFor" xml:space="preserve">
+    <value>Termes recherchés</value>
+  </data>
+  <data name="Filtered" xml:space="preserve">
+    <value>filtrée</value>
+  </data>
+  <data name="AccessLogs" xml:space="preserve">
+    <value>les logs d'accès</value>
+  </data>
+  <data name="CustomSections" xml:space="preserve">
+    <value>Custom sections</value>
+  </data>
+  <data name="Check" xml:space="preserve">
+    <value>Vérifier</value>
+  </data>
+  <data name="UserGroup" xml:space="preserve">
+    <value>User Group</value>
+  </data>
+  <data name="Content" xml:space="preserve">
+    <value>Contenu</value>
+  </data>
+  <data name="AllRoles" xml:space="preserve">
+    <value>Tous les rôles</value>
+  </data>
+  <data name="Entries" xml:space="preserve">
+    <value>No. entrée</value>
+  </data>
+  <data name="LogOnExpirationDate" xml:space="preserve">
+    <value>Date d'expiration</value>
+  </data>
+  <data name="MetadatasDefinition" xml:space="preserve">
+    <value>Les métadonnées sont des champs d'informations variables, qui peuvent être attribuées à plusieurs entités</value>
+  </data>
+  <data name="Select" xml:space="preserve">
+    <value>Sélectionnez</value>
+  </data>
+  <data name="Templates" xml:space="preserve">
+    <value>Modèles</value>
+  </data>
+  <data name="MyLastActions" xml:space="preserve">
+    <value>Mes dernières actions</value>
+  </data>
+  <data name="Undefined" xml:space="preserve">
+    <value>[{0}] undefined</value>
+  </data>
+  <data name="Modify" xml:space="preserve">
+    <value>Mettre à jour</value>
+  </data>
+  <data name="Customizable" xml:space="preserve">
+    <value>Personnalisable</value>
+  </data>
+  <data name="RolesDefinition" xml:space="preserve">
+    <value>Les rôles permettent de regrouper les utilisateurs pour l'attribution d'autorisations </value>
+  </data>
+  <data name="SaveClose" xml:space="preserve">
+    <value>Enregistrer et revenir</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>Supprimer</value>
+  </data>
+  <data name="System" xml:space="preserve">
+    <value>Core module</value>
+  </data>
+  <data name="RemoveEntity" xml:space="preserve">
+    <value>Retirer {0}</value>
+  </data>
+  <data name="MyAccount" xml:space="preserve">
+    <value>Mon compte</value>
+  </data>
+  <data name="EqualsPasswords" xml:space="preserve">
+    <value>Mot de passe doit être égal</value>
+  </data>
+  <data name="Step" xml:space="preserve">
+    <value>Étape {0} de {1}</value>
+  </data>
+  <data name="AccessIndicators" xml:space="preserve">
+    <value>Accès au système d'indicateurs</value>
+  </data>
+  <data name="Equal" xml:space="preserve">
+    <value>Égal à</value>
+  </data>
+  <data name="AllStates" xml:space="preserve">
+    <value>Tous les Etats</value>
+  </data>
+  <data name="Account" xml:space="preserve">
+    <value>Mon compte</value>
+  </data>
+  <data name="NewEntity" xml:space="preserve">
+    <value>Ajouter {0}</value>
+  </data>
+  <data name="ParentEntity" xml:space="preserve">
+    <value>Parent {0}</value>
+  </data>
+  <data name="No" xml:space="preserve">
+    <value>Non</value>
+  </data>
+  <data name="AnyOf" xml:space="preserve">
+    <value>aucune des</value>
+  </data>
+  <data name="SignIn" xml:space="preserve">
+    <value>Identifiez-vous</value>
+  </data>
+  <data name="User" xml:space="preserve">
+    <value>Utilisateur</value>
+  </data>
+  <data name="SelectOrganization" xml:space="preserve">
+    <value>Sélectionnez un organisme ...</value>
+  </data>
+  <data name="Readonly" xml:space="preserve">
+    <value>Lecture seule</value>
+  </data>
+  <data name="Preview" xml:space="preserve">
+    <value>Preview (Nouvelle fenêtre)</value>
+  </data>
+  <data name="Network" xml:space="preserve">
+    <value>Core module</value>
+  </data>
+  <data name="Permissions" xml:space="preserve">
+    <value>Autorisations</value>
+  </data>
+  <data name="Video" xml:space="preserve">
+    <value>Vidéo</value>
+  </data>
+  <data name="AllPermissions" xml:space="preserve">
+    <value>Toutes les autorisations</value>
+  </data>
+  <data name="ListElements" xml:space="preserve">
+    <value>Éléments de la liste</value>
+  </data>
+  <data name="AccessNum" xml:space="preserve">
+    <value>Accède No.</value>
+  </data>
+  <data name="HeaderHome" xml:space="preserve">
+    <value>Bienvenue sur le panneau d'administration du Core</value>
+  </data>
+  <data name="LastName" xml:space="preserve">
+    <value>Lastname</value>
+  </data>
+  <data name="SignOut" xml:space="preserve">
+    <value>Déconnexion</value>
+  </data>
+  <data name="FirstName" xml:space="preserve">
+    <value>Prénom</value>
+  </data>
+  <data name="AvailableLanguages" xml:space="preserve">
+    <value>Langues disponibles</value>
+  </data>
+  <data name="NoEntityFound" xml:space="preserve">
+    <value>Désolé, vous n'avez pas {0} dans le système</value>
+  </data>
+  <data name="NewF" xml:space="preserve">
+    <value>Nouveau</value>
+  </data>
+  <data name="Paste" xml:space="preserve">
+    <value>Coller</value>
+  </data>
+  <data name="AddExistingField" xml:space="preserve">
+    <value>Ajouter un champ existant</value>
+  </data>
+  <data name="Menus" xml:space="preserve">
+    <value>Menus</value>
+  </data>
+  <data name="Memo" xml:space="preserve">
+    <value>Texte long</value>
+  </data>
+  <data name="Boolean" xml:space="preserve">
+    <value>Oui / Non</value>
+  </data>
+  <data name="Prefix" xml:space="preserve">
+    <value>Commence par</value>
+  </data>
+  <data name="ConfirmPassword" xml:space="preserve">
+    <value>Confirmez mot de passe</value>
+  </data>
+  <data name="Change" xml:space="preserve">
+    <value>Changer</value>
+  </data>
+  <data name="Update" xml:space="preserve">
+    <value>Le mode edit</value>
+  </data>
+  <data name="Registered" xml:space="preserve">
+    <value>Inscrits</value>
+  </data>
+  <data name="News" xml:space="preserve">
+    <value>Webmanager</value>
+  </data>
+  <data name="SelectEntityPermissions" xml:space="preserve">
+    <value>Sélectionnez {0}</value>
+  </data>
+  <data name="For" xml:space="preserve">
+    <value>À partir de</value>
+  </data>
+  <data name="Comments" xml:space="preserve">
+    <value>Commentaires</value>
+  </data>
+  <data name="InProcess" xml:space="preserve">
+    <value>En cours</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>Retour</value>
+  </data>
+  <data name="Sections" xml:space="preserve">
+    <value>Sections</value>
+  </data>
+  <data name="SearchName" xml:space="preserve">
+    <value>Recherche</value>
+  </data>
+  <data name="PersonalInfo" xml:space="preserve">
+    <value>Informations personnelles</value>
+  </data>
+  <data name="AddEntity" xml:space="preserve">
+    <value>Ajouter {0}</value>
+  </data>
+  <data name="OrganizationGroup" xml:space="preserve">
+    <value>Organisation du groupe</value>
+  </data>
+  <data name="Document" xml:space="preserve">
+    <value>Document</value>
+  </data>
+  <data name="LowPriority" xml:space="preserve">
+    <value>Bas</value>
+  </data>
+  <data name="ParentOrganization" xml:space="preserve">
+    <value>Organisation-mère</value>
+  </data>
+  <data name="Metadata" xml:space="preserve">
+    <value>Métadonnées sur le terrain</value>
+  </data>
+  <data name="Subject" xml:space="preserve">
+    <value>Sujet</value>
+  </data>
+  <data name="Cut" xml:space="preserve">
+    <value>Couper</value>
+  </data>
+  <data name="Text" xml:space="preserve">
+    <value>Texto</value>
+  </data>
+  <data name="NoFields" xml:space="preserve">
+    <value>Désolé, il n'y a pas de champ définis dans cette section</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="AdminConfigurationPanel" xml:space="preserve">
+    <value>Panneau de configuration du Administrateur</value>
+  </data>
+  <data name="GotoEntity" xml:space="preserve">
+    <value>Aller au {0}</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>Tous</value>
+  </data>
+  <data name="OrganizationsDefinition" xml:space="preserve">
+    <value>Les entreprises et les organisations auxquelles les utilisateurs peuvent appartenir, et qui peut être construite dans les arbres</value>
+  </data>
+  <data name="OrganizationType" xml:space="preserve">
+    <value>Type d'organisation</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>Nom</value>
+  </data>
+  <data name="DefaultLanguage" xml:space="preserve">
+    <value>Langage par défaut</value>
+  </data>
+  <data name="ModifyEntity" xml:space="preserve">
+    <value>Mise à jour de l'entité</value>
+  </data>
+  <data name="Int" xml:space="preserve">
+    <value>Integer value</value>
+  </data>
+  <data name="Location" xml:space="preserve">
+    <value>Emplacement</value>
+  </data>
+  <data name="PasswordMinLength" xml:space="preserve">
+    <value>Mot de passe doit contenir au moins caractères {0}</value>
+  </data>
+  <data name="RelatedEvent" xml:space="preserve">
+    <value>Événement lié à</value>
+  </data>
+  <data name="EditList" xml:space="preserve">
+    <value>Modifier la liste</value>
+  </data>
+  <data name="EqualPasswords" xml:space="preserve">
+    <value>Mot de passe doit être égal</value>
+  </data>
+  <data name="Configuration" xml:space="preserve">
+    <value>Configuration</value>
+  </data>
+  <data name="OrganizedBy" xml:space="preserve">
+    <value>Organisé par</value>
+  </data>
+  <data name="Article" xml:space="preserve">
+    <value>Article</value>
+  </data>
+  <data name="CaseFolder" xml:space="preserve">
+    <value>Affaire Folder</value>
+  </data>
+  <data name="AssociateSchema" xml:space="preserve">
+    <value>Associé schéma</value>
+  </data>
+  <data name="SelectSchemas" xml:space="preserve">
+    <value>Sélectionner les schémas d'associer</value>
+  </data>
+  <data name="AllRightsReserved" xml:space="preserve">
+    <value>Tous droits réservés.</value>
+  </data>
+  <data name="Metadatas" xml:space="preserve">
+    <value>Métadonnées</value>
+  </data>
+  <data name="EntityType" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="SpecificMetadata" xml:space="preserve">
+    <value>Valeur spécifique des métadonnées</value>
+  </data>
+  <data name="WorkflowState" xml:space="preserve">
+    <value>Workflow statut</value>
+  </data>
+  <data name="Cardinality" xml:space="preserve">
+    <value>Cardinalité</value>
+  </data>
+  <data name="SiteViewsList" xml:space="preserve">
+    <value>Liste des sites web</value>
+  </data>
+  <data name="Explore" xml:space="preserve">
+    <value>Explorez</value>
+  </data>
+  <data name="HasNotSiteViewPermission" xml:space="preserve">
+    <value>Désolé, votre rôle d'utilisateur ne dispose pas des droits d'accès suffisants pour ce site</value>
+  </data>
+  <data name="SelectEntityF" xml:space="preserve">
+    <value>Sélectionnez {0}</value>
+  </data>
+  <data name="NoSearchableMetadata" xml:space="preserve">
+    <value>Aucune métadonnée consultable</value>
+  </data>
+  <data name="Index" xml:space="preserve">
+    <value>Accueil</value>
+  </data>
+  <data name="Accept" xml:space="preserve">
+    <value>Accepter</value>
+  </data>
+  <data name="PermissionsCaption" xml:space="preserve">
+    <value>* Les autorisations qui apparaissent en gras, sont spécifiques de cette entité. Toutes les autres autorisations sont héritées des entités mères.</value>
+  </data>
+  <data name="LastActions" xml:space="preserve">
+    <value>Dernière actions</value>
+  </data>
+  <data name="RebuildIndexes" xml:space="preserve">
+    <value>Reconstruire les index</value>
+  </data>
+  <data name="MailServer" xml:space="preserve">
+    <value>Mail Server</value>
+  </data>
+  <data name="PartnerConfigurationPanel" xml:space="preserve">
+    <value>Partenaire panneau de configuration</value>
+  </data>
+  <data name="Valueof" xml:space="preserve">
+    <value>Valeur de</value>
+  </data>
+  <data name="Mode" xml:space="preserve">
+    <value>Mode</value>
+  </data>
+  <data name="PasswordLength" xml:space="preserve">
+    <value>Le mot de passe doit être compris entre {0} et {1} caractères</value>
+  </data>
+  <data name="Free" xml:space="preserve">
+    <value>Free</value>
+  </data>
+  <data name="NoSchemas" xml:space="preserve">
+    <value>Il n&amp;#39;ya pas de modèle précis</value>
+  </data>
+  <data name="Rest" xml:space="preserve">
+    <value>Reste</value>
+  </data>
+  <data name="SelectAnEntity" xml:space="preserve">
+    <value>Sélectionnez une liste des entités</value>
+  </data>
+  <data name="SelectAType" xml:space="preserve">
+    <value>Sélectionnez un type de</value>
+  </data>
+  <data name="Statistics" xml:space="preserve">
+    <value>Statistiques</value>
+  </data>
+  <data name="Storage" xml:space="preserve">
+    <value>Stockage</value>
+  </data>
+  <data name="Home" xml:space="preserve">
+    <value>Accueil</value>
+  </data>
+  <data name="EntityTypes" xml:space="preserve">
+    <value>Types</value>
+  </data>
+  <data name="DataImporter" xml:space="preserve">
+    <value>Importateur de données</value>
+  </data>
+  <data name="Export" xml:space="preserve">
+    <value>Export</value>
+  </data>
+  <data name="Import" xml:space="preserve">
+    <value>Import</value>
+  </data>
+  <data name="Tools" xml:space="preserve">
+    <value>Outils</value>
+  </data>
+  <data name="ParentType" xml:space="preserve">
+    <value>type Parent</value>
+  </data>
+  <data name="MyCaseFolders" xml:space="preserve">
+    <value>Mes dossiers</value>
+  </data>
+  <data name="MyDocuments" xml:space="preserve">
+    <value>Mes documents</value>
+  </data>
+  <data name="MyNovelties" xml:space="preserve">
+    <value>Mes nouvelles</value>
+  </data>
+  <data name="MySearches" xml:space="preserve">
+    <value>Mes recherches</value>
+  </data>
+  <data name="MySpace" xml:space="preserve">
+    <value>Mon espace</value>
+  </data>
+  <data name="Days" xml:space="preserve">
+    <value>jours</value>
+  </data>
+  <data name="LinkedTypes" xml:space="preserve">
+    <value>Types liés</value>
+  </data>
+  <data name="Message" xml:space="preserve">
+    <value>Message</value>
+  </data>
+  <data name="Passive" xml:space="preserve">
+    <value>Passive</value>
+  </data>
+  <data name="GoToSiteView" xml:space="preserve">
+    <value>Aller au site Web</value>
+  </data>
+  <data name="ContainsSimple" xml:space="preserve">
+    <value>Contient</value>
+  </data>
+  <data name="Greater" xml:space="preserve">
+    <value>Maire</value>
+  </data>
+  <data name="GreaterOrEqual" xml:space="preserve">
+    <value>Supérieur ou égal</value>
+  </data>
+  <data name="Is" xml:space="preserve">
+    <value>Mer</value>
+  </data>
+  <data name="Less" xml:space="preserve">
+    <value>Mineure</value>
+  </data>
+  <data name="LessOrEqual" xml:space="preserve">
+    <value>Inférieur ou égal</value>
+  </data>
+  <data name="NotSearchableMetadata" xml:space="preserve">
+    <value>Il n&amp;#39;ya pas de recherche de métadonnées</value>
+  </data>
+  <data name="The" xml:space="preserve">
+    <value>L&amp;#39;</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>Ne jamais</value>
+  </data>
+  <data name="TaskExpirationAlarm" xml:space="preserve">
+    <value>La tâche prendra fin le {0}!</value>
+  </data>
+  <data name="Task" xml:space="preserve">
+    <value>De travail</value>
+  </data>
+  <data name="Tasks" xml:space="preserve">
+    <value>Tâches</value>
+  </data>
+  <data name="ShowHiddenSchemas" xml:space="preserve">
+    <value>Afficher les métadonnées cachées</value>
+  </data>
+  <data name="AdvancedSearchIn" xml:space="preserve">
+    <value>Recherche avancée dans {0}</value>
+  </data>
+  <data name="ContainsValue" xml:space="preserve">
+    <value>Contient</value>
+  </data>
+  <data name="SaveSearch" xml:space="preserve">
+    <value>Sauvegarder la recherche</value>
+  </data>
+  <data name="SearchResults" xml:space="preserve">
+    <value>Résultats de la recherche</value>
+  </data>
+  <data name="SearchString" xml:space="preserve">
+    <value>Critères de recherche</value>
+  </data>
+  <data name="ContactData" xml:space="preserve">
+    <value>Coordonnées</value>
+  </data>
+  <data name="Send" xml:space="preserve">
+    <value>Envoyer</value>
+  </data>
+  <data name="MetadataField" xml:space="preserve">
+    <value>champ de métadonnées</value>
+  </data>
+  <data name="MetadataFields" xml:space="preserve">
+    <value>champs de métadonnées</value>
+  </data>
+  <data name="SeeAll" xml:space="preserve">
+    <value>Voir l&amp;#39;ensemble des</value>
+  </data>
+  <data name="ToLabel" xml:space="preserve">
+    <value>Tag</value>
+  </data>
+  <data name="Parametrization" xml:space="preserve">
+    <value>Paramétrage</value>
+  </data>
+  <data name="AccessLogCount" xml:space="preserve">
+    <value>Avoir accès</value>
+  </data>
+  <data name="MimeType" xml:space="preserve">
+    <value>Type MIME</value>
+  </data>
+  <data name="DiskSpace" xml:space="preserve">
+    <value>Espace disque</value>
+  </data>
+  <data name="InvalidCode" xml:space="preserve">
+    <value>Blancs Code</value>
+  </data>
+  <data name="DocumentModule" xml:space="preserve">
+    <value>Document</value>
+  </data>
+  <data name="NetworkModule" xml:space="preserve">
+    <value>Core</value>
+  </data>
+  <data name="NewsModule" xml:space="preserve">
+    <value>Webmanager</value>
+  </data>
+  <data name="ChangeUserType" xml:space="preserve">
+    <value>Changer le type d&amp;#39;utilisateur</value>
+  </data>
+  <data name="ChangeUserTypeTo" xml:space="preserve">
+    <value>Changer le type d&amp;#39;utilisateur</value>
+  </data>
+  <data name="CurrentUserType" xml:space="preserve">
+    <value>type d&amp;#39;utilisateur actuel</value>
+  </data>
+  <data name="EditSearch" xml:space="preserve">
+    <value>Modifier la recherche</value>
+  </data>
+  <data name="NewSearch" xml:space="preserve">
+    <value>Nouvelle recherche</value>
+  </data>
+  <data name="PrivateKey" xml:space="preserve">
+    <value>Des clés privées</value>
+  </data>
+  <data name="Nif" xml:space="preserve">
+    <value>FNI</value>
+  </data>
+  <data name="Version" xml:space="preserve">
+    <value>Versioning</value>
+  </data>
+  <data name="DownloadFile" xml:space="preserve">
+    <value>Télécharger le fichier</value>
+  </data>
+  <data name="Currency" xml:space="preserve">
+    <value>Monnaie</value>
+  </data>
+  <data name="ConvertToRecord" xml:space="preserve">
+    <value>Convertir Record</value>
+  </data>
+  <data name="AvoidClousure" xml:space="preserve">
+    <value>Fermer Annuler</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Fermer</value>
+  </data>
+  <data name="Archive" xml:space="preserve">
+    <value>Archives</value>
+  </data>
+  <data name="FiscalClosure" xml:space="preserve">
+    <value>fermeture fiscale</value>
+  </data>
+  <data name="Nothing" xml:space="preserve">
+    <value>Rien</value>
+  </data>
+  <data name="TotalControl" xml:space="preserve">
+    <value>Contrôle total</value>
+  </data>
+  <data name="Table" xml:space="preserve">
+    <value>Tableau</value>
+  </data>
+  <data name="Reset" xml:space="preserve">
+    <value>Redémarrez</value>
+  </data>
+  <data name="ResetWorkflow" xml:space="preserve">
+    <value>Redémarrez workflow</value>
+  </data>
+  <data name="Expiration" xml:space="preserve">
+    <value>D&amp;#39;expiration</value>
+  </data>
+  <data name="Modified" xml:space="preserve">
+    <value>Mise à jour</value>
+  </data>
+  <data name="TableFormat" xml:space="preserve">
+    <value>Format de tableau</value>
+  </data>
+  <data name="AdminOperations" xml:space="preserve">
+    <value>Operations Manager</value>
+  </data>
+  <data name="SearchableMetadata" xml:space="preserve">
+    <value>Métadonnées consultables</value>
+  </data>
+  <data name="PasswordReminder" xml:space="preserve">
+    <value>Mot de passe Rappel</value>
+  </data>
+  <data name="PasswordReminderQuestion" xml:space="preserve">
+    <value>Mot de passe oublié?</value>
+  </data>
+  <data name="Request" xml:space="preserve">
+    <value>Demande</value>
+  </data>
+  <data name="RequestNewPassword" xml:space="preserve">
+    <value>Demander un nouveau mot de passe</value>
+  </data>
+  <data name="DefaultRouteMenu" xml:space="preserve">
+    <value>menu route initiale</value>
+  </data>
+  <data name="DuplicatedEmail" xml:space="preserve">
+    <value>Email double</value>
+  </data>
+  <data name="Moved" xml:space="preserve">
+    <value>déplacé</value>
+  </data>
+  <data name="OneCopy" xml:space="preserve">
+    <value>copie</value>
+  </data>
+  <data name="Images" xml:space="preserve">
+    <value>Images</value>
+  </data>
+  <data name="SavedSearches" xml:space="preserve">
+    <value>Recherches sauvegardées</value>
+  </data>
+  <data name="ImageSizeExceeded" xml:space="preserve">
+    <value>Taille de l&amp;#39;image dépassée</value>
+  </data>
+  <data name="NoSupportedImage" xml:space="preserve">
+    <value>Type d&amp;#39;image non pris en charge</value>
+  </data>
+  <data name="TextMetadatas" xml:space="preserve">
+    <value>métadonnées Texte</value>
+  </data>
+  <data name="Order" xml:space="preserve">
+    <value>Commandez</value>
+  </data>
+  <data name="Unlock" xml:space="preserve">
+    <value>Déverrouiller</value>
+  </data>
+  <data name="Inherit" xml:space="preserve">
+    <value>Hérité</value>
+  </data>
+  <data name="Pending" xml:space="preserve">
+    <value>Pourtant,</value>
+  </data>
+  <data name="AddMetadata" xml:space="preserve">
+    <value>Ajouter des métadonnées</value>
+  </data>
+  <data name="ReceiveNotifications" xml:space="preserve">
+    <value>Recevoir des notifications</value>
+  </data>
+  <data name="ReceiveNotificationsAccount" xml:space="preserve">
+    <value>Cochez cette case pour recevoir des notifications sur votre compte e-mail</value>
+  </data>
+  <data name="PermissionsAccess" xml:space="preserve">
+    <value>Voir</value>
+  </data>
+  <data name="PermissionsInherit" xml:space="preserve">
+    <value>Hérité</value>
+  </data>
+  <data name="PermissionsModify" xml:space="preserve">
+    <value>Voir et éditer</value>
+  </data>
+  <data name="PermissionsNone" xml:space="preserve">
+    <value>Rien</value>
+  </data>
+  <data name="PermissionsTotal" xml:space="preserve">
+    <value>Contrôle total</value>
+  </data>
+  <data name="ViewContents" xml:space="preserve">
+    <value>Voir le contenu</value>
+  </data>
+  <data name="NoValidUserRol" xml:space="preserve">
+    <value>Vous ne pouvez pas attribuer des rôles autres que le type d&amp;#39;utilisateur</value>
+  </data>
+  <data name="MasterLists" xml:space="preserve">
+    <value>Listes de Master</value>
+  </data>
+  <data name="Elements" xml:space="preserve">
+    <value>Les éléments de liste</value>
+  </data>
+  <data name="Protected" xml:space="preserve">
+    <value>Protégé</value>
+  </data>
+  <data name="AccessDenied" xml:space="preserve">
+    <value>Accès refusé</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>Supprimer</value>
+  </data>
+  <data name="RemoveSchemaAlert" xml:space="preserve">
+    <value>Pour dissocier les schémas sélectionnés de type, de continuer?</value>
+  </data>
+  <data name="Renew" xml:space="preserve">
+    <value>Renouveler</value>
+  </data>
+  <data name="RenewPassword" xml:space="preserve">
+    <value>Mot de passe Renew</value>
+  </data>
+  <data name="SetNewPassword" xml:space="preserve">
+    <value>Définir mot de passe Nouveau</value>
+  </data>
+  <data name="TaskState" xml:space="preserve">
+    <value>tâche État</value>
+  </data>
+  <data name="WritePassword" xml:space="preserve">
+    <value>Entrez un mot de passe</value>
+  </data>
+  <data name="WrongPassword" xml:space="preserve">
+    <value>Le mot de passe ne correspond pas à la confirmation de mot de passe, s&amp;#39;il vous plaît ré-entrer</value>
+  </data>
+  <data name="LegalAdviceText" xml:space="preserve">
+    <value>&lt;p&gt; Conception et programmation {0} &lt;/p&gt;&lt;hr class="hr1" /&gt;&lt;h3&gt; La propriété intellectuelle &lt;/h3&gt;&lt;p&gt; Le texte, images, sons, animations, vidéos et autres contenus sur ce site sont la propriété et peut être utilisé par &lt;strong&gt;{1} {2}.&lt;/strong&gt; &lt;/p&gt;&lt;p&gt; Interdit la transmission, la distribution, la reproduction ou le stockage, en tout ou partie de ce matériel, à moins d&amp;#39;obtenir au préalable le consentement écrit de &lt;strong&gt;{1}.&lt;/strong&gt; &lt;/p&gt;&lt;p&gt; Logos &lt;strong&gt;{1}&lt;/strong&gt; et les sociétés du groupe et de leurs noms de produits sont des marques déposées. &lt;/p&gt;&lt;p&gt; Ce site peut contenir des liens vers des sites extérieurs dont le contenu &lt;strong&gt;{1}&lt;/strong&gt; n&amp;#39;est pas responsable. &lt;/p&gt;&lt;p&gt; &lt;strong&gt;{1}&lt;/strong&gt; peut modifier sans préavis les spécifications, les photographies, les noms de produits et toute autre information contenues dans ce document, qui n&amp;#39;est pas l&amp;#39;objet d&amp;#39;aucune garantie d&amp;#39;aucune sorte. &lt;/p&gt;&lt;p&gt; &lt;strong&gt;{1}&lt;/strong&gt; n&amp;#39;est pas responsable de tout dommage direct ou indirect, résultant de l&amp;#39;exactitude, la fiabilité ou l&amp;#39;exhaustivité de telles informations ou l&amp;#39;utilisation de celui-ci peut être fait. &lt;/p&gt;&lt;hr class="hr1" /&gt;&lt;h3&gt; Politique de confidentialité &lt;/h3&gt;&lt;p&gt; &lt;strong&gt;{1}&lt;/strong&gt; a une politique claire concernant la confidentialité des données personnelles conformément à la Loi Organique Espagnole 15/1999 du Décembre 13, protection des données personnelles. &lt;/p&gt;&lt;p&gt; Les données fournies par les utilisateurs enregistrés du site sont utilisées exclusivement pour la gestion, administraciónn, l&amp;#39;élargissement, l&amp;#39;amélioration et la personnalisation de nos services et d&amp;#39;envoyer des informations pertinentes sur les produits et services aux clients au &lt;strong&gt;{1}&lt;/strong&gt; , et en aucun cas être cédées à des tiers. &lt;/p&gt;&lt;hr class="hr1" /&gt;&lt;p&gt; © 	 &lt;strong&gt;{1}.&lt;/strong&gt; Tous droits réservés. &lt;/p&gt;</value>
+  </data>
+  <data name="PasswordReminderMailSubject" xml:space="preserve">
+    <value>abox Avis: Mot de passe Rappel</value>
+  </data>
+  <data name="PasswordReminderMailText" xml:space="preserve">
+    <value>Avis en réponse à votre demande de réinitialisation de mot de passe. &lt;br /&gt;&lt;br /&gt; Votre nouveau mot de passe &lt;b&gt;est: {0}&lt;/b&gt; &lt;br /&gt;&lt;br /&gt; Par mesure de sécurité, nous vous recommandons de changer votre mot de passe. &lt;br /&gt;</value>
+  </data>
+  <data name="OrganizationParent" xml:space="preserve">
+    <value>Choisissez une organisation mère</value>
+  </data>
+  <data name="ImportUsers" xml:space="preserve">
+    <value>Importation d&amp;#39;utilisateurs</value>
+  </data>
+  <data name="InvalidXml" xml:space="preserve">
+    <value>Le fichier n&amp;#39;est pas un xml valide</value>
+  </data>
+  <data name="NoFileFound" xml:space="preserve">
+    <value>Vous devez ajouter un fichier à importer</value>
+  </data>
+  <data name="Overwrite" xml:space="preserve">
+    <value>Écraser</value>
+  </data>
+  <data name="XmlFile" xml:space="preserve">
+    <value>fichier XML</value>
+  </data>
+  <data name="Report" xml:space="preserve">
+    <value>Rapport</value>
+  </data>
+  <data name="Mailing" xml:space="preserve">
+    <value>Postale</value>
+  </data>
+  <data name="MailingModule" xml:space="preserve">
+    <value>module de diffusion</value>
+  </data>
+  <data name="MailService" xml:space="preserve">
+    <value>Email Service</value>
+  </data>
+  <data name="SpecificSearch" xml:space="preserve">
+    <value>La recherche devrait être plus précis. Entrez un terme plus précis</value>
+  </data>
+  <data name="OpenFile" xml:space="preserve">
+    <value>Ouvrir le fichier</value>
+  </data>
+  <data name="AlertTasks" xml:space="preserve">
+    <value>Si il ya des tâches associées seront également supprimés.</value>
+  </data>
+  <data name="Available" xml:space="preserve">
+    <value>Disponible</value>
+  </data>
+  <data name="Types" xml:space="preserve">
+    <value>Types</value>
+  </data>
+  <data name="AllUsers" xml:space="preserve">
+    <value>Tous les utilisateurs</value>
+  </data>
+</root>

@@ -1,0 +1,22 @@
+﻿@using Adapting.Network.Models.Contents
+@model RebuilPermissionsProcessInfoModel
+
+@if (Model.Progress >= 100)
+{
+      <div id="message" class="success Cmessage">
+        <div>
+            <span>Se ha reconstruido correctamente la cache</span>
+        </div>
+    </div>
+}
+else
+{
+  <div id="message" class="warning Cmessage">
+        <div>
+            <span>Se esta reconstruyendo la cache de permisos, esta operación puede tardar varios
+                minutos.</span> <span id="progressbarContainer" style="width: 50%; height: 50%;"><span
+                    id="progressbar"></span></span>
+        </div>
+    </div>
+
+}

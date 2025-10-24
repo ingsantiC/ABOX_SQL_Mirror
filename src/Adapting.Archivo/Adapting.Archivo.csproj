@@ -1,0 +1,290 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{80087D37-2A5B-4FFB-99E9-4B7254EE85BA}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Adapting.Archivo</RootNamespace>
+    <AssemblyName>Adapting.Archivo</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\..\bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>..\..\bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Castle.Core">
+      <HintPath>..\..\lib\Castle\Castle.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Castle.Windsor">
+      <HintPath>..\..\lib\Castle\Castle.Windsor.dll</HintPath>
+    </Reference>
+    <Reference Include="FluentNHibernate">
+      <HintPath>..\..\lib\FluentNHibernate\FluentNHibernate.dll</HintPath>
+    </Reference>
+    <Reference Include="itextsharp">
+      <HintPath>..\..\lib\itextsharp\itextsharp.dll</HintPath>
+    </Reference>
+    <Reference Include="Lucene.Net">
+      <HintPath>..\..\lib\NHibernate\Lucene.Net.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.SignalR.Core, Version=1.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL" />
+    <Reference Include="Microsoft.Practices.ServiceLocation">
+      <HintPath>..\..\lib\Microsoft.Practices\Microsoft.Practices.ServiceLocation.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.Mvc">
+      <HintPath>..\..\lib\MvcFutures\Microsoft.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="MvcContrib">
+      <HintPath>..\..\lib\MvcContrib\MvcContrib.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=6.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\Syncfusion\17.1.0.38\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="NHibernate">
+      <HintPath>..\..\lib\NHibernate\NHibernate.dll</HintPath>
+    </Reference>
+    <Reference Include="NHibernate.Burrow, Version=1.1.0.1001, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\lib\NHibernate\NHibernate.Burrow.dll</HintPath>
+    </Reference>
+    <Reference Include="NHibernate.Search">
+      <HintPath>..\..\lib\NHibernate\NHibernate.Search.dll</HintPath>
+    </Reference>
+    <Reference Include="NHibernate.Validator">
+      <HintPath>..\..\lib\NHibernate\NHibernate.Validator.dll</HintPath>
+    </Reference>
+    <Reference Include="Sanford.StateMachineToolkit, Version=6.2.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\lib\Sanford\Sanford.StateMachineToolkit.dll</HintPath>
+    </Reference>
+    <Reference Include="Syncfusion.EJ, Version=20.1400.0.47, Culture=neutral, PublicKeyToken=3d67ed1f87d44c89, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\Syncfusion\20.1.0.47\Syncfusion.EJ.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.Mvc, Version=4.0.0.1, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL" />
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Web.WebPages, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Binders\CaseFolderArchiveFormViewModelBinder.cs" />
+    <Compile Include="Binders\CatalogFilterModelBinder.cs" />
+    <Compile Include="Binders\ContainerFilterModelBinder.cs" />
+    <Compile Include="Binders\ContainerFormViewModelBinder.cs" />
+    <Compile Include="Binders\ContainerHistoryFormViewModelBinder.cs" />
+    <Compile Include="Binders\ContainerListViewModelBinder.cs" />
+    <Compile Include="Binders\ContainerPermissionsFormViewModelBinder.cs" />
+    <Compile Include="Binders\ContainerTypeFilterModelBinder.cs" />
+    <Compile Include="Binders\ContainerTypeFormViewModelBinder.cs" />
+    <Compile Include="Binders\ContainerTypeListViewModelBinder.cs" />
+    <Compile Include="Binders\ContainerViewModelBinder.cs" />
+    <Compile Include="Binders\ImportCsvModelBinder.cs" />
+    <Compile Include="Binders\InformeFilterModelBinder.cs" />
+    <Compile Include="Binders\PendingDocumentFilterModelBinder.cs" />
+    <Compile Include="Binders\PendingDocumentFormViewModelBinder.cs" />
+    <Compile Include="Binders\PendingDocumentListViewModelBinder.cs" />
+    <Compile Include="Binders\PendingTaskFilterModelBinder.cs" />
+    <Compile Include="ArchivoSettings.cs" />
+    <Compile Include="Binders\ServiceFilterModelBinder.cs" />
+    <Compile Include="Binders\ServiceFormViewModelBinder.cs" />
+    <Compile Include="Binders\ServiceHistoryFormViewModelBinder.cs" />
+    <Compile Include="Binders\ServiceListViewModelBinder.cs" />
+    <Compile Include="Binders\ServiceNotifyFormViewModelBinder.cs" />
+    <Compile Include="Binders\ServicePermissionsFormViewModelBinder.cs" />
+    <Compile Include="Binders\ServiceTypeFilterModelBinder.cs" />
+    <Compile Include="Binders\ServiceTypeFormViewModelBinder.cs" />
+    <Compile Include="Binders\ServiceTypeListViewModelBinder.cs" />
+    <Compile Include="Binders\ServiceWorkflowFormViewModelBinder.cs" />
+    <Compile Include="Controllers\CaseFolderArchiveController.cs" />
+    <Compile Include="Controllers\ContainerHistoryController.cs" />
+    <Compile Include="Controllers\ContainersController.cs" />
+    <Compile Include="Controllers\ContainerPermissionController.cs" />
+    <Compile Include="Controllers\ContainerTypesController.cs" />
+    <Compile Include="Controllers\MigrationController.cs" />
+    <Compile Include="Controllers\PendingDocumentsController.cs" />
+    <Compile Include="Controllers\ServiceHistoryController.cs" />
+    <Compile Include="Controllers\ServicePermissionController.cs" />
+    <Compile Include="Controllers\ServicesController.cs" />
+    <Compile Include="Controllers\ServiceTypesController.cs" />
+    <Compile Include="Controllers\ServiceWorkflowController.cs" />
+    <Compile Include="Data\NHServiceRepository.cs" />
+    <Compile Include="Domain\Container.cs" />
+    <Compile Include="ArchivoModule.cs" />
+    <Compile Include="ArchivoRoutes.cs" />
+    <Compile Include="Domain\EstructuraInforme.cs" />
+    <Compile Include="Domain\Mappings\ContainerMap.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Domain\Mappings\ContainerTypeMap.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Domain\Mappings\ServiceContainerStateMap.cs" />
+    <Compile Include="Domain\Mappings\ServiceDocumentStateMap.cs" />
+    <Compile Include="Domain\Mappings\ServiceMap.cs" />
+    <Compile Include="Domain\Mappings\ServiceTypeMap.cs" />
+    <Compile Include="Domain\SendServiceMessage.cs" />
+    <Compile Include="Domain\Service.cs" />
+    <Compile Include="Domain\ServiceContainerState.cs" />
+    <Compile Include="Domain\ServiceDocumentState.cs" />
+    <Compile Include="Domain\ServiceNotificationMessage.cs" />
+    <Compile Include="Domain\ServiceType.cs" />
+    <Compile Include="Filters\ServiceMultipleTransitionFilter.cs" />
+    <Compile Include="Helpers\Capacidad.cs" />
+    <Compile Include="Helpers\CaseFolderHelper.cs" />
+    <Compile Include="Helpers\ContainerExtensions.cs" />
+    <Compile Include="Helpers\ContainerTreeRenderer.cs" />
+    <Compile Include="Helpers\SubContainerGridRenderer.cs" />
+    <Compile Include="IArchivoSettings.cs" />
+    <Compile Include="Metadata\ContainerLinkField.cs" />
+    <Compile Include="Metadata\Mappings\ContainerLinkFieldMap.cs" />
+    <Compile Include="Models\ArchiveViewerEntity.cs" />
+    <Compile Include="Models\CaseFolderArchiveFormViewModel.cs" />
+    <Compile Include="Models\CaseFolderArchiveListViewModel.cs" />
+    <Compile Include="Models\CatalogFilter.cs" />
+    <Compile Include="Models\ContainerFilter.cs" />
+    <Compile Include="Models\ContainerFilterTag.cs" />
+    <Compile Include="Models\ContainerFormViewModel.cs" />
+    <Compile Include="Models\ContainerHistoryFormViewModel.cs" />
+    <Compile Include="Models\ContainerHistoryListViewModel.cs" />
+    <Compile Include="Models\ContainerListViewModel.cs" />
+    <Compile Include="Models\ContainerPermissionsFormViewModel.cs" />
+    <Compile Include="Models\ContainerPermissionsListViewModel.cs" />
+    <Compile Include="Models\ContainerTreeFilter.cs" />
+    <Compile Include="Models\ContainerTreePageInfo.cs" />
+    <Compile Include="Models\ContainerTypeFilter.cs" />
+    <Compile Include="Models\ContainerTypeFormViewModel.cs" />
+    <Compile Include="Models\ContainerTypeListViewModel.cs" />
+    <Compile Include="Models\ContainerViewModel.cs" />
+    <Compile Include="Domain\ContainerType.cs" />
+    <Compile Include="Models\ImportCsvModel.cs" />
+    <Compile Include="Models\InformeFilter.cs" />
+    <Compile Include="Models\PendingDocumentFilter.cs" />
+    <Compile Include="Models\PendingDocumentFormViewModel.cs" />
+    <Compile Include="Models\PendingDocumentListViewModel.cs" />
+    <Compile Include="Models\PendingTaskFilter.cs" />
+    <Compile Include="Models\PendingTaskFormViewModel.cs" />
+    <Compile Include="Models\PendingTaskListViewModel.cs" />
+    <Compile Include="Models\Search\ContainerCriteriaModel.cs" />
+    <Compile Include="Models\ServiceDocumentStateListViewModel.cs" />
+    <Compile Include="Models\ServiceFilter.cs" />
+    <Compile Include="Models\ServiceFormViewModel.cs" />
+    <Compile Include="Models\ServiceHistoryFormViewModel.cs" />
+    <Compile Include="Models\ServiceHistoryListViewModel.cs" />
+    <Compile Include="Models\ServiceListViewModel.cs" />
+    <Compile Include="Models\ServiceNotifyViewModel.cs" />
+    <Compile Include="Models\ServicePermissionsFormViewModel.cs" />
+    <Compile Include="Models\ServicePermissionsListViewModel.cs" />
+    <Compile Include="Models\ServiceTypeFilter.cs" />
+    <Compile Include="Models\ServiceTypeFormViewModel.cs" />
+    <Compile Include="Models\ServiceTypeListViewModel.cs" />
+    <Compile Include="Models\ServiceWorkflowFormViewModel.cs" />
+    <Compile Include="Models\ServiceWorkflowListViewModel.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Registrars\EventRegistrar.cs" />
+    <Compile Include="Registrars\RepositoryRegistrar.cs" />
+    <Compile Include="Registrars\SettingsRegistrar.cs" />
+    <Compile Include="Serializers\ContainerExportSerializer.cs" />
+    <Compile Include="Serializers\ContainerImportSerializer.cs" />
+    <Compile Include="Serializers\XmlContainersSerializer.cs" />
+    <Compile Include="Services\ArchivoService.cs" />
+    <Compile Include="Services\CodeGenerators\ContainerCodeGenerator.cs" />
+    <Compile Include="Services\CodeGenerators\ContainerTypeCodeGenerator.cs" />
+    <Compile Include="Services\CodeGenerators\Context\ContainerCodeGenerationContext.cs" />
+    <Compile Include="Services\CodeGenerators\Context\ContainerTypeCodeGenerationContext.cs" />
+    <Compile Include="Services\CodeGenerators\Context\ServiceTypeCodeGenerationContext.cs" />
+    <Compile Include="Services\CodeGenerators\Context\ServiceCodeGenerationContext.cs" />
+    <Compile Include="Services\CodeGenerators\ServiceCodeGenerator.cs" />
+    <Compile Include="Services\CodeGenerators\ServiceTypeCodeGenerator.cs" />
+    <Compile Include="Services\IArchivoService.cs" />
+    <Compile Include="Services\IServiceService.cs" />
+    <Compile Include="Services\PdfGenerators\PdfContainerGenerator.cs" />
+    <Compile Include="Services\PdfGenerators\PdfServicesGenerator.cs" />
+    <Compile Include="Services\PdfServiceGenerator.cs" />
+    <Compile Include="Services\ServiceService.cs" />
+    <Compile Include="Workflow\Actions\CloseServiceAction.cs" />
+    <Compile Include="Workflow\Actions\ExtractCaseFolderFromContainerAction.cs" />
+    <Compile Include="Workflow\Actions\ExtractFromContainerAction.cs" />
+    <Compile Include="Workflow\Actions\InsertCaseFolderIntoContainerAction.cs" />
+    <Compile Include="Workflow\Actions\InsertIntoContainerAction.cs" />
+    <Compile Include="Workflow\Actions\OpenServiceAction.cs" />
+    <Compile Include="Workflow\Actions\SetAllContainersToLentAction.cs" />
+    <Compile Include="Workflow\Actions\SetAllContainersToRejectedAction.cs" />
+    <Compile Include="Workflow\Actions\SetAllContainersToReturnAction.cs" />
+    <Compile Include="Workflow\Actions\SetAllDocumentsToLentAction.cs" />
+    <Compile Include="Workflow\Actions\SetAllDocumentsToRejectedAction.cs" />
+    <Compile Include="Workflow\Actions\SetAllDocumentsToReturnAction.cs" />
+    <Compile Include="Workflow\Guards\IsOkCaseFolderToArchiveGuard.cs" />
+    <Compile Include="Workflow\Guards\IsOkCaseFolderToExtractGuard.cs" />
+    <Compile Include="Workflow\Guards\IsOkToArchiveGuard.cs" />
+    <Compile Include="Workflow\Guards\IsServiceNoEmptyGuard.cs" />
+    <Compile Include="Workflow\Guards\IsServiceOkToCloseGuard.cs" />
+    <Compile Include="Workflow\ServiceWorkflowContext.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Presentations\" />
+    <Folder Include="Workflow\Keywords\" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Adapting.Common\Adapting.Common.csproj">
+      <Project>{4583253C-E00D-4F11-96EE-0D196C8BFE35}</Project>
+      <Name>Adapting.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Adapting.Core.Web\Adapting.Core.Web.csproj">
+      <Project>{AFEF50FE-F61A-4F0A-AB16-0CB332582D5D}</Project>
+      <Name>Adapting.Core.Web</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Adapting.Core\Adapting.Core.csproj">
+      <Project>{5A94453A-1AFC-429E-82CA-7506DFCD0BCD}</Project>
+      <Name>Adapting.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Adapting.Document\Adapting.Document.csproj">
+      <Project>{8F663BC3-838B-45D7-8FCA-D5AA4217F2CF}</Project>
+      <Name>Adapting.Document</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Adapting.Network\Adapting.Network.csproj">
+      <Project>{1824D757-CAB3-436B-9328-614EB9A2662F}</Project>
+      <Name>Adapting.Network</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

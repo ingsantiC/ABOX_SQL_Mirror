@@ -1,0 +1,910 @@
+﻿@model Adapting.Document.Models.TrdVersionsFormViewModel
+
+@using Adapting.Core.Web.Extensions;
+@using Adapting.Network.Web.Helpers;
+@using Adapting.Document.Helpers;
+@using Adapting.Core.Web.Settings;
+@using Adapting.Document.Utils;
+@using Microsoft.Web.Mvc;
+
+@{
+    Layout = "~/Views/Shared/_ThreeColumn.cshtml";
+}
+
+@section Head {
+
+    @Html.Include().Scripts(new[] { "EditFunctions.js", "PopupLib.js", "ListFunctions.js", "ui.datepicker-es.js", "jquery.bgiframe.min.js", "PopupStructure.js", "xonomy.js", "mainXonomy.js" }).Join().Compress().Render()
+    <script src="@Url.Content("~/Content/Javascript/TrdVersion.js")"></script>
+    @Html.Include().Scripts(new[] { "jquery.signalR-1.1.3.min.js", "jquery.tooltipster.min.js" }).Render()
+    <script type="text/javascript" src='@Href("~/signalr/hubs")'></script>
+    @Html.AddScript(Url.Content("~/Content/Javascript/jquery-ui-treeview.js"),
+    Url.Content("~/Content/JavaScript/jquery.treeview.async.js"),
+    Url.Content("~/Content/Javascript/ListFunctions.js"),
+    Url.Content("~/Content/Javascript/BrowserTrdEntitiesLib.js"),
+    Url.Content("~/Content/Javascript/TrdEntity.js"))
+    <script type="text/javascript" src="/Content/JavaScript/jquery-ui-1.8.20.custom.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="~/Content/Css/xonomy-3.5.0/xonomy.css" />
+
+
+    <style>
+        .trdversion__log {
+            margin: 0 1rem;
+            overflow-y: scroll;
+            height: 45rem;
+            border: 1px solid;
+            padding: 1rem 0 1rem 1rem;
+        }
+
+        .result_trdA > div {
+            margin-bottom: 1em;
+        }
+
+            .result_trdA > div > div {
+                margin-left: 2em;
+            }
+
+                .result_trdA > div > div:first-of-type {
+                    margin-top: 0.2em;
+                }
+
+                .result_trdA > div > div > textarea {
+                    padding: 0.5em;
+                }
+
+        .search {
+            right: 219px !important;
+        }
+
+        .oculto {
+            display: none;
+        }
+    </style>
+}
+
+@Html.Tabs(Model.LeftTabsActions, "tabs")
+@Html.Tabs(Model.RigthTabsActions, "tabs1")
+
+<div style="display: flex;">
+
+    <div id="tabBasicData" class="@(Model.SelectedTab != "BasicData" && !Model.IsNew() ? "hidden_tabcontent" : "")" style="overflow: hidden; flex:1;">
+        @using (Html.BeginForm("Save", "TrdVersions", FormMethod.Post, new { id = "form", name = "form", enctype = "multipart/form-data" }))
+        {
+            <div class="tab-content">
+                @Html.HiddenFor(x => x.Id)
+                @Html.AntiForgeryToken()
+                @Html.ValidationSummary(true)
+
+                <table class="grid">
+                    @{if (Model.IsNew())
+                        {
+                            <tr>
+                                <td>
+                                    <fieldset>
+                                        <legend>@Html.Resource("Document, version")</legend>
+                                        <table>
+                                            <tr>
+                                                <td class="tcolumna2" colspan="2">
+                                                    @Html.RadioButton("versionType", "minor", true) <strong>@Html.Resource("Document, minorVersion") (0.1, 0.2...)</strong>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="tcolumna2" colspan="2">
+                                                    @Html.RadioButton("versionType", "major") <strong>@Html.Resource("Document, majorVersion")  (1.0, 2.0...)</strong>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="tcolumna1">
+                                                    @Html.RadioButton("versionType", "manual", false, new { style = "float: left;margin-top: 4px;" })@Html.Resource("Document, version")
+                                                    @Html.HelpTooltip("WrongVersion", 0)
+                                                </td>
+
+
+                                                <td class="tcolumna2">
+
+                                                    @Html.TextBox("VersionLabel")
+                                                    @Html.ValidationMessage("VersionLabel")
+
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </fieldset>
+                                </td>
+                            </tr>
+                        }
+                        else
+                        {
+                            <tr>
+                                <td>
+                                    <fieldset>
+                                        <legend>@Html.Resource("Document, version")</legend>
+                                        <table>
+                                            <tr>
+                                                <td class="tcolumna1">
+                                                    @Html.RadioButton("versionType", "manual", true, new { style = "float: left;margin-top: 4px;" })@Html.Resource("Document, version")
+                                                    @Html.HelpTooltip("WrongVersion", 0)
+                                                </td>
+                                                <td class="tcolumna2">
+                                                    @if (!Model.Item.IsActive)
+                                                    {
+                                                        @Html.TextBox("VersionLabel", Model.Item.VersionLabel)
+                                                        @Html.ValidationMessage("VersionLabel")
+                                                    }
+                                                    else
+                                                    {
+                                                        @Html.TextBox("VersionLabel", Model.Item.VersionLabel, new { @readonly = "readonly" })
+                                                        @Html.ValidationMessage("VersionLabel")
+                                                    }
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </fieldset>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    <tr>
+                        <td>
+                            <table>
+                                <tr>
+                                    <td class="tcolumna1">
+                                        @Html.Label(Model.Item, "NameLabel", Html.Resource("Core, Name")) :
+                                    </td>
+                                    <td class="tcolumna2">
+                                        @Html.TextBox("Name", Model.Item.Name)
+                                        @Html.ValidationMessage("Name")
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="tcolumna1">
+                                        @Html.Label(Model.Item, "DescriptionLabel", Html.Resource("Core, Description")) :
+                                    </td>
+                                    <td class="tcolumna2">
+
+                                        @Html.TextArea("Description", ToolsTrdVersion.DeleteEstructureString(Model.Item.Description), new { @cols = 103 })
+                                        @Html.ValidationMessage("Description")
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="tcolumna1">
+                                        @Html.Label(Model.Item, "CreatorLabel", Html.Resource("Core, CreatedBy")) :
+                                    </td>
+                                    <td class="tcolumna2">
+                                        @Html.TextBox("CreatedBy", Model.Item.CreatedBy)
+                                        @Html.ValidationMessage("CreatedBy")
+
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="tcolumna1">
+                                        @Html.Label(Model.Item, "ValidatorLabel", Html.Resource("Core, ValidatedBy")) :
+                                    </td>
+                                    <td class="tcolumna2">
+                                        @Html.TextBox("ValidatedBy", Model.Item.ValidatedBy)
+                                        @Html.ValidationMessage("ValidatedBy")
+
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="tcolumna1">
+                                        @Html.Label(Model.Item, "ApprovedByLabel", Html.Resource("Core, ApprovedBy")) :
+                                    </td>
+                                    <td class="tcolumna2">
+                                        @Html.TextBox("ApprovedBy", Model.Item.ApprovedBy)
+                                        @Html.ValidationMessage("ApprovedBy")
+
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="tcolumna1">
+                                        @Html.Label(Model.Item, "IsTVDLabel", Html.Resource("Core, Historical")) :
+                                    </td>
+                                    <td class="tcolumna2">
+                                        @Html.CheckBox("IsTVD", Model.Item.IsTVD)
+                                        @Html.ValidationMessage("IsTVD")
+
+                                    </td>
+                                </tr>
+                                @*<tr id="tr__isvalid" style="@(Model.ThereIsACurrentversion ? "display: none;" : "display:table-row;")">
+            <td class="tcolumna1">
+                @Html.Label(Model.Item, "ValidLabel", Html.Resource("Core, Valid")) :
+            </td>
+            <td class="tcolumna2">
+                @Html.CheckBox("Valid", Model.Item.IsValid)
+                @Html.ValidationMessage("Valid")
+
+            </td>
+        </tr>*@
+                                @*<tr>
+            <td class="tcolumna1">
+                @Html.Label(Model.Item, "IsHiddenLabel", Html.Resource("Core, Hidden")) :
+            </td>
+            <td class="tcolumna2">
+                @Html.CheckBox("IsHidden", Model.Item.IsHidden)
+                @Html.ValidationMessage("IsHidden")
+            </td>
+        </tr>*@
+                                <tr>
+                                    <td class="tcolumna1">
+                                        @Html.Label(Model.Item, "StartDateOfPeriodLabel", Html.Resource("Core, StartDatePeriod")) :
+                                    </td>
+                                    <td class="tcolumna2">
+                                        @Html.DateTimePicker("StartDateOfPeriod", Model.Item.StartDateOfPeriod)
+                                        @*@Html.ValidationMessage("StartDateOfPeriod")*@
+
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="tcolumna1">
+                                        @Html.Label(Model.Item, "EndDateOfPeriodLabel", Html.Resource("Core, EndDatePeriod")) :
+                                    </td>
+                                    <td class="tcolumna2">
+                                        @Html.DateTimePicker("EndDateOfPeriod", Model.Item.EndDateOfPeriod)
+                                        @*@Html.ValidationMessage("EndDateOfPeriod")*@
+
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td class="tcolumna1">
+                                        @Html.Resource("TRD, Validated") :
+                                    </td>
+                                    <td class="tcolumna2">
+                                        @Html.CheckBox("Valid", Model.Item.IsValid)
+                                        @Html.ValidationMessage("IsValid")
+
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td class="tcolumna1">
+                                        @Html.Label(Html.Resource("Core, SeparateNode")) :
+                                    </td>
+                                    <td class="tcolumna2">
+                                        @Html.CheckBox("LoadingInputTrd", Model.Item.LoadingInputTrd)
+                                        @Html.ValidationMessage("LoadingInputTrd")
+
+                                    </td>
+                                </tr>
+
+
+
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+            <div id="Caccionesficha" class="@(Model.SelectedTab != "BasicData" && !Model.IsNew() ? "hidden_tabcontent" : "")">
+                @Html.AntiForgeryToken()
+                @Html.Hidden("actionToRedirect", "")
+                <button name="saveCloseButton" id="saveCloseButton" type="submit">@Html.Resource("Core, Save")</button>
+                @Html.ActionLink(@Html.Resource("Core, BackToList"), "List", "TrdVersions", null, null)
+            </div>
+        }
+    </div>
+
+    @if (!Model.IsNew() && Model.SelectedTab != "ValueInitialTrd")
+    {
+        if (Model.Item.LoadingInputTrd)
+        {
+            <div id="tabTrdData" class="tab-content @(Model.SelectedTab == "BasicData" ? "hidden_tabcontent" : "")" style="flex: 1; min-height: 650px;">
+                @using (Html.BeginForm("Import", "TrdVersions", FormMethod.Post, new { Id = "formTrd", name = "form", enctype = "multipart/form-data" }))
+                {
+                    @Html.Hidden("selectedTab", Model.SelectedTab)
+                    @Html.Hidden("isTest", "false")
+                    @Html.Hidden("id", Model.Item.Id)
+                    @Html.Hidden("init", 1)
+                    @Html.Hidden("batchSize", 1)
+                    @Html.Hidden("overwrite", false)
+
+                    <table class="grid import_trd" style="display: @(!Model.CanImportTRDXml() ? "none;" : "block;")">
+                        <tr>
+                            <td class="tcolumna1">
+                                @Html.Resource("Core, AddFile") :
+                            </td>
+                            <td class="tcolumna2">
+                                <div id='uploader'>
+                                    <div id="selectFile">
+                                        <!-- Html.RenderPartial("SwfUploader", Model.UploadFileForm);%-->
+                                        <input id="xmlFile" type="file" size="70" name="xmlFile" />
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                    <table class="grid download_trd" style="display: @(!Model.CanImportTRDXml() && Model.ExistsTrd && Model.CanDownload() && !Model.IsNullOrEmptyXmlTrd(Model.Item) ? "block;" : "none;" )">
+                        <tr>
+                            <td class="tcolumna1">
+                                @Html.Resource("Core, File") Xml:
+                            </td>
+                            <td class="tcolumna2">
+                                <div id='uploader'>
+                                    <div id="selectFile">
+                                        <a href="@Url.Content("~/Document/TrdVersions/DownloadFileTrd?versionId=" + Model.Item.Id)" target="_blank" id="downloadTrd">@(string.Format("{0}-v{1}.xml", Model.Item.Name, Model.Item.VersionLabel))</a>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                    <div style="margin: 1rem 0 1rem 1rem">
+                        <button type="button" id="trdversion__validate"  display: @(!string.IsNullOrEmpty(Model.Item.XmlTrd)  ? "none;" : "inline-block;") >@Html.Resource("Core, Validate")</button>
+                        <button type="button" id="trdversion__import" >@Html.Resource("Core, Import")</button>
+                        @if (string.IsNullOrEmpty(Model.Item.XmlTrd))
+                        {
+                            <a id="delete_inputTrd" href="#">Borrar insumo</a>
+                        }
+
+                        @if (Model.Item.IsActive || !ToolsTrdVersion.HasBeenActivated(Model.Item.Id))
+                        {
+                            <button type="button" id="trdversion__delete" style=" display: @(!Model.CanDeleteTrd() || !Model.ExistsTrd ? "none;" : "inline-block;")">@Html.Resource("Core, Delete") @Html.Resource("Core, Data")</button>
+                        }
+                        <button type="button" id="trdversion__viewtree" style=" display: @(Model.ExistsTrd ? "inline-block;;" : "none;")">@Html.Resource("Core, ViewTree")</button>
+                        <button type="button" id="trdversion__rebuildtree" style=" display: @(Model.ExistsTrd && Model.CanEditTrd() ? "inline-block;;" : "none;")">@Html.Resource("Core, RebuildTree")</button>
+                    </div>
+                }
+                <div class="trdversion__log" id="trdverison__resultMessages" style="display: none;">
+
+                </div>
+                @if (Model.RootParents != null)
+                {
+                    <div class="trdversion__tree">
+                        @Html.XmlTRDEntityTree("browser", "tipodoc", "filetree treeview-famfamfam", "TrdVersions", "List", GlobalSettings.Current.ExplorerMaxLevel, Model.RootParents, c => c.Name, null, true)
+                    </div>
+                }
+
+            </div>
+        }
+        else
+        {
+
+            <div id="tabTrdPermissionModuleData" class="tab-content @(Model.SelectedTab == "BasicData" ? "hidden_tabcontent" : "")" style="flex: 1;">
+
+                <table class="grid">
+                    <tr>
+                        <td class="tcolumna1">
+                            @Html.Resource("Document, version") :
+                        </td>
+                        <td class="tcolumna2">
+                            @Model.Item.VersionLabel
+                        </td>
+                    </tr>
+
+                    @using (Html.BeginForm("", "", FormMethod.Post, new { Id = "formTrdDataImportModule", name = "form", enctype = "multipart/form-data" }))
+                    {
+
+                        @Html.Hidden("selectedTab", Model.SelectedTab)
+                        @Html.Hidden("id", Model.Item.Id)
+
+
+                        <table id="trdData">
+
+                            <tr id="showOverwrite">
+                                <td class="tcolumna1">
+                                    @Html.Resource("Core, Overwrite"):
+                                </td>
+                                <td class="tcolumna2">
+                                    @Html.CheckBox("overwrite", Model.Overwrite)
+                                    @Html.HelpTooltip("ImportEntitiesOverwrite", 0)
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="tcolumna1">
+                                    @Html.Resource("Core, XmlFile"):
+                                </td>
+                                <td class="tcolumna2">
+                                    <input id="xmlTrdDataFileImport" type="file" size="70" name="xmlTrdDataFileImport" />
+                                    @Html.ValidationMessage("xmlFile")
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="tcolumna1">
+                                    @Html.Resource("Core, StartsWith") @Html.Resource("Core, Entity"):
+                                </td>
+                                <td class="tcolumna2">
+                                    <select id="SelectInitialEntitySelected" name="SelectInitialEntitySelected">
+                                        <option value="">Seleccionar</option>
+                                        <option value="organization">1. @Html.Resource("Core, Organizations")</option>
+                                        <option value="folder">2. @Html.Resource("Document, Folder")</option>
+                                        <option value="casefoldertype">3. @Html.Resource("Document, CaseFolderTypes")</option>
+                                        <option value="documenttype">4. @Html.Resource("Document, DocumentType")</option>
+                                        <option value="casefolderelement">5. @Html.Resource("Document, CaseFolderElements")</option>
+                                    </select>
+                                    @Html.ValidationMessage("SelectInitialEntitySelected")
+                                    @Html.HelpTooltip("TrdData", 0)
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="tcolumna1">
+                                    @Html.Resource("Core, StartsWith"):
+                                </td>
+                                <td class="tcolumna2">
+                                    @Html.TextBox("InitialEntitySelected", Model.InitialEntitySelected)
+                                    @Html.ValidationMessage("InitialEntitySelected")
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="tcolumna1">
+                                    @Html.SubmitButton("validateTrdDataImport", Html.Resource("Core, ValidateImportation"))
+                                    <button id="RefreshPage" type="button" onclick="window.location.reload();" style="display:none;">Recargar</button>
+                                </td>
+                                <td class="tcolumna2">
+                                    @Html.SubmitButton("TrdDataimport", Html.Resource("Core, Import"), new { style = Model.Item.IsValid ? "display:block" : "display:none" })
+                                </td>
+                            </tr>
+                        </table>
+
+                        @Html.Hidden("init", 1)
+                        @Html.Hidden("batchSize", 1)
+                        @Html.Hidden("entity")
+                        @Html.Hidden("overwrite", Model.Overwrite)
+                        @Html.Hidden("isTest", "false")
+                        @Html.Hidden("EntityAutomaticSelected")
+
+                        <div class="trdversion__log" id="trdDataversion__log__resultMessages" style="display: none;">
+
+                        </div>
+
+                    }
+
+
+                </table>
+
+            </div>
+        }
+    }
+
+    @if (Model.SelectedTab == "ValueInitialTrd")
+    {
+        <div id="tabValueInitialTrdData" class="tab-content @(Model.SelectedTab == "BasicData" ? "hidden_tabcontent" : "")" style="flex: 1;">
+
+            @if (Model.Item.IsActive)
+            {
+                using (Html.BeginForm("Upload", "TrdVersions", FormMethod.Post, new { Id = "formValueInitialTrd", name = "form", enctype = "multipart/form-data" }))
+                {
+                    @Html.Hidden("selectedTab", Model.SelectedTab)
+                    @Html.Hidden("id", Model.Item.Id)
+
+                    <table class="grid">
+
+                        <tr>
+                            <td class="tcolumna1">
+                                @Html.Resource("TRD", "XmlFile")
+                            </td>
+                            <td class="tcolumna2">
+                                <input type="file" id="xmlfileInitialValue" name="xmlfileInitialValue" value="" />
+                                (Máx. 300 kb)
+                                @Html.ValidationMessage("file")
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td class="tcolumna1">
+                                @Html.Resource("Descargar", "XmlFile")
+                            </td>
+                            <td class="tcolumna2">
+                                @Html.ActionLink("Valores iniciales Versión: " + Model.Item.VersionLabel, "Download", new { idItem = Model.Item.Id.ToString() })  <a href="javascript:editOnlineValueInitial('@Model.Item.Id.ToString()');">(Editar online)</a><br />
+                            </td>
+                        </tr>
+
+                        @if (Model.Item.DateModifiedToEdit.HasValue)
+                        {
+                            <tr>
+                                <td class="tcolumna1">
+                                    @Html.Resource("Core, DateModified")
+                                </td>
+                                <td class="tcolumna2">
+                                    @Model.Item.DateModifiedToEdit.Value.ToLocalTime() <br />
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="tcolumna1">
+                                    @Html.Resource("Core, XmlTrdInitialDescription")
+                                </td>
+                                <td class="tcolumna2">
+                                    @Html.TextArea("XmlTrdInitialDescription", new { @cols = 103, @required = "required" })
+                                    @Html.ValidationMessage("XmlTrdInitialDescription")
+                                </td>
+                            </tr>
+                        }
+                    </table>
+
+                    <br />
+                    <br />
+                    <div id="editor" style="height: 400px;overflow-x: scroll;margin-bottom: 20px;border: 1px solid #a4c2a0;display:none"></div>
+                    @Html.Hidden("xmlContent", Model.Item.XmlTrdInitialValue)
+
+                    <div id="Caccionesficha">
+                        @Html.AntiForgeryToken()
+                        @Html.Hidden("actionToRedirect", "")
+                        <button name="saveCloseButton" id="saveCloseButton" type="submit">@Html.Resource("Core, Save")</button>
+                        @Html.ActionLink(@Html.Resource("Core, BackToList"), "List", "TrdVersions", null, null)
+                        <a id="cancelarEditor" href="javascript:cancelarEditor();" style="display:none">Cancelar</a>
+                    </div>
+                }
+
+            }
+            else
+            {
+                using (Html.BeginForm("Upload", "TrdVersions", FormMethod.Post, new { Id = "formValueInitialTrd", name = "form", enctype = "multipart/form-data" }))
+                {
+                    @Html.Hidden("selectedTab", Model.SelectedTab)
+                    @Html.Hidden("id", Model.Item.Id)
+
+
+
+                    <table class="grid">
+
+
+                        <tr>
+                            <td class="tcolumna1">
+                                @Html.Resource("Descargar", "XmlFile")
+                            </td>
+                            <td class="tcolumna2">
+                                <img id="reportxml" src="/Content/Images/exportXml.png" alt="Report" /> @Html.ActionLink("Valores iniciales", "Download", new { idItem = Model.Item.Id.ToString() }) <br />
+                            </td>
+                        </tr>
+
+                    </table>
+
+                }
+            }
+
+
+        </div>
+
+    }
+
+</div>
+
+
+<div id="PopupReport" title="@Html.Resource("Core, Report")"></div>
+
+<br />
+@section OtherActionsContent{
+    <div id="Cmenu1">
+        <div class="Cacciones">
+            <span id="Cacciones-acciones">
+                <a id="caccionesname-acciones">Acciones</a>
+            </span>
+            <ul>
+                <li>
+                    <a id="export" onclick="javascript:openPopupReport();return false;" style="text-decoration: none;"> <img id="report" src="/Content/Images/print.png" alt="Report" /> @Html.Resource("Document, InvenTrd")</a>
+                </li>
+                <li>
+                    <a id="ReportCsv" onclick="javascript:ReportCsv();return false;" style="text-decoration: none;"> <img id="ReportCsv" src="/Content/Images/exportcsv.png" alt="Report" /> @Html.Resource("Document, ReportTrd")</a>
+                </li>
+                @if (Model.Item.LoadingInputTrd)
+                {
+                    <li>
+                        <a id="export" onclick="javascript:ReportInputTrdData();return false;" style="text-decoration: none;"> <img id="report" src="/Content/Images/exportXml.png" alt="Report" /> @Html.Resource("Document, ResourceTrd")</a>
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
+
+}
+
+<script>
+    $(document).ready(function () {
+        if ($("#tr__isvalid").is(":hidden")) {
+            $("#IsTVD").change(function () {
+                if (this.checked) {
+                    $("#tr__isvalid").attr("style", "display:table-row;");
+                } else {
+                    $("#tr__isvalid").hide();
+                }
+            });
+        }
+
+
+        $("#validateTrdDataImport").click(function (event) {
+            var input = document.getElementById('InitialEntitySelected');
+            if (input.value <= 0) {
+                $('#InitialEntitySelected').val(1);
+            }
+
+            var input = document.getElementById('xmlTrdDataFileImport');
+            if (!input.files.length) {
+                alert('Por favor, seleccione un archivo antes de enviar.');
+                return false; // Previene el envío del formulario
+            }
+
+            event.preventDefault();
+            $('#xmlTrdDataFileImport').css('pointer-events', 'none').css('opacity', '0.6');
+            $('#validateTrdDataImport').val('Validando...');
+            $('#validateTrdDataImport').prop('disabled', true);
+            $('#trdDataversion__log__resultMessages').html("");
+
+            // Establece el tipo de acción
+            submitAction = 'validate';
+
+            $("#formTrdDataImportModule").submit();
+            $("#trdDataversion__log__resultMessages").show();
+        });
+
+
+        $("#formTrdDataImportModule").submit(function (e) {
+            e.preventDefault(); // Prevenir e*l comportamiento por defecto del submit
+
+            let submit = $(this);
+
+            if (submitAction === 'validate') {
+                // Acción cuando el botón validate fue clickeado
+                ValidateTrdDataImport($('#init').val(), $('#batchSize').val(), submit, false);
+
+            }
+            else if (submitAction === 'import') {
+                // Acción cuando el botón import fue clickeado
+                ImportTrdData($('#init').val(), $('#batchSize').val(), submit, false);
+            }
+            // Reinicia el flag después de usarlo
+            submitAction = null;
+        });
+
+
+        function ValidateTrdDataImport(init, batchSize, data, complete) {
+            if (!complete) {
+
+                $('#init').val(init);
+                $('#batchSize').val(batchSize);
+
+                let formData = new FormData(data[0]);
+
+                if (formDataSave === null) {
+                    formDataSave = formData;
+                }
+
+                $.ajax({
+                    url: AppConfig.baseUrl + 'Document/TrdVersions/ValidateTrdDataImport',
+                    dataType: 'json',
+                    type: 'POST',
+                    data: formData,
+                    timeout: 300000,
+                    success: function (value) {
+                        $('#EntityAutomaticSelected').val(value.entityImport);
+                        $('#InitialEntitySelected').val(value.initial);
+                        $('#SelectInitialEntitySelected').val(value.entityImport);
+                        numReload = 1;
+                        ShowTrdDataResultMessage(value.message, value.final, value.state);
+                        if (value.state) {
+
+                            if ($('#EntityAutomaticSelected').val() != "") {
+                                if (value.final) {
+                                    value.final = false
+                                    value.initial = 1;
+                                    value.batchSizeValue = 1;
+                                }
+                            }
+
+                            ValidateTrdDataImport(value.initial, value.batchSizeValue, data, value.final);
+
+                        }
+                        else {
+                            $('#init').val(1);
+                            $('#batchSize').val(1);
+                            $('#validateTrdDataImport').hide()
+                            $('#RefreshPage').show()
+                            $('#xmlFileImport').val('');
+                            $('#RefreshPage').prop('disabled', false);
+                        }
+
+
+
+                    },
+                    error: function (x, t, m) {
+
+                    },
+                    cache: false,
+                    contentType: false,
+                    processData: false
+                });
+            }
+        }
+
+
+        function ShowTrdDataResultMessage(message, last, state) {
+            $("#trdDataversion__log__resultMessages").append("<p>" + message + "</p>");
+            $("#trdDataversion__log__resultMessages").scrollTop($("#trdDataversion__log__resultMessages")[0].scrollHeight);
+            if (last) {
+                if (state) {
+
+                    if ($('#EntityAutomaticSelected').val() == "") {
+                        $('#validateTrdDataImport').addClass('oculto');
+                        $('#TrdDataimport').css("display", "block");
+                        $('#TrdDataimport').prop('disabled', false);
+                        $('#SelectInitialEntitySelected').val('');
+                        $('#InitialEntitySelected').val('');
+                    }
+
+
+                    $('#init').val(1);
+                }
+
+                if ($('#EntityAutomaticSelected').val() == "") {
+                    $('#TrdDataimport').val('Importar');
+                }
+            }
+        };
+
+        $("#TrdDataimport").click(function (event) {
+            event.preventDefault();
+            var input = document.getElementById('InitialEntitySelected');
+            if (input.value <= 0) {
+                $('#InitialEntitySelected').val(1);
+            }
+            $('#init').val(1);
+            $('#batchSize').val(1);
+            $('#TrdDataimport').val('Importando...');
+            $('#TrdDataimport').prop('disabled', true);
+            $('#validateTrdDataImport').prop('disabled', false);
+            $('#validateTrdDataImport').hide();
+            $('#trdDataversion__log__resultMessages').html("");
+
+            // Establece el tipo de acción
+            submitAction = 'import';
+
+            $("#formTrdDataImportModule").submit();
+            $("#trdDataversion__log__resultMessages").show();
+        });
+
+        function ImportTrdData(init, batchSize, data, complete) {
+            if (!complete) {
+
+                $('#init').val(init);
+                $('#batchSize').val(batchSize);
+
+                let formData = new FormData(data[0]);
+
+                if (formDataSave === null) {
+                    formDataSave = formData;
+                }
+
+                $.ajax({
+                    url: AppConfig.baseUrl + 'Document/TrdVersions/ImportTrdDataModule',
+                    dataType: 'json',
+                    type: 'POST',
+                    data: formData,
+                    timeout: 300000,
+                    success: function (value) {
+                        debugger
+                        $('#EntityAutomaticSelected').val(value.entityImport);
+                        $('#InitialEntitySelected').val(value.initial);
+                        $('#SelectInitialEntitySelected').val(value.entityImport);
+                        numReload = 1;
+                        ShowTrdDataResultMessage(value.message, value.final, value.state);
+                        if (value.state) {
+
+                            if ($('#EntityAutomaticSelected').val() != "") {
+                                if (value.final) {
+                                    value.final = false
+                                    value.initial = 1;
+                                    value.batchSizeValue = 1;
+                                }
+                            }
+
+                            ImportTrdData(value.initial, value.batchSizeValue, data, value.final);
+                        }
+                        else {
+                            $('#init').val(1);
+                            $('#batchSize').val(1);
+                            $('#import').val('Importar');
+
+                        }
+                    },
+                    error: function (x, t, m) {
+
+                    },
+                    cache: false,
+                    contentType: false,
+                    processData: false
+                });
+            } else {
+                $('#trdversion__viewtree').css("display", "block");
+                $('#trdversion__rebuildtree').css("display", "block");
+
+            }
+        }
+
+
+    });
+
+    //Valores iniciales
+
+    async function editOnlineValueInitial(idTrd) {
+        var outXml = '';
+        outXml = await GetXmlValueInitial(idTrd);
+
+        outXml = outXml.split(/\n/);
+        $.each(outXml, function (i, e) {
+            outXml[i] = e.trim();
+        })
+        outXml = outXml.join("");
+        outXml = outXml.replace(/<!--/gi, "<comment>").replace(/-->/gi, "</comment>");
+        if (oldXml) { oldXml = outXml };
+        outXml = oldXml ? oldXml : outXml;
+        if (outXml) { start(outXml) };
+    }
+
+    async function GetXmlValueInitial(idTrd) {
+
+        const requestOptions = {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ idTrdVersion: idTrd })
+        };
+
+        var response = await fetch(`${AppConfig.baseUrl}Document/TrdVersions/OutXml`, requestOptions)
+            .then(response => response.json())
+            .then((data) => {
+                return data;
+            })
+            .catch(error => {
+                console.error('Error:', error);
+            });
+
+        return response;
+
+
+
+
+
+    }
+
+    function ReportCsv() {
+
+                let id = "@Model.Item.Id";
+                var url = AppConfig.baseUrl + `Document/TrdVersions/TrdPermisionCsv?id=${id}`;
+                var a = document.createElement('a');
+                a.href = url;
+                a.download = "";
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+    }
+
+     function ReportInputTrdData() {
+
+        var id = '@Model.Item.Id';
+        var url = AppConfig.baseUrl + `Document/TrdVersions/TrdDataInput?id=${id}`;
+        var elementA = document.createElement('a');
+        elementA.href = url;
+        elementA.download = "";
+        document.body.appendChild(elementA);
+        elementA.click();
+        document.body.removeChild(elementA);
+    }
+
+    $("#delete_inputTrd").click(function (e) {
+        e.preventDefault();
+
+        $.ajax({
+            url: AppConfig.baseUrl + 'Document/TrdVersions/DeleteInputTrd',
+            dataType: 'json',
+            type: 'POST',
+            data: { versionId: $("#id").val() },
+            timeout: 300000,
+            success: function (value) {
+                if (value.status) {
+                    alert("Se han borrado los insumos importador por medio de TrdData ");
+                    location.reload();
+                }
+            },
+            error: function (error) {
+                console.log(error);
+                alert("Ha ocurrido un error o no posee permisos para eliminar");
+            }
+        });
+
+    });
+
+
+
+
+
+</script>

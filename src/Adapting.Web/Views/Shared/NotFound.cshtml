@@ -1,0 +1,29 @@
+﻿@using Adapting.Network
+@using Adapting.Core.Web.Helpers;
+@using Adapting.Core.Web.Extensions
+@model Adapting.Core.Web.Models.NotFoundViewModel
+@{
+    Layout = "~/Views/Shared/_TwoColumn.cshtml";
+}
+@{   
+    <div>
+        <div class="warning404">
+            <div id="div.warning">
+                <h1>
+                    @Html.Resource("Core, NotFoundBody")
+                </h1>
+                <ul>
+                    <p>@Html.Resource("Messages, YouCanDo"):</p>
+                    <li>@( new MvcHtmlString(Html.Resource("Messages, HistoryBack")))
+                       
+                    </li>
+                    <li>@(new MvcHtmlString(Html.Resource("Messages, GotoIndex"))) </li>
+                </ul>
+            </div>
+        </div>
+        @if (Model.ErrorImage != null)
+        {
+            @Html.ShowImage(Model.ErrorImage.Id, NetworkModule.SiteViewLogoRepository, Model.ErrorImage.Name)
+        }
+    </div>
+}

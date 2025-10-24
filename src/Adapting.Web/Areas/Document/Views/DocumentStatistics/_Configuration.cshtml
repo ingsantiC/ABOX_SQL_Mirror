@@ -1,0 +1,104 @@
+﻿@using Adapting.Document.Models;
+@using Adapting.Document.Domain;
+@using Adapting.Network.Web.Helpers;
+@using Adapting.Network.Helpers;
+@using MvcContrib.UI.Grid;
+@using MvcContrib.Pagination;
+@using Adapting.Core.Contents;
+@using Adapting.Core.Web.Extensions;
+@using Adapting.Core.Web.Helpers
+@using Adapting.Core.Membership;
+@using Microsoft.Web.Mvc;
+@model DocumentStatisticsListViewModel
+
+@{
+    Layout = "~/Areas/Document/Views/DocumentStatistics/_Layout.cshtml";
+}
+@section MasterHead {
+    <style>
+        .container_options {
+            display: flex;
+        }
+
+        .row {
+            margin-right: 10px;
+        }
+
+        .e-grid .e-pager .e-pagercontainer {
+            border-width: 0px;
+            overflow: visible;
+        }
+    </style>
+    <script>
+        $(document).ready(function () {
+            $(".checked").prop('checked', true);
+
+            $('.saveConfiguration').click(function () {
+                let url = $('#form').attr('action');
+                let ids = '';
+                $('input[name="ids_check"]:checked').each(function () {
+                    ids += ids ? ',' + this.value : this.value;
+                });
+                $.ajax({
+                    type: 'POST',
+                    url: url,
+                    dataType: 'json',
+                    data: { ids: ids },
+                    success: function (result) {
+                        if (result) {
+                            alert(result.message);
+                        }
+                    },
+                    error: function (error) {
+                        console.log(error);
+                    }
+                });
+            });
+        });
+        function ToggleChecks(checked, name) {
+            $("input[type=checkbox]").prop('checked', checked);
+        }
+    </script>
+}
+
+@section MainContent
+{
+    @{using (Html.BeginForm("SaveConfiguration", "DocumentStatistics", FormMethod.Post, new { id = "form", name = "form", enctype = "multipart/form-data" })) { 
+
+            <div id="ListContent">
+                <div class="Caccioneslistado">
+                    <div class="Caccionesindependientes">
+                            <button class="saveConfiguration" name="saveConfiguration"
+                                    type="button">
+                                @Html.Resource("Core, Save")
+                            </button>
+                    </div>
+                </div>
+                @{
+        Html.Grid(Model.Types)
+        .Columns(column =>
+        {
+            column.For(p => Model.ExistsIdInEntityTypesToStats(p.Id) ? Html.CheckThis(p.Id, new { Class = "checked" }) : Html.CheckThis(p.Id))
+            .Named(Html.CheckAll()).Encode(false).HeaderAttributes(Class => "tcolumnapeq");
+            column.For(p => p.Name.SingleString).Encode(false).Named(Html.Resource("Core, Name"));
+
+            column.For(p => Html.ShowImageByEntity(p.Id.ToString(), FolderType.SmallEmptyFolderImage, FileRepository.ImageTypeRepository, FolderType.DefaultSmallEmptyFolderImageSource, string.Empty, string.Empty)).Encode(false).HeaderAttributes(Class => "tcolumnapeq", scope => "col");
+            column.For(p => p.Code).Named(Html.Resource("Core, Code"));
+
+        })
+                .Empty(string.Format("<span class=\"tdempty\">{0}</span>", Html.Resource("Core, NoEntityFound", Html.Resource("Document, FolderTypes").ToLower())))
+                .Render();
+
+                }
+                <div class="Caccioneslistado">
+                    <div class="Caccionesindependientes">
+                        <button class="saveConfiguration" name="saveConfiguration"
+                                type="button">
+                            @Html.Resource("Core, Save")
+                        </button>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+}

@@ -1,0 +1,810 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>9.0.30729</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{1824D757-CAB3-436B-9328-614EB9A2662F}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Adapting.Network</RootNamespace>
+    <AssemblyName>Adapting.Network</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SignAssembly>false</SignAssembly>
+    <AssemblyOriginatorKeyFile>..\Adapting.Network.Core\Adapting.snk</AssemblyOriginatorKeyFile>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <OldToolsVersion>3.5</OldToolsVersion>
+    <UpgradeBackupLocation />
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\..\bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <CodeContractsEnableRuntimeChecking>False</CodeContractsEnableRuntimeChecking>
+    <CodeContractsCustomRewriterAssembly>
+    </CodeContractsCustomRewriterAssembly>
+    <CodeContractsCustomRewriterClass>
+    </CodeContractsCustomRewriterClass>
+    <CodeContractsRuntimeCheckingLevel>Full</CodeContractsRuntimeCheckingLevel>
+    <CodeContractsRuntimeOnlyPublicSurface>False</CodeContractsRuntimeOnlyPublicSurface>
+    <CodeContractsRunCodeAnalysis>False</CodeContractsRunCodeAnalysis>
+    <CodeContractsBuildReferenceAssembly>False</CodeContractsBuildReferenceAssembly>
+    <CodeContractsNonNullObligations>False</CodeContractsNonNullObligations>
+    <CodeContractsBoundsObligations>False</CodeContractsBoundsObligations>
+    <CodeContractsArithmeticObligations>False</CodeContractsArithmeticObligations>
+    <CodeContractsLibPaths>
+    </CodeContractsLibPaths>
+    <CodeContractsPlatformPath>
+    </CodeContractsPlatformPath>
+    <CodeContractsExtraAnalysisOptions>
+    </CodeContractsExtraAnalysisOptions>
+    <CodeContractsBaseLineFile>
+    </CodeContractsBaseLineFile>
+    <CodeContractsUseBaseLine>False</CodeContractsUseBaseLine>
+    <CodeContractsRunInBackground>True</CodeContractsRunInBackground>
+    <CodeContractsShowSquigglies>False</CodeContractsShowSquigglies>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <PlatformTarget>x64</PlatformTarget>
+    <OutputPath>bin\x64\Debug\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <PlatformTarget>x64</PlatformTarget>
+    <OutputPath>bin\x64\Release\</OutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="AntiXSSLibrary, Version=4.2.0.0, Culture=neutral, PublicKeyToken=d127efab8a9c114f, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\AntiXSS\AntiXSSLibrary.dll</HintPath>
+    </Reference>
+    <Reference Include="BPMN.Sharp, Version=1.0.6.16333, Culture=neutral, PublicKeyToken=e11a3c302b993b1a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\BpmnSharp\BPMN.Sharp.dll</HintPath>
+    </Reference>
+    <Reference Include="Castle.Core, Version=1.1.0.0, Culture=neutral, PublicKeyToken=407dd0808d44fbdc, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\Castle\Castle.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Castle.Windsor, Version=2.0.0.0, Culture=neutral, PublicKeyToken=407dd0808d44fbdc, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\Castle\Castle.Windsor.dll</HintPath>
+    </Reference>
+    <Reference Include="Castle.Windsor.Lifestyles">
+      <HintPath>..\..\lib\Castle\Castle.Windsor.Lifestyles.dll</HintPath>
+    </Reference>
+    <Reference Include="DocumentFormat.OpenXml, Version=2.0.5022.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\OpenXml\DocumentFormat.OpenXml.dll</HintPath>
+    </Reference>
+    <Reference Include="Elmah, Version=1.1.11517.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\packages\elmah.corelibrary.1.2\lib\Elmah.dll</HintPath>
+    </Reference>
+    <Reference Include="FluentNHibernate, Version=1.0.0.593, Culture=neutral, PublicKeyToken=8aa435e3cb308880, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\FluentNHibernate\FluentNHibernate.dll</HintPath>
+    </Reference>
+    <Reference Include="itextsharp, Version=4.1.2.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\itextsharp\itextsharp.dll</HintPath>
+    </Reference>
+    <Reference Include="Lucene.Net, Version=2.0.0.4, Culture=neutral, PublicKeyToken=255f08c3cb6b422d, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\NHibernate\Lucene.Net.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.Practices.ServiceLocation, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\Microsoft.Practices\Microsoft.Practices.ServiceLocation.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.Mvc, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\MvcFutures\Microsoft.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="MsgReader, Version=2.0.10.0, Culture=neutral, PublicKeyToken=47f99f3a9a2648df, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\Syncfusion\MsgReader.dll</HintPath>
+    </Reference>
+    <Reference Include="MvcContrib, Version=0.0.1.214, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\MvcContrib\MvcContrib.dll</HintPath>
+    </Reference>
+    <Reference Include="MvcContrib.FluentHtml, Version=2.0.34.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\MvcContrib\MvcContrib.FluentHtml.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\Newtonsoft.Json\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="NHibernate, Version=2.1.0.2002, Culture=neutral, PublicKeyToken=aa95f207798dfdb4, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\NHibernate\NHibernate.dll</HintPath>
+    </Reference>
+    <Reference Include="NHibernate.Burrow, Version=0.0.0.0, Culture=neutral, PublicKeyToken=c80d456c374f948f, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\NHibernate\NHibernate.Burrow.dll</HintPath>
+    </Reference>
+    <Reference Include="NHibernate.Search, Version=2.0.0.1001, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\NHibernate\NHibernate.Search.dll</HintPath>
+    </Reference>
+    <Reference Include="NHibernate.Validator, Version=1.0.0.4000, Culture=neutral, PublicKeyToken=70154e18752585bd, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\NHibernate\NHibernate.Validator.dll</HintPath>
+    </Reference>
+    <Reference Include="Quartz, Version=1.0.3.3, Culture=neutral, PublicKeyToken=f6b8c98a402cc8a4, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\Quartz\Quartz.dll</HintPath>
+    </Reference>
+    <Reference Include="Sanford.StateMachineToolkit, Version=6.2.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\Sanford\Sanford.StateMachineToolkit.dll</HintPath>
+    </Reference>
+    <Reference Include="Syncfusion.DocIO.Base">
+      <HintPath>..\..\lib\Syncfusion\Syncfusion.DocIO.Base.dll</HintPath>
+    </Reference>
+    <Reference Include="Syncfusion.DocToPDFConverter.Base">
+      <HintPath>..\..\lib\Syncfusion\Syncfusion.DocToPDFConverter.Base.dll</HintPath>
+    </Reference>
+    <Reference Include="Syncfusion.ExcelToPDFConverter.Base, Version=14.2400.0.26, Culture=neutral, PublicKeyToken=3d67ed1f87d44c89, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\Syncfusion\Syncfusion.ExcelToPDFConverter.Base.dll</HintPath>
+    </Reference>
+    <Reference Include="Syncfusion.HtmlConverter.Base, Version=14.2400.0.26, Culture=neutral, PublicKeyToken=3d67ed1f87d44c89, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\Syncfusion\Syncfusion.HtmlConverter.Base.dll</HintPath>
+    </Reference>
+    <Reference Include="Syncfusion.OfficeChart.Base">
+      <HintPath>..\..\lib\Syncfusion\Syncfusion.OfficeChart.Base.dll</HintPath>
+    </Reference>
+    <Reference Include="Syncfusion.OfficeChartToImageConverter.WPF, Version=14.2400.0.26, Culture=neutral, PublicKeyToken=3d67ed1f87d44c89, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\Syncfusion\Syncfusion.OfficeChartToImageConverter.WPF.dll</HintPath>
+    </Reference>
+    <Reference Include="Syncfusion.Pdf.Base, Version=14.2400.0.26, Culture=neutral, PublicKeyToken=3d67ed1f87d44c89, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\Syncfusion\Syncfusion.Pdf.Base.dll</HintPath>
+    </Reference>
+    <Reference Include="Syncfusion.Presentation.Base, Version=14.2400.0.26, Culture=neutral, PublicKeyToken=3d67ed1f87d44c89, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\Syncfusion\Syncfusion.Presentation.Base.dll</HintPath>
+    </Reference>
+    <Reference Include="Syncfusion.PresentationToPdfConverter.Base, Version=14.2400.0.26, Culture=neutral, PublicKeyToken=3d67ed1f87d44c89, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\Syncfusion\Syncfusion.PresentationToPdfConverter.Base.dll</HintPath>
+    </Reference>
+    <Reference Include="Syncfusion.SfChart.WPF, Version=14.2400.0.26, Culture=neutral, PublicKeyToken=3d67ed1f87d44c89, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\Syncfusion\Syncfusion.SfChart.WPF.dll</HintPath>
+    </Reference>
+    <Reference Include="Syncfusion.WebKitHtmlConverter.Base, Version=15.1460.0.33, Culture=neutral, PublicKeyToken=3d67ed1f87d44c89, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\Syncfusion\Syncfusion.WebKitHtmlConverter.Base.dll</HintPath>
+    </Reference>
+    <Reference Include="Syncfusion.XlsIO.Base, Version=14.2400.0.26, Culture=neutral, PublicKeyToken=3d67ed1f87d44c89, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\Syncfusion\Syncfusion.XlsIO.Base.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Core">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data.Entity" />
+    <Reference Include="System.Data.Linq">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.DirectoryServices.Protocols" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.ValueTuple">
+      <HintPath>..\..\lib\System\System.ValueTuple.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.Web.DataVisualization" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Helpers, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\System\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=4.0.0.1, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\System\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Routing, Version=3.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\System.Web.Routing.dll</HintPath>
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\System\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data.DataSetExtensions">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\GlobalAssemblyInfo.cs">
+      <Link>Properties\GlobalAssemblyInfo.cs</Link>
+    </Compile>
+    <Compile Include="Binders\AccessLogFilterModelBinder.cs" />
+    <Compile Include="Binders\AccountFormViewModelBinder.cs" />
+    <Compile Include="Binders\AdvancedImportModelBinder.cs" />
+    <Compile Include="Binders\AuthorizedUserPopupFilterModelBinder..cs" />
+    <Compile Include="Binders\AuthorizedUserPopupModelBinder.cs" />
+    <Compile Include="Binders\BannerFileFormViewModelBinder.cs" />
+    <Compile Include="Binders\BannerFilesListViewModelBinder.cs" />
+    <Compile Include="Binders\BannerFilterModelBinder.cs" />
+    <Compile Include="Binders\BannerFormViewModelBinder.cs" />
+    <Compile Include="Binders\BannerListViewModelBinder.cs" />
+    <Compile Include="Binders\BaseContactFormViewModelBinder.cs" />
+    <Compile Include="Binders\CommentFormViewModelBinder.cs" />
+    <Compile Include="Binders\ContactFilterModelBinder.cs" />
+    <Compile Include="Binders\ContactFormViewModelBinder.cs" />
+    <Compile Include="Binders\ContactListViewModelBinder.cs" />
+    <Compile Include="Binders\ContentCollectorModelBinder.cs" />
+    <Compile Include="Binders\Contents\DownloadFileFormModelBinder.cs" />
+    <Compile Include="Binders\Contents\DownloadFilePopupViewModelBinder.cs" />
+    <Compile Include="Binders\Contents\DownloadsFilterModelBinder.cs" />
+    <Compile Include="Binders\Contents\DownloadsListViewModelBinder.cs" />
+    <Compile Include="Binders\Contents\DownloadsPopupModelBinder.cs" />
+    <Compile Include="Binders\Contents\StaticContentCategoryFilterModelBinder.cs" />
+    <Compile Include="Binders\Contents\StaticContentCategoryFormViewModelBinder.cs" />
+    <Compile Include="Binders\Contents\StaticContentCategoryListViewModelBinder.cs" />
+    <Compile Include="Binders\Contents\StaticContentCategoryPopupViewModelBinder.cs" />
+    <Compile Include="Binders\Contents\StaticContentPermissionsViewModelBinder.cs" />
+    <Compile Include="Binders\CriteriaModelBinder.cs" />
+    <Compile Include="Binders\CustomFieldsModelBinder.cs" />
+    <Compile Include="Binders\EventLogFilterModelBinder.cs" />
+    <Compile Include="Binders\EventLogFormViewModelBinder.cs" />
+    <Compile Include="Binders\EventLogListViewModelBinder.cs" />
+    <Compile Include="Binders\FieldListModelBinder.cs" />
+    <Compile Include="Binders\Forms\FormFieldFormViewModelBinder.cs" />
+    <Compile Include="Binders\Forms\FormFieldListViewModelBinder.cs" />
+    <Compile Include="Binders\Forms\FormFilterModelBinder.cs" />
+    <Compile Include="Binders\Forms\FormFormViewModelBinder.cs" />
+    <Compile Include="Binders\Forms\FormListViewModelBinder.cs" />
+    <Compile Include="Binders\GenerateModelBinder.cs" />
+    <Compile Include="Binders\ImportModelBinder.cs" />
+    <Compile Include="Binders\KeywordNetworkFormViewModelBinder.cs" />
+    <Compile Include="Binders\LevelRiskPermissionViewModelBinder.cs" />
+    <Compile Include="Binders\MasterListElementFormViewModelBinder.cs" />
+    <Compile Include="Binders\MasterListElementListViewModelBinder.cs" />
+    <Compile Include="Binders\MessageLogFilterModelBinder.cs" />
+    <Compile Include="Binders\MessageLogFormViewModelBinder.cs" />
+    <Compile Include="Binders\MessageLogListViewModelBinder.cs" />
+    <Compile Include="Binders\MultipleTransitionsViewModelBinder.cs" />
+    <Compile Include="Binders\OrganizationGroupFormViewModelBinder.cs" />
+    <Compile Include="Binders\OrganizationGroupListViewModelBinder.cs" />
+    <Compile Include="Binders\OrganizationsListFragViewModelBinder.cs" />
+    <Compile Include="Binders\OrganizationTypeFormViewModelBinder.cs" />
+    <Compile Include="Binders\OrganizationTypeListViewModelBinder.cs" />
+    <Compile Include="Binders\RenderViewModelBinder.cs" />
+    <Compile Include="Binders\Search\SavedSearchCategoriesFormViewModelBinder.cs" />
+    <Compile Include="Binders\Search\SavedSearchCategoriesListViewModelBinder.cs" />
+    <Compile Include="Binders\Search\SavedSearchCategoryFilterModelBinder.cs" />
+    <Compile Include="Binders\SiteViewListViewModelBinder.cs" />
+    <Compile Include="Binders\ExportModelBinder.cs" />
+    <Compile Include="Binders\FieldFormViewModelBinder.cs" />
+    <Compile Include="Binders\ImageViewModelBinder.cs" />
+    <Compile Include="Binders\ListInfoModelBinder.cs" />
+    <Compile Include="Binders\MasterListElementFilterModelBinder.cs" />
+    <Compile Include="Binders\MasterListElementPopupViewModelBinder.cs" />
+    <Compile Include="Binders\MasterListFilterModelBinder.cs" />
+    <Compile Include="Binders\MasterListFormViewModelBinder.cs" />
+    <Compile Include="Binders\MenuFilterModelBinder.cs" />
+    <Compile Include="Binders\MenuFormViewModelBinder.cs" />
+    <Compile Include="Binders\MenuListViewModelBinder.cs" />
+    <Compile Include="Binders\OrganizationFormViewModelBinder.cs" />
+    <Compile Include="Binders\OrganizationGroupsFilterModelBinder.cs" />
+    <Compile Include="Binders\OrganizationListModelBinder.cs" />
+    <Compile Include="Binders\OrganizationPopupViewModelBinder.cs" />
+    <Compile Include="Binders\OrganizationsFilterModelBinder.cs" />
+    <Compile Include="Binders\OrganizationTypeFilterModelBinder.cs" />
+    <Compile Include="Binders\OrganizationViewModelBinder.cs" />
+    <Compile Include="Binders\PermissionFilterModelBinder.cs" />
+    <Compile Include="Binders\RoleFormViewModelBinder.cs" />
+    <Compile Include="Binders\RoleListViewModelBinder.cs" />
+    <Compile Include="Binders\RolePopupViewModelBinder.cs" />
+    <Compile Include="Binders\RolesFilterModelBinder.cs" />
+    <Compile Include="Binders\SchemaFilterModelBinder.cs" />
+    <Compile Include="Binders\SchemaFormViewModelBinder.cs" />
+    <Compile Include="Binders\SchemaListViewModelBinder.cs" />
+    <Compile Include="Binders\SchemasPopupViewModelBinder.cs" />
+    <Compile Include="Binders\SearchFormViewModelBinder.cs" />
+    <Compile Include="Binders\Search\SavedSearchFilterModelBinder.cs" />
+    <Compile Include="Binders\Search\SavedSearchFormViewModelBinder.cs" />
+    <Compile Include="Binders\Search\SearchBoxViewModelBinder.cs" />
+    <Compile Include="Binders\SiteViewFilterModelBinder.cs" />
+    <Compile Include="Binders\StaticContentLogFilterModelBinder.cs" />
+    <Compile Include="Binders\StatsResetViewModelBinder.cs" />
+    <Compile Include="Binders\TagsModelBinder.cs" />
+    <Compile Include="Binders\TaskCategoriesFormViewModelBinder.cs" />
+    <Compile Include="Binders\TaskCategoriesListViewModelBinder.cs" />
+    <Compile Include="Binders\TaskCategoryFilterModelBinder.cs" />
+    <Compile Include="Binders\TaskFormViewModelBinder.cs" />
+    <Compile Include="Binders\TaskListViewModelBinder.cs" />
+    <Compile Include="Binders\TasksFilterModelBinder.cs" />
+    <Compile Include="Binders\TempData\TempDataFilterModelBinder.cs" />
+    <Compile Include="Binders\TempData\TempDataListViewModelBinder.cs" />
+    <Compile Include="Binders\Template\TemplateFilterViewModelBinder.cs" />
+    <Compile Include="Binders\Template\TemplateFormViewModelBinder.cs" />
+    <Compile Include="Binders\Template\TemplateListViewModelBinder.cs" />
+    <Compile Include="Binders\Template\TemplatePopupViewModelBinder.cs" />
+    <Compile Include="Binders\UserFilterModelBinder.cs" />
+    <Compile Include="Binders\UserFormViewModelBinder.cs" />
+    <Compile Include="Binders\UserGroupFormViewModelBinder.cs" />
+    <Compile Include="Binders\UserGroupsFilterModelBinder.cs" />
+    <Compile Include="Binders\UserImportViewModelBinder.cs" />
+    <Compile Include="Binders\UserPopupViewModelBinder.cs" />
+    <Compile Include="Binders\UserStaticContentsStatsFilterModelBinder.cs" />
+    <Compile Include="Binders\UserStaticContentsStatsViewModelBinder.cs" />
+    <Compile Include="Binders\UserTypeFilterModelBinder.cs" />
+    <Compile Include="Binders\UserTypeFormViewModelBinder.cs" />
+    <Compile Include="Binders\UserTypePopupViewModelBinder.cs" />
+    <Compile Include="Binders\WorkflowFilterBinder.cs" />
+    <Compile Include="Binders\WorkflowFormViewModelBinder.cs" />
+    <Compile Include="Binders\WorkflowListViewModelBinder.cs" />
+    <Compile Include="Controllers\AccountController.cs" />
+    <Compile Include="Controllers\AdvancedDialogsController.cs" />
+    <Compile Include="Controllers\BannerFilesController.cs" />
+    <Compile Include="Controllers\BannersController.cs" />
+    <Compile Include="Controllers\BaseContactController.cs" />
+    <Compile Include="Controllers\KeywordsNetworkController.cs" />
+    <Compile Include="Controllers\OrganizationsHistoryController.cs" />
+    <Compile Include="Controllers\UsersHistoryController.cs" />
+    <Compile Include="Controllers\CommentsController.cs" />
+    <Compile Include="Controllers\ConfigurationController.cs" />
+    <Compile Include="Controllers\AccessLogController.cs" />
+    <Compile Include="Controllers\ContactController.cs" />
+    <Compile Include="Controllers\ContentsCollectorController.cs" />
+    <Compile Include="Controllers\CustomTagsController.cs" />
+    <Compile Include="Controllers\MasterListElementsExtensionController.cs" />
+    <Compile Include="Controllers\MessageLogController.cs" />
+    <Compile Include="Controllers\OrganizationDataBaseLinkController.cs" />
+    <Compile Include="Controllers\SavedSearchCategoriesController.cs" />
+    <Compile Include="Controllers\CultureController.cs" />
+    <Compile Include="Controllers\CustomFields\FieldsController.cs" />
+    <Compile Include="Controllers\CustomFields\MasterListElementsController.cs" />
+    <Compile Include="Controllers\CustomFields\MasterListsController.cs" />
+    <Compile Include="Controllers\CustomFields\SchemasController.cs" />
+    <Compile Include="Controllers\DataImporterController.cs" />
+    <Compile Include="Controllers\DownloadsController.cs" />
+    <Compile Include="Controllers\ErrorsController.cs" />
+    <Compile Include="Controllers\EventLogController.cs" />
+    <Compile Include="Controllers\FileCategoriesController.cs" />
+    <Compile Include="Controllers\FileCategoryPermissionsController.cs" />
+    <Compile Include="Controllers\FileController.cs" />
+    <Compile Include="Controllers\FormFieldsController.cs" />
+    <Compile Include="Controllers\FormsController.cs" />
+    <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\ImagesController.cs" />
+    <Compile Include="Controllers\LoginComponentController.cs" />
+    <Compile Include="Controllers\LoginController.cs" />
+    <Compile Include="Controllers\MenuComponentController.cs" />
+    <Compile Include="Controllers\MenuEntriesController.cs" />
+    <Compile Include="Controllers\MenusController.cs" />
+    <Compile Include="Controllers\NetworkStatsController.cs" />
+    <Compile Include="Controllers\OrganizationGroupsController.cs" />
+    <Compile Include="Controllers\OrganizationsController.cs" />
+    <Compile Include="Controllers\OrganizationTypesController.cs" />
+    <Compile Include="Controllers\PermissionsController.cs" />
+    <Compile Include="Controllers\RolesController.cs" />
+    <Compile Include="Controllers\SearchController.cs" />
+    <Compile Include="Controllers\SavedSearchesController.cs" />
+    <Compile Include="Controllers\LicenseController.cs" />
+    <Compile Include="Controllers\DialogsController.cs" />
+    <Compile Include="Controllers\SiteViewsController.cs" />
+    <Compile Include="Controllers\StaticContentLogController.cs" />
+    <Compile Include="Controllers\StaticContentLogsController.cs" />
+    <Compile Include="Controllers\SwfUploaderController.cs" />
+    <Compile Include="Controllers\TagsController.cs" />
+    <Compile Include="Controllers\TaskCategoriesController.cs" />
+    <Compile Include="Controllers\TasksController.cs" />
+    <Compile Include="Controllers\TempDataController.cs" />
+    <Compile Include="Controllers\TemplatesController.cs" />
+    <Compile Include="Controllers\ToolsController.cs" />
+    <Compile Include="Controllers\StaticPermissionsController.cs" />
+    <Compile Include="Controllers\UserDataComponentController.cs" />
+    <Compile Include="Controllers\UserGroupsController.cs" />
+    <Compile Include="Controllers\UsersController.cs" />
+    <Compile Include="Controllers\UserTypesController.cs" />
+    <Compile Include="Controllers\WorkflowController.cs" />
+    <Compile Include="Domain\FormTabs.cs" />
+    <Compile Include="Domain\Messaging\MailAddress.cs" />
+    <Compile Include="Domain\Messaging\MailMessageData.cs" />
+    <Compile Include="Domain\Messaging\MailMessageWithAttachments.cs" />
+    <Compile Include="Domain\Messaging\MessageLogEntryMap.cs" />
+    <Compile Include="Domain\Messaging\RoleAddress.cs" />
+    <Compile Include="Domain\Messaging\UserActrenListAddress.cs" />
+    <Compile Include="Domain\Messaging\UserAddress.cs" />
+    <Compile Include="Domain\Messaging\UserListAddress.cs" />
+    <Compile Include="Helpers\AttachmentHelper.cs" />
+    <Compile Include="Forms\Actions\SendFormMailAction.cs" />
+    <Compile Include="Helpers\CommentsExtensions.cs" />
+    <Compile Include="Helpers\CustomFieldExtensions.cs" />
+    <Compile Include="Helpers\CustomTagHelper.cs" />
+    <Compile Include="Helpers\DownloadFilesExtensions.cs" />
+    <Compile Include="Helpers\EntityListParseHelper.cs" />
+    <Compile Include="Helpers\LoginExtensions.cs" />
+    <Compile Include="Helpers\MenuHelpers.cs" />
+    <Compile Include="Helpers\Messaging\ContactNotificationMessage.cs" />
+    <Compile Include="Helpers\OrderingExtensions.cs" />
+    <Compile Include="Helpers\Parsers\MHTMLParser.cs" />
+    <Compile Include="Helpers\Parsers\StringParser.cs" />
+    <Compile Include="Helpers\Parsers\ValueParser.cs" />
+    <Compile Include="Helpers\PreviewActionExtensions.cs" />
+    <Compile Include="Helpers\RenderListContentExtensions.cs" />
+    <Compile Include="Helpers\SearchExtensions.cs" />
+    <Compile Include="Helpers\EventsTableGridRenderer.cs" />
+    <Compile Include="Helpers\TaskExtensions.cs" />
+    <Compile Include="Helpers\TemplateHelper.cs" />
+    <Compile Include="Metadata\ContactDataBaseLink.cs" />
+    <Compile Include="Models\AdvancedImportModel.cs" />
+    <Compile Include="Models\AuthorizedUserPopupFilter.cs" />
+    <Compile Include="Models\AuthorizedUserPopupViewModel.cs" />
+    <Compile Include="Helpers\TasksTableGridRenderer.cs" />
+    <Compile Include="Models\BannerFileFormViewModel.cs" />
+    <Compile Include="Models\BannerFileListViewModel.cs" />
+    <Compile Include="Models\BannerFilter.cs" />
+    <Compile Include="Models\BannerFormViewModel.cs" />
+    <Compile Include="Models\BannerListViewModel.cs" />
+    <Compile Include="Models\BaseContactFormViewModel.cs" />
+    <Compile Include="Models\BaseContactListViewModel.cs" />
+    <Compile Include="Models\CheckBasicsModel.cs" />
+    <Compile Include="Models\GenerateModel.cs" />
+    <Compile Include="Models\KeywordNetworkFilter.cs" />
+    <Compile Include="Models\KeywordNetworkFilterModelBinder.cs" />
+    <Compile Include="Models\KeywordNetworkFormViewModel.cs" />
+    <Compile Include="Models\KeywordNetworkListViewModel.cs" />
+    <Compile Include="Models\KeywordNetworkPopupViewModel.cs" />
+    <Compile Include="Models\LevelRiskPermissionViewModel.cs" />
+    <Compile Include="Models\OrganizationsHistoryFormViewModel.cs" />
+    <Compile Include="Models\UsersHistoryFormViewModel.cs" />
+    <Compile Include="Models\CommentFormViewModel.cs" />
+    <Compile Include="Models\ContactFormViewModel.cs" />
+    <Compile Include="Models\ContactListViewModel.cs" />
+    <Compile Include="Models\ContentsCollectorModel.cs" />
+    <Compile Include="Models\Contents\DownloadFileFormModel.cs" />
+    <Compile Include="Models\Contents\DownloadFilePopupViewModel.cs" />
+    <Compile Include="Models\Contents\DownloadsFilter.cs" />
+    <Compile Include="Models\Contents\DownloadsPopupModel.cs" />
+    <Compile Include="Models\Contents\FieldFormViewModel.cs" />
+    <Compile Include="Models\Contents\HistoryFormViewModelBase.cs" />
+    <Compile Include="Models\Contents\MasterListElementFilter.cs" />
+    <Compile Include="Models\Contents\MasterListElementPopupViewModel.cs" />
+    <Compile Include="Models\Contents\MasterListElementFormViewModel.cs" />
+    <Compile Include="Models\Contents\MasterListElementListViewModel.cs" />
+    <Compile Include="Models\Contents\MasterListFilter.cs" />
+    <Compile Include="Models\Contents\MasterListFormViewModel.cs" />
+    <Compile Include="Models\Contents\MasterListListViewModel.cs" />
+    <Compile Include="Models\Contents\PermissionsFormViewModelBase.cs" />
+    <Compile Include="Models\Contents\RebuilPermissionsProcessInfoModel.cs" />
+    <Compile Include="Models\Contents\SchemaFilter.cs" />
+    <Compile Include="Models\Contents\SchemaFormViewModel.cs" />
+    <Compile Include="Models\Contents\SchemaListViewModel.cs" />
+    <Compile Include="Models\Contents\SchemasPopupViewModel.cs" />
+    <Compile Include="Models\Contents\StaticContentCategoryFilter.cs" />
+    <Compile Include="Models\Contents\StaticContentCategoryFormViewModel.cs" />
+    <Compile Include="Models\Contents\StaticContentCategoryListViewModel.cs" />
+    <Compile Include="Models\Contents\StaticContentCategoryPopupViewModel.cs" />
+    <Compile Include="Models\Contents\StaticContentPermissionsViewModel.cs" />
+    <Compile Include="Models\Contents\StaticContentStatsFilter.cs" />
+    <Compile Include="Models\Contents\UserStaticContentsFilter.cs" />
+    <Compile Include="Models\Contents\UserStaticContentsStatsViewModel.cs" />
+    <Compile Include="Models\CriteriaModel.cs" />
+    <Compile Include="Models\DataImporterModel.cs" />
+    <Compile Include="Models\DataImporterViewModel.cs" />
+    <Compile Include="Models\Dialogs\DialogViewModel.cs" />
+    <Compile Include="Models\Dialogs\LegalAdviceViewModel.cs" />
+    <Compile Include="Models\Contents\DownloadFileListModel.cs" />
+    <Compile Include="Models\DropDownCultureModel.cs" />
+    <Compile Include="Models\ErrorViewModel.cs" />
+    <Compile Include="Models\ExportModel.cs" />
+    <Compile Include="Models\FieldListModel.cs" />
+    <Compile Include="Models\Forms\FormFieldFormViewModel.cs" />
+    <Compile Include="Models\Forms\FormFieldListViewModel.cs" />
+    <Compile Include="Models\Forms\FormFormViewModel.cs" />
+    <Compile Include="Models\Forms\FormListViewModel.cs" />
+    <Compile Include="Models\ImageViewModel.cs" />
+    <Compile Include="Models\ImportModel.cs" />
+    <Compile Include="Models\LicensingViewModel.cs" />
+    <Compile Include="Models\Membership\AuthorizedContactPopupViewModel.cs" />
+    <Compile Include="Models\Membership\BaseContactFilter.cs" />
+    <Compile Include="Models\Membership\ContactFilter.cs" />
+    <Compile Include="Models\Membership\NetworkStatsViewModel.cs" />
+    <Compile Include="Models\Membership\OrganizationFormViewModel.cs" />
+    <Compile Include="Models\Membership\OrganizationGroupFormViewModel.cs" />
+    <Compile Include="Models\Membership\OrganizationGroupListViewModel.cs" />
+    <Compile Include="Models\Membership\OrganizationListViewModel.cs" />
+    <Compile Include="Models\Membership\OrganizationPopupViewModel.cs" />
+    <Compile Include="Models\Membership\OrganizationsListFragViewModel.cs" />
+    <Compile Include="Models\Membership\OrganizationTypeFormViewModel.cs" />
+    <Compile Include="Models\Membership\OrganizationTypeListViewModel.cs" />
+    <Compile Include="Models\Membership\RoleFormViewModel.cs" />
+    <Compile Include="Models\Membership\RoleListViewModel.cs" />
+    <Compile Include="Models\Membership\RoleFilter.cs" />
+    <Compile Include="Models\Membership\RolePopupViewModel.cs" />
+    <Compile Include="Models\Membership\UserImportViewModel.cs" />
+    <Compile Include="Models\Membership\UserPopupViewModel.cs" />
+    <Compile Include="Models\Membership\UserTypeFilter.cs" />
+    <Compile Include="Models\Membership\UserTypeFormViewModel.cs" />
+    <Compile Include="Models\Membership\UserTypeListViewModel.cs" />
+    <Compile Include="Domain\Messaging\MessageLogEntry.cs" />
+    <Compile Include="Models\Membership\UserTypePopupViewModel.cs" />
+    <Compile Include="Models\MultipleTransitionModel.cs" />
+    <Compile Include="Models\PermissionsSelectedEntity.cs" />
+    <Compile Include="Models\Portal\ActionMenuEntryListViewModel.cs" />
+    <Compile Include="Models\Portal\EventLogFormViewModel.cs" />
+    <Compile Include="Models\HomeViewModel.cs" />
+    <Compile Include="Models\Dialogs\LocalizationPopupViewModel.cs" />
+    <Compile Include="Models\Dialogs\SelectorPopupViewModel.cs" />
+    <Compile Include="Models\Membership\AccountFormViewModel.cs" />
+    <Compile Include="Models\Membership\AccountListViewModel.cs" />
+    <Compile Include="Models\Membership\AccountViewModel.cs" />
+    <Compile Include="Models\Membership\OrganizationGroupsFilter.cs" />
+    <Compile Include="Models\Membership\OrganizationsFilter.cs" />
+    <Compile Include="Models\Membership\OrganizationTypeFilter.cs" />
+    <Compile Include="Models\Membership\UserFormViewModel.cs" />
+    <Compile Include="Models\Membership\UserGroupFormViewModel.cs" />
+    <Compile Include="Models\Membership\UserGroupListViewModel.cs" />
+    <Compile Include="Models\Membership\UserGroupsFilter.cs" />
+    <Compile Include="Models\Portal\EventLogListViewModel.cs" />
+    <Compile Include="Models\Portal\MessageLogFilter.cs" />
+    <Compile Include="Models\Portal\MessageLogFormViewModel.cs" />
+    <Compile Include="Models\Portal\MessageLogListViewModel.cs" />
+    <Compile Include="Models\Portal\SiteViewListViewModel.cs" />
+    <Compile Include="Models\Portal\StaticContentLogListViewModel.cs" />
+    <Compile Include="Models\Portal\StatsResetViewModel.cs" />
+    <Compile Include="Models\Portal\MenuComponentViewModel.cs" />
+    <Compile Include="Models\Portal\ActionMenuEntryFormViewModel.cs" />
+    <Compile Include="Models\Portal\MenuFilter.cs" />
+    <Compile Include="Models\Portal\MenuFormViewModel.cs" />
+    <Compile Include="Models\Portal\MenuListViewModel.cs" />
+    <Compile Include="Models\Portal\SiteViewFilter.cs" />
+    <Compile Include="Models\ResetWorkflowModel.cs" />
+    <Compile Include="Models\SearchFormViewModel.cs" />
+    <Compile Include="Models\Search\RebuildIndexProgress.cs" />
+    <Compile Include="Models\Search\SavedSearchFilter.cs" />
+    <Compile Include="Models\Search\SavedSearchFormViewModel.cs" />
+    <Compile Include="Models\Search\SavedSearchListViewModel.cs" />
+    <Compile Include="Models\Search\SavedSearchCategoriesFormViewModel.cs" />
+    <Compile Include="Models\Search\SavedSearchCategoriesListViewModel.cs" />
+    <Compile Include="Models\Search\WorkflowCriteriaModel.cs" />
+    <Compile Include="Models\SendMailTestModel.cs" />
+    <Compile Include="Models\StaticContentPermissionsListViewModel.cs" />
+    <Compile Include="Models\SwfUploadModel.cs" />
+    <Compile Include="Models\TagModel.cs" />
+    <Compile Include="Models\TaskCategoriesFormViewModel.cs" />
+    <Compile Include="Models\TaskCategoriesListViewModel.cs" />
+    <Compile Include="Models\TaskCategoryPopupViewModel.cs" />
+    <Compile Include="Models\TaskCategoryPopupViewModelBinder.cs" />
+    <Compile Include="Models\TempData\TempDataFilter.cs" />
+    <Compile Include="Models\TempData\TempDataFormViewModel.cs" />
+    <Compile Include="Models\TempData\TempDataListViewModel.cs" />
+    <Compile Include="Models\Template\TemplateFilter.cs" />
+    <Compile Include="Models\Template\TemplateFormViewModel.cs" />
+    <Compile Include="Models\Template\TemplateListViewModel.cs" />
+    <Compile Include="Models\Template\TemplatePopupViewModel.cs" />
+    <Compile Include="Models\ToolsViewModel.cs" />
+    <Compile Include="Models\TreeDropDownListModel.cs" />
+    <Compile Include="Models\UserGroupPopupViewModel.cs" />
+    <Compile Include="Models\UserMenuViewModel.cs" />
+    <Compile Include="Models\VersionViewModel.cs" />
+    <Compile Include="NetworkRoutes.cs" />
+    <Compile Include="Presentations\DownloadFilePresentation.cs" />
+    <Compile Include="Presentations\FormExtensions.cs" />
+    <Compile Include="Presentations\PresentationExtensions.cs" />
+    <Compile Include="Presentations\RenderExtensions.cs" />
+    <Compile Include="Presentations\RenderStaticContentExtensions.cs" />
+    <Compile Include="Providers\BaseContactProvider.cs" />
+    <Compile Include="Providers\IBaseContactProvider.cs" />
+    <Compile Include="Providers\OpenLDAPConnectionStringBuilder.cs" />
+    <Compile Include="Providers\OpenLDAPMembershipProvider.cs" />
+    <Compile Include="Registrars\EventRegistrar.cs" />
+    <Compile Include="Registrars\FileRepositoryRegistrar.cs" />
+    <Compile Include="Registrars\PresentationRegistrar.cs" />
+    <Compile Include="Registrars\ProviderRegistrar.cs" />
+    <Compile Include="Registrars\SettingsRegistrar.cs" />
+    <Compile Include="Registrars\StructureMapControllerRegistrar.cs" />
+    <Compile Include="Scheduler\RebuildIndexJob.cs" />
+    <Compile Include="Scheduler\RebuildPermissionsControl.cs" />
+    <Compile Include="Scheduler\SendAlarmTaskJob.cs" />
+    <Compile Include="Scheduler\SendExpiredTaskNotificationJob.cs" />
+    <Compile Include="Serializers\AclCacheEntryExportSerializer.cs" />
+    <Compile Include="Serializers\BaseContactImportSerializer.cs" />
+    <Compile Include="Serializers\ContactsExportSerializer.cs" />
+    <Compile Include="Serializers\AclCacheEntryImportSerializer.cs" />
+    <Compile Include="Serializers\ActionMenuEntryExportSerializer.cs" />
+    <Compile Include="Serializers\ActionMenuEntryImportSerializer.cs" />
+    <Compile Include="Serializers\FieldImportSerializer.cs" />
+    <Compile Include="Serializers\FieldExportSerializer.cs" />
+    <Compile Include="Serializers\FileExportSerializer.cs" />
+    <Compile Include="Serializers\FileImportSerializer.cs" />
+    <Compile Include="Serializers\MasterListElementsExportSerializer.cs" />
+    <Compile Include="Serializers\SavedSearchExportSerializer.cs" />
+    <Compile Include="Serializers\SavedSearchImportSerializer.cs" />
+    <Compile Include="Serializers\SchemaImportSerializer.cs" />
+    <Compile Include="Serializers\MasterListElementsImportSerializer.cs" />
+    <Compile Include="Serializers\MasterListImportSerializer.cs" />
+    <Compile Include="Serializers\MasterListsExportSerializer.cs" />
+    <Compile Include="Serializers\DownloadFileSerializer.cs" />
+    <Compile Include="Serializers\OrganizationsExportSerializer.cs" />
+    <Compile Include="Scheduler\EmptyTempRepositoryJob.cs" />
+    <Compile Include="Serializers\OrganizationsImportSerializer.cs" />
+    <Compile Include="Serializers\UserGroupSerializer.cs" />
+    <Compile Include="Serializers\UsersExportSerializer.cs" />
+    <Compile Include="Serializers\UsersImportSerializer.cs" />
+    <Compile Include="Serializers\XmlSavedSearchSerializer.cs" />
+    <Compile Include="Services\ApplicationService.cs" />
+    <Compile Include="Services\AuditService.cs" />
+    <Compile Include="Services\AuthenticationService.cs" />
+    <Compile Include="Services\AuthorizationService.cs" />
+    <Compile Include="Services\BannerService.cs" />
+    <Compile Include="Services\CategoryService.cs" />
+    <Compile Include="Services\CodeGenerators\BannerCodeGenerators\BannerCodeGenerator.cs" />
+    <Compile Include="Services\CodeGenerators\ContactCodeGenerators\ContactCodeGenerator.cs" />
+    <Compile Include="Services\CodeGenerators\DowloadsCodeGenerator.cs" />
+    <Compile Include="Services\CodeGenerators\FieldCodeGenerators\FieldBasicCodeGenerator.cs" />
+    <Compile Include="Services\CodeGenerators\FileCategoryCodeGenerator.cs" />
+    <Compile Include="Services\CodeGenerators\OrganizationCodeGenerators\OrganizationCodeGeneration.cs" />
+    <Compile Include="Services\CodeGenerators\SchemaCodeGenerators\SchemasBasicCodeGenerator.cs" />
+    <Compile Include="Services\CodeGenerators\TaskCategoryCodeGenerators\TaskCategoryCodeGenerator.cs" />
+    <Compile Include="Services\CodeGenerators\UserTypeGenerators\UserTypeCodeGenerator.cs" />
+    <Compile Include="Services\CodeGenerators\WorkflowsCodeGenerators\WorkflowCodeGenerator.cs" />
+    <Compile Include="Services\CommonWebServices.cs" />
+    <Compile Include="Services\ConfigurationService.cs" />
+    <Compile Include="Services\ContentService.cs" />
+    <Compile Include="Services\CustomFieldService.cs" />
+    <Compile Include="Services\FileService.cs" />
+    <Compile Include="Services\FormService.cs" />
+    <Compile Include="Services\IApplicationService.cs" />
+    <Compile Include="Services\IAuthenticationService.cs" />
+    <Compile Include="Services\ICommonWebServices.cs" />
+    <Compile Include="Services\ImporterLogService.cs" />
+    <Compile Include="Services\IRenderFileService.cs" />
+    <Compile Include="Services\ISearchService.cs" />
+    <Compile Include="Services\KeywordNetworkService.cs" />
+    <Compile Include="Services\MailTransport.cs" />
+    <Compile Include="Services\MessagingService.cs" />
+    <Compile Include="Services\ModuleRepository.cs" />
+    <Compile Include="Services\PdfGenerators\PdfBaseGenerator.cs" />
+    <Compile Include="Services\PdfGenerators\PdfStaticContentGenerator.cs" />
+    <Compile Include="Services\RegisterTransitionMassiveService.cs" />
+    <Compile Include="Services\RenderFileService.cs" />
+    <Compile Include="Services\RepositoryService.cs" />
+    <Compile Include="Services\SearchService.cs" />
+    <Compile Include="Services\SiteService.cs" />
+    <Compile Include="Services\TagsService.cs" />
+    <Compile Include="Services\TaskService.cs" />
+    <Compile Include="Services\TemplateService.cs" />
+    <Compile Include="Services\TemporalDataService.cs" />
+    <Compile Include="Services\UserService.cs" />
+    <Compile Include="Services\WorkflowService.cs" />
+    <Compile Include="Settings\INetworkSettings.cs" />
+    <Compile Include="Settings\NetworkSettings.cs" />
+    <Compile Include="Helpers\CheckBoxListExtensions.cs" />
+    <Compile Include="Helpers\DateTimeExtensions.cs" />
+    <Compile Include="Helpers\DropDownListExtensions.cs" />
+    <Compile Include="Helpers\EventLogExtensions.cs" />
+    <Compile Include="Helpers\LocalizationExtensions.cs" />
+    <Compile Include="Helpers\Parsers\DateTimeParser.cs" />
+    <Compile Include="Helpers\CalendarExtensions.cs" />
+    <Compile Include="Helpers\ExtendedGridRenderer.cs" />
+    <Compile Include="Helpers\LinkExtensions.cs" />
+    <Compile Include="Helpers\MasterPageExtensions.cs" />
+    <Compile Include="Helpers\MenuExtensions.cs" />
+    <Compile Include="Helpers\MessageBoxExtensions.cs" />
+    <Compile Include="Helpers\Parsers\EventLogParser.cs" />
+    <Compile Include="Helpers\TooltipExtensions.cs" />
+    <Compile Include="Helpers\HtmlAreaExtensions.cs" />
+    <Compile Include="Helpers\ListExtensions.cs" />
+    <Compile Include="Helpers\PagingExtensions.cs" />
+    <Compile Include="Helpers\StringExtensions.cs" />
+    <Compile Include="Helpers\TreeViewHelper.cs" />
+    <Compile Include="Helpers\ViewExtensions.cs" />
+    <Compile Include="Models\Contents\FieldViewModel.cs" />
+    <Compile Include="Models\Contents\SchemaViewModel.cs" />
+    <Compile Include="Models\Contents\StaticPermissionsViewModel.cs" />
+    <Compile Include="Models\Contents\StaticContentStatsViewModel.cs" />
+    <Compile Include="Models\FileResult.cs" />
+    <Compile Include="Models\Membership\LoginViewModel.cs" />
+    <Compile Include="Models\Membership\OrganizationViewModel.cs" />
+    <Compile Include="Models\Membership\PermissionFilter.cs" />
+    <Compile Include="Models\Membership\PermissionViewModel.cs" />
+    <Compile Include="Models\Membership\UserFilter.cs" />
+    <Compile Include="Models\Membership\UserGroupViewModel.cs" />
+    <Compile Include="Models\Membership\UserListViewModel.cs" />
+    <Compile Include="Models\Membership\UserViewModel.cs" />
+    <Compile Include="Models\Portal\AccessLogFilter.cs" />
+    <Compile Include="Models\Portal\ConfigurationViewModel.cs" />
+    <Compile Include="Models\Portal\AccessLogViewModel.cs" />
+    <Compile Include="Models\Portal\EventLogFilter.cs" />
+    <Compile Include="Models\Portal\EventLogViewModel.cs" />
+    <Compile Include="Models\Portal\MenuEntryViewModel.cs" />
+    <Compile Include="Models\Portal\MenuViewModel.cs" />
+    <Compile Include="Models\Portal\SiteViewViewModel.cs" />
+    <Compile Include="Models\Portal\StaticContentLogFilter.cs" />
+    <Compile Include="Models\Portal\StaticContentLogViewModel.cs" />
+    <Compile Include="Models\RuleViolation.cs" />
+    <Compile Include="Models\SearchResultsModel.cs" />
+    <Compile Include="Providers\ModuleProvider.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Providers\BasicMembershipProvider.cs" />
+    <Compile Include="Providers\BasicPermissionModule.cs" />
+    <Compile Include="Providers\BasicRoleProvider.cs" />
+    <Compile Include="Providers\UserExtensions.cs" />
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="NetworkModule.cs" />
+    <Compile Include="TOTP\TOTP_SHA1.cs" />
+    <Compile Include="Utils\ExternalReportStringBuilder.cs" />
+    <Compile Include="Utils\TemporalDatasUtils.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Adapting.Common.XmlRpc\Adapting.Common.XmlRpc.csproj">
+      <Project>{8F9C2E40-B977-4DDF-9B9B-3ACA57A097AA}</Project>
+      <Name>Adapting.Common.XmlRpc</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Adapting.Common\Adapting.Common.csproj">
+      <Project>{4583253C-E00D-4F11-96EE-0D196C8BFE35}</Project>
+      <Name>Adapting.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Adapting.Core.Web\Adapting.Core.Web.csproj">
+      <Project>{AFEF50FE-F61A-4F0A-AB16-0CB332582D5D}</Project>
+      <Name>Adapting.Core.Web</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Adapting.Core\Adapting.Core.csproj">
+      <Project>{5A94453A-1AFC-429E-82CA-7506DFCD0BCD}</Project>
+      <Name>Adapting.Core</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.en.resx" />
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

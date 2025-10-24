@@ -1,0 +1,41 @@
+﻿@model Adapting.Document.Models.DocumentFormViewModel
+
+@using Adapting.Document.Models
+@using Adapting.Core.Web.Extensions;
+
+@{
+    Layout = "~/Views/Shared/_ViewContent.cshtml";
+}
+
+@section TitleDocument{
+    <div style="display: table">
+        <h1>
+            @Html.Resource("Document, Document") : @(Model.Item == null ? string.Empty : Model.Item.Name)
+        </h1>
+
+        @Html.ImageActionLink(Url.Content("~/Content/Images/download.png"), Html.Resource("Core, Download"), "GetFile", "Documents", Html.Resource("Core, Download"), new { area = "Document", id = Model.Code, version = Model.Item.VersionLabel })
+        @Html.ActionLink(Html.Resource("Core, Download"), "GetFile", "Documents", new { area = "Document", id = Model.Code, version = Model.Item.VersionLabel }, null)
+        @Html.ImageActionLink(Url.Content("~/Content/Images/return.png"), Html.Resource("Core, Returntab"), "Show", "Documents", Html.Resource("Core, Returntab"), new { area = "Document", id = Model.Code, version = Model.Item.VersionLabel })
+        @Html.ActionLink(Html.Resource("Core, Returntab"), "Show", "Documents", new { area = "Document", id = Model.Code, version = Model.Item.VersionLabel }, new {style="margin-right: 10px;"})
+    </div>
+        <br />
+}
+
+@section MasterHead{
+    <script type="text/javascript">
+        $(document).ready(function () {
+            var body = $('#frameTmp').contents().find('body');
+            $('#frameTmp').contents().find('body').html($('#TextContent').html());
+        });
+    </script>
+}
+
+@section MainContent{
+    <div id="TextContent" style="display:none;">
+        <pre>@Model.PlainTextViewAndEdit</pre>
+    </div>
+    <br />
+    <div align="center" id="plainText_doc">
+        <iframe id="frameTmp" style="width: 85%; height: 400px;" frameborder="1" align="middle"></iframe>
+    </div>
+}

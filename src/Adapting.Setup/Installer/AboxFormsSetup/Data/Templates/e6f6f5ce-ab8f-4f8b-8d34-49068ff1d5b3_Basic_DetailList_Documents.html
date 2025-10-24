@@ -1,0 +1,120 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Documento sin título</title>
+</head>
+
+<body>
+<style type="text/css">
+#wrap_document  {
+    
+   
+  margin-left:1%;
+    width: 93%;
+  
+   
+      
+    
+    }
+   
+    #wrap_document span.contenido {
+     width:100%;
+    float:left;
+    background:#ebebeb;
+   padding:10px 10px 10px 10px;
+   background:#efefef;
+     margin-bottom:4px;
+    
+      
+    }
+   #wrap_document span.contenido p.titulo {
+      font-size: 14px ;
+    font-weight:bold;
+      margin-bottom: 0px;
+   width:auto;
+    float:left;
+  padding-bottom:0px;
+  margin-left:2%;
+   
+      
+    
+    }
+    
+
+    #wrap_document span.contenido img.btn_leer {
+      float: right;
+    }
+
+    #wrap_document img.imagennoticia {
+        float: left;
+        margin-right: 20px;
+        -moz-box-shadow: 0 3px 5px #3a3a3a;
+        -webkit-box-shadow: 0 3px 5px #3a3a3a;
+        box-shadow: 0 3px 5px #3a3a3a;
+      }
+    
+    #wrap_document span.contenido p.texto {
+      font: 13px/23px  Arial, Helvetica, Geneva, sans-serif;
+       padding-bottom:0px;
+      width:auto;
+    float:left;
+  margin-left:2%;
+    }
+    
+    #wrap_document span.contenido p.fechaautor {
+      font:  10px  Arial, Helvetica, Geneva, sans-serif;
+    margin-left:2%;
+   
+    width:auto;
+    float:right;
+    }
+  .DocumentMainFile{
+      font: 9px  Arial, Helvetica, Geneva, sans-serif;
+    margin-left:2%;
+    color:#ccc;
+   
+   width:auto;
+    float:left;
+    }
+ .DocumentMainFile img{
+    
+    }
+   .button{
+    
+    }
+  .view_document p {
+ 
+    clear: both;
+    margin-top: 4px;
+    width: 100%;
+  padding-bottom:1px;
+  margin-left:5%;
+}
+</style>
+
+
+<div id="wrap_document">
+          
+          <span class="contenido">
+           <p class="texto">
+              {#DocumentTypeIconUrl#}          </p>
+            <p class="titulo">
+            <a href="{ShowLink}">{title}</a></p>
+            <div class="view_document">
+            <p>  {description}
+              </p></div>
+              <p class="texto">
+              {#DocumentSize#}         </p>          
+            
+           
+
+            <p class="fechaautor">
+         <div class="button">      {#MainFile#}  </div>
+            </p>
+            
+          </span>
+</div>
+</body>
+</html>
+

@@ -1,0 +1,18 @@
+﻿@model StaticContentCategoryFilter
+
+@using Adapting.Core.Web.Extensions;
+@using Adapting.Network.Models.Contents
+
+@Html.Hidden("pageSize", Model.PageSize)
+<table id="filterTable" class="grid dosfields">
+    <tbody>
+        <tr>
+            <td class="tcolumna1">
+                <label for="">@Html.Resource("Core, Name")</label>
+            </td>
+            <td class="tcolumna2">
+                @Html.TextBox("filterString")
+            </td>             
+        </tr>       
+    </tbody>
+</table>

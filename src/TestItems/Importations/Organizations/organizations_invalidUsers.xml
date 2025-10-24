@@ -1,0 +1,40 @@
+<xml>
+  <entities>
+    <organization>
+      <Name></Name>
+      <Description/>
+      <Code>org1</Code>
+      <DateCreated>02/11/2011 12:35:25</DateCreated>
+      <DateModified>02/11/2011 12:35:25</DateModified>
+      <Users></Users>
+      <OrganizationGroups/>
+      <OrganizationType>RootOrganizationType</OrganizationType>
+      <Enabled>1</Enabled>
+      <Parent>rootOrganization</Parent>
+    </organization>
+    <organization>
+      <Name>Construcciones Pepe</Name>
+      <Description/>
+      <Code>org2</Code>
+      <DateCreated>02/11/2011 12:35:25</DateCreated>
+      <DateModified>02/11/2011 12:35:25</DateModified>
+      <Users>InvalidUser</Users>
+      <OrganizationGroups/>
+      <OrganizationType>RootOrganizationType</OrganizationType>
+      <Enabled>1</Enabled>
+      <Parent>rootOrganization</Parent>
+    </organization>
+    <organization>
+      <Name>Adapting</Name>
+      <Description/>
+      <Code>org3</Code>
+      <DateCreated>02/11/2011 12:35:25</DateCreated>
+      <DateModified>02/11/2011 12:35:25</DateModified>
+      <Users></Users>
+      <OrganizationGroups/>
+      <OrganizationType>RootOrganizationType</OrganizationType>
+      <Enabled>1</Enabled>
+      <Parent>rootOrganization</Parent>
+    </organization>
+  </entities>
+</xml>

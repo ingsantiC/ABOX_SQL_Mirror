@@ -1,0 +1,138 @@
+﻿@model Adapting.Document.Models.RequestFormViewModel
+           
+
+@using Adapting.Core.Web.Models
+@using Adapting.Core.Web.Extensions
+@using Adapting.Document.Helpers
+@using Adapting.Network.Helpers
+@using Adapting.Core.Web.Settings
+
+
+@{
+    Layout = "~/Views/Shared/_WithoutColumn.cshtml";
+}
+<link rel="stylesheet" href="@Url.Content("~/Content/Css/Bootstrap/css/bootstrap.min.css")">
+<script type="text/javascript" src="@Url.Content("~/Content/Css/Bootstrap/js/bootstrap.min.js")"></script>
+<script type="text/javascript">
+    var fieldTemplate = "<div id='_ID_'><input isrequired=\"_RQ_\" type=\"hidden\"  id=\"rqvalue_ID_\" name=\"rqvalue_ID_\" value=\"\"><div id=\"Render_ID_\"></div></div>";
+
+    var i = 1;
+    var requestFormId = "@Model.Item.Id";
+
+    function CreateField(id, html, isrequired) {
+        $("#RenderField_" + id).append(fieldTemplate.replace(/_ID_/g, id).replace(/_RQ_/g, isrequired));
+        $('#Render' + id).html(html);
+    }
+
+    @MvcHtmlString.Create(HttpUtility.HtmlDecode(Model.GetEntityTypeScript()));
+
+    $(document).ready(function () {
+
+        //Creamos los fields
+        @{
+            foreach (var field in Model.Item.Fields)
+            {
+                @:CreateField("@field.Id", "@MvcHtmlString.Create(HttpUtility.HtmlDecode(RequestFormFieldExtensions.GetHtmlToRender(field.HtmlCode)))", "@field.IsRequired.ToString().ToLower()");
+            }
+        }
+        $("#EntityType").on("change", function () {
+            ChangeType($(this).val());
+        });
+        $("#EntityType").change();
+
+    });
+
+    function ValidateForm() {
+        if (!checkCaptcha()) {
+            return false;
+        } else {
+            if (ValidateRequired()) {
+                $("#formRequest").submit();
+            } else {
+                alert("Rellene todos los campos obligatorios");
+            }
+        }
+    }
+    
+    function ValidateRequired() {
+        var isValid = true;
+        $("input[id^='rqvalue'][isrequired='true']:enabled").each(function () {
+            if ($(this).val() === "") {
+                isValid = false;
+                $(this).parent().addClass(" alert alert-danger");
+            } else {
+                $(this).parent().removeClass("alert alert-danger");
+            }
+        });
+        return isValid;
+    }
+    
+    //CAPTCHA
+    function checkCaptcha() {
+        if ($("#captchaInput").length) {
+            var why = "";
+
+            if ($("#captchaInput").val() == "") {
+                why += "- Código de seguridad no puede estar vacío.";
+            } else {
+                if (!ValidCaptcha()) {
+                    why += "- El código de seguridad no es correcto.";
+                }
+            }
+            if (why != "") {
+                alert(why);
+                return false;
+            }
+            return true;
+        } else {
+            return true;
+        }
+    }
+
+    $(document).ready(function () {
+
+        //Generates the captcha function
+        var a = 0;
+        var b = 0;
+        var c = Math.ceil(Math.random() * 15);
+        while (a + b < c) {
+            a = Math.ceil(Math.random() * 15);
+            b = Math.ceil(Math.random() * 10);
+        }
+
+        //var d = Math.ceil(Math.random() * 9) + '';
+        //var e = Math.ceil(Math.random() * 9) + '';
+
+        var code = a + b - c;
+        var operation = a + " + " + b + " - " + c;
+        $("#resultCaptcha").val(code);
+        $("#txtCaptchaDiv").html(operation);
+    });
+
+    // Validate the Entered input aganist the generated security code function
+    function ValidCaptcha() {
+        var str1 = $("#resultCaptcha").val().replace(" ", "");
+        var str2 = $("#captchaInput").val().replace(" ", "");
+
+        if (str1 == str2) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+</script>
+
+@section Head{
+    @Html.Include().Scripts(new[] { "RenderFunctions.js" }).Join().Compress().Render()
+}
+
+@{
+    using (Html.BeginForm("CreateDocument", "RequestForm", new {area = "Document", id = Model.Id}, FormMethod.Post, new {id="formRequest", name = "formRequest"}))
+    {
+        @Html.Hidden("goAnonymus","true")
+        @Html.Hidden("relation", Model.DocumentIdToRelation)
+        @Model.Body
+    }
+}
+

@@ -1,0 +1,1053 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AddressClient" xml:space="preserve">
+    <value>Dirección del cliente</value>
+  </data>
+  <data name="AutomaticFolders" xml:space="preserve">
+    <value>¿Van a existir carpetas automáticas de usuarios/organizaciones?</value>
+  </data>
+  <data name="AvailableCultures" xml:space="preserve">
+    <value>Idiomas disponibles globalmente</value>
+  </data>
+  <data name="CaptureWebServices" xml:space="preserve">
+    <value>¿Habilitar web services de captura?</value>
+  </data>
+  <data name="CaseFolders" xml:space="preserve">
+    <value>¿Va a existir gestión de expedientes?</value>
+  </data>
+  <data name="CaseFoldersCodeGenerator" xml:space="preserve">
+    <value>Elija un tipo de generación de códigos para los expedientes</value>
+  </data>
+  <data name="CaseFolderTypesCodeGenerator" xml:space="preserve">
+    <value>Elija un tipo de generación de códigos para las series documentales</value>
+  </data>
+  <data name="CaseFolderWorkflow" xml:space="preserve">
+    <value>Permite asociar un workflow</value>
+  </data>
+  <data name="Client" xml:space="preserve">
+    <value>Nombre del cliente</value>
+  </data>
+  <data name="DefaultSiteView" xml:space="preserve">
+    <value>Sitio web a cargar al iniciar la aplicación</value>
+  </data>
+  <data name="DNIe" xml:space="preserve">
+    <value>¿Existe integración con DNIe?</value>
+  </data>
+  <data name="DocumentMetadata" xml:space="preserve">
+    <value>¿Hay gestión de metadatos en Document?</value>
+  </data>
+  <data name="DocumentsCodeGenerator" xml:space="preserve">
+    <value>Elija un tipo de generación de códigos para los documentos</value>
+  </data>
+  <data name="DocumentTypes" xml:space="preserve">
+    <value>¿Hay gestión de tipos de documentales?</value>
+  </data>
+  <data name="DocumentTypesCodeGenerator" xml:space="preserve">
+    <value>Elija un tipo de generación de códigos para los tipos de documentos</value>
+  </data>
+  <data name="DocumentWebServices" xml:space="preserve">
+    <value>¿Desea tener habilitados los Servicios Web del Document?</value>
+  </data>
+  <data name="DocumentWorkflow" xml:space="preserve">
+    <value>¿Desea poder asociar workflows a los documentos?</value>
+  </data>
+  <data name="ExternalUsersRolesAndOrganizations" xml:space="preserve">
+    <value>¿Habrán usuarios, roles y organizationes externas?</value>
+  </data>
+   <data name="FieldPopupsUserSelection" xml:space="preserve">
+    <value>Código metadatado a mostrar en el popup de selección de usuario</value>
+  </data>
+  <data name="FieldsCodeGenerator" xml:space="preserve">
+    <value>Elija un tipo de generación de códigos para los metadatos</value>
+  </data>
+  <data name="FoldersCodeGenerator" xml:space="preserve">
+    <value>Elija un tipo de generación de códigos para las carpetas</value>
+  </data>
+  <data name="ImportAnnexesService" xml:space="preserve">
+    <value>¿Existe importación masiva de anexos?</value>
+  </data>
+  <data name="IsAuthenticated" xml:space="preserve">
+    <value>Indica si la conexión SMTP será autenticada</value>
+  </data>
+  <data name="LDAP" xml:space="preserve">
+    <value>¿Existe integración con LDAP?</value>
+  </data>
+  <data name="LicenseControlByNumUsers" xml:space="preserve">
+    <value>Control de licencias por usuarios de tipo activo</value>
+  </data>
+  <data name="LockDocuments" xml:space="preserve">
+    <value>¿Se van a poder bloquear documentos?</value>
+  </data>
+  <data name="LockFolders" xml:space="preserve">
+    <value>¿Se van a poder bloquear carpetas?</value>
+  </data>
+  <data name="MailContact" xml:space="preserve">
+    <value>Email para el formulario de contacto</value>
+  </data>
+  <data name="MailMailing" xml:space="preserve">
+    <value>Email del emisor del servicio de mailing</value>
+  </data>
+  <data name="MailNewsletter" xml:space="preserve">
+    <value>Email del emisor del boletín electrónico</value>
+  </data>
+  <data name="MailPartner" xml:space="preserve">
+    <value>Email del partner</value>
+  </data>
+  <data name="MailSupport" xml:space="preserve">
+    <value>Email de soporte técnico</value>
+  </data>
+  <data name="MailWebMaster" xml:space="preserve">
+    <value>Email del webmaster</value>
+  </data>
+  <data name="MaxFileSize" xml:space="preserve">
+    <value>Tamaño máximo de ficheros (bytes)</value>
+  </data>
+  <data name="OldVersionsAreAvailable" xml:space="preserve">
+    <value>¿Las versiones anteriores de un documento serán accesibles?</value>
+  </data>
+  <data name="OrganizationGroups" xml:space="preserve">
+    <value>¿Van a existir grupos de organizaciones?</value>
+  </data>
+  <data name="Organizations" xml:space="preserve">
+    <value>¿Van a existir organizaciones?</value>
+  </data>
+  <data name="OrganizationsHierarchy" xml:space="preserve">
+    <value>En el caso de existir organizaciones, ¿Serán jerarquizables?</value>
+  </data>
+  <data name="OrganizationTypes" xml:space="preserve">
+    <value>¿Van a existir tipos de organizaciones?</value>
+  </data>
+  <data name="PageSize" xml:space="preserve">
+    <value>Número de elementos a mostrar por defecto en los listados de la aplicación</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>Contraseña para el usuario de la conexión SMTP autenticada</value>
+  </data>
+  <data name="PDFAVersion" xml:space="preserve">
+    <value>¿Se crea una versión del documento en PDF-A?</value>
+  </data>
+  <data name="PhoneNumber" xml:space="preserve">
+    <value>Teléfono del cliente</value>
+  </data>
+  <data name="Records" xml:space="preserve">
+    <value>¿Existe gestión de records?</value>
+  </data>
+  <data name="Relations" xml:space="preserve">
+    <value>¿Desea poder establecer relaciones entre documentos?</value>
+  </data>
+  <data name="SchemasCodeGenerator" xml:space="preserve">
+    <value>Elija un tipo de generación de códigos para los esquemas de metadatos</value>
+  </data>
+  <data name="Server" xml:space="preserve">
+    <value>IP o nombre DNS del servidor</value>
+  </data>
+  <data name="SiteViewMode" xml:space="preserve">
+    <value>Modo de sitios web, por ruta (path) o subdominio (domain)</value>
+  </data>
+  <data name="SiteViews" xml:space="preserve">
+    <value>¿Existe gestión de sitios webs?</value>
+  </data>
+  <data name="SupportedDocumentExtensions" xml:space="preserve">
+    <value>Extensiones soportadas</value>
+  </data>
+  <data name="SupportedExtensions" xml:space="preserve">
+    <value>Extensiones soportadas</value>
+  </data>
+  <data name="SupportedImageExtensions" xml:space="preserve">
+    <value>Extensiones soportadas para imágenes</value>
+  </data>
+  <data name="SupportedMediaExtensions" xml:space="preserve">
+    <value>Extensiones multimedia soportadas</value>
+  </data>
+  <data name="SystemMetadata" xml:space="preserve">
+    <value>¿Hay gestión de metadatos en System?</value>
+  </data>
+  <data name="SystemWebServices" xml:space="preserve">
+    <value>¿Desea tener habilitados los Servicios Web del System?</value>
+  </data>
+  <data name="Tasks" xml:space="preserve">
+    <value>¿Desea disponer de tareas pendientes?</value>
+  </data>
+  <data name="UserComments" xml:space="preserve">
+    <value>¿Los usuarios registrados van a poder insertar comentarios sobre los contenidos?</value>
+  </data>
+  <data name="UserGroups" xml:space="preserve">
+    <value>¿Van a existir grupos de usuarios?</value>
+  </data>
+  <data name="Username" xml:space="preserve">
+    <value>Nombre de usuario para la conexión SMTP autenticada</value>
+  </data>
+  <data name="UserSignature" xml:space="preserve">
+    <value>¿Existe la opción de firma de usuario?</value>
+  </data>
+  <data name="UserTypes" xml:space="preserve">
+    <value>¿Van a existir tipos de usuario?</value>
+  </data>
+  <data name="UserTypesCodeGenerator" xml:space="preserve">
+    <value>Generador de códigos para los tipos de usuario</value>
+  </data>
+  <data name="Versions" xml:space="preserve">
+    <value>Gestión de versiones</value>
+  </data>
+  <data name="WebServiceEFactura" xml:space="preserve">
+    <value>¿Desea tener disponible un Servicio Web de conciliación de facturas?</value>
+  </data>
+  <data name="AddressClientHelp" xml:space="preserve">
+    <value>Dirección del cliente</value>
+  </data>
+  <data name="AutomaticFoldersHelp" xml:space="preserve">
+    <value>¿Van a existir carpetas automáticas de usuarios/organizaciones?</value>
+  </data>
+  <data name="AvailableCulturesHelp" xml:space="preserve">
+    <value>Muestra los idiomas disponibles</value>
+  </data>
+  <data name="CaptureWebServicesHelp" xml:space="preserve">
+    <value>Permite Habilitar o deshabilitar web services de captura</value>
+  </data>
+  <data name="CaseFoldersCodeGeneratorHelp" xml:space="preserve">
+    <value>Permite elegir un tipo de generador de códigos para los expedientes</value>
+  </data>
+  <data name="CaseFoldersHelp" xml:space="preserve">
+    <value>¿Va a existir gestión de expedientes?</value>
+  </data>
+  <data name="CaseFolderTypesCodeGeneratorHelp" xml:space="preserve">
+    <value>Permite elegir un generador de códigos para las series documentales </value>
+  </data>
+  <data name="CaseFolderWorkflowHelp" xml:space="preserve">
+    <value>Permite asociar workflows a expedientes deseados.</value>
+  </data>
+  <data name="ClientHelp" xml:space="preserve">
+    <value>Nombre del cliente</value>
+  </data>
+  <data name="DefaultSiteViewHelp" xml:space="preserve">
+    <value>Sitio web a cargar al iniciar la aplicación</value>
+  </data>
+  <data name="DNIeHelp" xml:space="preserve">
+    <value>¿Existe integración con DNIe?</value>
+  </data>
+  <data name="DocumentMetadataHelp" xml:space="preserve">
+    <value>¿Hay gestión de metadatos en Document?</value>
+  </data>
+  <data name="DocumentsCodeGeneratorHelp" xml:space="preserve">
+    <value>Elija un tipo de generación de códigos para los documentos</value>
+  </data>
+  <data name="DocumentTypesCodeGeneratorHelp" xml:space="preserve">
+    <value>Elija un tipo de generación de códigos para los tipos de documentos</value>
+  </data>
+  <data name="DocumentTypesHelp" xml:space="preserve">
+    <value>¿Hay gestión de tipos de documentales?</value>
+  </data>
+  <data name="DocumentWebServicesHelp" xml:space="preserve">
+    <value>¿Desea tener habilitados los Servicios Web del Document?</value>
+  </data>
+  <data name="DocumentWorkflowHelp" xml:space="preserve">
+    <value>Permite asociar workflows a documentos seleccionados</value>
+  </data>
+  <data name="ExternalUsersRolesAndOrganizationsHelp" xml:space="preserve">
+    <value>¿Habrán usuarios, roles y organizationes externas?</value>
+  </data>
+  <data name="FieldsCodeGeneratorHelp" xml:space="preserve">
+    <value>Elija un tipo de generación de códigos para los metadatos</value>
+  </data>
+  <data name="FoldersCodeGeneratorHelp" xml:space="preserve">
+    <value>Permite elegir un generador de códigos para crear carpetas </value>
+  </data>
+  <data name="ImportAnnexesServiceHelp" xml:space="preserve">
+    <value>¿Existe importación masiva de anexos?</value>
+  </data>
+  <data name="IsAuthenticatedHelp" xml:space="preserve">
+    <value>Indica si la conexión SMTP será autenticada</value>
+  </data>
+  <data name="LDAPHelp" xml:space="preserve">
+    <value>¿Existe integración con LDAP?</value>
+  </data>
+  <data name="LicenseControlByNumUsersHelp" xml:space="preserve">
+    <value>Control de licencias por usuarios de tipo activo</value>
+  </data>
+  <data name="LockDocumentsHelp" xml:space="preserve">
+    <value>¿Se van a poder bloquear documentos?</value>
+  </data>
+  <data name="LockFoldersHelp" xml:space="preserve">
+    <value>¿Se van a poder bloquear carpetas?</value>
+  </data>
+  <data name="MailContactHelp" xml:space="preserve">
+    <value>Escriba aquí, el email para el formulario de contacto</value>
+  </data>
+  <data name="MailMailingHelp" xml:space="preserve">
+    <value>Escriba el mail del emisor de servicio de mailing</value>
+  </data>
+  <data name="MailNewsletterHelp" xml:space="preserve">
+    <value>Email del emisor del boletín electrónico</value>
+  </data>
+  <data name="MailPartnerHelp" xml:space="preserve">
+    <value>Escriba el email de partner aquí</value>
+  </data>
+  <data name="MailSupportHelp" xml:space="preserve">
+    <value>Email de soporte técnico</value>
+  </data>
+  <data name="MailWebMasterHelp" xml:space="preserve">
+    <value>Escriba el email del webmaster aquí</value>
+  </data>
+  <data name="MaxFileSizeHelp" xml:space="preserve">
+    <value>Indica el en bytes el tamaño máximo de ficheros que se podrán subir a abox</value>
+  </data>
+  <data name="OldVersionsAreAvailableHelp" xml:space="preserve">
+    <value>Si no se marca, en la pestaña de versiones de la ficha de un documento, solo aparecerá accesible la versión activa</value>
+  </data>
+  <data name="OrganizationGroupsHelp" xml:space="preserve">
+    <value>¿Van a existir grupos de organizaciones?</value>
+  </data>
+  <data name="OrganizationsHelp" xml:space="preserve">
+    <value>¿Van a existir organizaciones?</value>
+  </data>
+  <data name="OrganizationsHierarchyHelp" xml:space="preserve">
+    <value>En el caso de existir organizaciones, ¿Serán jerarquizables?</value>
+  </data>
+  <data name="OrganizationTypesHelp" xml:space="preserve">
+    <value>¿Van a existir tipos de organizaciones?</value>
+  </data>
+  <data name="PageSizeHelp" xml:space="preserve">
+    <value>Número de elementos a mostrar por defecto en los listados de la aplicación</value>
+  </data>
+  <data name="PasswordHelp" xml:space="preserve">
+    <value>Contraseña para el usuario de la conexión SMTP autenticada</value>
+  </data>
+  <data name="PDFAVersionHelp" xml:space="preserve">
+    <value>¿Se crea una versión del documento en PDF-A?</value>
+  </data>
+  <data name="PhoneNumberHelp" xml:space="preserve">
+    <value>Teléfono del cliente</value>
+  </data>
+  <data name="RecordsHelp" xml:space="preserve">
+    <value>¿Existe gestión de records?</value>
+  </data>
+  <data name="RelationsHelp" xml:space="preserve">
+    <value>¿Desea poder establecer relaciones entre documentos?</value>
+  </data>
+  <data name="SchemasCodeGeneratorHelp" xml:space="preserve">
+    <value>Elija un tipo de generación de códigos para los esquemas de metadatos</value>
+  </data>
+  <data name="ServerHelp" xml:space="preserve">
+    <value>IP o nombre DNS del servidor</value>
+  </data>
+  <data name="SiteViewModeHelp" xml:space="preserve">
+    <value>Modo de sitios web, por ruta (path) o subdominio (domain)</value>
+  </data>
+  <data name="SiteViewsHelp" xml:space="preserve">
+    <value>¿Existe gestión de sitios webs?</value>
+  </data>
+  <data name="SupportedDocumentExtensionsHelp" xml:space="preserve">
+    <value>Extensiones soportadas para los archivos adjuntos en las fichas de documentos</value>
+  </data>
+  <data name="SupportedExtensionsHelp" xml:space="preserve">
+    <value>Se trata de extensiones de ficheros que no incluyen fichero de tipo imagen ni multimedia.</value>
+  </data>
+  <data name="SupportedImageExtensionsHelp" xml:space="preserve">
+    <value>Extensiones soportadas para imágenes</value>
+  </data>
+  <data name="SupportedMediaExtensionsHelp" xml:space="preserve">
+    <value>Extensiones multimedia soportadas</value>
+  </data>
+  <data name="SystemMetadataHelp" xml:space="preserve">
+    <value>¿Hay gestión de metadatos en System?</value>
+  </data>
+  <data name="SystemWebServicesHelp" xml:space="preserve">
+    <value>¿Desea tener habilitados los Servicios Web del System?</value>
+  </data>
+  <data name="TasksHelp" xml:space="preserve">
+    <value>¿Desea disponer de tareas pendientes?</value>
+  </data>
+  <data name="UserCommentsHelp" xml:space="preserve">
+    <value>¿Los usuarios registrados van a poder insertar comentarios sobre los contenidos?</value>
+  </data>
+  <data name="UserGroupsHelp" xml:space="preserve">
+    <value>¿Van a existir grupos de usuarios?</value>
+  </data>
+  <data name="UsernameHelp" xml:space="preserve">
+    <value>Nombre de usuario para la conexión SMTP autenticada</value>
+  </data>
+  <data name="UserSignatureHelp" xml:space="preserve">
+    <value>¿Existe la opción de firma de usuario?</value>
+  </data>
+  <data name="UserTypesCodeGeneratorHelp" xml:space="preserve">
+    <value>Elija un tipo de generación de códigos para los tipos de usuario</value>
+  </data>
+  <data name="UserTypesHelp" xml:space="preserve">
+    <value>¿Van a existir tipos de usuario?</value>
+  </data>
+  <data name="VersionsHelp" xml:space="preserve">
+    <value>¿Desea poder crear nuevas versiones de los documentos?</value>
+  </data>
+  <data name="WebServiceEFacturaHelp" xml:space="preserve">
+    <value>¿Desea tener disponible un Servicio Web de conciliación de facturas?</value>
+  </data>
+  <data name="DaysToExpireTask" xml:space="preserve">
+    <value>Si dispone de tareas, indique el número de días por defecto en los que caducará una tarea</value>
+  </data>
+  <data name="DaysToShowAlarmTask" xml:space="preserve">
+    <value>Número de días de antelación en los que se mostrará un aviso antes de que una tarea caduque</value>
+  </data>
+  <data name="CurrencyCulture" xml:space="preserve">
+    <value>Indica la cultura que se desea utilizar en la aplicación para los campos de tipo moneda</value>
+  </data>
+  <data name="CurrencyCultureHelp" xml:space="preserve">
+    <value>Por ejemplo, si indica es-ES utilizará el euro, si indica en-GB utilizará la libra, si indica en-US el dolar, etc...</value>
+  </data>
+  <data name="FiscalClosureDocumentState" xml:space="preserve">
+    <value>Estado del documento para el cierre fiscal</value>
+  </data>
+  <data name="FiscalClosureDocumentStateHelp" xml:space="preserve">
+    <value>Indica el estado en el que debe estar un documento para poder hacer el cierre fiscal</value>
+  </data>
+  <data name="FiscalClosureWorkflowId" xml:space="preserve">
+    <value>Identificador del workflow del cierre fiscal</value>
+  </data>
+  <data name="FiscalClosureWorkflowIdHelp" xml:space="preserve">
+    <value>Identificador del workflow del cierre fiscal</value>
+  </data>
+  <data name="ExplorerMaxLevel" xml:space="preserve">
+    <value>Número de niveles que aparecen en los exploradores desplegados</value>
+  </data>
+	<data name="ExplorerMaxLevelEntityType" xml:space="preserve">
+	<value>Número de niveles que aparecen en los exploradores desplegados (tipos/series documentales)</value>
+	</data>
+  <data name="PasswordMaxLength" xml:space="preserve">
+    <value>Longitud máxima de la contraseña</value>
+  </data>
+  <data name="PasswordMinLength" xml:space="preserve">
+    <value>Longitud mínima de la contraseña</value>
+  </data>
+  <data name="PartnerName" xml:space="preserve">
+    <value>Nombre del partner</value>
+  </data>
+  <data name="PartnerSite" xml:space="preserve">
+    <value>Sitio web del partner</value>
+  </data>
+  <data name="PasswordExpirationDays" xml:space="preserve">
+    <value>Indique el número de días en los que caducará la contraseña (0 ilimitado)</value>
+  </data>
+  <data name="ExplorerMaxLevelHelp" xml:space="preserve">
+    <value>Indica el número de niveles que van a aparecer desplegados en los exploradores de la aplicación.</value>
+  </data>
+	<data name="ExplorerMaxLevelEntityTypeHelp" xml:space="preserve">
+    <value>Indica el número de niveles que van a aparecer desplegados en los exploradores (tipos/series documentales) de la aplicación.</value>
+  </data>
+  <data name="NumMonthAllowResetStats" xml:space="preserve">
+    <value>Número límite de meses desde la fecha actual que no se pueden borrar estadísticas</value>
+  </data>
+  <data name="EnableCaptureDownloads" xml:space="preserve">
+    <value>Habilitar las demos de captura para su descarga</value>
+  </data>
+  <data name="SiteUrl" xml:space="preserve">
+    <value>Url base para los sitios web</value>
+  </data>
+  <data name="SiteUrlHelp" xml:space="preserve">
+    <value>Se puede dejar en blanco para usar autodetección, pero deberá especificarse si hay alguna inconsistencia.</value>
+  </data>
+  <data name="WriteFolderNameInCreateZipFolder" xml:space="preserve">
+    <value>Incluir nombre de carpetas en la generación de zips</value>
+  </data>
+  <data name="WriteFolderNameInCreateZipFolderHelp" xml:space="preserve">
+    <value>Incluir nombre de carpetas en la funcionalidad de generación de zips.</value>
+  </data>
+	<data name="ShowDocumentFormatInCasefolderContentsView" xml:space="preserve">
+    <value>Mostar formato de documento.</value>
+  </data>
+	<data name="ShowFinderTab" xml:space="preserve">
+    <value>Mostrar visor en expedientes.</value>
+  </data>
+  <data name="DownloadWithAnnexes" xml:space="preserve">
+    <value>Permitir descargar con anexos</value>
+  </data>
+	<data name="ShowFinderTabHelp" xml:space="preserve">
+    <value>Muestra/oculta la pestaña del visor que permite visualizar tanto los documentos activos como los inactivos desde el mismo expediente.</value>
+  </data>  												    
+	<data name="ShowOfficialDate" xml:space="preserve">
+    <value>Mostrar fecha oficial de creación</value>
+  </data>
+	<data name="CodeGenerateKeywordsNetwork" xml:space="preserve">
+        <value>Generador de codigos palabras clave para tareas</value>
+	</data>
+	<data name="ShowOfficialDateHelp" xml:space="preserve">
+     <value>Esta fecha es la oficial de creación del documento y es independiente de fecha de alta y modificación. NOTA: Revisar ajuste de la keyword "ShowGenerateStikertCaseFoldersHelp".</value>
+  </data> 													 
+	<data name="CodeHolderForReferenceMultiple" xml:space="preserve">
+    <value>Codigo de holder para referencias multiples</value>
+  </data>
+	<data name="CodeHolderForReferenceMultipleHelp" xml:space="preserve">
+    <value>Se emplea en la función de referenciación múltiple de expedientes a un holder</value>
+  </data> 																    
+	<data name="OrderOfficialDate" xml:space="preserve">
+    <value>Ordenar fecha oficial</value>
+  </data>
+	<data name="OrderOfficialDateHelp" xml:space="preserve">
+    <value>Requiere mostrar la fecha oficial (ver check anterior). Ordenará los documentos dentro de expedientes por su fecha oficial y no por fecha de alta.</value>
+  </data>  													  
+	<data name="LicenseMaxActiveUsersMessage" xml:space="preserve">
+    <value>No se permiten más usuarios activos debido a limitaciones de la licencia actual de abox.</value>
+  </data>
+  <data name="LicenseExpirationDate" xml:space="preserve">
+    <value>La licencia de abox expirará en {0} días.</value>
+  </data>
+  <data name="LicenseExpirationDateExpired" xml:space="preserve">
+    <value>La licencia para utlizar abox ha caducado.</value>
+  </data>
+  <data name="ArticleCodeGenerator" xml:space="preserve">
+    <value>Elija un tipo de generación de códigos para las noticias</value>
+  </data>
+  <data name="ArticleCodeGeneratorHelp" xml:space="preserve">
+    <value>Elija un tipo de generación de códigos para las noticias</value>
+  </data>
+  <data name="ArticleTypesCodeGenerator" xml:space="preserve">
+    <value>Generador de códigos para los tipos de noticias</value>
+  </data>
+  <data name="ArticleTypesCodeGeneratorHelp" xml:space="preserve">
+    <value>Elija un tipo de generación de códigos para los tipos de noticias</value>
+  </data>
+  <data name="CategoryCodeGenerator" xml:space="preserve">
+    <value>Elija un tipo de generación de códigos para las categorías de noticias</value>
+  </data>
+  <data name="CategoryCodeGeneratorHelp" xml:space="preserve">
+    <value>Elija un tipo de generación de códigos para las categorías de noticias</value>
+  </data>
+  <data name="EventCodeGenerator" xml:space="preserve">
+    <value>Generador de códigos de evento</value>
+  </data>
+  <data name="EventCodeGeneratorHelp" xml:space="preserve">
+    <value>Elija un tipo de generación de códigos para los eventos</value>
+  </data>
+  <data name="HasArticleTypes" xml:space="preserve">
+    <value>El sistema gestiona tipos de noticias</value>
+  </data>
+  <data name="HasArticleTypesHelp" xml:space="preserve">
+    <value>Se se activan los tipos de noticias, se podrán gestionar los diferentes esquemas de metadatos que tendrán las noticias de ese tipo</value>
+  </data>
+  <data name="HasArticleWorkflow" xml:space="preserve">
+    <value>¿Desea poder asociar workflows a las noticias?</value>
+  </data>
+  <data name="HasArticleWorkflowHelp" xml:space="preserve">
+    <value>Permite asociar un workflow especifico a una noticia</value>
+  </data>
+  <data name="SupportedNewsExtensions" xml:space="preserve">
+    <value>Extensiones soportadas</value>
+  </data>
+  <data name="SupportedNewsExtensionsHelp" xml:space="preserve">
+    <value>Extensiones soportadas para los archivos adjuntos (anexos) de las noticias</value>
+  </data>
+  <data name="HasArticleRelations" xml:space="preserve">
+    <value>¿Desea poder establecer relaciones entre noticias?</value>
+  </data>
+  <data name="HasArticleRelationsHelp" xml:space="preserve">
+    <value>Permite establecer relaciones entre las noticias existentes</value>
+  </data>
+  <data name="LicenseNewPassiveUsersNotAllowed" xml:space="preserve">
+    <value>La licencia actual no permite dar de alta nuevos usuarios pasivos. Actualice la licencia o contacte con el administrador.</value>
+  </data>
+  <data name="FiscalClosureDocumentTransitionName" xml:space="preserve">
+    <value>Nombre de la transición del workflow a ejecutar al realizar un cierre fiscal</value>
+  </data>
+  <data name="IsDocumentRegistryEnabled" xml:space="preserve">
+    <value>¿Desea habilitar el registro de Entrada/Salida para los documentos de abox?</value>
+  </data>
+  <data name="HasWebPageTypes" xml:space="preserve">
+    <value>¿Se van a gestionar tipos de páginas web?</value>
+  </data>
+  <data name="HasWebPageTypesHelp" xml:space="preserve">
+    <value>Se se activan los tipos de páginas web, se podrán gestionar los diferentes esquemas de metadatos que tendrán las páginas web de ese tipo.</value>
+  </data>
+  <data name="HasWebPageWorkflowHelp" xml:space="preserve">
+    <value>¿Desea poder asociar workflows a las páginas web?</value>
+  </data>
+  <data name="HasWebPageRelations" xml:space="preserve">
+    <value>¿Desea poder establecer relaciones entre páginas web?</value>
+  </data>
+  <data name="HasWebPageRelationsHelp" xml:space="preserve">
+    <value>¿Desea poder establecer relaciones entre páginas web?</value>
+  </data>
+  <data name="WebPagesCodeGenerator" xml:space="preserve">
+    <value>Generador de códigos de páginas web</value>
+  </data>
+  <data name="WebPagesCodeGeneratorHelp" xml:space="preserve">
+    <value>Elija un tipo de generación de códigos para las páginas web</value>
+  </data>
+  <data name="WebPageTypeCodeGenerator" xml:space="preserve">
+    <value>Generador de códigos de tipos de páginas web</value>
+  </data>
+  <data name="WebPageTypesCodeGeneratorHelp1" xml:space="preserve">
+    <value>Elija un tipo de generación de códigos para los tipos de páginas web</value>
+  </data>
+  <data name="HasWebPageWorkflow" xml:space="preserve">
+    <value>¿Desea poder asociar worklfows a las páginas web?</value>
+  </data>
+  <data name="WebPageTypesCodeGenerator" xml:space="preserve">
+    <value>Generador de códigos para tipos de páginas web</value>
+  </data>
+  <data name="OrganizationsCodeGenerator" xml:space="preserve">
+    <value>Generador de códigos para organizaciones</value>
+  </data>
+  <data name="OrganizationsCodeGeneratorHelp" xml:space="preserve">
+    <value>Generador de códigos para organizaciones</value>
+  </data>
+  <data name="TaskCategoriesCodeGenerator" xml:space="preserve">
+    <value>Generador de códigos categorías de tareas</value>
+  </data>
+  <data name="TaskCategoriesCodeGeneratorHelp" xml:space="preserve">
+    <value>Generador de códigos para categorías de tareas</value>
+  </data>
+  <data name="HasCaseFolderRelations" xml:space="preserve">
+    <value>¿Van a existir relaciones entre expedientes?</value>
+  </data>
+  <data name="SiteUrlForJobs" xml:space="preserve">
+    <value>Indique la raíz del sitio donde se enlazarán los links de los emails automáticos (por ejemplo en las alertas de las tareas)</value>
+  </data>
+  <data name="SendNotificationWhenATaskExpires" xml:space="preserve">
+    <value>Enviar una notificación periodicamente cuando una tarea pendiente haya caducado y no esté archivada</value>
+  </data>
+  <data name="DownloadsCodeGenerator" xml:space="preserve">
+    <value>Generador de códigos para los descargables</value>
+  </data>
+  <data name="FileCategoryCodeGenerator" xml:space="preserve">
+    <value>Generador de códigos para las categorías de los descargables</value>
+  </data>
+  <data name="ShowCultureSelector" xml:space="preserve">
+    <value>Indica si se mostrará un desplegable para poder cambiar de idioma</value>
+  </data>
+  <data name="NumSubfoldersOnBrowser" xml:space="preserve">
+    <value>Número máximo de elementos a desplegar por nivel en los árboles de carpetas y organizaciones</value>
+  </data>
+  <data name="MySpace" xml:space="preserve">
+    <value>Mostrar menú personal</value>
+  </data>
+  <data name="Error500Image" xml:space="preserve">
+    <value>Imagen para el error 500</value>
+  </data>
+  <data name="IsEnableSsl" xml:space="preserve">
+    <value>Requiere TLS o SSL ?</value>
+  </data>
+  <data name="TwitterUser" xml:space="preserve">
+    <value>Usuario de Twitter</value>
+  </data>
+  <data name="BannersCodeGenerator" xml:space="preserve">
+    <value>Generador de códigos para banners</value>
+  </data>
+  <data name="WebPagesCategoryCodeGenerator" xml:space="preserve">
+    <value>Generador de códigos para categorías de páginas web</value>
+  </data>
+  <data name="ShowOrganizationsTreeDropDownList" xml:space="preserve">
+    <value>Mostrar caja de búsqueda de organizaciones en filtros</value>
+  </data>
+  <data name="HideFolderBrowserToRoles" xml:space="preserve">
+    <value>Indica los roles para los que no se mostrará el árbol de carpetas en el explorador (mejora el rendimiento)</value>
+  </data>
+  <data name="HideFolderBrowserToRolesHelp" xml:space="preserve">
+    <value>Para configurar varios roles se deben colocar separados por coma ( , ). Algunos Roles especiales son:__ALL__(Todos los usuarios),__REG__(Todos los usuarios con login),__PAS__(Todos los usuarios pasivos)</value>
+  </data>
+  <data name="Port" xml:space="preserve">
+    <value>Puerto</value>
+  </data>
+  <data name="IsEnabledSeeMoreOnBrowser" xml:space="preserve">
+    <value>Habilitar "ver más" en el explorador</value>
+  </data>
+  <data name="IsEnabledSeeMoreOnBrowserHelp" xml:space="preserve">
+    <value>Muestra enlaces de ver más carpetas en el árbol de carpetas cuando el número de carpetas de un nivel excede al indicado en la configuración</value>
+  </data>
+  <data name="NumSubfoldersOnBrowserHelp" xml:space="preserve">
+    <value>En ocasiones, por motivos de rendimiento, es recomendable no exceder de un número determinado de carpetas en un mismo nivel en el árbol de carpetas. Para estos casos, se puede habilitar la opción de "Ver más" también en la configuración.</value>
+  </data>
+  <data name="MySpaceHelp" xml:space="preserve">
+    <value>Indica si se muestra el menú de "Mi espacio", que aparecerá siempre y cuando el usuario esté autenticado y no se trate de un usuario pasivo. Este menú contiene enlaces a personalizados para el usuario actual.</value>
+  </data>
+  <data name="FancyBoxCssId" xml:space="preserve">
+    <value>Indica el estilo que se aplicará a las imagenes mostradas en popup (Fancybox)</value>
+  </data>
+  <data name="FancyBoxCssIdHelp" xml:space="preserve">
+    <value>Configuraciones disponibles: fancyBox, fancyBoxElastic, fancyBoxAltInSide, fancyBoxAltOutSide, fancyBoxAltDown, fancyBoxAltOver</value>
+  </data>
+  <data name="LicenseMaxPassiveUsersMessage" xml:space="preserve">
+    <value>No se permiten más usuarios pasivos debido a limitaciones de la licencia actual de abox.</value>
+  </data>
+  <data name="SiteUrlForJobsHelp" xml:space="preserve">
+    <value>Es el sitio web al que apuntarán los enlaces de las notificaciones enviadas en las notificaciones manuales de tareas y alertas automáticas. Ejemplo: http://public.adapting.com o http://adapting.com/public</value>
+  </data>
+  <data name="Error500ImageHelp" xml:space="preserve">
+    <value>Nombre de la imagen que se va a mostrar cuando hay un error en la aplicación. La imagen tiene que estar en /Content/Images</value>
+  </data>
+  <data name="SendAlarmTaskNotification" xml:space="preserve">
+    <value>Envia una alerta por email en la fecha indicada como fecha de alarma de la tarea</value>
+  </data>
+	<data name="SendAlarmTaskNotificationHelp" xml:space="preserve">
+    <value>Permite establecer categorías de tareas a notificar. Sólo se notifican estas tareas una vez al día (job de notificaciones)</value>
+  </data>  															   
+  <data name="Show404Image" xml:space="preserve">
+    <value>Mostrar imagen en el error 404 amigable</value>
+  </data>
+  <data name="Show404ImageHelp" xml:space="preserve">
+    <value>Indica si se va a mostrar una imagen en el error 404 amigable. Se muestra la imagen que tiene definido el sitio web o la imagen por defecto.</value>
+  </data>
+  <data name="ShowLowDiskSpaceMessage" xml:space="preserve">
+    <value>Mostrar mensaje de poco espacio en discos</value>
+  </data>
+  <data name="ShowLowDiskSpaceMessageHelp" xml:space="preserve">
+    <value>Indica si se va a mostrar el mensaje de poco espacio en disco.</value>
+  </data>
+  <data name="ShowDocumentRenderViewFormOptions" xml:space="preserve">
+    <value>Activar acceso a vistas por plantilla de fichas y listados para el gestor documental (SI/NO)</value>
+  </data>
+  <data name="ShowDocumentRenderViewFormOptionsHelp" xml:space="preserve">
+    <value>Permite visualizar enlaces directos a vistas de las plantillas de fichas o listados en cada uno de los sitios web definidos en ABOX</value>
+  </data>
+  <data name="OrderHoldersListToCreateDocumentDate" xml:space="preserve">
+    <value>Ordenar los huecos de expedientes por la fecha de creación del documento? </value>
+  </data>
+  <data name="Dropbox" xml:space="preserve">
+    <value>	¿Desea exportar datos desde su cuenta de dropbox?</value>
+  </data>
+  <data name="AllowChangeEntityTypeUp" xml:space="preserve">
+    <value>Permitir reset de tipo de entidad</value>
+  </data>
+  <data name="AllowChangeEntityTypeUpHelp" xml:space="preserve">
+    <value>Permite que se pueda quitar la restriccion de tipo hijo al momento de cambiar tipo de entidad. Aplica al cambiar tipo de expediente y carpeta.</value>
+  </data>
+  <data name="PaginationSizes" xml:space="preserve">
+    <value>Tamaños para la paginación de contenidos</value>
+  </data>
+  <data name="PaginationSizesHelp" xml:space="preserve">
+    <value>Los tamaños para la paginación se definen separados por coma (,). Por defecto los tamaños son "10,20,50,100"</value>
+  </data>
+  <data name="OrderDocumentTypesByName" xml:space="preserve">
+    <value>Ordenar tipos y series documentales por nombre</value>
+  </data>
+  <data name="AccesiblePrestamoExp" xml:space="preserve">
+    <value>Valores del listado de accesible a prestamo en esquema de expedientes</value>
+  </data>
+  <data name="EstadoPrestamoDoc" xml:space="preserve">
+    <value>Valores del listado de estado de prestamo en esquema de documentos</value>
+  </data>
+  <data name="EstadoPrestamoExp" xml:space="preserve">
+    <value>Valores del listado de estado de prestamo en esquema de expedientes</value>
+  </data>
+  <data name="TipoAlmacenDoc" xml:space="preserve">
+    <value>Valores del listado de tipo de almacen en esquema de documentos</value>
+  </data>
+  <data name="TipoAlmacenExp" xml:space="preserve">
+    <value>Valores del listado de tipo de almacen en esquema de expedientes</value>
+  </data>
+  <data name="TipoArchivo" xml:space="preserve">
+    <value>Valores del listado de tipo de archivo en esquema de archivo</value>
+  </data>
+  <data name="FoldersPageSize" xml:space="preserve">
+    <value>Número de carpetas/expedientes a mostrar por defecto en los listados de la aplicación</value>
+  </data>
+  <data name="FoldersPaginationSizes" xml:space="preserve">
+    <value>Tamaños para la paginación de carpetas/expedientes</value>
+  </data>
+  <data name="FailedAttemptNumbre" xml:space="preserve">
+    <value>Numero de intentos fallidos de login</value>
+  </data>
+  <data name="FailedAttemptNumber" xml:space="preserve">
+    <value>Número de intentos fallidos de login</value>
+  </data>
+  <data name="ShowVersion" xml:space="preserve">
+    <value>Mostrar versión de abox en el pie de página</value>
+  </data>
+  <data name="NotSupportedMimeTypes" xml:space="preserve">
+    <value>MimeTypes no soportados</value>
+  </data>
+  <data name="SupportedIndexedExtensions" xml:space="preserve">
+    <value>Extensiones soportadas para indexar</value>
+  </data>
+  <data name="SupportedIndexedExtensionsHelp" xml:space="preserve">
+    <value>Extensiones soportadas para indexar</value>
+  </data>
+  <data name="ChangeDocTypeOnHolder" xml:space="preserve">
+    <value>Cambiar tipo documental automaticamente al entrar a un hueco de un expediente.</value>
+  </data>
+  <data name="ShowGoForwardOrBacKToState" xml:space="preserve">
+    <value>Mostrar opciones para avanzar y retroceder estados desde el listado de tareas</value>
+  </data>
+  <data name="IndexFilesEver" xml:space="preserve">
+    <value>Reindexar siempre anexo principal</value>
+  </data>
+  <data name="IndexFilesEverHelp" xml:space="preserve">
+    <value>Abox indexa los ficheros solo UNA (1) VEZ al momentos de ser subidos. Con este parámetro se reindexaran los ficheros SIEMPRE, al actualizar cualquier ficha de documento o al reindexar documentos desde el panel de Administración. Esta opción es útil cuando se quiere reindexar todos los documentos desde cero.</value>
+  </data>
+  <data name="ReportCaseFoldersCodeAfterMassiveTransitions" xml:space="preserve">
+    <value>Código del informe de expedientes posterior a transiciones masivas</value>
+  </data>
+  <data name="ReportCaseFoldersCodeBeforeMassiveTransitions" xml:space="preserve">
+    <value>Código del informe de expedientes previo a transiciones masivas</value>
+  </data>
+  <data name="ReportDocumentsCodeAfterMassiveTransitions" xml:space="preserve">
+    <value>Código del informe de documentos posterior a transiciones masivas</value>
+  </data>
+  <data name="ReportDocumentsCodeBeforeMassiveTransitions" xml:space="preserve">
+    <value>Código del informe de documentos previo a transiciones masivas</value>
+  </data>
+  <data name="UseRecycleBin" xml:space="preserve">
+    <value>Usar papelera de reciclaje</value>
+  </data>
+  <data name="MetadataCodeForDocsTransitions" xml:space="preserve">
+    <value>Código de metadato en folder para transición de documentos</value>
+  </data>
+  <data name="ModeInRegularExpression" xml:space="preserve">
+    <value>Expresión regular para tipos documentales Entrada</value>
+  </data>
+  <data name="ModeNormalRegularExpression" xml:space="preserve">
+    <value>Expresión regular para tipos documentales Normal</value>
+  </data>
+  <data name="ModeOutRegularExpression" xml:space="preserve">
+    <value>Expresión regular para tipos documentales Salida</value>
+  </data>
+  <data name="ChooseDocumentTypeByTree" xml:space="preserve">
+    <value>Seleccionar Tipo en Alta rápida de documentos por medio del árbol</value>
+  </data>
+  <data name="DocumentTypesListInDownloadZip" xml:space="preserve">
+    <value>Tipos documentales que se exportarán como .zip en los informes.</value>
+  </data>
+  <data name="DocumentTypesListInDownloadZipHelp" xml:space="preserve">
+    <value>Códigos de tipos documentales separados por coma y sin espacios. Admite expresiones regulares pero estas no deben contener comas.</value>
+  </data>
+  <data name="DaysToKeepCookies" xml:space="preserve">
+    <value>Días que se guarda la cache del usuario</value>
+  </data>
+  <data name="DaysToKeepCookiesHelp" xml:space="preserve">
+    <value>Se colocan los días que se guardara la cache del usuario, si se quiere consultar cada vez que se logea se coloca 0 y si se desean recalcular los ya calculados se coloca un valor negativo mientras se reconstruye la cache.</value>
+  </data>
+  <data name="FolderCodeToUserFolders" xml:space="preserve">
+    <value>Código de la carpeta padre donde se crearán las carpetas personales de los usuarios nuevos.</value>
+  </data>
+  <data name="FolderCodeToUserFoldersHelp" xml:space="preserve">
+    <value>Si el código no existe o esta vacío no se crearán carpetas personales para usuarios nuevos.</value>
+  </data>
+  <data name="RebuildIndex" xml:space="preserve">
+    <value>Reindexar Documentos y Expedientes de forma automatica</value>
+  </data>
+  <data name="RebuildIndexHelp" xml:space="preserve">
+    <value>Reindezar diariamente de forma automatica los documentos y expediente modificados</value>
+  </data>
+  <data name="ReportAutomatic" xml:space="preserve">
+    <value>Activar reportes automaticos</value>
+  </data>
+  <data name="ReportAutomaticHelp" xml:space="preserve">
+    <value>Seleccionar para generar reportes de forma automática. ATENCIÓN: requiere una parametrización y configuración de automatismos especial, que deberá validar con su distribuidor autorizado.</value>
+  </data>
+  <data name="SendIcsByMailFromTaskNotification" xml:space="preserve">
+    <value>Notificar tareas con integración a agendas electronicas</value>
+  </data>
+  <data name="SendIcsByMailFromTaskNotificationHelp" xml:space="preserve">
+    <value>Adjunto al correo de notificación de tareas se enviará la tarea como recordatorio para poder ser insertada en cualquier agenda online (ICAL).</value>
+  </data>
+  <data name="MetadataForCountPage" xml:space="preserve">
+    <value>Metadato para las páginas contadas</value>
+  </data>
+  <data name="EulaWebPage" xml:space="preserve">
+    <value>Código de la página del acuerdo de licencia con el usuario final (EULA).</value>
+  </data>
+  <data name="MaxActiveUsers" xml:space="preserve">
+    <value>Número máximo de usuarios activos</value>
+  </data>
+  <data name="MaxPassiveUsers" xml:space="preserve">
+    <value>Número máximo de usuarios pasivos</value>
+  </data>
+  <data name="MetadataForCountPageAnnexSecondary" xml:space="preserve">
+    <value>Metadato para las páginas contadas (Anexos secundarios)</value>
+  </data>
+  <data name="SuggestTitleContent" xml:space="preserve">
+    <value>Sugerir título a los contenidos</value>
+  </data>
+  <data name="SuggestTitleContentHelp" xml:space="preserve">
+    <value>Se hace una sugerencia para el titulo en el alta rapida de documentos y expedientes segun el tipo de la entidad</value>
+  </data>
+  <data name="CustomizeBackgroundColorByStates" xml:space="preserve">
+    <value>Colores de fondo asociados con estados del workflow</value>
+  </data>
+  <data name="CustomizeBackgroundColorByStatesHelp" xml:space="preserve">
+    <value>Ejemplo: ".*Pending,#ffffff;Published.*,#bbbbbb;..."</value>
+  </data>
+  <data name="CaseFolderVolumeSize" xml:space="preserve">
+    <value>Tamaño de volúmenes en expediente (p.ej. 2500)</value>
+  </data>
+  <data name="MembershipProvidersForChangeOrForgetPassword" xml:space="preserve">
+    <value>Modos de inicio de sesión que pueden cambiar o usar la opción olvidar contraseña</value>
+  </data>
+  <data name="AllowDynamicTemplates" xml:space="preserve">
+    <value>Permitir carga de plantillas modificadas por el usuario</value>
+  </data>
+  <data name="AllowDynamicTemplatesHelp" xml:space="preserve">
+    <value>Permite la creación de anexos a partir de plantillas modificadas por el usuario. También permite descargar las plantillas disponibles para el tipo correspondiente,  desde la opción Generar anexo.</value>
+  </data>
+  <data name="PreventDeleteMetadataWhenHasValues" xml:space="preserve">
+    <value>Impedir borrado de metadato cuando tenga valores asignados</value>
+  </data>
+  <data name="MaxNumberPasswordHistory" xml:space="preserve">
+    <value>Número máximo para el historial de contraseñas de los usuarios</value>
+  </data>
+  <data name="MaxNumberPasswordHistoryHelp" xml:space="preserve">
+    <value>Número máximo de contraseñas para almacenar en el historial de contraseñas de los usuarios , con 0 se desactiva el historial de contraseñas.</value>
+  </data>
+  <data name="ListMetadataForTask" xml:space="preserve">
+    <value>Configuración metadatos en listado de Tareas</value>
+  </data>													
+	  <data name="ListMetadataForTaskHelp" xml:space="preserve">
+    <value>Códigos de los metadatos que aparecerán a la derecha del listado de Tareas</value>
+  </data>															
+	<data name="TaskMassAction" xml:space="preserve">
+    <value>Configuración de tareas múltiples (rolelink, transición y número máx.)</value>
+  </data> 	  
+<data name="ShowGenerateStikertCaseFolders" xml:space="preserve">
+    <value>Mostrar accion generar stikert en expedientes</value>
+  </data>
+  <data name="ShowGenerateStikertCaseFoldersHelp" xml:space="preserve">
+    <value>Cuando esta etiqueta se encuentra en "true" se ocultará el campo fecha oficial de lo contrario lo mostrará. NOTA: tener en cuenta la keyword "ShowOfficialDate"</value>
+  </data>
+  <data name="RoleForComment" xml:space="preserve">
+    <value>Roles permitidos para visualizar comentarios en expedientes</value>
+  </data>
+	<data name="ReportViewerForTask" xml:space="preserve">
+    <value>Menu alternativo de reporte de tareas.</value>
+    </data>
+	<data name="SelectInactiveUser" xml:space="preserve">
+    <value>Permitir seleccion usuarios inactivos</value>
+    </data>
+	<data name="ReportViewerForTaskHelp" xml:space="preserve">
+     <value>Mostrara un reporte alternativo para el listado de tareas que funiconara con lo que se visualiza en la vista del listado</value>
+	</data>
+	<data name="DocumentTypeForComment" xml:space="preserve">
+     <value>Tipo documental para comentarios</value>
+	</data>
+	<data name="DocumentTypeForCommentHelp" xml:space="preserve">
+     <value>Se debe colocar el tipo documental al cual se require que el comentario se vea referenciado en el padre. Solo 1 es permitido</value>
+	</data>
+	<data name="RecalculatePermissionsMultipleMoveTo" xml:space="preserve">
+		<value>Usar plugin de recalculo de permiso al momento de mover documentos</value>
+	</data>
+  	<data name="MetadataForOrganization" xml:space="preserve">
+     <value>Metadatos para listado de organizaciones</value>
+	</data>
+	<data name="MetadataForOrganizationHelp" xml:space="preserve">
+     <value>Metadatos para listado de organizaciones</value>
+	</data>
+	<data name="CodeTransitionDocument" xml:space="preserve">
+     <value>Codigo de transiciones para bloqueo por peticiones</value>
+	</data>
+  <data name="ConfirmDeleteDocument" xml:space="preserve">
+    <value>Activar el envío de código para la eliminación de documentos</value>
+  </data>
+</root>

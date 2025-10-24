@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.2" assembly="Adapting.Core" namespace="Adapting.Core.Contents">
+  <class name="ContentPermission" table="ContentPermissions">
+    <id name="Id" column="id">
+      <generator class="native" />
+    </id>
+
+    <many-to-one class="StaticContent" name="StaticContent" column="staticContentId" />
+
+    <many-to-one class="Adapting.Core.Membership.Role, Adapting.Network.Core" name="Role" column="roleId" />
+    
+    <property name="Allow" column="allow" not-null="true" />
+
+    <property name="PermissionName" column="permission" not-null="false" />
+  </class>
+</hibernate-mapping>

@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<nhs-configuration xmlns="urn:nhs-configuration-1.0">
+  <search-factory>
+    <property name="hibernate.search.default.directory_provider">NHibernate.Search.Store.FSDirectoryProvider, NHibernate.Search</property>
+    <property name="hibernate.search.default.indexBase">~/Index2</property>
+  </search-factory>
+</nhs-configuration>

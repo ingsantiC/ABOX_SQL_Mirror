@@ -1,0 +1,1283 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ErrorSite" xml:space="preserve">
+    <value>Disculpe, no tiene permisos para acceder al sitio</value>
+  </data>
+  <data name="UserTypeAlert" xml:space="preserve">
+    <value>Por favor, elija un tipo de usuario</value>
+  </data>
+  <data name="ItemsDeleted" xml:space="preserve">
+    <value>Elementos eliminados correctamente</value>
+  </data>
+  <data name="DeleteOK" xml:space="preserve">
+    <value>Los elementos seleccionados han sido borrados con éxito</value>
+  </data>
+  <data name="NoNullId" xml:space="preserve">
+    <value>Disculpe, el parámetro ID no puede ser nulo</value>
+  </data>
+  <data name="SelectTheme" xml:space="preserve">
+    <value>Disculpe, debe seleccionar un tema</value>
+  </data>
+  <data name="WholeMinValue" xml:space="preserve">
+    <value>Disculpe, el valor mínimo debe ser un número entero</value>
+  </data>
+  <data name="ChooseTypeOrganization" xml:space="preserve">
+    <value>Por favor, elija un tipo de organización</value>
+  </data>
+  <data name="CodeEntity" xml:space="preserve">
+    <value>Disculpe, el código {0} ya existe.</value>
+  </data>
+  <data name="MinValueSmallerMaxValue" xml:space="preserve">
+    <value>Disculpe, el valor mínimo no puede ser mayor que el máximo</value>
+  </data>
+  <data name="EditOK" xml:space="preserve">
+    <value>Actualización realizada con éxito</value>
+  </data>
+  <data name="MaxValueMoreThan0" xml:space="preserve">
+    <value>Disculpe, el valor máximo debe ser un número mayor que 0</value>
+  </data>
+  <data name="DataDate" xml:space="preserve">
+    <value>Disculpe, el valor del campo debe ser una fecha</value>
+  </data>
+  <data name="DateAlert" xml:space="preserve">
+    <value>Por favor, introduzca una fecha mayor a la fecha actual</value>
+  </data>
+  <data name="ValueInListValue" xml:space="preserve">
+    <value>Disculpe, el valor del campo debe pertenecer a la lista de valores posibles</value>
+  </data>
+  <data name="WrongDatas" xml:space="preserve">
+    <value>Disculpe, los datos introducidos no son correctos</value>
+  </data>
+  <data name="LockedDocuments" xml:space="preserve">
+    <value>Disculpe, los documentos han sido bloqueados</value>
+  </data>
+  <data name="WrongDocumentType" xml:space="preserve">
+    <value>Tipo documental incorrecto.</value>
+  </data>
+  <data name="DecimalNumber" xml:space="preserve">
+    <value>Disculpe, el valor del campo debe ser un número decimal</value>
+  </data>
+  <data name="DateMinLaterMax" xml:space="preserve">
+    <value>Disculpe, la fecha mínima no puede ser posterior a la máxima</value>
+  </data>
+  <data name="ValidEMail" xml:space="preserve">
+    <value>Por favor, introduzca un correo electrónico válido</value>
+  </data>
+  <data name="FoldersDeleted" xml:space="preserve">
+    <value>Las carpetas seleccionadas han sido borradas con éxito</value>
+  </data>
+  <data name="DisableUser" xml:space="preserve">
+    <value>Usuario deshabilitado</value>
+  </data>
+  <data name="OKDelete" xml:space="preserve">
+    <value>Los datos se borraron con éxito</value>
+  </data>
+  <data name="UsersDeleted" xml:space="preserve">
+    <value>Los usuarios seleccionados han sido borrados con éxito</value>
+  </data>
+  <data name="VersionsDeleted" xml:space="preserve">
+    <value>Las versiones seleccionadas han sido borradas con éxito</value>
+  </data>
+  <data name="DeniedPermission" xml:space="preserve">
+    <value>Disculpe, no tiene los permisos necesarios para realizar esta acción</value>
+  </data>
+  <data name="ArchivedDocuments" xml:space="preserve">
+    <value>Los documentos han sido archivados</value>
+  </data>
+  <data name="WholeMaxValue" xml:space="preserve">
+    <value>Disculpe, el valor máximo debe ser un entero</value>
+  </data>
+  <data name="SelectEntity" xml:space="preserve">
+    <value>Por favor, debe seleccionar una entidad</value>
+  </data>
+  <data name="SelectFormat" xml:space="preserve">
+    <value>Por favor, debe seleccionar un formato</value>
+  </data>
+  <data name="DateMinWrongFormat" xml:space="preserve">
+    <value>Disculpe, la fecha mínima no tiene el formato correcto</value>
+  </data>
+  <data name="RelationsDeleted" xml:space="preserve">
+    <value>Las relaciones seleccionadas han sido borradas con éxito</value>
+  </data>
+  <data name="EnableUser" xml:space="preserve">
+    <value>Usuario habilitado</value>
+  </data>
+  <data name="EnableUsers" xml:space="preserve">
+    <value>Los usuarios seleccionados han sido habilitados con éxito</value>
+  </data>
+  <data name="WholeNumber" xml:space="preserve">
+    <value>Disculpe, el valor del campo debe ser un número entero</value>
+  </data>
+  <data name="DisableUsers" xml:space="preserve">
+    <value>Los usuarios seleccionados han sido deshabilitados con éxito</value>
+  </data>
+  <data name="SizeMax" xml:space="preserve">
+    <value>El tamaño máximo permitido es {0} {1}.</value>
+  </data>
+  <data name="DecimalMinValue" xml:space="preserve">
+    <value>Disculpe, el valor mínimo debe ser un número decimal</value>
+  </data>
+  <data name="MinValueMoreThan0" xml:space="preserve">
+    <value>Disculpe, el valor mínimo debe ser un número mayor que 0</value>
+  </data>
+  <data name="ValidFormat" xml:space="preserve">
+    <value>Los formatos permitidos son: {0}</value>
+  </data>
+  <data name="NewOK" xml:space="preserve">
+    <value>Alta realizada con éxito</value>
+  </data>
+  <data name="SelectContent" xml:space="preserve">
+    <value>Disculpe, si asigna parámetros debe seleccionar antes un contenido</value>
+  </data>
+  <data name="InvalidDocumentTarget" xml:space="preserve">
+    <value>Disculpe, el documento seleccionado no es válido para relacionar con este documento</value>
+  </data>
+  <data name="ValidURL" xml:space="preserve">
+    <value>Por favor, introduzca una dirección URL válida</value>
+  </data>
+  <data name="FieldAddOKToSection" xml:space="preserve">
+    <value>El campo ha sido añadido correctamente a la sección {0}</value>
+  </data>
+  <data name="CantDeleteTypeOrganization" xml:space="preserve">
+    <value>Disculpe, no se puede eliminar el tipo {0} mientras tenga organizaciones asignadas.</value>
+  </data>
+  <data name="Logout" xml:space="preserve">
+    <value>Disculpe, ha expirado la sesión. Por favor, vuelva a hacer login.</value>
+  </data>
+  <data name="DateMaxWrongFormat" xml:space="preserve">
+    <value>Disculpe, la fecha máxima no tiene el formato correcto</value>
+  </data>
+  <data name="NoValidUser" xml:space="preserve">
+    <value>Nombre de usuario no válido</value>
+  </data>
+  <data name="CodeRol" xml:space="preserve">
+    <value>Disculpe, el código de rol ya existe</value>
+  </data>
+  <data name="AnnexesDelete" xml:space="preserve">
+    <value>Los anexos seleccionados han sido borrados con éxito</value>
+  </data>
+  <data name="SelectList" xml:space="preserve">
+    <value>Por favor, debe seleccionar una lista</value>
+  </data>
+  <data name="FilterError" xml:space="preserve">
+    <value>Disculpe, los datos introducidos en el filtro de búsqueda no son correctos</value>
+  </data>
+  <data name="NotMoveToLimit" xml:space="preserve">
+     <value>Los datos se movieron con éxito</value>
+  </data>
+	<data name="MoveOK" xml:space="preserve">
+    <value>Los datos se movieron con éxito</value>
+  </data>											    											   
+  <data name="MoveKO" xml:space="preserve">
+    <value>Los datos No se movieron con éxito</value>
+  </data>
+  <data name="MustSelectSiteView" xml:space="preserve">
+    <value>Por favor, debe seleccionar un sitio web</value>
+  </data>
+  <data name="DecimalMaxValue" xml:space="preserve">
+    <value>Disculpe, el valor máximo debe ser un número decimal</value>
+  </data>
+  <data name="DataBool" xml:space="preserve">
+    <value>Disculpe, el valor del campo debe ser booleano</value>
+  </data>
+  <data name="SelectSection" xml:space="preserve">
+    <value>Por favor, debe seleccionar una sección</value>
+  </data>
+  <data name="SelectType" xml:space="preserve">
+    <value>Por favor, debe seleccionar un tipo</value>
+  </data>
+  <data name="DeleteUsers" xml:space="preserve">
+    <value>Los usuarios seleccionados han sido borrados con éxito</value>
+  </data>
+  <data name="WholeMaxValue1" xml:space="preserve">
+    <value>Disculpe, el valor mínimo debe ser un número entero</value>
+  </data>
+  <data name="DeleteUser" xml:space="preserve">
+    <value>El usuario ha sido borrado con éxito</value>
+  </data>
+  <data name="InvalidDestinationFolder" xml:space="preserve">
+    <value>Disculpe, no se puede {0} la carpeta&lt;b&gt; {1} &lt;/b&gt; porque es una subcarpeta de &lt;b&gt; {2} &lt;/b&gt;</value>
+  </data>
+  <data name="ContactAdmin" xml:space="preserve">
+    <value>Por favor, contacte con el servicio de soporte técnico de la Entidad (&lt;a href=\"mailto:{0}\"&gt;{0}&lt;/a&gt;)</value>
+  </data>
+  <data name="PasswordExpired" xml:space="preserve">
+    <value>Disculpe, la contraseña ha caducado</value>
+  </data>
+  <data name="TryAgain" xml:space="preserve">
+    <value>Por favor, inténtelo de nuevo</value>
+  </data>
+  <data name="UserDisabled" xml:space="preserve">
+    <value>Usuario deshabilitado.</value>
+  </data>
+  <data name="WrongUserOrPassword" xml:space="preserve">
+    <value>Disculpe, usuario o contraseña incorrectos. Por favor, contacte con el servicio de soporte técnico de la Entidad.</value>
+  </data>
+  <data name="HasNotSiteViewPermission" xml:space="preserve">
+    <value>Disculpe, no pertenece a ningún rol con permisos para acceder a este sitio web.</value>
+  </data>
+  <data name="NotifyError" xml:space="preserve">
+    <value>Error al intentar enviar la notificación.</value>
+  </data>
+  <data name="CopyOK" xml:space="preserve">
+    <value>La copia se ha realizado correctamente</value>
+  </data>
+  <data name="DeleteSearchEntries" xml:space="preserve">
+    <value>Las búsquedas seleccionadas han sido borrados con éxito</value>
+  </data>
+  <data name="AreYouSureChangeUserType" xml:space="preserve">
+    <value>¿Está seguro de cambiar el tipo de usuario? Recuerde que perderá la información de los metadatos y roles.</value>
+  </data>
+  <data name="ChangeUserTypeError" xml:space="preserve">
+    <value>Por favor, elija un tipo de usuario diferente al actual.</value>
+  </data>
+  <data name="ChangeUserTypeOK" xml:space="preserve">
+    <value>El cambio de tipo de usuario se ha realizado con éxito</value>
+  </data>
+  <data name="ChangeUserTypeWarning" xml:space="preserve">
+    <value>¡Atención! Si cambia el tipo de usuario perderá la información de los metadatos y roles.</value>
+  </data>
+  <data name="FiscalClosureWarning" xml:space="preserve">
+    <value>Por favor revise cuidadosamente los parámetros seleccionados para realizar el cierre, ya que es una acción irreversible.</value>
+  </data>
+  <data name="NewCaseFolderElement" xml:space="preserve">
+    <value>El nuevo documento esperado se insertará en los nuevos expedientes del tipo actual, pero no se modificará la estructura de los expedientes dados de alta anteriormente en el sistema</value>
+  </data>
+  <data name="SelectFolder" xml:space="preserve">
+    <value>Debe seleccionar una carpeta</value>
+  </data>
+  <data name="DeleteMenus" xml:space="preserve">
+    <value>Los menús se han borrado con éxito</value>
+  </data>
+  <data name="SchemaDeleted" xml:space="preserve">
+    <value>Los esquemas han sido borrados del tipo</value>
+  </data>
+  <data name="ChooseTemplateType" xml:space="preserve">
+    <value>Por favor, elija un tipo de plantilla</value>
+  </data>
+  <data name="SendErrorMessage" xml:space="preserve">
+    <value>Se ha producido un fallo en el envío. Revise la configuración o contacte con el administrador.</value>
+  </data>
+  <data name="CodeGroup" xml:space="preserve">
+    <value>Disculpe, el código de grupo ya existe</value>
+  </data>
+  <data name="CaseFoldersDeleted" xml:space="preserve">
+    <value>Los expedientes seleccionados han sido borrados con éxito</value>
+  </data>
+  <data name="CantDeleteStatsDateGreaterThan" xml:space="preserve">
+    <value>No se puede borrar estadísticas que superen la fecha:</value>
+  </data>
+  <data name="DateStartLessThanDateEnd" xml:space="preserve">
+    <value>La fecha debe ser inferior a la fecha de fin</value>
+  </data>
+  <data name="WrongReferenceMasterListElement" xml:space="preserve">
+    <value>Ya existe un elemento con esa referencia en la lista maestra</value>
+  </data>
+  <data name="LinkedOk" xml:space="preserve">
+    <value>La referencia se ha establecido correctamente</value>
+  </data>
+  <data name="InvalidCharacter" xml:space="preserve">
+    <value>Disculpe, no está permitido el carácter "{0}"</value>
+  </data>
+  <data name="CantDeleteSiteViewBecauseFollowingSitesAreProtected" xml:space="preserve">
+    <value>No se pueden ejecutar la acción de borrado porque los siguientes sitios están protegidos: {0}</value>
+  </data>
+  <data name="CantDeleteSiteViewBecauseIsProtected" xml:space="preserve">
+    <value>No puede borrar el sitio web porque está protegido</value>
+  </data>
+  <data name="DeleteDocuments" xml:space="preserve">
+    <value>Los documentos seleccionados han sido borrados con éxito</value>
+  </data>
+  <data name="DeleteDocumentsReference" xml:space="preserve">
+    <value>Las referencias seleccionadas han sido borradas con éxito</value>
+  </data>
+  <data name="NotDeleteDocumentsReference" xml:space="preserve">
+    <value>No se puede borrar porque no es una referencia "{0}"</value>
+  </data>
+  <data name="HardDiskSpace" xml:space="preserve">
+    <value>¡Tan solo queda un {0} % de espacio en el disco duro!</value>
+  </data>
+  <data name="ContentsCollectorSummaryMessage" xml:space="preserve">
+    <value>Estos son los contenidos añadidos a este selector de contenidos. Si pulsa sobre la acción "Confirmar Selección" estos contenidos intentaran ser relacionados con el contenido "{0}"</value>
+  </data>
+  <data name="FileSize" xml:space="preserve">
+    <value>El tamaño del fichero es superior al permitido</value>
+  </data>
+  <data name="MustSelectFile" xml:space="preserve">
+    <value>Debe seleccionar un archivo</value>
+  </data>
+  <data name="NotAllowFileType" xml:space="preserve">
+    <value>El tipo de archivo no está permitido</value>
+  </data>
+  <data name="SelectCategory" xml:space="preserve">
+    <value>Por favor, debe seleccionar una categoría</value>
+  </data>
+  <data name="AreYouSureChangeDocumentType" xml:space="preserve">
+    <value>¿Está seguro de querer cambiar el tipo documental?</value>
+  </data>
+  <data name="ChangeDocumentTypeOK" xml:space="preserve">
+    <value>El cambio de tipo documental se ha realizado con éxito</value>
+  </data>
+  <data name="NoCode" xml:space="preserve">
+    <value>No se ha especificado un generador de códigos válido. Por favor, contacte con el administrador.</value>
+  </data>
+  <data name="AnnexesDeleted" xml:space="preserve">
+    <value>Los anexos seleccionados han sido borrados con éxito</value>
+  </data>
+  <data name="AuthorizationContentDenied" xml:space="preserve">
+    <value>No tiene permiso para acceder a este contenido. Cambie de usuario o consulte con el administrador.</value>
+  </data>
+  <data name="AuthorizationLicenseDenied" xml:space="preserve">
+    <value>No tiene habilitada esta característica en la licencia actual. Actualice la licencia o consulte con el administrador.</value>
+  </data>
+  <data name="AuthorizationPopupDenied" xml:space="preserve">
+    <value>No tiene permiso para acceder a este popup. Cambie de usuario o consulte con el administrador para que le de permisos de ver la entidad.</value>
+  </data>
+  <data name="UnauthorizedContent" xml:space="preserve">
+    <value>No tiene permiso para acceder a este contenido. Cambie de usuario o consulte con el administrador.</value>
+  </data>
+  <data name="UnauthorizedContent_CaseFolders" xml:space="preserve">
+    <value>No tiene permiso para acceder a este expediente. Es posible que se encuentre en alguna bandeja en la que Usted no tiene permiso, o el expediente ha sido cerrado como consecuencia de una acción anterior. Cambie de usuario o consulte con el administrador.</value>
+  </data>
+  <data name="UnauthorizedContent_Documents" xml:space="preserve">
+    <value>En estos momentos Usted no tiene permiso para acceder a este contenido. Es posible que se encuentre en una carpeta en la que no tiene permisos, o que el contenido haya cambiado sus permisos como consecuencia de una acción anterior. Cambie de usuario o consulte con el administrador.</value>
+  </data>
+  <data name="ClosedDestinationFolder" xml:space="preserve">
+    <value>Disculpe, no se puede {0} la carpeta&lt;b&gt; {1} &lt;/b&gt;a la carpeta &lt;b&gt; {2} &lt;/b&gt;, puesto que &lt;b&gt; {2} &lt;/b&gt; se encuentra cerrada.</value>
+  </data>
+  <data name="FormOK" xml:space="preserve">
+    <value>Formulario enviado correctamente</value>
+  </data>
+  <data name="ChangeCaseFolderTypeOK" xml:space="preserve">
+    <value>Se ha realizado correctamente el cambio de serie documental</value>
+  </data>
+  <data name="AreYouSureChangeCaseFolderType" xml:space="preserve">
+    <value>¿Está seguro de querer cambiar la serie documental?</value>
+  </data>
+  <data name="NoUserTypes" xml:space="preserve">
+    <value>Disculpe, no hay tipos de usuarios dado de alta en el sistema. Para poder dar de alta un rol, deben de haber tipos de usuario.</value>
+  </data>
+  <data name="ImageFormField" xml:space="preserve">
+    <value>Recuerde que los campos tipo imagen, sólo funcionan en las plantillas HTML, y en las plantillas DOCX</value>
+  </data>
+  <data name="NoEntity" xml:space="preserve">
+    <value>Debe seleccionar una entidad</value>
+  </data>
+  <data name="ForbidenDeleteProtectedEntity" xml:space="preserve">
+    <value>No se puede eliminar una entidad protegida o de sistema</value>
+  </data>
+  <data name="SchemaCopyWarning" xml:space="preserve">
+    <value>Va a crear una copia del esquema de metadatos, se creara también una copia de los metadatos ¿Desea continuar?</value>
+  </data>
+  <data name="ChooseTemplateEntity" xml:space="preserve">
+    <value>Por favor, elija una entidad para la plantilla</value>
+  </data>
+  <data name="ContentNotArticle" xml:space="preserve">
+    <value>El contenido que intenta representar no es una noticia</value>
+  </data>
+  <data name="FilesDeleted" xml:space="preserve">
+    <value>Los ficheros han sido borrados del banner</value>
+  </data>
+  <data name="TemplateDeleted" xml:space="preserve">
+    <value>Las plantillas han sido borradas del formulario</value>
+  </data>
+  <data name="ProtectedForm" xml:space="preserve">
+    <value>Este formulario está protegido. Recuerde que no puede realizar modificaciones en él.</value>
+  </data>
+  <data name="ActionErrorReason" xml:space="preserve">
+    <value>Disculpe no se puede realizar la acción por: &lt;br/&gt; {0}</value>
+  </data>
+  <data name="InvalidfFriendlyUrls" xml:space="preserve">
+    <value>La url en el idioma {0} ya existe en el sistema</value>
+  </data>
+  <data name="SelectActionName" xml:space="preserve">
+    <value>Seleccione la acción que se va a ejecutar en esta entrada de menú</value>
+  </data>
+  <data name="CopiedTo" xml:space="preserve">
+    <value>{0} copiado a {1}</value>
+  </data>
+  <data name="MovedTo" xml:space="preserve">
+    <value>{0} movido a {1}</value>
+  </data>
+  <data name="AlertUndo" xml:space="preserve">
+    <value>Esta acción no se puede deshacer, ¿desea continuar?</value>
+  </data>
+  <data name="BadModel" xml:space="preserve">
+    <value>No se ha pasado correctamente el parámetro model</value>
+  </data>
+  <data name="NoTemplateTo" xml:space="preserve">
+    <value>Disculpe, No existe una plantilla para la presentación de un listado de {0}</value>
+  </data>
+  <data name="ContentNotDocument" xml:space="preserve">
+    <value>El contenido que intenta representar no es un documento</value>
+  </data>
+  <data name="ContentNotDownloadFile" xml:space="preserve">
+    <value>Disculpe, el contenido no es un descargable</value>
+  </data>
+  <data name="XmlBadExtension" xml:space="preserve">
+    <value>El formato de archivo no es XML</value>
+  </data>
+  <data name="XmlExtension" xml:space="preserve">
+    <value>Debes anexar un archivo XML</value>
+  </data>
+  <data name="CompulsoryDocumentType" xml:space="preserve">
+    <value>El tipo de documento es obligatorio</value>
+  </data>
+  <data name="InvalidFileFormat" xml:space="preserve">
+    <value>El tipo de archivo no está permitido</value>
+  </data>
+  <data name="InvalidFileName" xml:space="preserve">
+    <value>El nombre del fichero no es válido. Caracteres no permitidos: \\/:*?\"&lt;&gt;|</value>
+  </data>
+  <data name="AssociatedMenuEntry" xml:space="preserve">
+    <value>puesto que está asociada a una entrada de menú</value>
+  </data>
+  <data name="AssociatedWithMenu" xml:space="preserve">
+    <value>puesto que está asociada a un menú</value>
+  </data>
+  <data name="BelongsToBanner" xml:space="preserve">
+    <value>puesto que pertenece a un banner</value>
+  </data>
+  <data name="CantDeleteCategory" xml:space="preserve">
+    <value>No se puede eliminar la categoría</value>
+  </data>
+  <data name="IsRelatedFiles" xml:space="preserve">
+    <value>puesto que tiene archivos relacionados</value>
+  </data>
+  <data name="NotAuthorizedDelete" xml:space="preserve">
+    <value>No tiene permisos para borrar</value>
+  </data>
+  <data name="NotDeleteCategory" xml:space="preserve">
+    <value>No se puede eliminar la categoría</value>
+  </data>
+  <data name="NotDeletedAssociatedUsers" xml:space="preserve">
+    <value>no se puede borrar porque tiene usuarios asociados</value>
+  </data>
+  <data name="NotDeletedDaughtersOrganizations" xml:space="preserve">
+    <value>no se puede borrar porque tiene organizaciones hijas</value>
+  </data>
+  <data name="NotDeletedProtected" xml:space="preserve">
+    <value>no se puede borrar porque está protegido</value>
+  </data>
+  <data name="NotDeletedProtectedType" xml:space="preserve">
+    <value>no se puede borrar porque es un tipo protegido</value>
+  </data>
+  <data name="NotDeletedRolesAssociated" xml:space="preserve">
+    <value>no se puede borrar porque tiene roles asociados</value>
+  </data>
+  <data name="NotDeletedSchemas" xml:space="preserve">
+    <value>no se puede borrar porque tiene esquemas asociados o el esquema está protegido</value>
+  </data>
+  <data name="NotDeleteImage" xml:space="preserve">
+    <value>No se puede eliminar la imagen</value>
+  </data>
+  <data name="NotDeletePage" xml:space="preserve">
+    <value>No se puede eliminar la página</value>
+  </data>
+  <data name="NotDeleteRootCategory" xml:space="preserve">
+    <value>No se puede borrar la categoría raíz</value>
+  </data>
+  <data name="NotDeleteRootOrganization" xml:space="preserve">
+    <value>No se puede eliminar la organización raíz</value>
+  </data>
+  <data name="NotDeleteRootType" xml:space="preserve">
+    <value>No se puede borrar el tipo raíz</value>
+  </data>
+  <data name="NotDeleteSchema" xml:space="preserve">
+    <value>No se puede borrar el esquema</value>
+  </data>
+  <data name="NotDeleteType" xml:space="preserve">
+    <value>No se puede borrar el tipo</value>
+  </data>
+  <data name="ProtectedDesign" xml:space="preserve">
+    <value>al tratarse de un esquema protegido</value>
+  </data>
+  <data name="RelatedNews" xml:space="preserve">
+    <value>puesto que tiene noticias relacionadas</value>
+  </data>
+  <data name="RelatedWebPages" xml:space="preserve">
+    <value>puesto que tiene páginas web relacionadas</value>
+  </data>
+  <data name="TheOrganization" xml:space="preserve">
+    <value>La organización</value>
+  </data>
+  <data name="TheOrganizationType" xml:space="preserve">
+    <value>El tipo de organización</value>
+  </data>
+  <data name="TheUser" xml:space="preserve">
+    <value>El usuario</value>
+  </data>
+  <data name="TheUserType" xml:space="preserve">
+    <value>El tipo de usuario</value>
+  </data>
+  <data name="Type" xml:space="preserve">
+    <value>El tipo</value>
+  </data>
+  <data name="As" xml:space="preserve">
+    <value>ya que</value>
+  </data>
+  <data name="AssociatedFollowingMailings" xml:space="preserve">
+    <value>puesto que está asociada a los siguientes mailings</value>
+  </data>
+  <data name="AssociatedMetadataSchemas" xml:space="preserve">
+    <value>tiene relacionados esquemas de metadatos</value>
+  </data>
+  <data name="AssociatedSomeType" xml:space="preserve">
+    <value>porque ya esta asociado a algún tipo</value>
+  </data>
+  <data name="Document" xml:space="preserve">
+    <value>documento.</value>
+  </data>
+  <data name="TheDocumentCode" xml:space="preserve">
+    <value>El documento con codigo</value>
+  </data>
+  <data name="ExistRecordsWaitingSuchDocuments" xml:space="preserve">
+    <value>porque existen expedientes que estan esperando documentos de este tipo.</value>
+  </data>
+  <data name="Exists" xml:space="preserve">
+    <value>Existe</value>
+  </data>
+  <data name="FailedDeleteUser" xml:space="preserve">
+    <value>Error con el usuario de borrado</value>
+  </data>
+  <data name="IsReferencedInExpedientClosed" xml:space="preserve">
+    <value>porque esta referenciado en el expediente cerrado</value>
+  </data>
+  <data name="ItAssociatedFolders" xml:space="preserve">
+    <value>porque tiene carpetas asociadas</value>
+  </data>
+  <data name="ManyFilesDeletionProcessPleaseDeleteContent100ChildrenAndDeleteExpedient" xml:space="preserve">
+    <value>tiene demasiados contenidos. Por favor, borre por bloques de 100 los contenidos hijos, y luego borre el expediente</value>
+  </data>
+  <data name="ManyFilesDeletionProcessPleaseDeleteContent100ChildrenAndDeleteFolder" xml:space="preserve">
+    <value>Son demasiados contenidos para el proceso de borrado. Por favor, borre por bloques de 100 los contenidos hijos, y luego borre la carpeta</value>
+  </data>
+  <data name="NotAuthorizedDeleteFoldersUserNotErase" xml:space="preserve">
+    <value>No tiene permisos para borrar carpetas, por lo que no puede borrar el usuario</value>
+  </data>
+  <data name="NotAuthorizedRemove" xml:space="preserve">
+    <value>No tiene permisos para eliminar</value>
+  </data>
+  <data name="NotDeletedAssociatedDocuments" xml:space="preserve">
+    <value>no se puede borrar porque tiene documentos asociados</value>
+  </data>
+    <data name="NotDeletedAssociatedEntitys" xml:space="preserve">
+    <value>no se puede borrar porque tiene Entidades asociadas</value>
+  </data>
+  <data name="NotDeletedAssociatedOrganizations" xml:space="preserve">
+    <value>no se puede borrar porque tiene organizaciones asociadas</value>
+  </data>
+  <data name="NotDeletedFoldersFilesAssociated" xml:space="preserve">
+    <value>no se puede borrar porque tiene carpetas/expedientes asociados</value>
+  </data>
+  <data name="NotDeleteDocument" xml:space="preserve">
+    <value>No se puede borrar el documento</value>
+  </data>
+  <data name="NotDeleteDocumentsClosedFolder" xml:space="preserve">
+    <value>No se pueden eliminar documentos de una carpeta cerrada</value>
+  </data>
+  <data name="NotDeleteFolderRelated" xml:space="preserve">
+    <value>ya que no puede borrar su carpeta relacionada</value>
+  </data>
+  <data name="NotDeleteKeyword" xml:space="preserve">
+    <value>No se puede borrar la palabra clave</value>
+  </data>
+  <data name="NotDeleteMailing" xml:space="preserve">
+    <value>No se puede eliminar el mailing</value>
+  </data>
+  <data name="NotDeleteRootContact" xml:space="preserve">
+    <value>No se puede borrar el contacto raíz</value>
+  </data>
+  <data name="NotDeleteTemplate" xml:space="preserve">
+    <value>No se puede eliminar la plantilla</value>
+  </data>
+  <data name="OrAnyContents" xml:space="preserve">
+    <value>o alguno de su sus contenidos</value>
+  </data>
+  <data name="ProtectedContact" xml:space="preserve">
+    <value>tratarse de un contacto protegido</value>
+  </data>
+  <data name="ProtectedFolderNotDeleted" xml:space="preserve">
+    <value>es una carpeta protegida y no se puede borrar</value>
+  </data>
+  <data name="SendMessage" xml:space="preserve">
+    <value>puesto que ya se ha enviado</value>
+  </data>
+  <data name="SuchCaseFolders" xml:space="preserve">
+    <value>expedientes de ese tipo</value>
+  </data>
+  <data name="SuchFolders" xml:space="preserve">
+    <value>carpetas de ese tipo</value>
+  </data>
+  <data name="TheExpedient" xml:space="preserve">
+    <value>El expediente</value>
+  </data>
+  <data name="TheField" xml:space="preserve">
+    <value>El campo</value>
+  </data>
+  <data name="TheFolder" xml:space="preserve">
+    <value>La carpeta</value>
+  </data>
+  <data name="ExpiredTaskNotificationMessage" xml:space="preserve">
+    <value>Tiene una tarea asignada que ya ha vencido. &lt;br /&gt;&lt;br /&gt;Complete o archive la tarea para dejar de recibir esta notificación automática. Puede acceder directamente desde este enlace:&lt;br /&gt;&lt;br /&gt;[taskLink]&lt;br /&gt;&lt;br /&gt;</value>
+    <comment>[taskLink] se sustituye por el nombre de la tarea con un enlace a la misma</comment>
+  </data>
+  <data name="TaskNotificationSubject" xml:space="preserve">
+    <value>Tarea pendiente en Abox: [taskName]</value>
+    <comment>[taskName] se sustituye por el nombre de la tarea, y si tiene un origen asociado, por el nombre del origen</comment>
+  </data>
+  <data name="SendAlarmTaskMessage" xml:space="preserve">
+    <value>&lt;h2&gt;Aviso automático de tarea: [taskCategory]&lt;/h2&gt;
+	Tiene una tarea asignada pendiente de resolver. Puede acceder directamente a su ficha con el enlace en el asunto.&lt;br /&gt;
+			&lt;table style="padding-top: 5px; font-size: 12px; text-align: justify; color: #747474"&gt;
+			&lt;tr&gt;
+			&lt;td&gt;&lt;strong&gt;Asunto de la tarea:&lt;/strong&gt;&lt;/td&gt;
+			&lt;td&gt;[taskLink]&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+            &lt;td&gt;Asunto del radicado:&lt;/td&gt;
+			&lt;td&gt;[sourceLink]&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+			&lt;td&gt;Dependencia/ bandeja:&lt;/td&gt;
+			&lt;td&gt;[FolderName] ([FolderCode])&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+			&lt;td&gt;Fecha de tarea: &lt;/td&gt;
+			&lt;td&gt;[taskCreateDate]&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+			&lt;td&gt;Fecha de vencimiento: &lt;/td&gt;
+			&lt;td&gt;[taskExpirationDate] (prioridad: [taskPriority])&lt;/td&gt;
+			&lt;/tr&gt;			
+			&lt;tr&gt;
+			&lt;td&gt;Nombre del workflow: &lt;/td&gt;
+			&lt;td&gt;[taskWorkflowName]&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;/table&gt;
+	</value>
+ <comment>[taskLink] se sustituye por el nombre de la tarea con un enlace a la misma [taskCategory] se sustituye por el nombre de la categoría sin enlace</comment>
+  </data>
+  <data name="TaskNotificationSourceMessage" xml:space="preserve">
+    <value>Esta tarea está asociada a [sourceLink] [getFileLink]</value>
+    <comment>[sourceLink] se sustituye por el nombre del origen de la tarea (doc, expte) con un enlace al mismo, [getFileLink] se sustitute por imagelink de descarga del doc</comment>
+  </data>
+  <data name="NotificantionConfirmMessage" xml:space="preserve">
+    <value>Va a enviar una notificación de tarea pendiente a los destinatarios de la tarea, ¿desea continuar?</value>
+  </data>
+  <data name="NotificantionConfirmMessageToCreator" xml:space="preserve">
+    <value>Va a enviar observaciones sobre una notificación de tarea pendiente al autor de la tarea, ¿desea continuar?</value>
+  </data>
+  <data name="SelectColor" xml:space="preserve">
+    <value>Seleccione un color base para el sitio web</value>
+  </data>
+  <data name="Have" xml:space="preserve">
+    <value>tiene</value>
+  </data>
+  <data name="GotoIndex" xml:space="preserve">
+    <value>Ir a la página de &lt;a href="/"&gt;Inicio&lt;/a&gt; de abox</value>
+  </data>
+  <data name="HistoryBack" xml:space="preserve">
+    <value>&lt;a href="javascript:history.back()"&gt;Volver&lt;/a&gt; a la página anterior e intentarlo de nuevo</value>
+  </data>
+  <data name="YouCanDo" xml:space="preserve">
+    <value>Usted puede</value>
+  </data>
+  <data name="TargetParentFolderIsSubfolder" xml:space="preserve">
+    <value>No es posible cambiar la carpeta padre a {0}, ya que ésta es una subcarpeta de {1}</value>
+  </data>
+  <data name="DeleteSearch" xml:space="preserve">
+    <value>La búsqueda ha sido borrada con éxito</value>
+  </data>
+  <data name="AreYouSureChangeEntity" xml:space="preserve">
+    <value>¿Está seguro de querer cambiar la entidad {0}?</value>
+  </data>
+  <data name="ChangeEntityOk" xml:space="preserve">
+    <value>El cambio de {0} se ha realizado con éxito</value>
+  </data>
+  <data name="PleaseSelectAnEntityDiferentToCurrent" xml:space="preserve">
+    <value>Por favor, elija un(a) {0} diferente al actual</value>
+  </data>
+  <data name="PleaseSelectEntity" xml:space="preserve">
+    <value>Por favor, elija un(a) {0}</value>
+  </data>
+  <data name="ChangeOrganizationTypeWarning" xml:space="preserve">
+    <value>¡Atención! Si cambia el tipo de organización perderá la información de los metadatos.</value>
+  </data>
+  <data name="RebuildDocFail" xml:space="preserve">
+    <value>El anexo no ha sido generado, por favor revise la plantilla</value>
+  </data>
+  <data name="RebuildDocOk" xml:space="preserve">
+    <value>El anexo ha sido generado con éxito</value>
+  </data>
+  <data name="AreYouSureChangeFolderType" xml:space="preserve">
+    <value>¿Está seguro de querer cambiar el tipo de carpeta?</value>
+  </data>
+  <data name="ChangeFolderTypeWarning" xml:space="preserve">
+    <value>¡Atención! Si cambia el tipo de carpeta perderá la información de los metadatos.</value>
+  </data>
+  <data name="AreYouSureChangeFieldSchema" xml:space="preserve">
+    <value>¿Está seguro de querer cambiar el esquema del metadato?</value>
+  </data>
+  <data name="CannotCreateVersionFromDraft" xml:space="preserve">
+    <value>No es posible crear una versión desde un borrador</value>
+  </data>
+  <data name="TargetDocumentVersionAndCurrentCannotBeEqual" xml:space="preserve">
+    <value>El documento referencia para la versión debe ser diferente al actual</value>
+  </data>
+  <data name="DocumentReferenciaVersionDataWillBeLost" xml:space="preserve">
+    <value>Los datos del documento &lt;strong&gt;{0}&lt;/strong&gt; se perderán y el anexo se agregará como versión del documento actual</value>
+  </data>
+  <data name="DisableNotificationUsers" xml:space="preserve">
+    <value>Los usuarios seleccionados, ahora no pueden recibir notificaciones.</value>
+  </data>
+  <data name="EnableNotificationUsers" xml:space="preserve">
+    <value>Los usuarios seleccionados, ahora pueden recibir notificaciones.</value>
+  </data>
+  <data name="NotificationToUser" xml:space="preserve">
+    <value>Los usuarios seleccionados fueron notificado. Recuerde que esta accion modifica las claves de ingreso del usuario.</value>
+  </data>
+  <data name="NotDeleteContainersChildren" xml:space="preserve">
+    <value>Este contenedor no puede ser borrado, porque tiene documentos u otros contenedores asociados</value>
+  </data>
+  <data name="NotDeleteContainerService" xml:space="preserve">
+    <value>Este contenedor no puede ser borrado, porque se encuentra asociado a un servicio</value>
+  </data>
+  <data name="ChangeTypeForHolder" xml:space="preserve">
+    <value>El documento cambiará al nuevo tipo documental seleccionado. ¿Desea continuar?</value>
+  </data>
+  <data name="EmptyPassword" xml:space="preserve">
+    <value>Digite la contraseña</value>
+  </data>
+  <data name="UserLocked" xml:space="preserve">
+    <value>Usuario bloqueado por intentos fallidos de login.</value>
+  </data>
+  <data name="AreYouSureChangeDocumentProperties" xml:space="preserve">
+    <value>¿Está seguro de querer cambiar las propiedades del documento?</value>
+  </data>
+  <data name="AnnexesRelated" xml:space="preserve">
+    <value>Anexos duplicados exitosamente en los documentos relacionados</value>
+  </data>
+  <data name="NoDocumentsRelated" xml:space="preserve">
+    <value>No existen documentos relacionados</value>
+  </data>
+  <data name="AlertSelectMoreThanOne" xml:space="preserve">
+    <value>Disculpe, debe seleccionar más de un elemento de la lista</value>
+  </data>
+  <data name="AnnexesIncompleteRelated" xml:space="preserve">
+    <value>Se crearon {0} anexos secundarios en los {1} documentos relacionados. No se duplicaron los {2} anexos secundarios que tienen el mismo nombre.</value>
+  </data>
+  <data name="MessageToConfirmAction" xml:space="preserve">
+    <value>¿Desea continuar con la ejecución de esta acción?</value>
+  </data>
+  <data name="DeleteBlockedByReferences" xml:space="preserve">
+    <value>No puede eliminar el documento con código {0} porque está referenciado en un expediente</value>
+  </data>
+  <data name="WasModified" xml:space="preserve">
+    <value>El contenido fue actualizado mientras usted lo editaba y se recargaron las novedades en la ficha. Deberá intentelo nuevamente.</value>
+  </data>
+  <data name="DeletedContent" xml:space="preserve">
+    <value>Contenido eliminado. Para ver su contenido debe ser restaurado de la papelera de reciclaje.</value>
+  </data>
+  <data name="DestinationEqualOrigen" xml:space="preserve">
+    <value>El destino y el origen son iguales</value>
+  </data>
+  <data name="AreYouSureHolderOut" xml:space="preserve">
+    <value>¿Está seguro que desea convertir el documento a libre?</value>
+  </data>
+  <data name="AreYouSureHolderIn" xml:space="preserve">
+    <value>¿Está seguro que desea convertir el documento a documento esperado?</value>
+  </data>
+  <data name="ConfirmationRequired" xml:space="preserve">
+    <value>Esta acción necesita confirmación.</value>
+  </data>
+  <data name="AreYouSureMoveContent" xml:space="preserve">
+    <value>¿Está seguro que desea mover el contenido?</value>
+  </data>
+  <data name="EnableOrganizations" xml:space="preserve">
+    <value>Las Organizaciones seleccionadas han sido habilitadas con éxito</value>
+  </data>
+  <data name="DisableOrganizations" xml:space="preserve">
+    <value>Las Organizaciones seleccionadas han sido Inhabilitadas con éxito</value>
+  </data>
+  <data name="MustAcceptEula" xml:space="preserve">
+    <value>Debe aceptar los términos y condiciones</value>
+  </data>
+  <data name="RequestNewPass" xml:space="preserve">
+    <value>Atención: Su contraseña será reseteada y se le enviará al correo electrónico registrado en el aplicativo.</value>
+  </data>
+  <data name="DuplicateMultipleOK" xml:space="preserve">
+    <value>Elementos duplicados con exito</value>
+  </data>
+  <data name="DuplicateOK" xml:space="preserve">
+    <value>Elemento duplicado con exito</value>
+  </data>
+  <data name="EnableEulaRequestUsers" xml:space="preserve">
+    <value>Anulación de términos legales exitosa</value>
+  </data>
+  <data name="TypeProtected" xml:space="preserve">
+    <value>Tipo protegido</value>
+  </data>
+  <data name="AreYouSureRemoveDialog" xml:space="preserve">
+    <value>Esta acción eliminara el siguiente elemento ({0}): {1}. ¿Está seguro?</value>
+  </data>
+  <data name="DuplicateMenus" xml:space="preserve">
+    <value>Entradas de menu duplicadas correctamente</value>
+  </data>
+    <data name="MasiveMenus" xml:space="preserve">
+    <value>Estados actualizados exitosamente</value>
+  </data>
+  <data name="UnauthorizedContentAudit" xml:space="preserve">
+    <value>El usuario {0} intento acceder al contenido pero no tiene los permisos necesarios</value>
+  </data>
+  <data name="NotFoundDocumentWithId" xml:space="preserve">
+    <value>No existe el documento con id : {0}</value>
+  </data>
+  <data name="SignVerificateWithTokenErrorStamTime" xml:space="preserve">
+    <value>Error en la estampa cronologica</value>
+  </data>
+  <data name="SignVerificateWithTokenIsDraft" xml:space="preserve">
+    <value>El documento no tiene anexo principal para validar</value>
+  </data>
+  <data name="SignVerificateWithTokenMetadataExist" xml:space="preserve">
+    <value>El metadato con id "{0}" no existe en el sistema</value>
+  </data>
+  <data name="SignVerificateWithTokenMetadataNotSign" xml:space="preserve">
+    <value>El metadato con id "{0}" no ha sido usado, por lo tanto no se puede verificar la firma</value>
+  </data>
+  <data name="SignVerificateWithTokenNotFoundSign" xml:space="preserve">
+    <value>El anexo principal no contiene firmas</value>
+  </data>
+  <data name="SignVerificateWithTokenNotMatchCertInDoc" xml:space="preserve">
+    <value>El serial del certificado usado para firmar este documento no coincide con el almacenado en el metadato</value>
+  </data>
+  <data name="SignVerificateWithTokenNotMatchSignInDoc" xml:space="preserve">
+    <value>La informacion del metadato "{0}" no coincide con las firmas que contiene el documento</value>
+  </data>
+  <data name="SignVerificateWithTokenSignNotValid" xml:space="preserve">
+    <value>Documento con firma invalida</value>
+  </data>
+  <data name="SignVerificateWithTokenSignValid" xml:space="preserve">
+    <value>Documento con firma valida</value>
+  </data>
+  <data name="SignWithTokenExtensionNotSupport" xml:space="preserve">
+    <value>Extensión del anexo principal no soportada. Sólo se admite el formato PDF</value>
+  </data>
+  <data name="SignWithTokenIsDraftNotSign" xml:space="preserve">
+    <value>No se puede firmar un documento sin anexo principal</value>
+  </data>
+  <data name="SignWithTokenRecordNotSign" xml:space="preserve">
+    <value>No se puede hacer modificaciones sobre documentos con record</value>
+  </data>
+  <data name="SignWithTokenUsed" xml:space="preserve">
+    <value>El metadato ya fue utilizado, recargue la pagina y vuelva a intentarlo</value>
+  </data>
+  <data name="IntGreaterThanZero" xml:space="preserve">
+    <value>Debe ser un numero entero mayor que cero.</value>
+  </data>
+  <data name="NotFound" xml:space="preserve">
+    <value>Ruta no encontrada</value>
+  </data>
+  <data name="IdEmpty" xml:space="preserve">
+    <value>ID no válido o vacío</value>
+  </data>
+  <data name="CreateAnnexSecondary" xml:space="preserve">
+    <value>Anexo secundario creado: {0}</value>
+  </data>
+  <data name="DeleteAnnexSecondary" xml:space="preserve">
+    <value>Anexo secundario eliminado: {0}</value>
+  </data>
+  <data name="UpdateAnnexSecondary" xml:space="preserve">
+    <value>Anexo secundario actualizado: {0}</value>
+  </data>
+  <data name="CreateMainAnnex" xml:space="preserve">
+    <value>Alta de fichero: {0}</value>
+  </data>
+  <data name="DeleteMainAnnex" xml:space="preserve">
+    <value>Anexo principal eliminado: {0}</value>
+  </data>
+  <data name="ImpreciseFilter" xml:space="preserve">
+    <value>El filtro no es suficientemente preciso. Pruebe ingresando mas información a la búsqueda.</value>
+  </data>
+  <data name="SendAlarmTaskMessageToCreator" xml:space="preserve">
+    <value>&lt;h2&gt;Aviso automático de tarea: [taskCategory]&lt;/h2&gt;
+	Una tarea creada por Usted le ha sido notificada con observaciones de los usuarios asignados. Puede acceder directamente a su ficha con el enlace en el asunto.&lt;br /&gt;
+			&lt;table style="padding-top: 5px; font-size: 12px; text-align: justify; color: #747474"&gt;
+			&lt;tr&gt;
+			&lt;td&gt;&lt;strong&gt;Asunto de la tarea:&lt;/strong&gt;&lt;/td&gt;
+			&lt;td&gt;[taskLink]&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+            &lt;td&gt;Asunto del radicado:&lt;/td&gt;
+			&lt;td&gt;[sourceLink]&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+			&lt;td&gt;Dependencia/ bandeja:&lt;/td&gt;
+			&lt;td&gt;[FolderName] ([FolderCode])&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+			&lt;td&gt;Fecha de tarea: &lt;/td&gt;
+			&lt;td&gt;[taskCreateDate]&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+			&lt;td&gt;Fecha de vencimiento: &lt;/td&gt;
+			&lt;td&gt;[taskExpirationDate] (prioridad: [taskPriority])&lt;/td&gt;
+			&lt;/tr&gt;			
+			&lt;tr&gt;
+			&lt;td&gt;Nombre del workflow: &lt;/td&gt;
+			&lt;td&gt;[taskWorkflowName]&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;/table&gt;</value>
+  </data>
+  <data name="TaskMultipleNotificationSubject" xml:space="preserve">
+    <value>Tiene tareas pendientes en Abox: ([taskCount])</value>
+  </data>
+  <data name="ItIsCreatedTask" xml:space="preserve">
+    <value>Esta tarea podría haber sido ya asignada al mismo usuario/rol. ¿Desea continuar con la creación de esta tarea?</value>
+  </data>
+  <data name="NotFoundDocumentsInFolder" xml:space="preserve">
+    <value>No se encontraron documentos en el expediente.</value>
+  </data>
+  <data name="NotFoundDocumentsWithCriteria" xml:space="preserve">
+    <value>No se encontraron documentos que cumplan con los criterios de búsqueda.</value>
+  </data>
+  <data name="NotFoundRelatedDocuments" xml:space="preserve">
+    <value>No se encontraron documentos relacionados.</value>
+  </data>
+  <data name="NotFoundTheFolder" xml:space="preserve">
+    <value>No se encontró el expediente.</value>
+  </data>
+  <data name="NotFoundTheFolders" xml:space="preserve">
+    <value>No se encontraron los expedientes.</value>
+  </data>
+  <data name="UnspecificSearch" xml:space="preserve">
+    <value>Búsqueda poco específica, se recomienda agregar más filtros.</value>
+  </data>
+  <data name="ItIsCreatedTaskByUsers" xml:space="preserve">
+    <value>Esta tarea ya ha sido asignada a el/los ususario/s: {0}. ¿Desea continuar con la creación de esta/s tarea/s?</value>
+  </data>
+  <data name="UserLimitExceededForATask" xml:space="preserve">
+    <value>Ha superado el límite de usuarios a los que se pueden asignar una tarea en una sola acción. No se crearán los respectivos permisos de acceso. ¿Desea continuar?</value>
+  </data>
+  <data name="ReduceDateRange" xml:space="preserve">
+    <value>Reduzca el rango de fechas seleccionado.</value>
+  </data>
+  <data name="MaximumNumberOfDocumentsToSendIs" xml:space="preserve">
+    <value>Disculpe, el número maximo de documentos para enviar es {0}. Elija un número menor.</value>
+  </data>
+  <data name="NotificationSubjectForCopyOfAnnexes" xml:space="preserve">
+    <value>Aviso de solicitud de copia de anexos externos</value>
+  </data>
+  <data name="CopyRequestSyncOnHold" xml:space="preserve">
+    <value>Solicitud de copia en espera. Se le enviará un aviso por correo electrónico cuando la carpeta de anexos de encuentre disponible.</value>
+  </data>
+  <data name="AlertRequestCopy" xml:space="preserve">
+    <value>Al realizar la solicitud de copia se pueden sustituir los anexos que tengan el mismo nombre. ¿Desea continuar?</value>
+  </data>
+  <data name="CopyRequestSyncSuccessful" xml:space="preserve">
+    <value>Solicitud de copia finalizada con éxito. Puede utilizar la carpeta de anexos temporal en este instante. Recuerde que esta carpeta tiene un tiempo máximo de vigencia de 48 horas.</value>
+  </data>
+  <data name="ElFinderBodySubjectOk" xml:space="preserve">
+    <value>La solicitud de copia fue realizada con éxito.</value>
+  </data>
+  <data name="ElFinderMainDescriptionOk" xml:space="preserve">
+    <value>La solicitud de copia fue realizada con éxito. Puede utilizar la carpeta de anexos temporal en este instante. Recuerde que esta carpeta tiene un tiempo máximo de vigencia de 48 horas.</value>
+  </data>
+  <data name="ElFinderBodySubjectError" xml:space="preserve">
+    <value>La solicitud de copia se detuvo por un error.</value>
+  </data>
+  <data name="ElFinderMainDescriptionError" xml:space="preserve">
+    <value>La solicitud de copia se detuvo por un error, relacionado con la infraestructura. Puede repetir la solicitud por si fuera debido a un problema temporal de los servicios. Si el problema no se resuelve, deberá contactar con el administrador de la aplicación.</value>
+  </data>
+  <data name="ElFinderContents1Ok" xml:space="preserve">
+    <value>&lt;table style="font-size: 12px"&gt;
+            &lt;tr&gt;
+            &lt;td&gt;Asunto radicado:&lt;/td&gt;
+            &lt;td&gt;[ContentTitle]&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+            &lt;td&gt;Código radicado:&lt;/td&gt;
+            &lt;td&gt;[ContentCode]&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+            &lt;td&gt;URL radicado:&lt;/td&gt;
+            &lt;td&gt;&lt;a href="[ContentUrl]"&gt;[ContentCode]&lt;/a&gt;&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;/table&gt;</value>
+  </data>
+  <data name="ElFinderContents1Error" xml:space="preserve">
+    <value>&lt;table style="font-size: 12px"&gt;
+            &lt;tr&gt;
+            &lt;td&gt;Asunto radicado:&lt;/td&gt;
+            &lt;td&gt;[ContentTitle]&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+            &lt;td&gt;Código radicado:&lt;/td&gt;
+            &lt;td&gt;[ContentCode]&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+            &lt;td&gt;URL radicado:&lt;/td&gt;
+            &lt;td&gt;&lt;a href="[ContentUrl]"&gt;[ContentCode]&lt;/a&gt;&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;/table&gt;</value>
+  </data>
+  <data name="ErrorMessageLicensePlateMetadata" xml:space="preserve">
+    <value>El valor ingresado no cumple con las exigencias parametrizadas. Casilla 1: entre 1 y 3 caracteres alfabéticos en mayúscula, Casilla 2: entre 2 y 7 dígitos.</value>
+  </data>
+  <data name="BodyMessageUserDisabled_DeactivationDate" xml:space="preserve">
+    <value>Se informa que el usuario "{0}" ha sido deshabilitado por la fecha de desactivación programada.</value>
+  </data>
+  <data name="BodyMessageUserDisabled_ExcessiveWrongLogin" xml:space="preserve">
+    <value>Se informa que el usuario "{0}" ha sido deshabilitado por exceso de intentos incorrectos de login. </value>
+  </data>
+  <data name="SubjectMessageUserDisabled" xml:space="preserve">
+    <value>Notificación de usuario deshabilitado</value>
+  </data>
+  <data name="DocumentWasNotFound" xml:space="preserve">
+    <value>No se ha encontrado el documento</value>
+  </data>
+  <data name="NoMainAnnexFound" xml:space="preserve">
+    <value>No se encontró anexo principal</value>
+  </data>
+  <data name="DocumentWillBeSignedWithoutAnImage" xml:space="preserve">
+    <value>El documento se firmará sin imagen, ya que posee una firma digital</value>
+  </data>
+  <data name="DynamicTemplateExtensions" xml:space="preserve">
+    <value>La extensión de la plantilla debe ser doc, docx, xls o xlsx.</value>
+  </data>
+  <data name="ErrorConfidenciality" xml:space="preserve">
+    <value>No se puede ejecutar la accion, se debe asignar roles con respecto a la confidencialidad del metadato</value>
+  </data>
+  <data name="CouldNotBeSignedPleaseCheckYourSettings" xml:space="preserve">
+    <value>No se pudo firmar, verifique su configuración</value>
+  </data>
+  <data name="ExpiredVerificationCode" xml:space="preserve">
+    <value>El código ingresado ha caducado.  Por favor, solicite un nuevo código de verificación.</value>
+  </data>
+  <data name="WrongVerificationCode" xml:space="preserve">
+    <value>Disculpe, el código de verificación es incorrecto. Por favor, vuelva a intentarlo.</value>
+  </data>
+   <data name="SendAlarmTaskMessageToSupervisor" xml:space="preserve">
+    <value>&lt;h2&gt;Aviso automático de tarea: [taskCategory]&lt;/h2&gt;
+	Una tarea supervisada por Usted le ha sido notificada con observaciones de los usuarios asignados. Puede acceder directamente a su ficha con el enlace en el asunto.&lt;br /&gt;
+			&lt;table style="padding-top: 5px; font-size: 12px; text-align: justify; color: #747474"&gt;
+			&lt;tr&gt;
+			&lt;td&gt;&lt;strong&gt;Asunto de la tarea:&lt;/strong&gt;&lt;/td&gt;
+			&lt;td&gt;[taskLink]&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+            &lt;td&gt;Asunto del radicado:&lt;/td&gt;
+			&lt;td&gt;[sourceLink]&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+			&lt;td&gt;Dependencia/ bandeja:&lt;/td&gt;
+			&lt;td&gt;[FolderName] ([FolderCode])&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+			&lt;td&gt;Fecha de tarea: &lt;/td&gt;
+			&lt;td&gt;[taskCreateDate]&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+			&lt;td&gt;Fecha de vencimiento: &lt;/td&gt;
+			&lt;td&gt;[taskExpirationDate] (prioridad: [taskPriority])&lt;/td&gt;
+			&lt;/tr&gt;			
+			&lt;tr&gt;
+			&lt;td&gt;Nombre del workflow: &lt;/td&gt;
+			&lt;td&gt;[taskWorkflowName]&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;/table&gt;</value>
+  </data>
+   <data name="NotCanEditAnnexesBecauseDocumentIsRecord" xml:space="preserve">
+    <value>Los anexos de este documento no pueden modificarse, porque el documento es actualmente record</value>
+  </data> 																																											   
+  <data name="UnauthorizedContent_User" xml:space="preserve">
+    <value>Este documento fue creado por Usted pero en estos momentos Usted no posee permisos para acceder al mismo. Consulte con el administrador para cualquier duda al respecto.</value>
+  </data>
+  <data name="MultiplesReferences" xml:space="preserve">
+    <value>Las referencias se han establecido correctamente</value>
+  </data>
+<data name="BodyMessageForSendCustomMailOutput" xml:space="preserve">
+    <value>&lt;h3&gt;Notificación de salida documento No. [EntityCode]&lt;/h3&gt;
+			&lt;table style="padding-top: 5px; font-size: 12px; text-align: justify; color: #747474"&gt;
+			&lt;tr&gt;
+			&lt;tr&gt;Tiene un documento de respuesta a la solicitud recibida en esta Entidad, cuyos datos son los siguientes:&lt;/td&gt;
+			&lt;tr&gt;			
+            &lt;td&gt;Asunto del radicado:&lt;/td&gt;
+			&lt;td&gt;[EntityName]&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+			&lt;td&gt;Radicado origen:&lt;/td&gt;
+			&lt;td&gt;[RelatedDocuments(In)]&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+			&lt;td&gt;Fecha de radicado: &lt;/td&gt;
+			&lt;td&gt;[EntityDateCreated]&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;/table&gt;</value>
+  </data>
+  <data name="BodyMessageForSendCustomMailInput" xml:space="preserve">
+    <value>&lt;h3&gt;Notificación de entrada documento No. [EntityCode]&lt;/h3&gt;
+			&lt;table style="padding-top: 5px; font-size: 12px; text-align: justify; color: #747474"&gt;
+			&lt;tr&gt;
+			&lt;tr&gt;Señor/a Usuario/a:\n\n&lt;/td&gt;
+			&lt;tr&gt;			
+			&lt;tr&gt;De conformidad con el artículo 61 de la Ley 1437 de 2011, le informamos que la comunicación enviada por usted a la Superintendencia de Servicios Públicos Domiciliarios mediante este correo electrónico, fue radicada con el número indicado. A continuación, se muestra la información del radicado.&lt;/td&gt;
+			&lt;tr&gt;			
+            &lt;td&gt;Asunto del radicado: &lt;/td&gt;
+			&lt;td&gt;[EntityName] &lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+			&lt;td&gt;Cuenta correo origen: &lt;/td&gt;
+			&lt;td&gt;[Doc.Terceros.EmailContacto] &lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+			&lt;td&gt;Fecha de radicado: &lt;/td&gt;
+			&lt;td&gt;[EntityDateCreated] &lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;/table&gt;</value>
+  </data>  
+  <data name="DocumentExistsReferencesExp" xml:space="preserve">
+       <value>El documento ya está referenciado en: </value>																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																											
+  </data>
+  <data name="CreateMultiLimit" xml:space="preserve">
+    <value>No se puede superar el  límite máximo de elementos a crear.</value>
+  </data>
+  <data name="PendingToAssign" xml:space="preserve">
+    <value>Pendiente por asignar</value>
+  </data>
+  <data name="BodyMessageForSendCustomMailOutput472" xml:space="preserve">
+    <value>Hubo un problema con la verificacion captcha, vuelva a intentarlo!</value>
+  </data>
+  <data name="LimitCodeImport" xml:space="preserve">
+    <value>No se puede solicitar mas de 300 codigos por importacion</value>
+  </data>
+    <data name="BodyMessageForSendCustomMailOutputAnex" xml:space="preserve">
+    <value>
+            &lt;td style="padding-top: 10px; font-size: 12px; text-align: center; color: #747474"&gt;
+            &lt;a href="https://ventanillapp-tdoc.transmilenio.gov.co/[documentLinkEncrypted]" class="button button1" target="_blank"&gt;Acceso a anexos&lt;/a&gt;
+            &lt;/td&gt;</value>
+  </data>
+    <data name="InvalidCreateTaskRolesMetadataConditional" xml:space="preserve">
+    <value>No ha podido crear la tarea debido a que no se encontraron usaurios que cumplan los filtros especificados en el metadato: </value>
+  </data>
+  <data name="DeleteDocumentsRecycle" xml:space="preserve">
+    <value>Contenido enviado a la papelera de reciclaje</value>
+  </data>
+</root>

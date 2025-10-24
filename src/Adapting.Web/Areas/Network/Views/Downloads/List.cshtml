@@ -1,0 +1,46 @@
+﻿@model DownloadFileListModel
+@{
+    Layout = "~/Views/Shared/_ThreeColumn.cshtml";
+}
+
+@using Adapting.Network.Models.Contents
+@using Adapting.Core.Web.Extensions
+@using Microsoft.Web.Mvc
+@using Adapting.Network.Web.Helpers
+@using Adapting.Network.Helpers
+
+
+@section Head{
+    @Html.AddScript(Url.Content("~/Content/Javascript/ListFunctions.js"))
+}
+
+@using (Html.BeginForm("List", "Downloads", FormMethod.Get))
+{
+    @Html.RenderDownloadFilesFilter((DownloadsFilter)Model.Filter, Model.BaseUrl, false)
+}
+@using (Html.BeginForm("MultipleDelete", "Downloads", FormMethod.Post, new { id = "form" }))
+{
+    <div id="ListContent">
+        <div class="Caccioneslistado">
+            @Html.DrawMultipleActions(Url, Model.ButtonActions, Model.DropDownActions, Model.QueryItems.RowCount(), "Caccionesmultiples")
+            <div class="Caccionesindependientes">
+                @Html.Button("newDownloadFile", string.Format("{0} {1}", Html.Resource("Core, New"), Html.Resource("Core, File")), HtmlButtonType.Button, "location.href='" + Url.Action("New") + "'")
+            </div>
+        </div>
+        @Html.ExtendedPager(Model.PagedItems, Html.Resource("Core, Files"), true, Model.Filter.IsActive)
+
+        @{Html.RenderPartial("FileGrid", Model);}
+
+        <div class="Caccioneslistado">
+            @Html.DrawMultipleActions(Url, Model.ButtonActions, Model.DropDownActions, Model.QueryItems.RowCount(), "Caccionesmultiples")
+            <div class="Caccionesindependientes">
+                @Html.Button("newDownloadFile", string.Format("{0} {1}", Html.Resource("Core, New"), Html.Resource("Core, File")), HtmlButtonType.Button, "location.href='" + Url.Action("New") + "'")
+            </div>
+        </div>
+        @Html.ExtendedPager(Model.PagedItems, Html.Resource("Core, Files"), false, Model.Filter.IsActive)
+    </div>
+}
+
+@section OtherActionsContent{
+    @Html.DrawRelatedActionBox(Model.RelatedActions)
+}

@@ -1,0 +1,309 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>9.0.30729</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{39D6682F-B260-4006-BF41-E2971561B426}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Adapting.News</RootNamespace>
+    <AssemblyName>Adapting.News</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <OldToolsVersion>3.5</OldToolsVersion>
+    <UpgradeBackupLocation />
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\..\bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>..\..\bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <PlatformTarget>x64</PlatformTarget>
+    <OutputPath>bin\x64\Debug\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <PlatformTarget>x64</PlatformTarget>
+    <OutputPath>bin\x64\Release\</OutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Castle.Core, Version=1.1.0.0, Culture=neutral, PublicKeyToken=407dd0808d44fbdc, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\Castle\Castle.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Castle.Windsor, Version=2.0.0.0, Culture=neutral, PublicKeyToken=407dd0808d44fbdc, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\Castle\Castle.Windsor.dll</HintPath>
+    </Reference>
+    <Reference Include="Castle.Windsor.Lifestyles">
+      <HintPath>..\..\lib\Castle\Castle.Windsor.Lifestyles.dll</HintPath>
+    </Reference>
+    <Reference Include="FluentNHibernate, Version=1.0.0.629, Culture=neutral, PublicKeyToken=8aa435e3cb308880, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\FluentNHibernate\FluentNHibernate.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.ServiceLocation, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\Microsoft.Practices\Microsoft.Practices.ServiceLocation.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.Mvc, Version=3.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\MvcFutures\Microsoft.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="MvcContrib, Version=3.0.51.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\MvcContrib\MvcContrib.dll</HintPath>
+    </Reference>
+    <Reference Include="NHibernate, Version=2.1.2.4000, Culture=neutral, PublicKeyToken=aa95f207798dfdb4, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\NHibernate\NHibernate.dll</HintPath>
+    </Reference>
+    <Reference Include="NHibernate.Search, Version=2.0.0.1001, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\NHibernate\NHibernate.Search.dll</HintPath>
+    </Reference>
+    <Reference Include="NHibernate.Validator, Version=1.0.0.4000, Culture=neutral, PublicKeyToken=70154e18752585bd, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\NHibernate\NHibernate.Validator.dll</HintPath>
+    </Reference>
+    <Reference Include="Sanford.StateMachineToolkit, Version=6.2.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\Sanford\Sanford.StateMachineToolkit.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Core">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.Helpers, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL" />
+    <Reference Include="System.Web.Mvc, Version=4.0.0.1, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL" />
+    <Reference Include="System.Web.Routing, Version=3.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\System.Web.Routing.dll</HintPath>
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL" />
+    <Reference Include="System.Xml.Linq">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data.DataSetExtensions">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\GlobalAssemblyInfo.cs">
+      <Link>Properties\GlobalAssemblyInfo.cs</Link>
+    </Compile>
+    <Compile Include="Binders\ArticleAnnexFormViewModelBinder.cs" />
+    <Compile Include="Binders\ArticleAnnexListViewModelBinder.cs" />
+    <Compile Include="Binders\ArticleFilterModelBinder.cs" />
+    <Compile Include="Binders\ArticleFormViewModelBinder.cs" />
+    <Compile Include="Binders\ArticleHistoryFormViewModelBinder.cs" />
+    <Compile Include="Binders\ArticleListViewModelBinder.cs" />
+    <Compile Include="Binders\ArticlePopupViewModelBinder.cs" />
+    <Compile Include="Binders\ArticleRelationFormViewModelBinder.cs" />
+    <Compile Include="Binders\ArticleRelationListViewModelBinder.cs" />
+    <Compile Include="Binders\ArticleTypeFilterModelBinder.cs" />
+    <Compile Include="Binders\ArticleTypeFormViewModelBinder.cs" />
+    <Compile Include="Binders\ArticleTypeListViewModelBinder.cs" />
+    <Compile Include="Binders\ArticleTypePopupViewModelBinder.cs" />
+    <Compile Include="Binders\ArticleWorkflowFormViewModelBinder.cs" />
+    <Compile Include="Binders\EventFormViewModelBinder.cs" />
+    <Compile Include="Binders\EventListViewModelBinder.cs" />
+    <Compile Include="Binders\WebPageContentsListViewModelBinder.cs" />
+    <Compile Include="Binders\WebPageAnnexFormViewModelBinder.cs" />
+    <Compile Include="Binders\WebPageAnnexListViewModelBinder.cs" />
+    <Compile Include="Binders\WebPageFilterModelBinder.cs" />
+    <Compile Include="Binders\WebPageFormViewModelBinder.cs" />
+    <Compile Include="Binders\WebPageHistoryFormViewModelBinder.cs" />
+    <Compile Include="Binders\WebPageListViewModelBinder.cs" />
+    <Compile Include="Binders\WebPagePopupViewModelBinder.cs" />
+    <Compile Include="Binders\WebPageRelationFormViewModelBinder.cs" />
+    <Compile Include="Binders\WebPageRelationListViewModelBinder.cs" />
+    <Compile Include="Binders\WebPageTypeFilterModelBinder.cs" />
+    <Compile Include="Binders\WebPageTypeFormViewModelBinder.cs" />
+    <Compile Include="Binders\WebPageTypeListViewModelBinder.cs" />
+    <Compile Include="Binders\WebPageWorkflowFormViewModelBinder.cs" />
+    <Compile Include="Controllers\ArticleHistoryController.cs" />
+    <Compile Include="Controllers\ArticlePermissionController.cs" />
+    <Compile Include="Controllers\ArticleAnnexesController.cs" />
+    <Compile Include="Controllers\ArticleRelationsController.cs" />
+    <Compile Include="Controllers\ArticlesController.cs" />
+    <Compile Include="Controllers\ArticleTypesController.cs" />
+    <Compile Include="Controllers\ArticleWorkflowController.cs" />
+    <Compile Include="Controllers\CategoriesController.cs" />
+    <Compile Include="Controllers\CategoryPermissionController.cs" />
+    <Compile Include="Controllers\EventsController.cs" />
+    <Compile Include="Controllers\WebPageAnnexesController.cs" />
+    <Compile Include="Controllers\WebPageCategoriesController.cs" />
+    <Compile Include="Controllers\WebPageCategoryPermissionsController.cs" />
+    <Compile Include="Controllers\WebPageHistoryController.cs" />
+    <Compile Include="Controllers\WebPagePermissionsController.cs" />
+    <Compile Include="Controllers\WebPageRelationsController.cs" />
+    <Compile Include="Controllers\WebPagesController.cs" />
+    <Compile Include="Controllers\WebPageTypesController.cs" />
+    <Compile Include="Controllers\WebPageWorkflowController.cs" />
+    <Compile Include="Data\NHArticleRepository.cs" />
+    <Compile Include="Data\NHWebPagesRepository.cs" />
+    <Compile Include="Domain\ArticleTabs.cs" />
+    <Compile Include="Domain\Category.cs" />
+    <Compile Include="Domain\Event.cs" />
+    <Compile Include="Domain\Article.cs" />
+    <Compile Include="Domain\Mappings\ArticleMap.cs" />
+    <Compile Include="Domain\Mappings\ArticleTypeMap.cs" />
+    <Compile Include="Domain\Mappings\EventMap.cs" />
+    <Compile Include="Domain\ArticleType.cs" />
+    <Compile Include="Domain\Mappings\WebPageContentRelationMap.cs" />
+    <Compile Include="Domain\Mappings\WebPageMap.cs" />
+    <Compile Include="Domain\Mappings\WebPageTypeMap.cs" />
+    <Compile Include="Domain\WebPage.cs" />
+    <Compile Include="Domain\WebPageArea.cs" />
+    <Compile Include="Domain\WebPageCategory.cs" />
+    <Compile Include="Domain\WebPageContentRelation.cs" />
+    <Compile Include="Domain\WebPageTabs.cs" />
+    <Compile Include="Domain\WebPageType.cs" />
+    <Compile Include="Helpers\ArticleRelationGridItem.cs" />
+    <Compile Include="Helpers\ArticlesExtensions.cs" />
+    <Compile Include="Helpers\WebPageRelationGridItem.cs" />
+    <Compile Include="INewsSettings.cs" />
+    <Compile Include="Models\ArticleAnnexFormViewModel.cs" />
+    <Compile Include="Models\ArticleAnnexListViewModel.cs" />
+    <Compile Include="Models\ArticleFilter.cs" />
+    <Compile Include="Models\ArticleFormViewModel.cs" />
+    <Compile Include="Models\ArticleHistoryFormViewModel.cs" />
+    <Compile Include="Models\ArticleHistoryListViewModel.cs" />
+    <Compile Include="Models\ArticleListViewModel.cs" />
+    <Compile Include="Models\ArticlePopupViewModel.cs" />
+    <Compile Include="Models\ArticleRelationFormViewModel.cs" />
+    <Compile Include="Models\ArticleRelationListViewModel.cs" />
+    <Compile Include="Models\ArticleTypeFilter.cs" />
+    <Compile Include="Models\ArticleTypeFormViewModel.cs" />
+    <Compile Include="Models\ArticleTypeListViewModel.cs" />
+    <Compile Include="Models\ArticleTypePopupViewModel.cs" />
+    <Compile Include="Models\ArticleWorkflowFormViewModel.cs" />
+    <Compile Include="Models\ArticleWorkflowListViewModel.cs" />
+    <Compile Include="Models\EventFormViewModel.cs" />
+    <Compile Include="Models\EventListViewModel.cs" />
+    <Compile Include="Models\EventViewModel.cs" />
+    <Compile Include="Models\WebPageContentsListViewModel.cs" />
+    <Compile Include="Models\WebPageAnnexFormViewModel.cs" />
+    <Compile Include="Models\WebPageAnnexListViewModel.cs" />
+    <Compile Include="Models\WebPageFilter.cs" />
+    <Compile Include="Models\WebPageFormViewModel.cs" />
+    <Compile Include="Models\WebPageHistoryFormViewModel.cs" />
+    <Compile Include="Models\WebPageHistoryListViewModel.cs" />
+    <Compile Include="Models\WebPageListViewModel.cs" />
+    <Compile Include="Models\WebPagePopupViewModel.cs" />
+    <Compile Include="Models\WebPageRelationFormViewModel.cs" />
+    <Compile Include="Models\WebPageRelationListViewModel.cs" />
+    <Compile Include="Models\WebPageTypeFilter.cs" />
+    <Compile Include="Models\WebPageTypeFormViewModel.cs" />
+    <Compile Include="Models\WebPageTypeListViewModel.cs" />
+    <Compile Include="Models\WebPageWorkflowFormViewModel.cs" />
+    <Compile Include="Models\WebPageWorkflowListViewModel.cs" />
+    <Compile Include="Filters\ArticleMultipleTransitionFilter.cs" />
+    <Compile Include="Filters\WebPageMultipleTransitionFilter.cs" />
+    <Compile Include="NewsModule.cs" />
+    <Compile Include="NewsRoutes.cs" />
+    <Compile Include="NewsSettings.cs" />
+    <Compile Include="Presentations\ArticlePresentation.cs" />
+    <Compile Include="Presentations\EventPresentation.cs" />
+    <Compile Include="Presentations\WebPagePresentation.cs" />
+    <Compile Include="Registrars\EventRegistrar.cs" />
+    <Compile Include="Registrars\FileRepositoryRegistrar.cs" />
+    <Compile Include="Registrars\PresentationRegistrar.cs" />
+    <Compile Include="Registrars\RepositoriesRegistar.cs" />
+    <Compile Include="Registrars\SettingsRegistrar.cs" />
+    <Compile Include="Resources.Designer.cs">
+      <DependentUpon>Resources.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="Serializers\ArticlesExportSerializer.cs" />
+    <Compile Include="Serializers\EventsExportSerializer.cs" />
+    <Compile Include="Serializers\WebPagesExportSerializer.cs" />
+    <Compile Include="Services\CodeGenerators\Article\ArticleCodeGenerator.cs" />
+    <Compile Include="Services\CodeGenerators\Category\CategoryCodeGenerator.cs" />
+    <Compile Include="Services\CodeGenerators\Context\ArticleCodeGenerationContext.cs" />
+    <Compile Include="Services\CodeGenerators\Context\ArticleTypeCodeGenerationContext.cs" />
+    <Compile Include="Services\CodeGenerators\ArticleType\ArticleTypeCodeGenerator.cs" />
+    <Compile Include="Services\CodeGenerators\Context\CategoryCodeGenerationContext.cs" />
+    <Compile Include="Services\CodeGenerators\Context\EventCodeGenerationContext.cs" />
+    <Compile Include="Services\CodeGenerators\Context\WebPageCategoryCodeGenerationContext.cs" />
+    <Compile Include="Services\CodeGenerators\Context\WebPageCodeGenerationContext.cs" />
+    <Compile Include="Services\CodeGenerators\Context\WebPageTypeCodeGenerationContext.cs" />
+    <Compile Include="Services\CodeGenerators\Event\EventCodeGenerator.cs" />
+    <Compile Include="Services\CodeGenerators\WebPageCategory\WebPageCategoryCodeGenerator.cs" />
+    <Compile Include="Services\CodeGenerators\WebPageType\WebPageTypeCodeGenerator.cs" />
+    <Compile Include="Services\CodeGenerators\WebPage\WebPageCodeGenerator.cs" />
+    <Compile Include="Services\INewsService.cs" />
+    <Compile Include="Services\IWebManagerService.cs" />
+    <Compile Include="Services\NewsService.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Services\WebManagerService.cs" />
+    <Compile Include="Workflow\Actions\MarkArticleAsArchivedAction.cs" />
+    <Compile Include="Workflow\NewsWorkflowContext.cs" />
+    <Compile Include="Workflow\WebPageWorkflowContext.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Adapting.Common\Adapting.Common.csproj">
+      <Project>{4583253C-E00D-4F11-96EE-0D196C8BFE35}</Project>
+      <Name>Adapting.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Adapting.Core.Web\Adapting.Core.Web.csproj">
+      <Project>{AFEF50FE-F61A-4F0A-AB16-0CB332582D5D}</Project>
+      <Name>Adapting.Core.Web</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Adapting.Core\Adapting.Core.csproj">
+      <Project>{5A94453A-1AFC-429E-82CA-7506DFCD0BCD}</Project>
+      <Name>Adapting.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Adapting.Mailing\Adapting.Mailing.csproj">
+      <Project>{4789B818-EBE1-4601-9AE4-32915868A9EA}</Project>
+      <Name>Adapting.Mailing</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Adapting.Network\Adapting.Network.csproj">
+      <Project>{1824D757-CAB3-436B-9328-614EB9A2662F}</Project>
+      <Name>Adapting.Network</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

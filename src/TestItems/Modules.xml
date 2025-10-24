@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<application>
+  <modules>
+    <module name="Core" assembly="Adapting.Network.Core" />
+    <!--<module name="Interop" assembly="Adapting.Network.Interop" />-->
+    <!--<module name="Comm" assembly="Adapting.Network.Comm"></module>-->
+  </modules>
+
+  <siteview>
+    <menu>
+      <section name="Users">
+        <entry name="List" module="Users" content="Users" action="List" />
+        <entry name="NewUser" module="Users" content="Users" action="Create" />
+      </section>
+      <section name="Organizations">
+        <entry name="List" module="Users" content="Organizations" action="List" />
+        <entry name="NewUser" module="Users" content="Organizations" action="Create" />
+      </section>
+      <section name="Roles">
+        <entry name="List" module="Users" content="Roles" action="List" />
+        <entry name="NewUser" module="Users" content="Roles" action="Create" />
+      </section>
+      <section name="Help">
+        <entry name="SystemHelp" module="System" content="HelpContent" />
+        <entry name="ContentsHelp" module="Contents" content="HelpContent" />
+      </section>
+    </menu>
+  </siteview>
+</application>

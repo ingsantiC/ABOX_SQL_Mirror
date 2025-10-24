@@ -1,0 +1,15 @@
+﻿@model BannerFilter
+
+@using Adapting.Core.Web.Extensions;
+@using Adapting.Network.Models
+
+
+@Html.Hidden("pageSize", Model.PageSize)
+    <table id="filterTable" class="grid dosfields">
+        <tbody>
+        <tr>
+            <td class="tcolumna1"><label for="filterString">@Html.Resource("Core, Name")</label></td>
+            <td class="tcolumna2">@Html.TextBox("filterString", Model.FilterString)</td>       
+        </tr>             
+       </tbody>
+    </table>  

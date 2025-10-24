@@ -1,0 +1,82 @@
+﻿@using Adapting.Core.Web.Extensions
+@using System.Web.Mvc
+@using System.Web.Mvc.Html
+@using Microsoft.Web.Mvc
+@using Adapting.TRD.Models
+
+@model TRDModel
+@{
+    Layout = "~/Views/Shared/_TwoColumn.cshtml";
+}
+
+@section Head{
+
+<link rel="stylesheet" type="text/css" href="~/Content/Css/xonomy-3.5.0/xonomy.css" />
+
+    @Html.Include().Scripts(new[] { "EditFunctions.js", "PopupLib.js", "ListFunctions.js", "Tabfunctions.js", "xonomy.js", "mainXonomy.js" }).Join().Compress().Render()
+
+}
+
+@using (Html.BeginForm("Upload", ViewContext.RouteData.GetRequiredString("controller"), FormMethod.Post, new { id = "form", name = "form", enctype = "multipart/form-data" }))
+{
+<div class="tabs">
+    <ul>
+        <li>
+            <a href="#tabBasicData" id="atabBasicData" class="tabgrande selected">
+                @Html.Resource("Core,BasicData")
+            </a>
+        </li>
+    </ul>
+</div>
+
+<div id="tabBasicData" class="tab-content">
+
+    <table class="grid">
+
+        <tr>
+            <td class="tcolumna1">
+                @Html.Resource("TRD", "XmlFile")
+            </td>
+            <td class="tcolumna2">
+                <input type="file" id="xmlfile" name="xmlfile" value="" />
+                (Máx. 300 kb)
+                @Html.ValidationMessage("file")
+            </td>
+        </tr>
+
+        <tr>
+            <td class="tcolumna1">
+                @Html.Resource("Descargar", "XmlFile")
+            </td>
+            <td class="tcolumna2">
+                @Html.ActionLink("Valores iniciales","Download")  <a href="javascript:editOnline();">(Editar online)</a><br />
+            </td>
+        </tr>
+
+        @if (!string.IsNullOrEmpty(Model.FileDateModified))
+        {
+        <tr>
+            <td class="tcolumna1">
+                @Html.Resource("Core, DateModified")
+            </td>
+            <td class="tcolumna2">
+                @Model.FileDateModified <br />
+            </td>
+        </tr>
+        }
+
+    </table>
+
+</div>
+								
+<div id="editor" style="height: 400px;overflow-x: scroll;margin-bottom: 20px;border: 1px solid #a4c2a0;display:none"></div>
+@Html.Hidden("xmlContent", Model.ContentXMLToEdit)
+
+<div id="Caccionesficha">
+    @Html.AntiForgeryToken()
+    @Html.Hidden("actionToRedirect", "")
+    @Html.SubmitButton("saveButton", Html.Resource("Core, Save"))
+    @Html.Button("deleteButton", Html.Resource("Core, delete"), HtmlButtonType.Button, "javaScript:if (confirm('¿Está seguro de eliminar el archivo?')) {SubmitFormAction(AppConfig.baseUrl + 'TRD/TRD/Delete');}")
+    <a id="cancelarEditor" href="javascript:cancelarEditor();" style="display:none">Cancelar</a>
+</div>
+}

@@ -1,0 +1,51 @@
+﻿@using Adapting.Core.Web.Extensions 
+@using Adapting.Core.Metadata
+@using Adapting.Core.Workflow
+@using Adapting.Core.Contents
+
+@model Adapting.Document.Filters.CaseFolderMultipleTransitionFilter
+ 
+ <script type="text/javascript">
+     $(document).ready(function () {
+         $("#ClearCaseFolderType").click(function () {
+
+             var strNone = '@Html.Resource("Core, All")';
+
+             $("#txthCaseFolderTypeId").text(strNone);
+             $("#hCaseFolderTypeId").val("");
+             $("#transition").empty();
+
+             return false;
+         });
+
+         if ($("#hCaseFolderTypeId").val() != "" && $("#hCaseFolderTypeId").val() != "undefined" && $("#hCaseFolderTypeId").val() != null) {
+             $("#transitions").show();
+             fillDropDownTransitions($("#hCaseFolderTypeId").val(), $("#workflowState").val());
+         }
+     });
+     
+    </script>
+    
+<tr>        
+    <td class="tcolumna1">
+        <label for="state">@Html.Resource("Document, Folder")</label>
+    </td>
+    <td class="tcolumna2">
+        @(Html.ModalPopupWithUniqueResult<INode, Guid>("hFolderId", Url.Action("ShowPopupFolderSelectionWithFilter", "Folders", new { area = "Document", id = Model.Parent == null ? Guid.Empty : Model.Parent.Id, newMode = false, popupHolderSelector = false, allowOnlyFolders = false, SimpleCaseFolderResult = true, prefix = "hFolderId", popupName = "hFolderId" }), "Selección de carpeta padre", Model.Parent, "900", "400"))
+        <br />
+        @Html.CheckBox("includeSubFolders", Model.IncludeSubfolders)
+        @Html.Resource("Document, IncludeSubfolders")
+    </td>   
+</tr>
+<tr id="divSelectType"  @string.Format("style=display:{0}", Model.MultipleTransitionFilterType == MultipleTransitionFilterType.Type ? "table-row" : "none")>
+    <td class="tcolumna1">
+        <label for="filterString">
+            @Html.Resource("Document, CaseFolderType") *</label>
+    </td>
+    <td class="tcolumna2">
+        @(Html.ModalPopupWithUniqueResult<EntityTypeBase, Guid>("hCaseFolderTypeId", Url.Action("ShowPopupCaseFolderTypeSelection", "CaseFolderTypes", new { area = "Document", multipleTransition = true }), Html.Resource("Core, SelectType"), Model.EntityType, "740", "500"))
+        &nbsp;
+        @Html.ActionLink(string.Format("({0})", Html.Resource("Core, Clear")), "Show", "CaseFolders", new { }, new { id = "ClearCaseFolderType" })
+        @Html.ValidationMessage("hCaseFolderTypeId")
+    </td>
+</tr>

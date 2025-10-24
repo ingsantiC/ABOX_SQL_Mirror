@@ -1,0 +1,64 @@
+﻿@model Adapting.Network.Models.BaseContactFormViewModel
+           
+@using Adapting.Core.Web.Extensions;
+@using Adapting.Network.Web.Helpers;
+@using Microsoft.Web.Mvc;
+
+@{
+    Layout = "~/Views/Shared/_TwoColumn.cshtml";
+}
+@section Head{
+    @Html.AddScript(
+    Url.Content("~/Content/Javascript/EditFunctions.js"),
+    Url.Content("~/Content/Javascript/PopupLib.js"),
+    Url.Content("~/Content/Javascript/ListFunctions.js"))
+    
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+
+            $("#contactType").change(ChangeFieldFormat);
+
+        });
+
+        function ChangeFieldFormat(e) {
+            var value = $(this).val();
+
+            if (value != "") {
+                $('#form').attr('action', '@Url.Action("ChangeContactType")');
+                $("#form").submit();
+            }
+        }
+
+    </script>
+}
+@using (Html.BeginForm("Save", ViewContext.RouteData.GetRequiredString("controller"), FormMethod.Post, new { id = "form" }))
+{
+    @Html.HiddenFor(x => x.Id)  
+    
+  
+    
+    if (!Model.IsNew())
+    {
+           // @Html.Tabs(Model.RigthTabsActions, "tabs1")
+    }
+
+
+    <div id="tabBasicData" class="tab-content">
+
+        <table class="grid">
+            <tr>
+                <td class="tcolumna1" style="width:100px;">@Html.Label(Model.Item, "Type", Html.Resource("Core, Type")):</td>
+                <td class="tcolumna2">
+                    @Html.DropDownList("contactType", Model.Types, Html.Resource("Core, SelectEntity", Html.Resource("Core, Format").ToLower()))
+                    @Html.ValidationMessage("contactType")
+                </td>
+            </tr>         
+
+        </table>
+     
+    </div>   
+    
+            
+ 
+}

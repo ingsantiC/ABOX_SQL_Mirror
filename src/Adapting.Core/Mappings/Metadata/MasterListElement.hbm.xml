@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.2" assembly="Adapting.Core" namespace="Adapting.Core.Metadata">
+  <class name="MasterListElement" table="MasterListElements">
+    <id name="Id" column="id">
+      <generator class="native" />
+    </id>
+
+    <property name="Reference" column="reference" not-null="true"/>
+
+    <property name="Value" type="Adapting.Common.Culture.CultureStringUserType, Adapting.Common" >
+      <column name="value" sql-type="Text"/>
+    </property>
+
+    <many-to-one class="Adapting.Core.Metadata.MasterList, Adapting.Core" name="ChildList" column="childMasterId" />
+
+    <!--<many-to-one class="MasterListElement" name="Parent" column="parentId" />-->
+    
+  </class>
+</hibernate-mapping>

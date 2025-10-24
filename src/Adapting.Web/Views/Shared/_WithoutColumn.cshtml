@@ -1,0 +1,15 @@
+﻿@{
+    Layout = "~/Views/Shared/_SiteEmpty.cshtml";
+}
+
+@section MasterHead {
+    @RenderSection("Head", false)
+}
+<script type="text/javascript">
+    $(document).ready(function() {
+        $("#Ccontenido").css('margin', '0');
+    });
+</script>
+      <div>
+            @RenderBody()
+      </div>

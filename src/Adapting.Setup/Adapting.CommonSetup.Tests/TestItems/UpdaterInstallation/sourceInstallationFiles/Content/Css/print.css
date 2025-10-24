@@ -1,0 +1,447 @@
+/*--------- INDICE --------------------------------------
+	=1: Modificadores generales		
+---------------------------------------------------------
+	=2: Etiquetas basicas
+---------------------------------------------------------
+	=3: Estructura externa general
+		=ENCABEZADO
+		=CUERPO	
+		=PIE			
+---------------------------------------------------------
+	=4: Contenidos generales 
+		=BUSQUEDA
+		=LISTADO
+		=FICHA
+		=POPUPS
+		=TOOLTIP
+		=AJAX INDICATOR
+		=ACTUALIZACION OTRAS CSS
+---------------------------------------------------------
+	=5: Contenidos CORE
+		=HOME
+		=ASIGNACION PERMISOS
+		=ENTRADAS MENU
+---------------------------------------------------------
+	=6: Contenidos DOCUMENT
+		=HOME
+		=FICHA DOCUMENT
+		=FICHA WORKFLOW
+		=EXPLORADOR DOCUMENT
+		=EXPLORADOR EXPEDIENTES
+		=LISTADO JERARQUICO
+		=LISTADO ESTRUCTURA
+		=DICCIONARIO
+--------------------------------------------------------*/
+
+/* =1: Modificadores generales */
+
+html {
+	background: #ffffff;
+}
+
+
+/* =2: Etiquetas basicas */
+
+input.iboton1, input[type="submit"], input[type="button"], button[type="button"], button[type="submit"] {	
+	display: none;
+}
+
+input.iboton1:hover, input[type="submit"]:hover, input[type="button"]:hover, button[type="button"]:hover, button[type="submit"]:hover {
+	display: none;
+}
+
+table {
+	width: 100%;
+}
+
+table.grid {
+	margin: 0;
+	table-layout: fixed;
+	display:block;
+}
+
+thead tr th a:link {
+	text-decoration: none;
+}
+thead tr th a:visited {
+	text-decoration: none;
+}
+
+tbody tr th a:link, tbody tr th a:visited {	
+	text-decoration: none;
+}
+
+tbody tr td a:link, tbody tr td a:visited {	
+	text-decoration: none;
+}
+
+a:link {
+	text-decoration: none;
+}
+
+a:visited {
+	text-decoration: none;
+}
+
+/* =3: Estructura externa general:
+CONTIENE LOS 3 BLOQUES PRINCIPALES DE LA PAGINA: ENCABEZADO, CUERPO Y PIE   */
+
+/* BLOQUE 1: ENCABEZADO */
+/* Todo lo que vaya en este bloque empieza por E */
+
+/* zona corporativa con el nombre de aplicacion y logos */
+
+/* zona que contiene: menu principal del encabezado,iconos,busqueda y acceso*/
+#Emenu {		 
+	display: none;
+}
+
+/* menu principal del encabezado */
+/* si hay: zona busqueda, con su input texto y link */
+/* fecha servidor */
+/* si lo hay: menu personal cuando el usuario ya se ha identificado */
+
+/* BLOQUE 2: CUERPO */
+/* Las zonas principales de este bloque empiezan por C */
+#cuerpo {
+	background: #fff;		
+	overflow: inherit;	
+}
+
+#cuerpo.login {
+	background: #fff;	
+	overflow: inherit;
+}
+
+
+/* menus del cuerpo */
+
+/* menu principal del cuerpo */
+#Cmenu {	
+	display: none;		
+}
+
+
+/* selector principal del menu principal del cuerpo */
+
+/* menu personal cuando el usuario ya se ha identificado */
+
+/* menu partner */
+
+/* menu secundario del cuerpo */
+#Cmenu1 {			
+	display: none;	
+}
+
+
+/* selector principal del menu secundario del cuerpo */
+
+
+/* contiene todo el contenido */
+#Ccontenido {	
+	margin:0 0;
+	*margin:0 0;		
+}
+
+
+#Cencabezadocontenido {	
+	margin:0 0 0 0;	
+	*margin: 0 0 0 0;
+}
+
+#Crastrodemigas a:link, #Crastrodemigas a:visited {
+	text-decoration: none;
+}
+
+#Ccontenidocontenido2columnas {	
+	margin:0 3px 0 0;
+	*margin:0 3px 0 0;	
+		
+}
+
+#Ccontenidocontenido3columnas {	
+	margin:0 0 0 0;
+	*margin:0px 0px 0px 0px;		
+}
+
+#Ccontenidocontenido1columna {
+	margin: 0 0 0 0;
+}
+
+#Ctextocontenido {	
+	overflow: inherit;
+}
+
+.schema_table
+{
+    display:block;    
+}
+
+
+
+a.vermas, a.vermas:visited, a.vermenos, a.vermenos:visited {
+	display: none;	
+}
+
+/* BLOQUE 3: PIE */
+
+/* Si hay alguna subzona en este bloque empieza por P */
+
+#pie {
+	display: none;
+}
+
+#pie span {
+	display: none;	
+}
+
+/* 4= Contenidos generales
+	  =BUSQUEDA */
+
+/* Cajetin Busqueda */
+
+#Busqueda {
+	display: none;
+}
+
+/* Busqueda avanzada */
+
+/* Resultados busqueda */
+
+
+/* LISTADO */
+
+/* Filtros */
+
+/* Botones Acciones */
+
+.Caccioneslistado {	
+	display: none;	
+}
+
+/* Paginador */
+
+.pagination {	
+	display: none;
+}
+
+/* FICHA */
+
+/* Pestañas */
+
+.tabs {
+	display: none;		
+}
+
+/* Otro tipo de Pestañas */
+
+.tabs1 {
+	display: none;
+}
+
+/* Contenido Pestañas */
+
+.tab-content {
+	border:0;
+	border-top: 0;
+	padding-top: 0px;
+	margin-top: 0px;
+	*margin-top: 0px;
+	display: block;
+}
+
+.tab-content h2 {
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+	padding-top: 10px;
+	padding-bottom: 5px;
+	margin-top: 10px;		
+}
+
+.tab-content .grid caption a.despliega, .tab-content .grid caption a.despliega:visited {
+	display: none;
+}
+
+.tab-content .grid caption a.desplegado, .tab-content .grid caption a.desplegado:visited, .tab-content .grid caption a.desplegado:hover {
+	display: none;
+}
+
+ul#Menuanclas {
+	display: none;
+}
+
+#Previsualizar {
+	display: none;
+}
+
+#Caccionesficha {
+	display: none;
+}
+
+/* POPUPS */
+
+
+#Ccontenidocontenidopopup #Busqueda {
+	display: none;
+}
+
+
+/* TOOLTIP     jquery.tooltip.css */
+
+
+#tooltip {
+	display: none;
+}
+
+/* AJAX INDICATOR */
+
+#ajax-indicator {
+	display: none;
+}
+
+/* ACTUALIZACION OTRAS CSS */
+ 
+/* 5= Contenidos CORE
+	  =HOME */
+	  
+#Cintroduccionhome {
+	overflow: visible;
+}
+
+.Cintroduccionseccion {
+	overflow: visible;	
+}
+
+.imagenseccion {
+	overflow: visible;	
+}
+	  
+#Ctextocontenidohome {
+	padding-top: 5px;
+	overflow: auto;	
+}
+
+#Ctextocontenidohome .vermasacciones {
+	display: none;
+}
+
+/* Estadisticas */
+
+#Cestadisticas h2 {
+	border-bottom-width: 1px;
+	border-bottom-style: solid;	
+	padding-top: 10px;
+	padding-bottom: 5px;
+	margin-top: 10px;
+	font-size: 100%;
+	text-align: left;
+	padding-left: 0.3%;
+}
+
+#Cestadisticas .tab-content {
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+	height: auto;
+}
+
+#Cestadisticas .listadoentabs table.grid {
+	margin-left: 0;
+	margin-right: 0;
+}
+
+#Cestadisticas .listadoentabs tfoot tr th a:link {
+	text-decoration: none;
+}
+#Cestadisticas .listadoentabs tfoot tr th a:visited {
+	text-decoration: none;
+}
+
+/* Informacion Adapting */
+
+#Cnovedades  .titularnoticia a {	
+	text-decoration: none; 
+}	
+
+#Cnovedades  .titularnoticia a:visited { 	
+	text-decoration: none; 
+}
+
+#vermasinfo {
+	display: none;	
+}
+
+/* ASIGNACION PERMISOS */
+
+#Cselectorpermisos a {	
+	text-decoration: none;	
+}
+
+/* ENTRADAS MENU */
+
+/* 6= Contenidos DOCUMENT
+	  =HOME */
+	  
+/* Cnuevodocumento */
+
+#Ctextocontenido.Ctextocontenidohome h2 {
+	background: none;
+	border: 0;
+}
+
+.destacadodocument .vermasacciones {
+	display: none;
+}
+
+
+/* FICHA DOCUMENT */
+
+/* Ubicacion */
+
+/* Datos documento */	
+
+/* menu secundario del cuerpo */
+#Cmenu1.Cmenu1fichadocument {			
+	display: none;
+}
+
+/* FICHA WORKFLOW */
+
+#Workflowestados ul li a, #Workflowestados ul li a:visited {	
+	display: none;
+}
+
+#Workflowestados ul li.deshabilitada {
+	display: none;
+}
+
+/* EXPLORADOR DOCUMENT */
+
+.Subcarpetasacciones {	
+	display: none;
+}
+
+#Subcarpetas .checksubcarpeta {	
+	display: none;
+		
+}
+
+#Subcarpetas .nombresubcarpeta img{
+	display: none;
+}
+
+#Subcarpetas .nombresubcarpeta a {	
+	text-decoration: none; 
+}	
+
+
+#Subcarpetas .nombresubcarpeta a:visited { 	
+	text-decoration: none; 
+}
+
+/* EXPLORADOR EXPEDIENTES */
+
+/* LISTADO JERÁRQUICO */
+
+/* LISTADO ESTRUCTURA */
+
+/* DICCIONARIO */

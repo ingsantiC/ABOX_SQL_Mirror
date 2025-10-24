@@ -1,0 +1,20 @@
+﻿@model RenderViewModel
+           
+@using Adapting.Core.Web.Helpers
+@using Adapting.News
+@using Adapting.Core.Web.Models
+@using Adapting.Core.Web.Extensions
+
+@Html.Include().Scripts(new[] { "CommentsFunctions.js", "RenderFunctions.js" }).Join().Compress().Render()
+
+@if ((Model.RenderedItem as Adapting.News.Domain.WebPage).Banner != null)
+{
+    <div id="imgseccion">
+    @Html.ShowImage((Model.RenderedItem as Adapting.News.Domain.WebPage).Banner.Id, NewsModule.WebPageBannersRepository, (Model.RenderedItem as Adapting.News.Domain.WebPage).Title.SingleString)
+    </div>
+}
+
+@Model.Body
+
+
+

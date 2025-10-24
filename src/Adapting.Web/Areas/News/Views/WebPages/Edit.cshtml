@@ -1,0 +1,294 @@
+﻿@model Adapting.News.Models.WebPageFormViewModel
+           
+@using Adapting.Common.Culture;
+@using System.Threading;
+@using Adapting.Core.Contents;
+@using Adapting.Core.Web.Extensions;
+@using Adapting.Network.Web.Helpers;
+@using Adapting.Core.Web.Settings;
+@using Microsoft.Web.Mvc;
+@using System.Web.Mvc.Html;
+@using Adapting.News;
+@using Adapting.News.Domain;
+@using Adapting.Core.Web.Helpers;
+@using System.Configuration;
+
+@{
+    Layout = "~/Views/Shared/_ThreeColumn.cshtml";
+}
+
+@{
+    var EditorHtml = "TinyMce";
+    if (!string.IsNullOrEmpty(ConfigurationManager.AppSettings["HtmlEditor"]) && ConfigurationManager.AppSettings["HtmlEditor"].ToLower() == "ckeditor4")
+    {
+        EditorHtml = "CkEditor4";
+    }
+
+    if (!string.IsNullOrEmpty(ConfigurationManager.AppSettings["HtmlEditor"]) && ConfigurationManager.AppSettings["HtmlEditor"].ToLower() == "classicckeditor5")
+    {
+        EditorHtml = "ClassicCkEditor5";
+    }
+}
+
+@section Head{
+    @Html.Include().Scripts(new[] { "EditFunctions.js", "PopupLib.js", "ListFunctions.js", "Tabfunctions.js", "ListElementsFunctions.js", "GalleryFunctions.js", "SwfUploadFunctions.js", "DownloadsFunctions.js", "tiny_mce_popup.js", "ckeditor.js" }).Join().Compress().Render()
+    
+    <script type="text/javascript">
+        const EditorHtml = "@EditorHtml";
+
+        function RestoreBackup(action) {
+            $("#form").attr("action", action);
+            $("#form").submit();
+        }
+
+        function SaveAndPreview() {
+            $("#Preview").val(true);
+        }
+
+        function updateHtmlArea(dialog, isFile) {
+            var obj = $(dialog).find("#Gallery-picker-target-list > .row");
+
+            if (obj.length == 0) {
+
+                alert("Seleccione una imagen");
+
+                return false;
+            }
+
+            var selected = obj[0];
+
+            var id = selected.id.substr(selected.id.indexOf('_') + 1, selected.id.length - selected.id.indexOf('_') - 1);
+
+            var htmlAreaIdSelected = $("#selectedhtmlAreaTab").val();
+
+            var arr = htmlAreaIdSelected.split('_');
+
+            var htmlAreaId = arr[1];
+
+            if (!isFile) {
+                var url = AppConfig.baseUrl + "Core/File/GetFile/" + id + "?repository=Downloads";
+
+                var htmlImage = $(dialog).find("#" + id);
+
+                var imgHtml = '<img title="' + htmlImage[0].alt + '" mce_src="' + url + '" src="' + url + '" alt="' + htmlImage[0].alt + '">';
+
+                tinyMCE.getInstanceById(htmlAreaId).execCommand('mceInsertContent', false, imgHtml);
+            }
+            else {
+
+                var urlFile = AppConfig.baseUrl + "Core/Downloads/GetDownloadFileLink/" + id;
+
+                $.get(urlFile, function (data) {
+                    if (EditorHtml == "CkEditor4") {
+                        CKEDITOR.instances['es-ES-body'].insertHtml(data)
+                    }
+                    if (EditorHtml == "ClassicCkEditor5") {
+                        const ckE5 = new ClassicEditor();
+
+                        const fragmento = ckE5.data.processor.toView(data);
+                        const model = ckE5.data.toModel(fragmento);
+                        ckE5.model.insertContent(model, ckE5.model.document.selection);
+                        
+                    }
+                    if (EditorHtml == "TinyMce") {
+                        tinyMCE.getInstanceById(htmlAreaId).execCommand('mceInsertContent', false, data);
+                    }
+                });
+            }
+            $(dialog).dialog('close');
+
+            return true;
+        }
+    </script>
+}
+
+
+@section LocationWrapper{
+    @{Html.RenderPartial("News", "WebPageHeader", Model.Item);}
+}
+
+
+@using (Html.BeginForm("Save", ViewContext.RouteData.GetRequiredString("controller"), FormMethod.Post, new { id = "form", name = "form", enctype = "multipart/form-data" }))
+{
+    @Html.Hidden("selectedhtmlAreaTab")
+    @Html.HiddenFor(x => x.Id)    
+    @Html.Hidden("Preview",false)    
+    @Html.Hidden("SiteViewUrl", Model.SiteViewUrl)   
+   
+       
+    //@Html.CustomFieldTabs(Model.Item.EntityType, Model.Item, true)
+    @Html.EntityTabs(Model.Item.EntityType, Model.Item, true, "BasicData", "Metadata", "SeoData")
+
+    if (!Model.IsNew())
+    {
+    @Html.Tabs(Model.RigthTabsActions, "tabs1")
+    }
+    
+    <div id="tabBasicData" class="tab-content">
+        <table class="grid">
+            @if (NewsSettings.Current.HasWebPageTypes)
+            {
+                <tr>
+                    <td class="tcolumna1">
+                        @Html.Label(Model.Item, "WebPageType", Html.Resource("News, WebPageType")):
+                    </td>
+                    <td class="tcolumna2">
+                        @if (Model.Item.EntityType == null)
+                        {
+                            @Html.DropDownList("webPageType", new SelectList(Model.AllWebPageTypes, "Id", "Name.SingleString", Model.Item.EntityType == null ? "" : Model.Item.EntityType.Id.ToString()), Html.Resource("Core, SelectEntity", Html.Resource("Core, Type").ToLower()), new { onchange = string.Format("ChangeType(this.id,'{0}');", Url.Action("SelectWebPageType")) })
+                            @Html.ValidationMessage("webPageType")
+                        }
+                        else
+                        {
+                            @Html.ShowImage(Model.Item.EntityType.Image, FileRepository.ImageTypeRepository, Model.Item.EntityType.Name.SingleString, new Guid(WebPageType.DefaultWebPageTypeImageId))
+                            @Model.Item.EntityType.Name.SingleString
+                            @Html.Hidden("webPageType", Model.Item.EntityType.Id)
+                        }
+                    </td>
+                </tr>
+            }
+            else
+            {
+                @Html.Hidden("webPageType", Model.Item.EntityType.Id)
+            }
+            @if (Model.Item.EntityType != null)
+            {
+                if (!Model.IsNew())
+                {
+                    <tr>
+                        <td class="tcolumna1">@Html.Label(Model.Item, "Alias", Html.Resource("News, Alias")):
+                        </td>
+                        <td class="tcolumna2">
+                            @if (Model.IsCodeEditable)
+                            { 
+                                @Html.UniqueCodeTextbox("code", Model.Item.Code, Url.Action("IsCodeAvailable", "WebPages", new { oldCode = Model.Item.Code ?? "" }))
+                                @Html.ValidationMessage("code")
+                            }
+                            else
+                            {
+                                @Model.Item.Code
+                                @Html.Hidden("code", Model.Item.Code)
+                            }
+                        </td>
+                    </tr>
+                }
+                else
+                { 
+                    @Html.Hidden("code", "ProvisionalCodeWebPage")
+                }
+                <tr>
+                    <td class="tcolumna1">
+                        @Html.Label(Model.Categories, "Name", Html.Resource("News, WebPageCategory"))*
+                    </td>
+                    <td class="tcolumna2">
+                        @Html.DropDownList("category", new SelectList(Model.Categories, "Id", "Name", Model.Item.Parent != null ? Model.Item.Parent.Id.ToString() : string.Empty), "Seleccione una categoría")
+                        <br />
+                        @Html.ValidationMessage("category")
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td class="tcolumna1">@Html.Label(Model.Item, "Title", Html.Resource("News, Title")):
+                    </td>
+                    <td class="tcolumna2">
+                        @{ Html.RenderAction("CreateLocalizationPopup", "Dialogs", new { area = "Network", labelName = "title", value = Model.Item.Title ?? new CultureString(Thread.CurrentThread.CurrentCulture.Name, ""), cultures = GlobalSettings.Current.AvailableCultures, hideOtherCultures = false });}
+                        @Html.ValidationMessage("title")
+                    </td>
+                </tr>
+                <tr>
+                    <td class="tcolumna1">
+                        @Html.Label(Model.Item, "Banner", Html.Resource("News, Banner")):
+                    </td>
+                    <td class="tcolumna2">
+                        @if (Model.Item.Banner != null)
+                        {
+                            @Html.ShowImageWithDeleteLink(Model.Item.Banner.Id, NewsModule.WebPageBannersRepository,
+                                                                "WebPages", "DeleteWebPageBanner", Model.Item.Id.ToString(),
+                                                                " " + Html.Resource("Core, DeletePhoto"), Model.Item.Code,
+                                                                "News",
+                                                                string.Empty)
+                        }
+                        <input type="file" id="banner" name="banner" value="@Model.Item.Banner" />
+                        (Máx. 300 kb)
+                        @Html.ValidationMessage("banner")
+                    </td>
+                </tr>
+                        if (NewsSettings.Current.HasWebPageWorkflow && Model.IsNew() && Model.InitialStates.Count() > 0)
+                        { 
+                    <tr>
+                        <td class="tcolumna1">
+                            @Html.Resource("Core, State") :
+                        </td>
+                        <td>
+                            @if (Model.InitialStates.Count() == 1)
+                            {
+                                @Model.InitialStates.ToList()[0].Text
+                                @Html.Hidden("state", Model.InitialStates.ToList()[0].Value)
+                            }
+                            else
+                            {
+                                @Html.DropDownList("state", Model.InitialStates)
+                            }
+                        </td>
+                    </tr>
+                        }
+                <tr><td colspan="2" class="tcolumna2"><strong>@Html.Label(Model.Item, "Body", Html.Resource("News, PageWebBody")):</strong></td></tr>
+				<tr>
+                    
+                    <td colspan="2" class="tcolumna2">
+                        @Html.LocalizedContent("body", Model.Item.Body, GlobalSettings.Current.AvailableCultures, true, true)
+                        @Html.ValidationMessage("body")
+                    </td>
+                </tr> 
+            }
+        </table>
+    </div> 
+    
+            //@Html.CustomFields(Model.Item.EntityType, Model.Item, true)
+    @Html.DrawEntityFields(Model.Item, true)
+
+    <div id="Caccionesficha">
+        @Html.AntiForgeryToken()
+        @Html.Hidden("actionToRedirect", "")
+        
+        @if (Model.Item.EntityType != null)
+        {
+            @Html.Button("saveCloseButton", Html.Resource("Core, Save"), HtmlButtonType.Submit, string.Format("javaScript:saveCloseMethod(\'{0}\');", Url.Action("List")))
+            @Html.SubmitButton("saveButton", Html.Resource("Core, SaveAndContinue"))
+            
+            if (!Model.IsNew())
+             {
+                 @Html.Button("restoreBackup", Html.Resource("News, RestoreBackUp"), HtmlButtonType.Button, string.Format("RestoreBackup('{0}')", Url.Action("Restore", "WebPages", new {Id = Model.Item.Id})))
+             }
+            
+             @Html.ActionLink(Html.Resource("Core,Cancel"), "List", "WebPages")
+            
+            <br/>
+            <br/>
+        
+            @Html.Resource("Core, SaveAndPreview")
+            @Html.DropDownList("siteView", new SelectList(Model.SiteViews, "Id", "Name", Model.SiteView))
+            @Html.Button("saveAndViewButton", Html.Resource("Core, Accept"), HtmlButtonType.Submit, "javaScript:SaveAndPreview();", new { id = "saveAndViewButton", Class = "saveAndViewButton" })
+        }
+        
+         @if (Model.Preview && ViewData.ModelState.IsValid)
+         {
+            <script type="text/javascript">
+                $(document).ready(function () {
+                    window.open($("#SiteViewUrl").val());
+                });
+            </script>
+         }
+    </div>
+}
+
+<div id="PopupGallery" title="Seleccione una imagen">
+</div>
+
+<div id="PopupDowloads" title="Seleccione un fichero">
+</div>
+
+@section OtherActionsContent {
+    @Html.DrawRelatedActionBox(Model.RelatedActions)
+} 
+

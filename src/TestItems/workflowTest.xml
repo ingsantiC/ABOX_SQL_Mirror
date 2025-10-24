@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<workflow xmlns="urn:workflow-configuration">
+	<states>
+      <state name="Pending" initial="true"/>
+      <state name="Approved" initial="true"/>
+      <state name="Archived">
+        <role code="__SUP__" entity="role">
+          <permission>View</permission>    
+        </role>
+      </state>
+		  <state name="Rejected" />
+      <state name="Record" />
+      <state name="state1" />
+      <state name="state2" />    
+      <state name="state3" />
+  </states>
+	<transitions>    
+		<transition name="Approve">
+			<initialState>Pending</initialState>
+			<finalState>Approved</finalState>
+      <roles>
+        <role entity="role">__REG__</role>
+      </roles>
+      <guard type="TestTrue" />
+			<actions>
+				<action type="ShowMessage">
+						<param name="message">Ejecutada acción 1 de la transición Aprovar. </param>
+				</action>				
+			</actions>
+		</transition>
+		<transition name="Archive">
+			<initialState>Approved</initialState>
+			<finalState>Archived</finalState>
+      <roles>
+        <role>__PART__</role>
+        <role>__ADM__</role>
+        <role>__SUP__</role>
+        <role entity="user">psoler</role>
+        <role entity="organization">org1</role>
+      </roles>
+      <guard type="TestTrue" />
+			<actions>
+				<action type="ShowMessage">
+						<param name="message">Documento archivado! (Message from xml)!</param>
+				</action>
+			</actions>
+		</transition>
+    <transition name="Reject">
+      <initialState>Pending</initialState>
+      <finalState>Rejected</finalState>
+      <roles>
+        <role>__ADM__</role>
+      </roles>
+      <guard type="TestTrue" />
+      <actions>
+        <action type="ShowMessage">
+            <param name="message">Documento rechazado! (Message from xml)</param>
+        </action>
+      </actions>
+    </transition>
+    <transition name="ToRecord">
+      <initialState>Archived</initialState>
+      <finalState>Record</finalState>
+      <guard type="TestTrue" />
+      <actions>
+        <action type="ShowMessage">
+            <param name="message">Record creado! (Message from xml)</param>
+        </action>
+      </actions>
+    </transition>
+    <transition name="TransitionGuardFails">
+      <initialState>state1</initialState>
+      <finalState>state2</finalState>
+      <guard type="TestFalse" />
+    </transition>
+    <transition name="TransitionGuardPass">
+      <initialState>state2</initialState>
+      <finalState>state3</finalState>
+      <guard type="TestTrue" />
+    </transition>
+  </transitions>
+</workflow>

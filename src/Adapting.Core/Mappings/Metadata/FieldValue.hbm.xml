@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.2" assembly="Adapting.Core" namespace="Adapting.Core.Metadata">
+  <class name="FieldValue" table="FieldValues">
+    <id name="Id" column="id">
+      <generator class="native" />
+    </id>
+    
+    <property name="Value" column="value" not-null="true"/>
+
+    <many-to-one class="Field" name="Field" column="fieldId" />
+    <!--<many-to-one class="Schema" name="Schema" column="schemaId" />-->
+
+    <!--<many-to-one class="Adapting.Network.Core.Membership.User, Adapting.Network.Core" name="User" column="userId" />
+    <many-to-one class="Adapting.Network.Core.Membership.Organization, Adapting.Network.Core" name="Organization" column="organizationId" />-->
+    
+    <!--<any name="Entity" meta-type="System.String" id-type="System.Int32">
+      <meta-value class="Adapting.Network.Core.Membership.User, Adapting.Network.Core" value="user" />      
+      <meta-value class="Adapting.Network.Core.Membership.Organization, Adapting.Network.Core" value="organization" />
+      <column name="entityType" />
+      <column name="entityId" />
+    </any>-->
+  </class>
+</hibernate-mapping>

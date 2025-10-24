@@ -1,0 +1,139 @@
+﻿@using Adapting.Core.Web.Extensions
+@using Microsoft.Web.Mvc
+@using Adapting.Network.Web.Helpers
+@using System.Threading
+@using Adapting.Common.Culture
+@using Adapting.Common.Messaging
+@model Adapting.Network.Models.Forms.FormFieldFormViewModel
+
+@{
+    Layout = "~/Views/Shared/_ThreeColumn.cshtml";
+}
+
+@section Head{
+    @Html.Include().Scripts(new[] { "jquery.bgiframe.min.js", "EditFunctions.js", "ListFunctions.js", "FieldsFunctions.js", "ui.datepicker-es.js", "PopupLib.js", "TabFunctions.js" }).Join().Compress().Render()
+    
+     <script type="text/javascript">
+         function isValidCode(inputId, validationUrl) {
+             $.ajax({
+                 url: validationUrl,
+                 type: 'post',
+                 dataType: "json",
+                 data: 'fieldCode=' + $("#" + inputId).val() + '&formCode=' + $("#formCode").val(),
+                 success: function (data) {
+                     $("#" + inputId).removeClass("input-validation-error");
+                     $("#errorMsg").remove();
+                     if (!data) {
+                         $("#" + inputId).addClass("input-validation-error");
+                         var errorCode = "<span class=\"field-validation-error\" id=\"errorMsg\">Ya existe un campo con el mismo código en el formulario</span>";
+                         $(errorCode).insertAfter("#" + inputId);
+                     }
+                 }
+             });
+         }
+     </script>
+}
+
+        @using (Html.BeginForm("Save", "FormFields", new { }, FormMethod.Post, new { id = "form", name = "form" }))
+        {
+        
+    @Html.Tabs(Model.LeftTabsActions,"tabs")
+    @Html.Tabs(Model.RigthTabsActions,"tabs1")
+    @Html.HiddenFor(x => x.Id)
+    @Html.Hidden("formId",Model.Item.Form.Id)
+    @Html.Hidden("formCode",Model.Item.Form.Code)
+    <div id="tabBasicData" class="tab-content">
+        <table class="grid">
+            <tr>
+                <td class="tcolumna1">
+                    @Html.Resource("Core, Type")*:
+                </td>
+                <td class="tcolumna2">
+                    @if (Model.Item.Id == Guid.Empty && Model.Item.Type==null)
+                    {
+                        @Html.DropDownList("type", Model.Types, Html.Resource("Core, SelectEntity", Html.Resource("Core, Type").ToLower()),new {onchange=string.Format("ChangeType(this.id,'{0}');",Url.Action("ChangeFormFieldType"))})
+                        @Html.ValidationMessage("type")
+                    }
+                    else
+                    {
+                        @Html.Resource("Core, " + Model.Item.Type)
+                        @Html.Hidden("type", Model.Item.Type)
+                    }
+                </td>
+            </tr>
+            @if (Model.Item.Type != null)
+               { 
+            <tr>
+                <td class="tcolumna1" style="width: 100px;">
+                    @Html.Resource("Core, Name")
+                    *:
+                </td>
+                <td class="tcolumna2">
+                    @{Html.RenderAction("CreateLocalizationPopup", "Dialogs", new { area = "Network", labelName = "name", value = Model.Item.Name ?? new CultureString(Thread.CurrentThread.CurrentCulture.Name, ""), cultures = Model.Cultures, hideOtherCultures = false });}
+                    @Html.ValidationMessage("name")
+                </td>
+            </tr>
+            <tr>
+                <td class="tcolumna1">
+                    @Html.Resource("Core, Code")
+                    *:
+                </td>
+                <td class="tcolumna2">
+                    @Html.UniqueCodeTextbox("code", Model.Item.Code, Url.Action("IsCodeAvailable"), new { size = "106" })
+                    @Html.HelpTooltip("CodeFormHelp", 0)
+                    @Html.ValidationMessage("code")
+                </td>
+            </tr>
+            <tr>
+                <td class="tcolumna1" style="width: 100px;">
+                    @Html.Resource("Core, Compulsory"):
+                </td>
+                <td class="tcolumna2">
+                    @Html.CheckBox("compulsory",Model.Item.Compulsory)
+                    @Html.ValidationMessage("compulsory")
+                </td>
+            </tr>
+            <tr>
+                <td class="tcolumna1">
+                    @Html.Resource("Document, FormFieldHelp"):
+                    @Html.HelpTooltip(Html.Resource("Document, HelpFormFieldHelp"), 0, false, "HelpFormFieldHelp", Html.Resource("Document, HelpFormFieldHelp"))
+                </td>
+                <td class="tcolumna2">
+                    @Html.LocalizedContent("description", Model.Item.Description, Model.Cultures)
+                </td>
+            </tr>
+            }
+        </table>
+        @switch (Model.Item.Type)
+            {
+                case TemplateFieldType.Check:
+                case TemplateFieldType.Radio:
+                case TemplateFieldType.DropDownList:
+                    Html.RenderPartial("ListFormField", Model);
+                    break;
+                case TemplateFieldType.Memo:
+                case TemplateFieldType.Text:
+                    Html.RenderPartial("TextFormField", Model);
+                    break;
+                case TemplateFieldType.Date:
+                    Html.RenderPartial("DateFormField", Model);
+                    break;
+                case TemplateFieldType.Coin:
+                case TemplateFieldType.Decimal:
+                    Html.RenderPartial("DecimalFormField", Model);
+                    break;
+                case TemplateFieldType.Int:
+                    Html.RenderPartial("IntFormField", Model);
+                    break;
+            }       
+    </div>
+    <!-- Fin #tabBasicData -->
+    <div id="Caccionesficha">
+        @Html.AntiForgeryToken()
+        @Html.Hidden("actionToRedirect", "")
+        @Html.Hidden("params", "")
+        @Html.Button("saveCloseButton", Html.Resource("Core, Save"), HtmlButtonType.Submit,"saveCloseMethod(\'" + Url.Action("List", "FormFields", new {formId=Model.Item.Form.Id }) + "')")
+        @Html.SubmitButton("saveButton", Html.Resource("Core, SaveAndContinue"))
+        @Html.ActionLink(Html.Resource("Core, Cancel"), "List", "FormFields", new {formId= Model.Item.Form.Id }, null)
+    </div>
+    } 

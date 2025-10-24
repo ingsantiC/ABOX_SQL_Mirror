@@ -1,0 +1,155 @@
+﻿@{
+    Layout = "~/Views/Shared/_ThreeColumn.cshtml";
+}
+
+@using Adapting.Core.Web.Extensions;
+@using Adapting.Archivo.Helpers;
+@using Adapting.Network.Web.Helpers;
+@using Adapting.Common.Util;
+@using Adapting.Document.Domain;
+@using Adapting.Core.Web.Extensions;
+@using Adapting.Core.Contents;
+@using Adapting.Document;
+@using Adapting.Document.Helpers;
+@using MvcContrib;
+@using MvcContrib.UI.Grid;
+@using MvcContrib.Pagination;
+@using Adapting.Archivo.Models;
+@using Microsoft.Web.Mvc;
+@model Adapting.Archivo.Models.ContainerFormViewModel
+
+@section Head {
+    @Html.AddScript(Url.Content("~/Content/JavaScript/jquery-ui-treeview.js"),
+    Url.Content("~/Content/JavaScript/jquery.treeview.async.js"),
+    Url.Content("~/Content/JavaScript/ListFunctions.js"),
+    Url.Content("~/Content/JavaScript/ContainersFunctions.js"),
+    Url.Content("~/Content/JavaScript/PopupSelectContainerLib.js"),
+    Url.Content("~/Content/JavaScript/TabFunctions.js"),
+    Url.Content("~/Content/JavaScript/BrowserContainerLib.js"),
+    Url.Content("~/Content/JavaScript/CheckAllBrowser.js"))
+}
+
+@section LocationWrapper
+{
+    <script type="text/javascript">
+        $(document).ready(function () {
+            var a = $('#Cmenu1>div[class=Cacciones]:has([id=Cacciones-acciones])').find('a[href*="/Containers/CreateLabel"]');
+            a.click(function (e) {
+                e.preventDefault();
+                $("#popupLabelOptions").dialog("open");
+                document.getElementById('ui-dialog-title-popupLabelOptions').innerHTML = 'Etiqueta nuevo radicado';
+            });
+        });
+    </script>
+    <div id="Ubicacion">
+
+    </div>
+    @{
+        Html.RenderPartial("Archivo", "ContainerHeader", Model.Item);
+    }
+}
+
+@Html.Tabs(Model.LeftTabsActions, "tabs")
+@Html.Tabs(Model.RigthTabsActions, "tabs1")
+
+<div id="tabBasicData" class="tab-content" style="overflow:hidden">
+    @using (Html.BeginForm("MultipleDelete", "Containers", FormMethod.Post, new { id = "form" }))
+    {
+        @Html.Hidden("currentContainer", Model.Item.Code)
+        @Html.Hidden("destinationContainer")
+        @Html.Hidden("CodeBorrow")
+
+        if (Model.ResultContents.Any())
+        {
+            <div id="documentListContent" class="ListContent">
+                <div class="Caccioneslistado">
+                    @Html.DrawMultipleActions(Url, null, Model.DropDownActions, 1, "Caccionesmultiples")
+                </div>
+                @{
+                    var containerViewModel = new ContainerViewModel();
+                }
+                @Html.ExtendedPager(Model.ResultContents.AsPagination(Model.StaticPageInfo.Page),
+                Html.Resource("Core, CaseFolders"), true, false, "document")
+                @{
+                    Html.Grid(Model.ResultContents.AsPagination(Model.StaticPageInfo.Page, Model.StaticPageInfo.PageSize))
+                        .Columns(column =>
+                        {
+                            column.For(p => Html.CheckThis(p.Id)).Named(Html.CheckAll("documentListContent")).DoNotEncode()
+                                 .HeaderAttributes(new Hash(Class => "tcolumnapeq", scope => "col"));
+
+                            column.For(p => p.Entity.Equals("Folder")
+                                 ? Html.Image("~/Content/Images/folder.gif")
+                                 : Html.Image("~/Content/Images/file.gif"))
+                            .HeaderAttributes(new Hash(Class => "tcolumnapeq", scope => "col")).Encode(false).Named("");
+
+                            column.For(
+                                p =>
+                                 p.IsInactive ? Html.ActionLink(p.Title, "SearchFromCasefolder", "Compress", new { code = p.Code, area = "Document" }, new { })
+                                : (p.Entity.Equals("CaseFolder") ?
+                                    Html.ActionLink(p.Title, "CombinedContents", "CaseFolders", new { Id = p.Code, area = "Document" }, new { })
+                                    : Html.ActionLink(p.Title, "show", "Folders", new { Id = p.Code, area = "Document" }, new { }))
+                                ).
+                                Encode(false).Named(Html.OrderbyLink<ArchiveViewerEntity>(Html.Resource("Core, Title"),
+                                                                               x =>
+                                                                               HttpUtility.HtmlDecode(x.Title.ToString())));
+                            column.For(p => p.Code).Named(Html.Resource("Core, Code"));
+                            column.For(p => p.IsInactive ? Html.Image("~/Content/Images/Compress.png", "Compactado") : null)
+                            .HeaderAttributes(new Hash(Class => "tcolumnapeq", scope => "col")).Encode(false).Named("");
+
+                            column.For(p => p.TypeTitle).Named(Html.Resource("Core, EntityType"));
+                            column.For(
+                             p =>
+                             (p.FolderParentEntity.Equals("Folder"))
+                                 ? Html.Image("~/Content/Images/folder.gif")
+                                 : Html.Image("~/Content/Images/file.gif")).HeaderAttributes(
+                                     new Hash(style => "width:3%")).Encode(false).Named("");
+
+                            //column.For(
+                            // p =>
+                            // Html.EditViewLink(HttpUtility.HtmlDecode(p.FolderParentTitle), "Show", "Edit",
+                            //                   (p.FolderParentEntity.Equals("CaseFolder"))
+                            //                       ? "../Document/CaseFolders"
+                            //                       : "../Document/Folders", new { Id = p.FolderParentCode })).Encode(false).
+                            // Named(Html.OrderbyLink<ArchiveViewerEntity>(Html.Resource("Archivo, FolderCaseFolder"),
+                            //                                  x => HttpUtility.HtmlDecode(x.FolderParentTitle)));
+                            column.For(
+                                p => p.IsInactive ? Html.ActionLink(p.FolderParentTitle, "SearchFromCasefolder", "Compress", new { code = p.FolderParentCode, area = "Document" }, new { })
+                                : (p.FolderParentEntity.Equals("CaseFolder") ?
+                                    Html.ActionLink(p.FolderParentTitle, "CombinedContents", "CaseFolders", new { Id = p.FolderParentCode, area = "Document" }, new { })
+                                    : Html.ActionLink(p.FolderParentTitle, "show", "Folders", new { Id = p.FolderParentCode, area = "Document" }, new { }))
+                            ).Encode(false).Named(Html.OrderbyLink<ArchiveViewerEntity>(Html.Resource("Archivo, FolderCaseFolder"), x => HttpUtility.HtmlDecode(x.FolderParentTitle)));
+
+                            column.For(p => p.EntidadProductora).Named(Html.Resource("Archivo, EntidadProductora"));
+                            column.For(p => Html.Resource("Workflow, " + p.WorkflowState).SanitizeWorkflow()).Named(
+                             Html.Resource("Core, state"));
+                            column.For(p => p.DateModified).Named(Html.Resource("Core, date"));
+                            column.For(p => Html.GetNameSoporte(p.Id).ToString().Equals("Papel") ? Html.Image("~/Content/Images/copy.png") : Html.Image("~/Content/Images/caja_cerrada.png")).Named("Soporte");
+                        })
+                        .Empty(Html.Resource("Document, NoEntityFound", "Expedietnes"))
+                        .Render();
+                }
+                @Html.ExtendedPager(Model.ResultContents.AsPagination(Model.StaticPageInfo.Page),
+                Html.Resource("Core, CaseFolders"), false, false, "document")
+            </div>
+        }
+        else
+        {
+            <div style="padding: 1em;">
+                @Html.Resource("Document, NoEntityFound", Html.Resource("Core, CaseFolders"))
+            </div>
+
+        }
+    }
+    <div id="PopupBorrowSingleSelection" title="Seleccione un servicio">
+    </div>
+    <div id="PopupContainerSelection" title="Seleccione un contenedor">
+    </div>
+    <div id="PopupContainerDocsSelection" title="Seleccione un contenedor">
+    </div>
+    <div id="PopupFolderCopySelection" title="Seleccione una carpeta">
+    </div>
+</div>
+
+@section OtherActionsContent {
+    @Html.DrawRelatedActionBox(Model.RelatedActions)
+}

@@ -1,0 +1,160 @@
+﻿@model Adapting.Network.Models.TagModel
+@using Adapting.Core.Web.Extensions
+@using Microsoft.Web.Mvc
+@using Adapting.Core.Contents
+@{   
+    Layout = "~/Views/Shared/_ThreeColumn.cshtml";
+}
+@section Head{
+    @Html.Include().Scripts(new[] { "PopupLib.js", "ListFunctions.js" }).Join().Compress().Render()
+
+    <script type="text/javascript">
+
+        function DownloadFile(selected) {
+            if (selected == "true" && ($("#ListContent input:checkbox").length == 0 || $("#ListContent input:checkbox:checked").length == 0)) {
+                alert("No ha seleccionado ninguna entidad");
+                return;
+            }
+
+            if (selected == "false" && $("#form input:checkbox").length == 0) {
+                alert("No existen entidades con el filtro seleccionado");
+                return;
+            }           
+            
+            $("#selected").val(selected);
+
+            var exportUrl = '@Url.Action("MultipleLabeled","Tags", new{area="network"})';
+
+            $("#form").attr("action", exportUrl);
+
+            $("#form").submit();
+
+            var url = '@Url.Action("AdvancedLabeled","Tags", new{area="network"})';
+
+            $("#form").attr("action", url);
+            
+            $(":submit").attr("disabled", false);
+            $(":button").attr("disabled", false);
+        }
+
+        function UndoLabeled(selected) {
+
+            if (selected == "true" && ($("#ListContent input:checkbox").length == 0 || $("#ListContent input:checkbox:checked").length == 0)) {
+                alert("No ha seleccionado ninguna entidad");
+                return;
+            }
+
+            if (selected == "false" && $("#form input:checkbox").length == 0) {
+                alert("No existen entidades con el filtro seleccionado");
+                return;
+            }
+            
+            $("#selected").val(selected);
+
+            var exportUrl = '@Url.Action("MultipleUndoLabeled","Tags", new{area="network"})';
+
+            $("#form").attr("action", exportUrl);
+
+            $("#form").submit();
+
+            var url = '@Url.Action("AdvancedLabeled","Tags", new{area="network"})';
+
+            $("#form").attr("action", url);
+
+            $(":submit").attr("disabled", false);
+            $(":button").attr("disabled", false);
+        }
+
+
+        $(document).ready(function () {
+            $("#entity").live("change", function () {
+                $("#form").attr('action', '@Url.Action("InitLabeled","Tags")');
+                $("#form").submit();
+            });
+
+            var file = $("#fileId").val();
+
+            if (file.length != 0) {
+
+                //var url = '@Url.Action("GetFile","File", new {area="Network"})';
+                //                $.ajax({
+                //                    url: url,
+                //                    type: 'post',
+                //                    dataType: "json",
+                //                    data: 'id=' + file + '&repository=@FileRepository.TempRepository',
+                //                    success: function (data) {
+                //                    }
+                //                });
+
+                var url = AppConfig.baseUrl + "Core/File/GetFile/" + file + "?repository=@FileRepository.TempRepository";
+                window.open(url,'_self');
+
+            }
+        });
+    </script>
+}
+@using (Html.BeginForm("AdvancedLabeled", "Tags", FormMethod.Get, new { Id = "form" }))
+{
+            
+    @Html.Hidden("selected")
+    @Html.Hidden("fileId", Model.FileId)
+    <div>
+        <div id="Filtros">
+            <fieldset id="Filtroscampos1">
+                <table id="filterTable" class="grid">
+                    <tbody>
+                        <tr>
+                            <td class="tcolumna1">
+                                <label for="filterString">
+                                    @Html.Resource("Core, Entity")</label>
+                            </td>
+                            <td class="tcolumna2">
+                                @Html.DropDownList("entity", new SelectList(Model.Entities, "Key", "Value", Model.Entity != null ? Model.Entity.Name : string.Empty), Html.Resource("Core, SelectEntityF", Html.Resource("Core, Entity")))
+                                @Html.ValidationMessage("entity")
+                            </td>
+                        </tr>
+                     @if (Model.Entity != null)
+                     {
+                        <tr>
+                            <td class="tcolumna1">
+                             <label for="filterString">
+                                    @Html.Resource("Core, Labeled")</label>
+                            </td>
+                            <td class="tcolumna2">
+                                @Html.CheckBox("isLabeled", Model.IsLabeled)
+                            </td>
+                        </tr>
+                         <tr>
+                             <td class="tcolumna1">
+                                 @Html.Resource("Core, DateCreated")
+                             </td>
+                             <td class="tcolumna2">
+                                 @Html.DatePicker("InitDate", Model.InitDate == null ? null : Model.InitDate)
+                                 @Html.Resource("Core, To")
+                                 @Html.DatePicker("EndDate", Model.EndDate == null ? null : Model.EndDate)
+                             </td>
+                         </tr>
+                          <tr>
+                            <td class="tcolumna1">
+                                @Html.Resource("Core, DateLabeled")
+                            </td>
+                            <td class="tcolumna2">
+                                @Html.DatePicker("InitLabeledDate", Model.InitLabeledDate == null ? null : Model.InitLabeledDate)
+                                @Html.Resource("Core, To")
+                                @Html.DatePicker("EndLabeledDate", Model.EndLabeledDate == null ? null : Model.EndLabeledDate)
+                            </td>
+                        </tr>
+                    
+                         Html.RenderPartial(string.Format("{0}Filter", Model.Entity.Name), Model.FilterTag);
+                     }
+                    </tbody>
+                </table>
+                @Html.SubmitButton("SearchButton", Html.Resource("Core, Search"))
+            </fieldset>
+        </div>
+        @if (Model.Entity != null)
+        {
+            Html.RenderPartial(string.Format("{0}List", Model.Entity.Name), Model);
+        }
+    </div>
+}

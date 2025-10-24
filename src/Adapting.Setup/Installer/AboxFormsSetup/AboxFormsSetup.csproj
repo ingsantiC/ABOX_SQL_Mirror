@@ -1,0 +1,323 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">x86</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{AA331825-C41B-4237-88D4-7489B46B79EF}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>AboxFormsSetup</RootNamespace>
+    <AssemblyName>AboxFormsSetup</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+    <TargetFrameworkProfile />
+	<SonarQubeExclude>true</SonarQubeExclude>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x86' ">
+    <PlatformTarget>x86</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|x86' ">
+    <PlatformTarget>x86</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|AnyCPU'">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <OutputPath>bin\Debug\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|AnyCPU'">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <OutputPath>bin\Release\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <PlatformTarget>x64</PlatformTarget>
+    <OutputPath>bin\x64\Debug\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <PlatformTarget>x64</PlatformTarget>
+    <OutputPath>bin\x64\Release\</OutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.Web.Administration, Version=7.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Windows\System32\inetsrv\Microsoft.Web.Administration.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Configuration.Install" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Management" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AboxSetup.cs" />
+    <Compile Include="ConfigureIISForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ConfigureIISForm.designer.cs">
+      <DependentUpon>ConfigureIISForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ConfigureSQLServerForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ConfigureSQLServerForm.designer.cs">
+      <DependentUpon>ConfigureSQLServerForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="LoadExampleDataForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="LoadExampleDataForm.Designer.cs">
+      <DependentUpon>LoadExampleDataForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Installer.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Installer.Designer.cs">
+      <DependentUpon>Installer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InstallException.cs" />
+    <Compile Include="Logger.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="SetupFileExtensions.cs" />
+    <Compile Include="SummaryForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SummaryForm.Designer.cs">
+      <DependentUpon>SummaryForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ThemesForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ThemesForm.Designer.cs">
+      <DependentUpon>ThemesForm.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="ConfigureIISForm.resx">
+      <DependentUpon>ConfigureIISForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ConfigureSQLServerForm.resx">
+      <DependentUpon>ConfigureSQLServerForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="LoadExampleDataForm.resx">
+      <DependentUpon>LoadExampleDataForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <EmbeddedResource Include="SummaryForm.resx">
+      <DependentUpon>SummaryForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ThemesForm.resx">
+      <DependentUpon>ThemesForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <None Include="app.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="..\..\..\..\scripts\B01-LoadBasicCoreData.sql">
+      <Link>Scripts\Basic Data\B01-LoadBasicCoreData.sql</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\..\..\..\scripts\B10-LoadBasicCMSData.sql">
+      <Link>Scripts\Basic Data\B10-LoadBasicCMSData.sql</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\..\..\..\scripts\B20-LoadBasicDocumentData.sql">
+      <Link>Scripts\Basic Data\B20-LoadBasicDocumentData.sql</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\..\..\..\scripts\B30-LoadBasicMailingData.sql">
+      <Link>Scripts\Basic Data\B30-LoadBasicMailingData.sql</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\..\..\..\scripts\C01-SchemaNetwork.sql">
+      <Link>Scripts\Create Tables\C01-SchemaNetwork.sql</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\..\..\..\scripts\C02-SchemaCMS.sql">
+      <Link>Scripts\Create Tables\C02-SchemaCMS.sql</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\..\..\..\scripts\C03-SchemaDocument.sql">
+      <Link>Scripts\Create Tables\C03-SchemaDocument.sql</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\..\..\..\scripts\C04-SchemaMailing.sql">
+      <Link>Scripts\Create Tables\C04-SchemaMailing.sql</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\..\..\..\scripts\D01-SchemaNetwork.sql">
+      <Link>Scripts\Delete Tables\D01-SchemaNetwork.sql</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\..\..\..\scripts\D02-SchemaCMS.sql">
+      <Link>Scripts\Delete Tables\D02-SchemaCMS.sql</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\..\..\..\scripts\D03-SchemaDocument.sql">
+      <Link>Scripts\Delete Tables\D03-SchemaDocument.sql</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\..\..\..\scripts\D04-SchemaMailing.sql">
+      <Link>Scripts\Delete Tables\D04-SchemaMailing.sql</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\..\..\..\scripts\E01-loadDataWithExamples.sql">
+      <Link>Scripts\Example Data\E01-loadDataWithExamples.sql</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\..\..\..\scripts\E10-LoadCMSData.sql">
+      <Link>Scripts\Example Data\E10-LoadCMSData.sql</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\..\..\..\scripts\E20-loadDocumentData.sql">
+      <Link>Scripts\Example Data\E20-loadDocumentData.sql</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\..\..\..\scripts\E30-LoadMailingData.sql">
+      <Link>Scripts\Example Data\E30-LoadMailingData.sql</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\..\..\..\scripts\E99-loadDataTest.sql">
+      <Link>Scripts\Example Data\E99-loadDataTest.sql</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\Network\ImageTypes\doctype.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\Network\SiteViewLogos\e8f53c9f-d24e-4872-a56c-d7f1f10975db_404.gif">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\Network\UserPhotos\usuariox.gif">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\News\Banners\01.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\News\Banners\02.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\Templates\0479422a-f2a7-4c19-a607-5eeacbc5b0e8_BasicArticleTemplate.html" />
+    <Content Include="Data\Templates\07acd734-f685-42f2-bcec-909ec33f0eba_BasicEventTemplate.html" />
+    <Content Include="Data\Templates\0a6ff824-eb1d-4484-834b-e65dd4268828_MailingTemplateOneColumn.html" />
+    <Content Include="Data\Templates\1c490e47-efdd-4da9-9327-125047988225_Basic_List_Downloads.html" />
+    <Content Include="Data\Templates\1c490e47-efdd-4da9-9327-125047988225_Basic_List_Downloads_old.html" />
+    <Content Include="Data\Templates\27D40C07-AF86-43C5-A7DC-0BBF9464A7D6_BasicNotificationTemplate.html" />
+    <Content Include="Data\Templates\3e877df7-d994-4922-bebe-29595dac45cf_MailingTemplate.html" />
+    <Content Include="Data\Templates\8c336951-3a3d-468a-97fd-76607c908a79_Basic_List_Articles.html" />
+    <Content Include="Data\Templates\957b6c2b-f64a-4af3-a08c-a9cd7cff5112_Basic_List_Documents.html" />
+    <Content Include="Data\Templates\957b6c2b-f64a-4af3-a08c-a9cd7cff5112_Basic_List_Documents_old.html" />
+    <Content Include="Data\Templates\971D07B8-415A-484E-A9B3-7051FC451C24_BasicContactTemplate.html" />
+    <Content Include="Data\Templates\9d01f2fb-4a41-4f6f-b051-7d51656895be_MailingTemplateTwoColumn.html" />
+    <Content Include="Data\Templates\a15d9c83-c1c8-468d-8e86-fff9dee79025_Basic_Document_Template.html" />
+    <Content Include="Data\Templates\a15d9c83-c1c8-468d-8e86-fff9dee79025_Basic_Document_Template_old.html" />
+    <Content Include="Data\Templates\a7b9d528-f782-4b30-943e-9ff3761590cc_summaryNewsList.html" />
+    <Content Include="Data\Templates\a817a3fa-94b7-4b8e-90ac-50d347044e40_Basic_Details_Downloads.html" />
+    <Content Include="Data\Templates\a817a3fa-94b7-4b8e-90ac-50d347044e40_Basic_Details_Downloads_old.html" />
+    <Content Include="Data\Templates\af475da2-4868-40f6-9618-d90050f1f6fb_CaseFolderPresentation.html" />
+    <Content Include="Data\Templates\b3f12073-105b-42a2-ad0d-40177715b9a2_DocumentPresentationTemplate.html" />
+    <Content Include="Data\Templates\c3982761-f78c-43f8-86b2-abad9bfb5621_BasicWMTemplate.html" />
+    <Content Include="Data\Templates\d28dfae8-c649-435f-bcdd-e8647f94b523_newsPresentationTemplate.html" />
+    <Content Include="Data\Templates\e6f6f5ce-ab8f-4f8b-8d34-49068ff1d5b3_Basic_DetailList_Documents.html" />
+    <Content Include="Data\Workflow\47D9E6F0-363F-418A-B75F-8FB50FEF6F0C_workflowNewsBase.xml" />
+    <Content Include="Data\Workflow\64da157d-7158-469f-ab1c-2faf422fddc5_workflowBase.xml" />
+    <Content Include="Data\Workflow\D81135DD-7FE5-4CAC-90EA-6D68816C5DDD_workflowWebPages.xml" />
+    <Content Include="Data\Workflow\F19430D4-6B8E-4BA7-8C36-2E13C677D9EF_workflowExpedientes.xml" />
+    <Content Include="Scripts\createDb.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Scripts\createUserDb.sql">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <None Include="Resources\logo.png" />
+    <EmbeddedResource Include="log4net-config.xml" />
+    <None Include="Resources\help.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Data\Cert\" />
+    <Folder Include="Data\Document\" />
+    <Folder Include="Data\FormPhotos\" />
+    <Folder Include="Data\Network\CustomFiles\" />
+    <Folder Include="Data\News\ArticleImages\" />
+    <Folder Include="Data\Temp\" />
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include="Microsoft.Net.Client.3.5">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1 Client Profile</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Windows.Installer.3.1">
+      <Visible>False</Visible>
+      <ProductName>Windows Installer 3.1</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\CommonSetup\Adapting.CommonSetup.csproj">
+      <Project>{41C605E7-0DDA-4242-97D3-482E25C9B3B6}</Project>
+      <Name>Adapting.CommonSetup</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

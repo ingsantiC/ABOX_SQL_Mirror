@@ -1,0 +1,304 @@
+<?xml version="1.0"?>
+<root xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <calendar saturdays="true" sundays="true">
+    <years>
+      <year value="2019">
+        <months>
+          <month value="4">
+            <days>
+              <day range="18-19" />
+            </days>
+          </month>
+        </months>
+        <months>
+          <month value="5">
+            <days>
+              <day value="1" />
+            </days>
+          </month>
+        </months>
+        <months>
+          <month value="6">
+            <days>
+              <day value="3" />
+              <day value="24" />
+            </days>
+          </month>
+        </months>
+        <months>
+          <month value="7">
+            <days>
+              <day value="1" />
+              <day value="20" />
+            </days>
+          </month>
+        </months>
+        <months>
+          <month value="8">
+            <days>
+              <day value="7" />
+              <day value="19" />
+            </days>
+          </month>
+        </months>
+        <months>
+          <month value="10">
+            <days>
+              <day value="14" />
+            </days>
+          </month>
+        </months>
+        <months>
+          <month value="11">
+            <days>
+              <day value="4" />
+              <day value="11" />
+            </days>
+          </month>
+        </months>
+        <months>
+          <month value="12">
+            <days>
+              <day value="25" />
+            </days>
+          </month>
+        </months>
+      </year>
+      <year value="2020">
+        <months>
+          <month value="1">
+            <days>
+              <day value="1" />
+              <day value="6" />
+            </days>
+          </month>
+        </months>
+        <months>
+          <month value="3">
+            <days>
+              <day value="23" />
+            </days>
+          </month>
+        </months>
+        <months>
+          <month value="4">
+            <days>
+              <day range="9-10" />
+            </days>
+          </month>
+        </months>
+        <months>
+          <month value="5">
+            <days>
+              <day value="1" />
+              <day value="25" />
+            </days>
+          </month>
+        </months>
+        <months>
+          <month value="6">
+            <days>
+              <day value="15" />
+              <day value="22" />
+              <day value="29" />
+            </days>
+          </month>
+        </months>
+        <months>
+          <month value="7">
+            <days>
+              <day value="20" />
+            </days>
+          </month>
+        </months>
+        <months>
+          <month value="8">
+            <days>
+              <day value="7" />
+              <day value="17" />
+            </days>
+          </month>
+        </months>
+        <months>
+          <month value="10">
+            <days>
+              <day value="12" />
+            </days>
+          </month>
+        </months>
+        <months>
+          <month value="11">
+            <days>
+              <day value="2" />
+              <day value="16" />
+            </days>
+          </month>
+        </months>
+        <months>
+          <month value="12">
+            <days>
+              <day value="8" />
+              <day value="25" />
+            </days>
+          </month>
+        </months>
+      </year>
+      <year value="2021">
+        <months>
+          <month value="1">
+            <days>
+              <day value="1" />
+              <day value="11" />
+            </days>
+          </month>
+        </months>
+        <months>
+          <month value="3">
+            <days>
+              <day value="22" />
+            </days>
+          </month>
+        </months>
+        <months>
+          <month value="4">
+            <days>
+              <day range="1-2" />
+            </days>
+          </month>
+        </months>
+        <months>
+          <month value="5">
+            <days>
+              <day value="1" />
+              <day value="17" />
+            </days>
+          </month>
+        </months>
+        <months>
+          <month value="6">
+            <days>
+              <day value="7" />
+              <day value="14" />
+            </days>
+          </month>
+        </months>
+        <months>
+          <month value="7">
+            <days>
+              <day value="5" />
+              <day value="20" />
+            </days>
+          </month>
+        </months>
+        <months>
+          <month value="8">
+            <days>
+              <day value="7" />
+              <day value="16" />
+            </days>
+          </month>
+        </months>
+        <months>
+          <month value="10">
+            <days>
+              <day value="18" />
+            </days>
+          </month>
+        </months>
+        <months>
+          <month value="11">
+            <days>
+              <day value="1" />
+              <day value="15" />
+            </days>
+          </month>
+        </months>
+        <months>
+          <month value="12">
+            <days>
+              <day value="8" />
+              <day value="25" />
+            </days>
+          </month>
+        </months>
+      </year>
+      <year value="2022">
+        <months>
+          <month value="1">
+            <days>
+              <day value="1" />
+              <day value="10" />
+              <day value="19" />
+            </days>
+          </month>
+        </months>
+        <months>
+          <month value="3">
+            <days>
+              <day value="21" />
+            </days>
+          </month>
+        </months>
+        <months>
+          <month value="4">
+            <days>
+              <day range="14-15" />
+            </days>
+          </month>
+        </months>
+        <months>
+          <month value="5">
+            <days>
+              <day value="30" />
+            </days>
+          </month>
+        </months>
+        <months>
+          <month value="6">
+            <days>
+              <day value="20" />
+              <day value="27" />
+            </days>
+          </month>
+        </months>
+        <months>
+          <month value="7">
+            <days>
+              <day value="4" />
+              <day value="20" />
+            </days>
+          </month>
+        </months>
+        <months>
+          <month value="8">
+            <days>
+              <day value="15" />
+            </days>
+          </month>
+        </months>
+        <months>
+          <month value="10">
+            <days>
+              <day value="17" />
+            </days>
+          </month>
+        </months>
+        <months>
+          <month value="11">
+            <days>
+              <day value="7" />
+              <day value="14" />
+            </days>
+          </month>
+        </months>
+        <months>
+          <month value="12">
+            <days>
+              <day value="8" />
+            </days>
+          </month>
+        </months>
+      </year>
+    </years>
+  </calendar>
+</root>

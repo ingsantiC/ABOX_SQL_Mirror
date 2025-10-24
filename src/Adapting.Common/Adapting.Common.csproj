@@ -1,0 +1,445 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>9.0.30729</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{4583253C-E00D-4F11-96EE-0D196C8BFE35}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Adapting.Common</RootNamespace>
+    <AssemblyName>Adapting.Common</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SignAssembly>false</SignAssembly>
+    <AssemblyOriginatorKeyFile>Adapting.snk</AssemblyOriginatorKeyFile>
+    <CodeContractsAssemblyMode>1</CodeContractsAssemblyMode>
+    <RunPostBuildEvent>Always</RunPostBuildEvent>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <OldToolsVersion>3.5</OldToolsVersion>
+    <UpgradeBackupLocation />
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\..\bin\Debug\</OutputPath>
+    <DefineConstants>TRACE;DEBUG;CODE_ANALYSIS</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <DocumentationFile>..\..\bin\Debug\Adapting.Common.xml</DocumentationFile>
+    <CodeContractsEnableRuntimeChecking>True</CodeContractsEnableRuntimeChecking>
+    <CodeContractsCustomRewriterAssembly>
+    </CodeContractsCustomRewriterAssembly>
+    <CodeContractsCustomRewriterClass>
+    </CodeContractsCustomRewriterClass>
+    <CodeContractsRuntimeCheckingLevel>Preconditions</CodeContractsRuntimeCheckingLevel>
+    <CodeContractsRuntimeOnlyPublicSurface>True</CodeContractsRuntimeOnlyPublicSurface>
+    <CodeContractsRunCodeAnalysis>False</CodeContractsRunCodeAnalysis>
+    <CodeContractsBuildReferenceAssembly>False</CodeContractsBuildReferenceAssembly>
+    <CodeContractsNonNullObligations>False</CodeContractsNonNullObligations>
+    <CodeContractsBoundsObligations>False</CodeContractsBoundsObligations>
+    <CodeContractsArithmeticObligations>False</CodeContractsArithmeticObligations>
+    <CodeContractsLibPaths>
+    </CodeContractsLibPaths>
+    <CodeContractsPlatformPath>
+    </CodeContractsPlatformPath>
+    <CodeContractsExtraAnalysisOptions>
+    </CodeContractsExtraAnalysisOptions>
+    <CodeContractsBaseLineFile>
+    </CodeContractsBaseLineFile>
+    <CodeContractsUseBaseLine>False</CodeContractsUseBaseLine>
+    <CodeContractsRunInBackground>True</CodeContractsRunInBackground>
+    <CodeContractsShowSquigglies>False</CodeContractsShowSquigglies>
+    <CodeContractsRuntimeThrowOnFailure>True</CodeContractsRuntimeThrowOnFailure>
+    <CodeContractsRuntimeCallSiteRequires>False</CodeContractsRuntimeCallSiteRequires>
+    <CodeContractsRedundantAssumptions>False</CodeContractsRedundantAssumptions>
+    <CodeContractsEmitXMLDocs>True</CodeContractsEmitXMLDocs>
+    <CodeContractsReferenceAssembly>DoNotBuild</CodeContractsReferenceAssembly>
+    <CodeContractsExtraRewriteOptions />
+    <CodeContractsCacheAnalysisResults>False</CodeContractsCacheAnalysisResults>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>..\..\bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <PlatformTarget>x64</PlatformTarget>
+    <OutputPath>bin\x64\Debug\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <PlatformTarget>x64</PlatformTarget>
+    <OutputPath>bin\x64\Release\</OutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="AntiXSSLibrary, Version=4.2.0.0, Culture=neutral, PublicKeyToken=d127efab8a9c114f, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\AntiXSS\AntiXSSLibrary.dll</HintPath>
+    </Reference>
+    <Reference Include="Castle.Core, Version=1.0.3.0, Culture=neutral, PublicKeyToken=407dd0808d44fbdc, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\Castle\Castle.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Castle.Windsor, Version=1.0.3.0, Culture=neutral, PublicKeyToken=407dd0808d44fbdc, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\Castle\Castle.Windsor.dll</HintPath>
+    </Reference>
+    <Reference Include="DocumentFormat.OpenXml, Version=2.0.4330.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\OpenXml\DocumentFormat.OpenXml.dll</HintPath>
+    </Reference>
+    <Reference Include="FluentNHibernate, Version=1.0.0.593, Culture=neutral, PublicKeyToken=8aa435e3cb308880, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\FluentNHibernate\FluentNHibernate.dll</HintPath>
+    </Reference>
+    <Reference Include="Ionic.Zip, Version=1.9.1.5, Culture=neutral, PublicKeyToken=edbe51ad942a3f5c, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\Ionic.Zip\Ionic.Zip.dll</HintPath>
+    </Reference>
+    <Reference Include="itextsharp, Version=4.1.2.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\itextsharp\itextsharp.dll</HintPath>
+    </Reference>
+    <Reference Include="itextsharp.xmlworker">
+      <HintPath>..\..\lib\itextsharp\itextsharp.xmlworker.dll</HintPath>
+    </Reference>
+    <Reference Include="log4net, Version=1.2.10.0, Culture=neutral, PublicKeyToken=1b44e1d426115821, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\log4net\log4net.dll</HintPath>
+    </Reference>
+    <Reference Include="LogicNP.CryptoLicensing, Version=5.0.0.0, Culture=neutral, PublicKeyToken=4a3c0a4c668b48b4">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\CryptoLicensing\LogicNP.CryptoLicensing.dll</HintPath>
+    </Reference>
+    <Reference Include="Lucene.Net, Version=2.0.0.4, Culture=neutral, PublicKeyToken=255f08c3cb6b422d, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\NHibernate\Lucene.Net.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.SignalR.Core">
+      <HintPath>..\..\lib\SignalR\Microsoft.AspNet.SignalR.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.SignalR.Owin">
+      <HintPath>..\..\lib\SignalR\Microsoft.AspNet.SignalR.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.SignalR.SystemWeb">
+      <HintPath>..\..\lib\SignalR\Microsoft.AspNet.SignalR.SystemWeb.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.Owin.Host.SystemWeb">
+      <HintPath>..\..\lib\SignalR\Microsoft.Owin.Host.SystemWeb.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.ServiceLocation, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\Microsoft.Practices\Microsoft.Practices.ServiceLocation.dll</HintPath>
+    </Reference>
+    <Reference Include="MvcContrib, Version=3.0.51.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\MvcContrib\MvcContrib.dll</HintPath>
+    </Reference>
+    <Reference Include="NHibernate, Version=2.0.0.2001, Culture=neutral, PublicKeyToken=aa95f207798dfdb4, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\NHibernate\NHibernate.dll</HintPath>
+    </Reference>
+    <Reference Include="NHibernate.Burrow, Version=1.1.0.1001, Culture=neutral, PublicKeyToken=c80d456c374f948f, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\NHibernate\NHibernate.Burrow.dll</HintPath>
+    </Reference>
+    <Reference Include="NHibernate.Search, Version=2.0.1.4000, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\NHibernate\NHibernate.Search.dll</HintPath>
+    </Reference>
+    <Reference Include="NHibernate.Validator, Version=1.0.0.4000, Culture=neutral, PublicKeyToken=70154e18752585bd, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\NHibernate\NHibernate.Validator.dll</HintPath>
+    </Reference>
+    <Reference Include="Owin">
+      <HintPath>..\..\lib\SignalR\Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Quartz">
+      <HintPath>..\..\lib\Quartz\Quartz.dll</HintPath>
+    </Reference>
+    <Reference Include="Spire.Doc, Version=7.1.13.41040, Culture=neutral, PublicKeyToken=663f351905198cb3, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\Spire\Spire.Doc.dll</HintPath>
+    </Reference>
+    <Reference Include="Syncfusion.Pdf.Base, Version=17.1400.0.38, Culture=neutral, PublicKeyToken=3d67ed1f87d44c89, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\lib\Syncfusion\Syncfusion.Pdf.Base.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Core">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Management" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml.Linq">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data.DataSetExtensions">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\GlobalAssemblyInfo.cs">
+      <Link>Properties\GlobalAssemblyInfo.cs</Link>
+    </Compile>
+    <Compile Include="Attributes\EntityDateListenerIgnoreAttribute.cs" />
+    <Compile Include="Attributes\AuditIgnoreAttribute.cs" />
+    <Compile Include="Attributes\CodeGeneratorAttribute.cs" />
+    <Compile Include="Attributes\HideSearchFieldAttribute.cs" />
+    <Compile Include="Attributes\ImportableAttribute.cs" />
+    <Compile Include="Attributes\IsProtectedAttribute.cs" />
+    <Compile Include="Attributes\ManagesEntityAttribute.cs" />
+    <Compile Include="Attributes\IsVisibleAttribute.cs" />
+    <Compile Include="Attributes\ModuleAttribute.cs" />
+    <Compile Include="Attributes\ProviderAttribute.cs" />
+    <Compile Include="Attributes\RegistrarAttribute.cs" />
+    <Compile Include="Attributes\RegistryEntityAttribute.cs" />
+    <Compile Include="Attributes\SerializerAttribute.cs" />
+    <Compile Include="Attributes\ServiceAttribute.cs" />
+    <Compile Include="BaseResults\BaseResult.cs" />
+    <Compile Include="CommonException.cs" />
+    <Compile Include="Configuration\CompositionConfigurator.cs" />
+    <Compile Include="Configuration\CompositionContainerExtensions.cs" />
+    <Compile Include="Configuration\ConfigurationException.cs" />
+    <Compile Include="Configuration\IConfigurator.cs" />
+    <Compile Include="Configuration\IRegistrar.cs" />
+    <Compile Include="Configuration\IRegistrarMetadata.cs" />
+    <Compile Include="Culture\CultureString.cs" />
+    <Compile Include="Culture\CultureStringUserType.cs" />
+    <Compile Include="Data\BaseRepository.cs" />
+    <Compile Include="Data\IRepository.cs" />
+    <Compile Include="Data\NH\EntityDateListener.cs" />
+    <Compile Include="Data\NH\InvalidValueInfo.cs" />
+    <Compile Include="Data\NH\NHBaseRepository.cs" />
+    <Compile Include="Data\NH\NHPersistentUtil.cs" />
+    <Compile Include="Data\NH\NHVEntityValidator.cs" />
+    <Compile Include="Domain\BaseObject.cs" />
+    <Compile Include="Domain\IEntityWithTypedId.cs" />
+    <Compile Include="Domain\IHasAssignedId.cs" />
+    <Compile Include="Events\DeleteEventArgs.cs" />
+    <Compile Include="Events\SaveContentEventArgs.cs" />
+    <Compile Include="Events\SaveEventArgs.cs" />
+    <Compile Include="Exceptions\ControllerRegistrarException.cs" />
+    <Compile Include="Exceptions\IncorrectModelException.cs" />
+    <Compile Include="Exceptions\InvalidContentCodeGenerationException.cs" />
+    <Compile Include="Exceptions\LocalizationNotFoundException.cs" />
+    <Compile Include="Exceptions\OperationNotPossibleException.cs" />
+    <Compile Include="Exceptions\PathTooLongException.cs" />
+    <Compile Include="Exceptions\ResourceNotFoundException.cs" />
+    <Compile Include="Exceptions\SerializerNotFoundException.cs" />
+    <Compile Include="Exceptions\TemplateNotFoundException.cs" />
+    <Compile Include="Exceptions\UnauthorizedContentException.cs" />
+    <Compile Include="Interfaces\IAuditable.cs" />
+    <Compile Include="Interfaces\IBaseContactMetadata.cs" />
+    <Compile Include="Interfaces\IDbSession.cs" />
+    <Compile Include="Interfaces\ICodeGenerator.cs" />
+    <Compile Include="Interfaces\ICodeGeneratorMetadata.cs" />
+    <Compile Include="Interfaces\IComposite.cs" />
+    <Compile Include="Interfaces\ICriteriaModelMetadata.cs" />
+    <Compile Include="Interfaces\IEntity.cs" />
+    <Compile Include="Interfaces\IEntityValidator.cs" />
+    <Compile Include="Interfaces\IFieldImplMetadata.cs" />
+    <Compile Include="Interfaces\IFilterMultipleTransitionMetadata.cs" />
+    <Compile Include="Interfaces\IFilterTagMetadata.cs" />
+    <Compile Include="Interfaces\IHasWorkflow.cs" />
+    <Compile Include="Interfaces\IHasWorkflowState.cs" />
+    <Compile Include="Interfaces\IHidden.cs" />
+    <Compile Include="Interfaces\IImportSerializer.cs" />
+    <Compile Include="Interfaces\IInvalidValueInfo.cs" />
+    <Compile Include="Interfaces\ILabeled.cs" />
+    <Compile Include="Interfaces\IModule.cs" />
+    <Compile Include="Interfaces\IModuleMetadata.cs" />
+    <Compile Include="Interfaces\IParser.cs" />
+    <Compile Include="Interfaces\IPersistentUtil.cs" />
+    <Compile Include="Interfaces\IProtected.cs" />
+    <Compile Include="Interfaces\IProvider.cs" />
+    <Compile Include="Interfaces\IExportSerializer.cs" />
+    <Compile Include="Interfaces\IReferenceAuditable.cs" />
+    <Compile Include="Interfaces\ISerializerMetadata.cs" />
+    <Compile Include="Interfaces\IService.cs" />
+    <Compile Include="Interfaces\IServiceMetadata.cs" />
+    <Compile Include="Interfaces\ISortable.cs" />
+    <Compile Include="Interfaces\IViewFilter.cs" />
+    <Compile Include="Licensing\License.cs" />
+    <Compile Include="Licensing\LicenseException.cs" />
+    <Compile Include="Licensing\LicenseFeatures.cs" />
+    <Compile Include="Lucene\AnalyzerFactory.cs" />
+    <Compile Include="Lucene\OperatorRelativeSearchType.cs" />
+    <Compile Include="Lucene\EntityBridge.cs" />
+    <Compile Include="Lucene\LuceneDocumentExtensions.cs" />
+    <Compile Include="Lucene\OperatorSearchType.cs" />
+    <Compile Include="Lucene\QueryStringParser.cs" />
+    <Compile Include="Lucene\SearchUtils.cs" />
+    <Compile Include="Messaging\IMessageAddress.cs" />
+    <Compile Include="Messaging\IMessageTransport.cs" />
+    <Compile Include="Messaging\IMessagingService.cs" />
+    <Compile Include="Messaging\Impl\DocxTemplateEngine.cs" />
+    <Compile Include="Messaging\IMessageData.cs" />
+    <Compile Include="Messaging\Impl\OpenXmlTemplateEngineBase.cs" />
+    <Compile Include="Messaging\Impl\PdfTemplateEngine.cs" />
+    <Compile Include="Messaging\Impl\TemplateEngineBase.cs" />
+    <Compile Include="Messaging\Impl\HtmlTemplateEngine.cs" />
+    <Compile Include="Messaging\IMultipleAddress.cs" />
+    <Compile Include="Messaging\ISingleAddress.cs" />
+    <Compile Include="Messaging\TemplateFieldValue.cs" />
+    <Compile Include="Messaging\Impl\XlsxTemplateEngine.cs" />
+    <Compile Include="Messaging\ITemplateEngine.cs" />
+    <Compile Include="Messaging\TemplateEngineFactory.cs" />
+    <Compile Include="Messaging\TemplateFieldType.cs" />
+    <Compile Include="Logging\ILogger.cs" />
+    <Compile Include="Logging\ILoggerAdapter.cs" />
+    <Compile Include="Logging\Log4NetLogger.cs" />
+    <Compile Include="Logging\Log4NetLoggerAdapter.cs" />
+    <Compile Include="Logging\LogService.cs" />
+    <Compile Include="Logging\NullLogger.cs" />
+    <Compile Include="Logging\NullLoggerAdapter.cs" />
+    <Compile Include="Lucene\CultureStringBridge.cs" />
+    <Compile Include="Lucene\EntityListBridge.cs" />
+    <Compile Include="Lucene\SpanishStopAnalyzer.cs" />
+    <Compile Include="Messaging\TransportSendResult.cs" />
+    <Compile Include="NH\AccessActionType.cs" />
+    <Compile Include="NH\BurrowConfigurator.cs" />
+    <Compile Include="NH\BurrowDbSession.cs" />
+    <Compile Include="NH\CustomFKNamingConvention.cs" />
+    <Compile Include="NH\CustomForeignKeyConvention.cs" />
+    <Compile Include="NH\CustomPKNamingConvention.cs" />
+    <Compile Include="NH\CustomSQL2008Dialect.cs" />
+    <Compile Include="NH\CustomTableNameConvention.cs" />
+    <Compile Include="NH\EventActionType.cs" />
+    <Compile Include="NH\EventData.cs" />
+    <Compile Include="NH\CustomManyToManyTableNameConvention.cs" />
+    <Compile Include="NH\PluralTableNameConvention.cs" />
+    <Compile Include="NH\PropertyPartExtensions.cs" />
+    <Compile Include="NH\StringColumnLengthConvention .cs" />
+    <Compile Include="NH\XmlData.cs" />
+    <Compile Include="NH\XmlDataType.cs" />
+    <Compile Include="NH\XmlMetaDataBridge.cs" />
+    <Compile Include="Persistence.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\Resources.Designer.cs">
+      <DependentUpon>Resources.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="Properties\Validation.es.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Validation.es.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Providers\CodeGenerationProvider.cs" />
+    <Compile Include="Interfaces\ICodeGenerationContext.cs" />
+    <Compile Include="Providers\FileRepositoryRegistry.cs" />
+    <Compile Include="Providers\ImportProvider.cs" />
+    <Compile Include="Providers\EntityRegistry.cs" />
+    <Compile Include="Providers\MessagingTransportProvider.cs" />
+    <Compile Include="Providers\SerializerProvider.cs" />
+    <Compile Include="Registrars\ConfiguratorRegistrar.cs" />
+    <Compile Include="Registrars\EntityValidatorRegistrar.cs" />
+    <Compile Include="Registrars\GenericRepositoryRegistrar.cs" />
+    <Compile Include="Registrars\NHPersistentRegistrar.cs" />
+    <Compile Include="Registrars\SerializerRegistrar.cs" />
+    <Compile Include="Scheduler\IJobMetadata.cs" />
+    <Compile Include="Scheduler\JobAttribute.cs" />
+    <Compile Include="Scheduler\JobRegistrar.cs" />
+    <Compile Include="Scheduler\PingJob.cs" />
+    <Compile Include="Serializers\HibernateDataContractSurrogate.cs" />
+    <Compile Include="Serializers\HubSerializer.cs" />
+    <Compile Include="Serializers\SimpleSerializer.cs" />
+    <Compile Include="Serializers\XmlActionsSerializer.cs" />
+    <Compile Include="Serializers\XmlExclusiveDataSerializer.cs" />
+    <Compile Include="Serializers\XmlInfoFieldsSerializer.cs" />
+    <Compile Include="Serializers\XmlMetadataSerializer.cs" />
+    <Compile Include="Util\AssemblyUtils.cs" />
+    <Compile Include="Util\CryptoUtils.cs" />
+    <Compile Include="Util\HardDiskHelper.cs" />
+    <Compile Include="Util\IconTools.cs" />
+    <Compile Include="Util\ImageResizer.cs" />
+    <Compile Include="Util\Inflector.cs" />
+    <Compile Include="Util\NetworkHelper.cs" />
+    <Compile Include="Util\NHQueryHelpers.cs" />
+    <Compile Include="Util\ObjectCloner.cs" />
+    <Compile Include="Util\PasswordGenerator.cs" />
+    <Compile Include="Util\ReflectionHelper.cs" />
+    <Compile Include="Util\ClassNotFoundException.cs" />
+    <Compile Include="Util\CollectionExtensions.cs" />
+    <Compile Include="Util\LinqHelpers.cs" />
+    <Compile Include="Util\MessageType.cs" />
+    <Compile Include="Util\MimeHelper.cs" />
+    <Compile Include="Util\NHUtils.cs" />
+    <Compile Include="Util\PasswordHelper.cs" />
+    <Compile Include="Util\ConfigurationHelper.cs" />
+    <Compile Include="Util\StringExtensions.cs" />
+    <Compile Include="Properties\Validation.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Validation.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Util\TemplateStringBuilder.cs" />
+    <Compile Include="Util\ZipUtils.cs" />
+    <Compile Include="Validation\CustomMessageInterpolator.cs" />
+    <Compile Include="Validation\CustomSharedEngineProvider.cs" />
+    <Compile Include="Validation\NotEmptyCultureStringAttribute.cs" />
+    <Compile Include="Validation\NotEmptyCultureStringValidator.cs" />
+    <Compile Include="Validation\NotEmptyListAttribute.cs" />
+    <Compile Include="Validation\NotEmptyListValidator.cs" />
+    <Compile Include="Validation\ValidationHelpers.cs" />
+    <Compile Include="Validation\ValidCodeAttribute.cs" />
+    <Compile Include="Validation\ValidCodeValidator.cs" />
+    <Compile Include="Validation\ValidDateAttribute.cs" />
+    <Compile Include="Validation\ValidDateValidator.cs" />
+    <Compile Include="Windsor\CastleExportProvider.cs" />
+    <Compile Include="Windsor\CommonServiceLocatorExportProvider.cs" />
+    <Compile Include="Windsor\WindsorServiceLocator.cs" />
+    <Compile Include="Windsor\WindsorServiceLocatorExtensions.cs" />
+    <Compile Include="XML\XmlValidationResponse.cs" />
+    <Compile Include="XML\XmlValidationResult.cs" />
+    <Compile Include="XML\XMLValidator.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Adapting.snk" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Validation.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Validation.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Validation.es.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Validation.es.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+  <PropertyGroup>
+    <PreBuildEvent>C:\Windows\Microsoft.NET\Framework\v4.0.30319\msbuild.exe "$(SolutionDir)abox.msbuild" /t:AssemblyVersion</PreBuildEvent>
+  </PropertyGroup>
+</Project>

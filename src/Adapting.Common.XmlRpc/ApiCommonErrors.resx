@@ -1,0 +1,277 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AccessLevelError" xml:space="preserve">
+    <value>Nivel de acceso no reconocido o código de documento inexistente.</value>
+  </data>
+  <data name="AllCaseFolderLocationsFilled" xml:space="preserve">
+    <value>Todas las ubicaciones del expediente donde alojar el documento están ya ocupadas</value>
+  </data>
+  <data name="CaseFolderNotFound" xml:space="preserve">
+    <value>No se ha encontrado ningún expediente con código {0}</value>
+  </data>
+  <data name="CodeGeneratorError" xml:space="preserve">
+    <value>No se ha podido generar un código para el documento</value>
+  </data>
+  <data name="DeleteDocumentFailure" xml:space="preserve">
+    <value>No se ha podido borrar el documento: {0}</value>
+  </data>
+  <data name="DocuemntTypeNoVersionable" xml:space="preserve">
+    <value>El tipo documental {0} no acepta versiones</value>
+  </data>
+  <data name="DocumentIsRecord" xml:space="preserve">
+    <value>Documento protegido como record no puede reemplazar el anexo</value>
+  </data>
+  <data name="DocumentNotFound" xml:space="preserve">
+    <value>No existe ningún documento en el sistema con código {0}</value>
+  </data>
+  <data name="DuplicateCode" xml:space="preserve">
+    <value>El código indicado ya existe</value>
+  </data>
+  <data name="DuplicateDocumentCode" xml:space="preserve">
+    <value>Ya existe un documento con el código {0}</value>
+  </data>
+  <data name="EmailNotRegistered" xml:space="preserve">
+    <value>No existe ningún usuario con el email {0}</value>
+  </data>
+  <data name="FieldNotFound" xml:space="preserve">
+    <value>No existe ningún campo con código {0}</value>
+  </data>
+  <data name="FileSizeExceeded" xml:space="preserve">
+    <value>Tamaño del fichero superior al permitido (máx. {0} mb)</value>
+  </data>
+  <data name="FolderIsClosed" xml:space="preserve">
+    <value>Intento de acceso a una carpeta cerrada</value>
+  </data>
+  <data name="FolderNotFound" xml:space="preserve">
+    <value>No existe ninguna carpeta con código {0}</value>
+  </data>
+  <data name="GuardFailMessage" xml:space="preserve">
+    <value>No se cumple la guarda: {0}</value>
+  </data>
+  <data name="InvalidDocumentMode" xml:space="preserve">
+    <value>El modo especificado no es correcto</value>
+  </data>
+  <data name="InvalidEmail" xml:space="preserve">
+    <value>"{0}" no es una dirección de email no válida</value>
+  </data>
+  <data name="InvalidFileFormat" xml:space="preserve">
+    <value>El tipo de archivo no está permitido</value>
+  </data>
+  <data name="InvalidFileName" xml:space="preserve">
+    <value>El nombre del fichero no es válido. Caracteres no permitidos: \\/:*?\"&lt;&gt;|</value>
+  </data>
+  <data name="InvalidLevelAccess" xml:space="preserve">
+    <value>Nivel de acceso incorrecto para realizar esta acción</value>
+    <comment>Existen tres niveles de acceso (crear documento, ver documento y editar documento)</comment>
+  </data>
+  <data name="InvalidLicense" xml:space="preserve">
+    <value>La licencia de abox no es válida: {0}</value>
+  </data>
+  <data name="InvalidParentFolder" xml:space="preserve">
+    <value>El código de la carpeta padre no es válido</value>
+  </data>
+  <data name="InvalidParentOrganization" xml:space="preserve">
+    <value>La organización padre no es válida</value>
+  </data>
+  <data name="InvalidPermissions" xml:space="preserve">
+    <value>No tiene permisos para {0}, cambie de usuario o modifique sus permisos.</value>
+  </data>
+  <data name="InvalidSession" xml:space="preserve">
+    <value>Error en la validación de la sesión</value>
+  </data>
+  <data name="InvalidTransitionName" xml:space="preserve">
+    <value>No se ha encontrado ninguna transición con el nombre {0}</value>
+  </data>
+  <data name="InvalidUsernameOrPassword" xml:space="preserve">
+    <value>Nombre de usuario o contraseña incorrectos</value>
+  </data>
+  <data name="LockedDocumentError" xml:space="preserve">
+    <value>Documento protegido por bloqueo no puede reemplazar el anexo</value>
+  </data>
+  <data name="LockedDocumentType" xml:space="preserve">
+    <value>El tipo documental está bloqueado</value>
+  </data>
+  <data name="MissingConfigurationInput" xml:space="preserve">
+    <value>No se ha encontrado ninguna entrada de configuración.</value>
+  </data>
+  <data name="MissingDocumentCode" xml:space="preserve">
+    <value>Código de documento no especificado</value>
+  </data>
+  <data name="MissingDocumentTitle" xml:space="preserve">
+    <value>No se ha indicado el título del documento</value>
+  </data>
+  <data name="MissingDocumentType" xml:space="preserve">
+    <value>No existe ningún tipo documental con ese código</value>
+  </data>
+  <data name="MissingFolder" xml:space="preserve">
+    <value>No existe ninguna carpeta con código {0} en el sistema</value>
+  </data>
+  <data name="MissingFolderType" xml:space="preserve">
+    <value>No se ha indicado el tipo de la carpeta</value>
+  </data>
+  <data name="MissingHolderOnCaseFolder" xml:space="preserve">
+    <value>No existe un hueco con código {0} en el expediente {1}</value>
+  </data>
+  <data name="MissingLevelAccess" xml:space="preserve">
+    <value>No se ha indicado ningún nivel de acceso</value>
+  </data>
+  <data name="MissingName" xml:space="preserve">
+    <value>No se ha indicado un nombre</value>
+  </data>
+  <data name="MissingOrganization" xml:space="preserve">
+    <value>No se encuentra la organización indicada</value>
+  </data>
+  <data name="MissingOrganizationType" xml:space="preserve">
+    <value>No se ha indicado el tipo de la organización</value>
+  </data>
+  <data name="MissingUsernameOrPassword" xml:space="preserve">
+    <value>No se ha indicado el nombre de usuario o contraseña</value>
+  </data>
+  <data name="NotAdminAuthentication" xml:space="preserve">
+    <value>No se ha autenticado como un usuario administrador</value>
+  </data>
+  <data name="NotExecutedAction" xml:space="preserve">
+    <value>No se ha podido ejecutar la acción</value>
+  </data>
+  <data name="NotSupportedFileFormat" xml:space="preserve">
+    <value>El formato de fichero no esta soportado</value>
+  </data>
+  <data name="PasswordExpired" xml:space="preserve">
+    <value>La contraseña ha caducado</value>
+  </data>
+  <data name="ReplaceFileForbiden" xml:space="preserve">
+    <value>No se puede reemplazar el anexo principal de un record</value>
+  </data>
+  <data name="SaveFileError" xml:space="preserve">
+    <value>Error al guardar el fichero físico: {0}</value>
+  </data>
+  <data name="UserDisabled" xml:space="preserve">
+    <value>Usuario deshabilitado</value>
+  </data>
+  <data name="WorkflowFileNotFound" xml:space="preserve">
+    <value>No se encuentra el fichero xml asociado al workflow {0}</value>
+  </data>
+  <data name="WorkflowNotFound" xml:space="preserve">
+    <value>No existe ningún worklfow en abox con código {0}</value>
+  </data>
+  <data name="WorkflowProtected" xml:space="preserve">
+    <value>El workflow está protegido</value>
+  </data>
+</root>

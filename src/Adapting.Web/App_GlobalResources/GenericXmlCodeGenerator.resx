@@ -1,0 +1,267 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Name" xml:space="preserve">
+    <value>Nombre</value>
+  </data>
+  <data name="CodeGenerator" xml:space="preserve">
+    <value>Generador de codigo</value>
+  </data>
+  <data name="NewF" xml:space="preserve">
+    <value>Nuevo</value>
+  </data>
+  <data name="Evaluators" xml:space="preserve">
+    <value>Evaluadores</value>
+  </data>
+  <data name="Datas" xml:space="preserve">
+    <value>Datos</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Editar</value>
+  </data>
+  <data name="Reset" xml:space="preserve">
+    <value>Resetear</value>
+  </data>
+  <data name="Separator" xml:space="preserve">
+    <value>Separador</value>
+  </data>
+  <data name="Code" xml:space="preserve">
+    <value>Codigo</value>
+  </data>
+  <data name="CodeGeneratorDeleteSuccess" xml:space="preserve">
+    <value>Generador de Codigo Borrado con Exito</value>
+  </data>
+  <data name="List" xml:space="preserve">
+    <value>Listado</value>
+  </data>
+  <data name="Format" xml:space="preserve">
+    <value>Formato</value>
+  </data>
+  <data name="ShowCodeGenerator" xml:space="preserve">
+    <value>Detalles de Generador de codigo</value>
+  </data>
+  <data name="Detail" xml:space="preserve">
+    <value>Detalle</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>Activo</value>
+  </data>
+  <data name="DataDeleteSuccess" xml:space="preserve">
+    <value>Data  Borrado con Exito</value>
+  </data>
+  <data name="NData" xml:space="preserve">
+    <value>Data</value>
+  </data>
+  <data name="New" xml:space="preserve">
+    <value>Nueva</value>
+  </data>
+  <data name="ParentNotFound" xml:space="preserve">
+    <value>Padre no encontrado</value>
+  </data>
+  <data name="CodeGenerators" xml:space="preserve">
+    <value>Generador de codigo</value>
+  </data>
+  <data name="ModeIn" xml:space="preserve">
+    <value>Modo entrada</value>
+  </data>
+  <data name="ModeNormal" xml:space="preserve">
+    <value>Modo normal</value>
+  </data>
+  <data name="ModeOut" xml:space="preserve">
+    <value>Modo salida</value>
+  </data>
+  <data name="Type" xml:space="preserve">
+    <value>Tipo</value>
+  </data>
+  <data name="Value" xml:space="preserve">
+    <value>Valor</value>
+  </data>
+  <data name="ValueLength" xml:space="preserve">
+    <value>Longitud De Valor</value>
+  </data>
+  <data name="EvaluatorDeleteSuccess" xml:space="preserve">
+    <value>Evaluador Borrado con Exito</value>
+  </data>
+  <data name="NEvaluator" xml:space="preserve">
+    <value>Evaluador</value>
+  </data>
+  <data name="FolderCode" xml:space="preserve">
+    <value>Codigo de folder</value>
+  </data>
+  <data name="Mode" xml:space="preserve">
+    <value>Modo</value>
+  </data>
+  <data name="TypeCode" xml:space="preserve">
+    <value>Tipo de codigo</value>
+  </data>
+  <data name="NReset" xml:space="preserve">
+    <value>Reseteador</value>
+  </data>
+  <data name="Resets" xml:space="preserve">
+    <value>Reseteadores</value>
+  </data>
+  <data name="Rests" xml:space="preserve">
+    <value>Reseteadores</value>
+  </data>  
+  <data name="ResetDeleteSuccess" xml:space="preserve">
+    <value>Reseteador Borrado con Exito</value>
+  </data>
+  <data name="ModeHistorical" xml:space="preserve">
+    <value>Modo histórico</value>
+  </data>
+  <data name="NameEvaluator" xml:space="preserve">
+    <value>Nombre de evaluador</value>
+  </data>
+  <data name="ResetName" xml:space="preserve">
+    <value>Reset</value>
+  </data>
+  <data name="StarIndex" xml:space="preserve">
+    <value>Indice Inicial</value>
+  </data>
+  <data name="Child" xml:space="preserve">
+    <value>Hijo</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>Fecha</value>
+  </data>
+  <data name="Folder" xml:space="preserve">
+    <value>Carpeta</value>
+  </data>
+  <data name="ModeHistoricalEvalu" xml:space="preserve">
+    <value>Modo Historico(Historical)</value>
+  </data>
+  <data name="ModeInEvalu" xml:space="preserve">
+    <value>Modo entrada(In)</value>
+  </data>
+  <data name="ModeNormalEvalu" xml:space="preserve">
+    <value>Modo Normal(Normal)</value>
+  </data>
+  <data name="ModeOutEvalu" xml:space="preserve">
+    <value>Modo salida(Out)</value>
+  </data>
+  <data name="String" xml:space="preserve">
+    <value>Texto(Constante)</value>
+  </data>
+  <data name="TypeAndFolder" xml:space="preserve">
+    <value>Tipo y Carpeta</value>
+  </data>
+  <data name="TypeOrFolder" xml:space="preserve">
+    <value>Tipo o Carpeta</value>
+  </data>
+</root>

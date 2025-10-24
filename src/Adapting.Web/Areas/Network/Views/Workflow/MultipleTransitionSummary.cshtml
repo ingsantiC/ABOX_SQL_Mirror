@@ -1,0 +1,43 @@
+﻿@model Adapting.Network.Models.MultipleTransitionModel
+           
+@using Adapting.Core.Web.Extensions
+@using Microsoft.Web.Mvc
+@using Adapting.Network.Web.Helpers
+@using Adapting.Core.Web.Settings
+
+@{
+    Layout = "~/Views/Shared/_ThreeColumn.cshtml";
+}
+
+@section Head{
+ 
+
+}
+
+ @using (Html.BeginForm("MultipleTransitionList", "Workflow", FormMethod.Post, new { Id = "form" }))
+ {     
+     @Html.Hidden("entityTypeFilter", Model.EntityType== null? string.Empty : Model.EntityType.Id.ToString())
+     @Html.Hidden("filterOption", Model.MultipleTransitionFilterType)
+     @Html.Hidden("hWorkflowId",Model.Workflow)
+     @Html.Hidden("workflowState", Model.WorkflowState)
+     @Html.Hidden("transition", Model.FilterMultipleTransition.Transition)
+     @Html.Hidden("ids_check", ViewData["itemsChecked"])
+     @Html.Hidden("itemsSelected", ViewData["itemsChecked"])
+     @Html.Hidden("isSelection", Model.IsSelection)
+     @Html.Hidden("executeTransitions", Model.ExecuteTransitions)
+     @Html.Hidden("workflableEntity", Model.WorkfableEntity)
+     
+     
+     @Html.Hidden("urlReferer", string.Empty)
+            
+      <br />            
+      
+     <p>Si lo desea, puede agregar un <b>comentario</b> al cambio de estado múltiple:<br />      
+        
+     @Html.TextArea("comments", string.Empty, 3, 80, null)</p>
+      
+      <br />
+
+     @Html.SubmitButton("submit", Html.Resource("Core, Continue"))
+     @Html.ActionLink("Cancelar", "MultipleTransition", "Workflow", null, null)
+ }

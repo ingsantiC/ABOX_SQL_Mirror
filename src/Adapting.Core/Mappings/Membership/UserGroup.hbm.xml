@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.2" assembly="Adapting.Core" namespace="Adapting.Core.Membership">
+  <class name="UserGroup" table="UserGroups">
+    <id name="Id" column="id">
+      <generator class="native" />
+    </id>
+    <property name="Name" column="name" not-null="true" />
+    <property name="Description">
+      <column name="description" sql-type="Text"/>
+    </property>
+    <property name="DateCreated" column="dateCreated" />
+    <property name="DateModified" column="dateModified" />
+    <bag name="Users" table="UsersUserGroups" inverse="true">
+      <key column="groupId" />
+      <many-to-many column="userId" class="User" />
+    </bag>
+    <bag name="Roles" table="RolesUserGroups" inverse="false">
+      <key column="userGroupId" />
+      <many-to-many column="roleId" class="Role" />
+    </bag>
+  </class>
+</hibernate-mapping>

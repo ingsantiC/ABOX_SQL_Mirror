@@ -1,0 +1,18 @@
+<xml>
+  <entities>
+    <masterlistelement>      
+      <Code>SPN</Code>
+      <Value>España</Value>
+      <Position>1</Position>
+      <MasterList>Countries</MasterList>
+      <ChildList>States</ChildList>
+    </masterlistelement>
+    <masterlistelement>
+      <Code>GRM</Code>
+      <Value>Alemania</Value>
+      <Position>2</Position>
+      <MasterList>Countries</MasterList>
+      <ChildList></ChildList>
+    </masterlistelement>
+  </entities>
+</xml>

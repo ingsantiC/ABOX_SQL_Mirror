@@ -1,0 +1,50 @@
+﻿@model Adapting.Network.Models.CommentFormViewModel
+
+
+@using Adapting.Network.Web.Helpers
+@using Adapting.Core.Web.Helpers
+@using Adapting.Network
+@using Adapting.Core.Web.Extensions
+@using Microsoft.Web.Mvc
+@{
+    Layout = null;
+}
+
+
+<li class="presentationComment" id="comment_@Model.Item.Id.ToString()">
+
+    <span class="userName">
+        @(Html.Image(Model.User.Photo, NetworkModule.UserPhotoRepository)
+                                                         .Titled(Model.User.UserName)
+                                                         .Default(new Guid(Adapting.Core.Membership.User.DefaultPhotoId))
+                                                         .MaxDimensions(200).Render())
+        @Model.User.FullName
+    </span>
+    <span class="Expand"><a href="#" onclick="showComment(this)"><img style="margin-right: 0px" src="~/Content/Images/eye.png" /></a></span>
+    <span class="Comment"><p class="reduceText" style="width: 60%">@Model.Item.Text</p></span>
+    <span value="@Model.Item.IdAnnex" >
+
+        @if (Model.Item.FileAnnex != null)
+        {
+            var SrcImg = string.Empty;
+            var fileimage = Html.FileImageActionLink(Model.Item.FileAnnex, "Show", "DocumentAnnexes", new { id = Model.Item.IdAnnex, itemId = Model.Item.Content.Id }, new { Class = "ImageAnnex" }, true);
+            var link = string.Format("<a href=\"#\" onclick=\"showFileName(this)\">{0}</a>", Html.Image("~/Content/Images/eye.png"));
+            var p = string.Format("<div class='reduceFileName'>" + (Model.Item.FileAnnex.Name) + "</div>");
+
+            if (Model.Item.FileAnnex.Name.Length > 5)
+            {
+                SrcImg = string.Format("{0}", fileimage.ToHtmlString() + " " + p + link); 
+            }
+            else
+            {
+                SrcImg = string.Format("{0}", fileimage.ToHtmlString() + " " + p);
+            }
+
+            @SrcImg;
+        }
+        
+    </span>
+    
+    <span class="Date">@Html.ParseDate(Model.Item.Date)</span>
+    <span class="DeleteComment"><a href="#" onclick="DeleteComment('@Model.Item.Id.ToString()')"><img src="~/Content/Images/delete.png"></a></span>
+</li>

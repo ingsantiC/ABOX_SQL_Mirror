@@ -1,0 +1,444 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="RelatedEvent" xml:space="preserve">
+    <value>Evento relacionado</value>
+  </data>
+  <data name="Newsletters" xml:space="preserve">
+    <value>Boletines</value>
+  </data>
+  <data name="StartDate" xml:space="preserve">
+    <value>Fecha inicio</value>
+  </data>
+  <data name="PublishDate" xml:space="preserve">
+    <value>Fecha publicación</value>
+  </data>
+  <data name="LinktoNewEvent" xml:space="preserve">
+    <value>Asociar información de evento</value>
+  </data>
+  <data name="ShowAll" xml:space="preserve">
+    <value>Ver todas</value>
+  </data>
+  <data name="LatestArticles" xml:space="preserve">
+    <value>{0} noticias</value>
+  </data>
+  <data name="Location" xml:space="preserve">
+    <value>Localización</value>
+  </data>
+  <data name="EndDate" xml:space="preserve">
+    <value>Fecha final</value>
+  </data>
+  <data name="RelatedArticle" xml:space="preserve">
+    <value>Noticia relacionada</value>
+  </data>
+  <data name="On_Date" xml:space="preserve">
+    <value>el {0}</value>
+  </data>
+  <data name="SubTitle" xml:space="preserve">
+    <value>Subtítulo</value>
+  </data>
+  <data name="Comments" xml:space="preserve">
+    <value>Comentarios</value>
+  </data>
+  <data name="ShowPublished" xml:space="preserve">
+    <value>Ver publicadas</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>Categoría</value>
+  </data>
+  <data name="Article" xml:space="preserve">
+    <value>Noticia</value>
+  </data>
+  <data name="Title" xml:space="preserve">
+    <value>Título</value>
+  </data>
+  <data name="Events" xml:space="preserve">
+    <value>Eventos</value>
+  </data>
+  <data name="Categories" xml:space="preserve">
+    <value>Categorías</value>
+  </data>
+  <data name="Event" xml:space="preserve">
+    <value>Evento</value>
+  </data>
+  <data name="ContactPerson" xml:space="preserve">
+    <value>Persona de contacto</value>
+  </data>
+  <data name="Articles" xml:space="preserve">
+    <value>Noticias</value>
+  </data>
+  <data name="Organizedby" xml:space="preserve">
+    <value>Organizado por</value>
+  </data>
+  <data name="SendComment" xml:space="preserve">
+    <value>Enviar comentario</value>
+  </data>
+  <data name="Body" xml:space="preserve">
+    <value>Contenido de la noticia</value>
+  </data>
+  <data name="Newsletter" xml:space="preserve">
+    <value>Boletín</value>
+  </data>
+  <data name="By" xml:space="preserve">
+    <value>por</value>
+  </data>
+  <data name="EventSchedule" xml:space="preserve">
+    <value>Horario del evento</value>
+  </data>
+  <data name="ShowRelatedEvent" xml:space="preserve">
+    <value>Ver información del evento asociado</value>
+  </data>
+  <data name="ExpirationDate" xml:space="preserve">
+    <value>Fecha caducidad</value>
+  </data>
+  <data name="AllCategories" xml:space="preserve">
+    <value>Todas las categorías</value>
+  </data>
+  <data name="EventName" xml:space="preserve">
+    <value>Nombre del evento</value>
+  </data>
+  <data name="LatestNews" xml:space="preserve">
+    <value>Ultimas noticias de {0}</value>
+  </data>
+  <data name="List" xml:space="preserve">
+    <value>Listado</value>
+  </data>
+  <data name="New" xml:space="preserve">
+    <value>Nuevo</value>
+  </data>
+  <data name="ArticleType" xml:space="preserve">
+    <value>Tipo de noticia</value>
+  </data>
+  <data name="ArticleTypes" xml:space="preserve">
+    <value>Tipos de noticia</value>
+  </data>
+  <data name="Code" xml:space="preserve">
+    <value>Código</value>
+  </data>
+  <data name="DateCreated" xml:space="preserve">
+    <value>Fecha alta</value>
+  </data>
+  <data name="DateModified" xml:space="preserve">
+    <value>Fecha modificación</value>
+  </data>
+  <data name="Summary" xml:space="preserve">
+    <value>Subtítulo</value>
+  </data>
+  <data name="Contact" xml:space="preserve">
+    <value>Persona de contacto</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Descripción</value>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="Schedule" xml:space="preserve">
+    <value>Horario del evento</value>
+  </data>
+  <data name="Locked" xml:space="preserve">
+    <value>Bloqueado</value>
+  </data>
+  <data name="Archive" xml:space="preserve">
+    <value>Archivar</value>
+  </data>
+  <data name="ArchivedArticle" xml:space="preserve">
+    <value>La noticia ha sido archivada</value>
+  </data>
+  <data name="Unarchive" xml:space="preserve">
+    <value>Anular archivo</value>
+  </data>
+  <data name="UnarchivedArticle" xml:space="preserve">
+    <value>La noticia ha sido desarchivada</value>
+  </data>
+  <data name="Relations" xml:space="preserve">
+    <value>Relaciones</value>
+  </data>
+  <data name="Relation" xml:space="preserve">
+    <value>Relación</value>
+  </data>
+  <data name="ArchivedNews" xml:space="preserve">
+    <value>La noticia está archivada</value>
+  </data>
+  <data name="ArticleAnnexes" xml:space="preserve">
+    <value>Anexos de noticias</value>
+  </data>
+  <data name="ArticlePermission" xml:space="preserve">
+    <value>Permisos de noticias</value>
+  </data>
+  <data name="ArticleRelations" xml:space="preserve">
+    <value>Relaciones de noticias</value>
+  </data>
+  <data name="ArticleWorkflow" xml:space="preserve">
+    <value>Workflow de noticias</value>
+  </data>
+  <data name="CategoryPermission" xml:space="preserve">
+    <value>Permisos de categorías de noticias</value>
+  </data>
+  <data name="WebPageType" xml:space="preserve">
+    <value>Tipo de página web</value>
+  </data>
+  <data name="WebPageTypes" xml:space="preserve">
+    <value>Tipos de página web</value>
+  </data>
+  <data name="NoWebPages" xml:space="preserve">
+    <value>No existen páginas web en el sistema</value>
+  </data>
+  <data name="WebPage" xml:space="preserve">
+    <value>Página Web</value>
+  </data>
+  <data name="WebPages" xml:space="preserve">
+    <value>Páginas web</value>
+  </data>
+  <data name="PageWebBody" xml:space="preserve">
+    <value>Contenido de la página</value>
+  </data>
+  <data name="RelatedContents" xml:space="preserve">
+    <value>Contenidos relacionados</value>
+  </data>
+  <data name="Template" xml:space="preserve">
+    <value>Plantilla</value>
+  </data>
+  <data name="WorkflowState" xml:space="preserve">
+    <value>Estado del workflow</value>
+  </data>
+  <data name="AreaDescriptionContents1" xml:space="preserve">
+    <value>Contenidos con toda la información (incluye metadatos)</value>
+  </data>
+  <data name="AreaDescriptionContents2" xml:space="preserve">
+    <value>Resumen de contenidos, solo se muestra la información básica</value>
+  </data>
+  <data name="AreaDescriptionHighlights" xml:space="preserve">
+    <value>Listado de contendidos</value>
+  </data>
+  <data name="AreaDescriptionNone" xml:space="preserve">
+    <value>Contenidos que no se muestran en la pagina web</value>
+  </data>
+  <data name="ArchivedWebPage" xml:space="preserve">
+    <value>Página web archivada</value>
+  </data>
+  <data name="WebPageAnnexes" xml:space="preserve">
+    <value>Anexos de páginas web</value>
+  </data>
+  <data name="WebPagePermissions" xml:space="preserve">
+    <value>Permisos de páginas web</value>
+  </data>
+  <data name="WebPageRelations" xml:space="preserve">
+    <value>Relaciones</value>
+  </data>
+  <data name="WebPageWorkflow" xml:space="preserve">
+    <value>Workflow de páginas web</value>
+  </data>
+  <data name="WebPagedAnnexes" xml:space="preserve">
+    <value>Anexos</value>
+  </data>
+  <data name="WebPagedRelations" xml:space="preserve">
+    <value>Relaciones de páginas web</value>
+  </data>
+  <data name="UnarchivedWebPage" xml:space="preserve">
+    <value>Página web desarchivada</value>
+  </data>
+  <data name="Banner" xml:space="preserve">
+    <value>Banner</value>
+  </data>
+  <data name="ImageDeleteSuccess" xml:space="preserve">
+    <value>Imagen borrada correctamente</value>
+  </data>
+  <data name="WebPageDeleteSuccess" xml:space="preserve">
+    <value>Páginas web borradas con éxito</value>
+  </data>
+  <data name="Alt" xml:space="preserve">
+    <value>Texto alternativo</value>
+  </data>
+  <data name="CompulsoryImage" xml:space="preserve">
+    <value>Debe seleccionar una imagen</value>
+  </data>
+  <data name="Gallery" xml:space="preserve">
+    <value>Galeria de imagenes</value>
+  </data>
+  <data name="image" xml:space="preserve">
+    <value>Imagen</value>
+  </data>
+  <data name="Images" xml:space="preserve">
+    <value>Imagenes</value>
+  </data>
+  <data name="Preview" xml:space="preserve">
+    <value>Vista previa</value>
+  </data>
+  <data name="ArticleBody" xml:space="preserve">
+    <value>Contenido de la noticia</value>
+  </data>
+  <data name="NoEntityFoundInWebPage" xml:space="preserve">
+    <value>Disculpe, no tiene {0} en la página web.</value>
+  </data>
+  <data name="RelatedWebPages" xml:space="preserve">
+    <value>Seleccione las páginas a relacionar</value>
+  </data>
+  <data name="RestoreBackup" xml:space="preserve">
+    <value>Restaurar backup</value>
+  </data>
+  <data name="SuccessRestore" xml:space="preserve">
+    <value>La restauración del contenido de la página web se ha realizado correctamente</value>
+  </data>
+  <data name="Alias" xml:space="preserve">
+    <value>Alias</value>
+  </data>
+  <data name="InheritTemplate" xml:space="preserve">
+    <value>Plantilla heredada</value>
+  </data>
+  <data name="OwnTemplate" xml:space="preserve">
+    <value>Plantilla propia</value>
+  </data>
+  <data name="WebPageCategories" xml:space="preserve">
+    <value>Categorías de páginas web</value>
+  </data>
+  <data name="WebPageCategory" xml:space="preserve">
+    <value>Categoría de página web</value>
+  </data>
+  <data name="SelectCategory" xml:space="preserve">
+    <value>Seleccione una categoría</value>
+  </data>
+  <data name="ArticleHistory" xml:space="preserve">
+    <value>Histórico de artículos</value>
+  </data>
+  <data name="WebPageCategoryPermissions" xml:space="preserve">
+    <value>Permisos de categoría de páginas web</value>
+  </data>
+  <data name="WebPageHistory" xml:space="preserve">
+    <value>Histórico de páginas web</value>
+  </data>
+  <data name="ArticleCategory" xml:space="preserve">
+    <value>Categoría de noticia</value>
+  </data>
+  <data name="ArticlesCategories" xml:space="preserve">
+    <value>Categorías de noticias</value>
+  </data>
+  <data name="SelectState" xml:space="preserve">
+    <value>Seleccione estado</value>
+  </data>
+  <data name="SelectEntityType" xml:space="preserve">
+    <value>Seleccione tipo</value>
+  </data>
+  <data name="DateModifiedtest" xml:space="preserve">
+    <value>DateModified</value>
+  </data>
+  <data name="Expired" xml:space="preserve">
+    <value>Expirados</value>
+  </data>
+</root>

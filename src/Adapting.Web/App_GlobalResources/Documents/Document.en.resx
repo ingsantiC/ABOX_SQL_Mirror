@@ -1,0 +1,904 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Scheme" xml:space="preserve">
+    <value>Schema</value>
+  </data>
+  <data name="AlertUnarchive" xml:space="preserve">
+    <value>Documents will be unarchived, do you want to continue?</value>
+  </data>
+  <data name="DocumentRelation" xml:space="preserve">
+    <value>Related documents</value>
+  </data>
+  <data name="LockedDocuments" xml:space="preserve">
+    <value>Documents have been locked</value>
+  </data>
+  <data name="AccessIndicators" xml:space="preserve">
+    <value>Document's access indicators</value>
+  </data>
+  <data name="AlertLock" xml:space="preserve">
+    <value>Documents will be locked, do you want to continue?</value>
+  </data>
+  <data name="Draft" xml:space="preserve">
+    <value>Draft</value>
+  </data>
+  <data name="Annexes" xml:space="preserve">
+    <value>Annexes</value>
+  </data>
+  <data name="Task" xml:space="preserve">
+    <value>Tasks</value>
+  </data>
+  <data name="Operations" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="Definition" xml:space="preserve">
+    <value>Definition</value>
+  </data>
+  <data name="Lock" xml:space="preserve">
+    <value>Lock</value>
+  </data>
+  <data name="LastDocumentActions" xml:space="preserve">
+    <value>Last Document's actions</value>
+  </data>
+  <data name="Workflows" xml:space="preserve">
+    <value>Workflows</value>
+  </data>
+  <data name="Version" xml:space="preserve">
+    <value>Version</value>
+  </data>
+  <data name="ExpectDocuments" xml:space="preserve">
+    <value>Expected documents</value>
+  </data>
+  <data name="LatestVersion" xml:space="preserve">
+    <value>Latest version</value>
+  </data>
+  <data name="Archived" xml:space="preserve">
+    <value>Archived</value>
+  </data>
+  <data name="Relations" xml:space="preserve">
+    <value>Relationships</value>
+  </data>
+  <data name="FormFields" xml:space="preserve">
+    <value>Form fields</value>
+  </data>
+  <data name="HeaderHome" xml:space="preserve">
+    <value>Welcome to the Document's administration panel...</value>
+  </data>
+  <data name="ContentClass" xml:space="preserve">
+    <value>Folder</value>
+  </data>
+  <data name="Unarchive" xml:space="preserve">
+    <value>Unarchive</value>
+  </data>
+  <data name="FormField" xml:space="preserve">
+    <value>Form field</value>
+  </data>
+  <data name="Locked" xml:space="preserve">
+    <value>Locked</value>
+  </data>
+  <data name="Incomplete" xml:space="preserve">
+    <value>Incomplete</value>
+  </data>
+  <data name="Versions" xml:space="preserve">
+    <value>Versions</value>
+  </data>
+  <data name="Relation" xml:space="preserve">
+    <value>Relationship</value>
+  </data>
+  <data name="Title" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="DocumentType" xml:space="preserve">
+    <value>Document type</value>
+  </data>
+  <data name="FormEntry" xml:space="preserve">
+    <value>Form</value>
+  </data>
+  <data name="Forms" xml:space="preserve">
+    <value>Forms</value>
+  </data>
+  <data name="Annex" xml:space="preserve">
+    <value>Annex</value>
+  </data>
+  <data name="AllTypes" xml:space="preserve">
+    <value>All types</value>
+  </data>
+  <data name="SelectTemplate" xml:space="preserve">
+    <value>Select a template</value>
+  </data>
+  <data name="DocumentTypes" xml:space="preserve">
+    <value>Document types</value>
+  </data>
+  <data name="Root" xml:space="preserve">
+    <value>Root folder</value>
+  </data>
+  <data name="Folder" xml:space="preserve">
+    <value>Folder</value>
+  </data>
+  <data name="MajorVersion" xml:space="preserve">
+    <value>Major version</value>
+  </data>
+  <data name="ParentDocumentType" xml:space="preserve">
+    <value>Parent document's type</value>
+  </data>
+  <data name="Form" xml:space="preserve">
+    <value>Form</value>
+  </data>
+  <data name="MaxFileSize" xml:space="preserve">
+    <value>Maximum file size</value>
+  </data>
+  <data name="AlertDocuments" xml:space="preserve">
+    <value>Documents will be {0}, do you want to continue?</value>
+  </data>
+  <data name="SearchInAnnexes" xml:space="preserve">
+    <value>Search in annexes</value>
+  </data>
+  <data name="Documents" xml:space="preserve">
+    <value>Documents</value>
+  </data>
+  <data name="CaseFolderTypeDefinition" xml:space="preserve">
+    <value>Case folder types define Metadata, Workflow and expected documents that a case folder of this type will have.</value>
+  </data>
+  <data name="CaseFolderDefinition" xml:space="preserve">
+    <value>It's a special folder with a predefined structure, metadata and workflow.</value>
+  </data>
+  <data name="Versionable" xml:space="preserve">
+    <value>Versionable</value>
+  </data>
+  <data name="FileUpload" xml:space="preserve">
+    <value>File upload</value>
+  </data>
+  <data name="AlertUnlock" xml:space="preserve">
+    <value>Documents will be unlocked, do you want to continue?</value>
+  </data>
+  <data name="copy" xml:space="preserve">
+    <value>copy</value>
+  </data>
+  <data name="UnarchivedDocuments" xml:space="preserve">
+    <value>The documents have been unarchived</value>
+  </data>
+  <data name="Browser" xml:space="preserve">
+    <value>Browser</value>
+  </data>
+  <data name="Icon" xml:space="preserve">
+    <value>Icon</value>
+  </data>
+  <data name="SubFolders" xml:space="preserve">
+    <value>Subfolders</value>
+  </data>
+  <data name="FolderDefinition" xml:space="preserve">
+    <value>Container used to save documents and case folders in a hierarchical way.</value>
+  </data>
+  <data name="DefaultFolder" xml:space="preserve">
+    <value>Default folder</value>
+  </data>
+  <data name="CaseFolder" xml:space="preserve">
+    <value>Case folder</value>
+  </data>
+  <data name="AlertArchive" xml:space="preserve">
+    <value>Documents will be archived, do you want to continue?</value>
+  </data>
+  <data name="SupportedExtensions" xml:space="preserve">
+    <value>Supported file extensions</value>
+  </data>
+  <data name="SubType" xml:space="preserve">
+    <value>Subtype</value>
+  </data>
+  <data name="CaseFolderElements" xml:space="preserve">
+    <value>Expected documents</value>
+  </data>
+  <data name="ExpectDocument" xml:space="preserve">
+    <value>Expected document</value>
+  </data>
+  <data name="DocumentsDefinition" xml:space="preserve">
+    <value>These are contents with an associated file and metadata inherited from its type.</value>
+  </data>
+  <data name="CaseFolderTypes" xml:space="preserve">
+    <value>Case folder types</value>
+  </data>
+  <data name="SelectOption" xml:space="preserve">
+    <value>Select an option</value>
+  </data>
+  <data name="NoEntityFound" xml:space="preserve">
+    <value>There are no {0} in this location</value>
+  </data>
+  <data name="document" xml:space="preserve">
+    <value>Document</value>
+  </data>
+  <data name="Schemes" xml:space="preserve">
+    <value>Schemas</value>
+  </data>
+  <data name="Location" xml:space="preserve">
+    <value>Location</value>
+  </data>
+  <data name="DocumentRelations" xml:space="preserve">
+    <value>Relationships</value>
+  </data>
+  <data name="StaticPermissions" xml:space="preserve">
+    <value>Permissions</value>
+  </data>
+  <data name="Record" xml:space="preserve">
+    <value>Record</value>
+  </data>
+  <data name="FromStateToState" xml:space="preserve">
+    <value>From {0} to {1}</value>
+  </data>
+  <data name="MinorVersion" xml:space="preserve">
+    <value>Minor version</value>
+  </data>
+  <data name="DocumentDefinition" xml:space="preserve">
+    <value>These are contents with an associated file and metadata inherited from its type.</value>
+  </data>
+  <data name="FormUser" xml:space="preserve">
+    <value>User form</value>
+  </data>
+  <data name="Author" xml:space="preserve">
+    <value>Author</value>
+  </data>
+  <data name="Folders" xml:space="preserve">
+    <value>Folders</value>
+  </data>
+  <data name="CaseFolders" xml:space="preserve">
+    <value>Case folders</value>
+  </data>
+  <data name="Keywords" xml:space="preserve">
+    <value>Keywords</value>
+  </data>
+  <data name="Keyword" xml:space="preserve">
+    <value>Keyword</value>
+  </data>
+  <data name="Complete" xml:space="preserve">
+    <value>Complete</value>
+  </data>
+  <data name="ArchivedDocuments" xml:space="preserve">
+    <value>Documents have been archived</value>
+  </data>
+  <data name="CompulsoryField" xml:space="preserve">
+    <value>Compulsory field</value>
+  </data>
+  <data name="History" xml:space="preserve">
+    <value>History</value>
+  </data>
+  <data name="DocumentAnnex" xml:space="preserve">
+    <value>Document annexes</value>
+  </data>
+  <data name="BrowserDefinition" xml:space="preserve">
+    <value>With this functionality you can easily view and navigate through the Document's contents.</value>
+  </data>
+  <data name="ModifiedBy" xml:space="preserve">
+    <value>Updated by</value>
+  </data>
+  <data name="Workflow" xml:space="preserve">
+    <value>Workflow</value>
+  </data>
+  <data name="Subtypes" xml:space="preserve">
+    <value>Subtypes</value>
+  </data>
+  <data name="Archive" xml:space="preserve">
+    <value>Archive</value>
+  </data>
+  <data name="Unlock" xml:space="preserve">
+    <value>Unlock</value>
+  </data>
+  <data name="ParentCaseFolderType" xml:space="preserve">
+    <value>Case folder parent's type</value>
+  </data>
+  <data name="SearchIn" xml:space="preserve">
+    <value>Search in</value>
+  </data>
+  <data name="InfoDocuments" xml:space="preserve">
+    <value>Documents have been {0}</value>
+  </data>
+  <data name="UnlockedDocuments" xml:space="preserve">
+    <value>{0} documents have been unlocked</value>
+  </data>
+  <data name="Preview" xml:space="preserve">
+    <value>Preview</value>
+  </data>
+  <data name="CaseFolderElement" xml:space="preserve">
+    <value>Expected document</value>
+  </data>
+  <data name="CaseFolderType" xml:space="preserve">
+    <value>Case folder type</value>
+  </data>
+  <data name="Bidirectional" xml:space="preserve">
+    <value>Bidirectional relation</value>
+  </data>
+  <data name="DocumentVersion" xml:space="preserve">
+    <value>Document versions</value>
+  </data>
+  <data name="DocumentName" xml:space="preserve">
+    <value>Document</value>
+  </data>
+  <data name="Structure" xml:space="preserve">
+    <value>Structure</value>
+  </data>
+  <data name="CaseFolderInfo" xml:space="preserve">
+    <value>Case folder information</value>
+  </data>
+  <data name="DocumentTypeDefinition" xml:space="preserve">
+    <value>Document types define metadata and workflows that a document of this type will have.</value>
+  </data>
+  <data name="Unlocked" xml:space="preserve">
+    <value>Unlocked</value>
+  </data>
+  <data name="ToCopy" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="ToMove" xml:space="preserve">
+    <value>Move</value>
+  </data>
+  <data name="CaseFolderHistory" xml:space="preserve">
+    <value>CaseFolder history</value>
+  </data>
+  <data name="DocumentAnnexes" xml:space="preserve">
+    <value>Document Annexes</value>
+  </data>
+  <data name="DocumentHistory" xml:space="preserve">
+    <value>Document history</value>
+  </data>
+  <data name="DocumentVersions" xml:space="preserve">
+    <value>Document Versions</value>
+  </data>
+  <data name="DocumentWorkflow" xml:space="preserve">
+    <value>Document Workflow</value>
+  </data>
+  <data name="FolderHistory" xml:space="preserve">
+    <value>Folder history</value>
+  </data>
+  <data name="FormEntries" xml:space="preserve">
+    <value>Form entries</value>
+  </data>
+  <data name="FormUsers" xml:space="preserve">
+    <value>User forms</value>
+  </data>
+  <data name="DocumentStats" xml:space="preserve">
+    <value>Document Stats</value>
+  </data>
+  <data name="HomeDocument" xml:space="preserve">
+    <value>Document Home</value>
+  </data>
+  <data name="Explore" xml:space="preserve">
+    <value>Browser</value>
+  </data>
+  <data name="Index" xml:space="preserve">
+    <value>Go to home page</value>
+  </data>
+  <data name="DeleteTemplate" xml:space="preserve">
+    <value>Sorry, this template has been deleted. The form cannot be generated.</value>
+  </data>
+  <data name="HistoricEmpty" xml:space="preserve">
+    <value>There are no history logs. The entity was never updated.</value>
+  </data>
+  <data name="Code" xml:space="preserve">
+    <value>Code</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="MainFile" xml:space="preserve">
+    <value>Main file</value>
+  </data>
+  <data name="DocumentTitle" xml:space="preserve">
+    <value>Document Title</value>
+  </data>
+  <data name="HangingTasks" xml:space="preserve">
+    <value>Pending tasks</value>
+  </data>
+  <data name="MainAnnex" xml:space="preserve">
+    <value>Main annex</value>
+  </data>
+  <data name="MyDocuments" xml:space="preserve">
+    <value>My documents</value>
+  </data>
+  <data name="MyNovelties" xml:space="preserve">
+    <value>My novelties</value>
+  </data>
+  <data name="MySearches" xml:space="preserve">
+    <value>My searches</value>
+  </data>
+  <data name="MySpace" xml:space="preserve">
+    <value>My space</value>
+  </data>
+  <data name="NextCode" xml:space="preserve">
+    <value>Next code</value>
+  </data>
+  <data name="Dictionary" xml:space="preserve">
+    <value>Dictionary</value>
+  </data>
+  <data name="FormDefinition" xml:space="preserve">
+    <value>Forms permit to create documents from a template introducing the values given by the user</value>
+  </data>
+  <data name="KeywordsDefinition" xml:space="preserve">
+    <value>Allows to manage keywords used to tag documents</value>
+  </data>
+  <data name="String" xml:space="preserve">
+    <value>Text string</value>
+  </data>
+  <data name="CaseFolderPermissions" xml:space="preserve">
+    <value>Casefolder permissions</value>
+  </data>
+  <data name="CaseFolderWorkflow" xml:space="preserve">
+    <value>Casefolder workflow</value>
+  </data>
+  <data name="DocumentPermissions" xml:space="preserve">
+    <value>Document permissions</value>
+  </data>
+  <data name="FolderPermissions" xml:space="preserve">
+    <value>Folder permissions</value>
+  </data>
+  <data name="Invoice" xml:space="preserve">
+    <value>Invoice</value>
+  </data>
+  <data name="InvoiceDefinition" xml:space="preserve">
+    <value>Invoices are protected documents (records) that contain a main annex for long preservation, signed and encrypted, as well as metadata according to national tax regulations.</value>
+  </data>
+  <data name="InvoiceHeaderHome" xml:space="preserve">
+    <value>Welcome to the Invoice's administration panel...</value>
+  </data>
+  <data name="TemplateExtensions" xml:space="preserve">
+    <value>The extensions must be xlsx, docx or html</value>
+  </data>
+  <data name="NoDocumentSelected" xml:space="preserve">
+    <value>No document selected</value>
+  </data>
+  <data name="DocumentNotify" xml:space="preserve">
+    <value>Notify document</value>
+  </data>
+  <data name="SendDocumentByMail" xml:space="preserve">
+    <value>Send document</value>
+  </data>
+  <data name="FileImporter" xml:space="preserve">
+    <value>File Importer</value>
+  </data>
+  <data name="DocumentNotificationSubject" xml:space="preserve">
+    <value>Mail notification of {0}</value>
+  </data>
+  <data name="SendDocumentSubject" xml:space="preserve">
+    <value>Send by mail of {0}</value>
+  </data>
+  <data name="Send" xml:space="preserve">
+    <value>Send</value>
+  </data>
+  <data name="SuccessNotify" xml:space="preserve">
+    <value>Document notification has been successfully sent</value>
+  </data>
+  <data name="ParentFolder" xml:space="preserve">
+    <value>Parent folder</value>
+  </data>
+  <data name="DigitalSignatureData" xml:space="preserve">
+    <value>Digital signature data</value>
+  </data>
+  <data name="KnownSignature" xml:space="preserve">
+    <value>Signature's author known.</value>
+  </data>
+  <data name="LastVerified" xml:space="preserve">
+    <value>Last verified</value>
+  </data>
+  <data name="LockedDocument" xml:space="preserve">
+    <value>The document is locked</value>
+  </data>
+  <data name="MainAnnexHash" xml:space="preserve">
+    <value>Hash of main annex</value>
+  </data>
+  <data name="NoChangesSinceSigned" xml:space="preserve">
+    <value>No changes in the document since it was signed.</value>
+  </data>
+  <data name="Owner" xml:space="preserve">
+    <value>Owner</value>
+  </data>
+  <data name="RetentionPeriod" xml:space="preserve">
+    <value>Retention period</value>
+  </data>
+  <data name="RetentionStatus" xml:space="preserve">
+    <value>Retention status</value>
+  </data>
+  <data name="SignatureDateFromMachine" xml:space="preserve">
+    <value>Signature date was read from the signing machine clock.</value>
+  </data>
+  <data name="SignatureDetails" xml:space="preserve">
+    <value>Signature details</value>
+  </data>
+  <data name="SignedBy" xml:space="preserve">
+    <value>Signed by</value>
+  </data>
+  <data name="Source" xml:space="preserve">
+    <value>Source</value>
+  </data>
+  <data name="ToLabel" xml:space="preserve">
+    <value>Label</value>
+  </data>
+  <data name="ValidSignature" xml:space="preserve">
+    <value>Digital signature validated.</value>
+  </data>
+  <data name="Invoices" xml:space="preserve">
+    <value>Invoices</value>
+  </data>
+  <data name="InvoiceTypeDefinition" xml:space="preserve">
+    <value>Accountancy types are document types of the financial department, that define metadata and workflow of the documents from these types.</value>
+  </data>
+  <data name="Tag" xml:space="preserve">
+    <value>Tag</value>
+  </data>
+  <data name="Tags" xml:space="preserve">
+    <value>Tags</value>
+  </data>
+  <data name="List" xml:space="preserve">
+    <value>List</value>
+  </data>
+  <data name="ConvertToRercord" xml:space="preserve">
+    <value>Convert to record</value>
+  </data>
+  <data name="AvoidRecord" xml:space="preserve">
+    <value>Avoid record</value>
+  </data>
+  <data name="CloseFolder" xml:space="preserve">
+    <value>Close folder</value>
+  </data>
+  <data name="CloseCaseFolder" xml:space="preserve">
+    <value>Close case folder</value>
+  </data>
+  <data name="OpenCaseFolder" xml:space="preserve">
+    <value>Open case folder</value>
+  </data>
+  <data name="Conciliation" xml:space="preserve">
+    <value>Reconcile</value>
+  </data>
+  <data name="FiscalClosure" xml:space="preserve">
+    <value>Fiscal closure</value>
+  </data>
+  <data name="AvoidClousure" xml:space="preserve">
+    <value>Undo closure</value>
+  </data>
+  <data name="CaseFolderRelation" xml:space="preserve">
+    <value>Case folder relationship</value>
+  </data>
+  <data name="AlertCloseFolder" xml:space="preserve">
+    <value>All subfolders contained in the actual folder will be closed. Do you want to continue?</value>
+  </data>
+  <data name="ArchiveFolderAlert" xml:space="preserve">
+    <value>All contents of the actual folder will be archived. Do you want to continue?</value>
+  </data>
+  <data name="ConvertToDraft" xml:space="preserve">
+    <value>Convert to draft</value>
+  </data>
+  <data name="ConvertToDraftAlert" xml:space="preserve">
+    <value>Converting to draft implies eliminating the mail annex. Do you want to continue?</value>
+  </data>
+  <data name="CaseFolderRelations" xml:space="preserve">
+    <value>Case folders related</value>
+  </data>
+  <data name="AlertArchiveFolder" xml:space="preserve">
+    <value>All subfolders and documents contained in the actual folder will be archived. Do you want to continue?</value>
+  </data>
+  <data name="ConvertToRecordAlert" xml:space="preserve">
+    <value>Once converted into a record, the main annex of the actual document cannot be edited. Do you want to continue?</value>
+  </data>
+  <data name="NewRelationMessage" xml:space="preserve">
+    <value>The {0} have been successfully related</value>
+  </data>
+  <data name="UpdatedState" xml:space="preserve">
+    <value>{0} has changed the status from {1} to {2}</value>
+  </data>
+  <data name="UpdatedStateError" xml:space="preserve">
+    <value>Sorry, the document's status could not be updated</value>
+  </data>
+  <data name="Template" xml:space="preserve">
+    <value>Template</value>
+  </data>
+  <data name="Templates" xml:space="preserve">
+    <value>Templates</value>
+  </data>
+  <data name="QuickNew" xml:space="preserve">
+    <value>Quick insert</value>
+  </data>
+  <data name="AsociateForms" xml:space="preserve">
+    <value>Associated forms</value>
+  </data>
+  <data name="DateCreated" xml:space="preserve">
+    <value>Insert date</value>
+  </data>
+  <data name="DateModified" xml:space="preserve">
+    <value>Update date</value>
+  </data>
+  <data name="MyCaseFolders" xml:space="preserve">
+    <value>My case folders</value>
+  </data>
+  <data name="Unidirectional" xml:space="preserve">
+    <value>Unidirectional relationship</value>
+  </data>
+  <data name="NoEntityFoundInDocument" xml:space="preserve">
+    <value>Sorry, yo have no {0} on this document</value>
+  </data>
+  <data name="Certificate" xml:space="preserve">
+    <value>Digital signature</value>
+  </data>
+  <data name="CloseDate" xml:space="preserve">
+    <value>Closure date</value>
+  </data>
+  <data name="Confirm" xml:space="preserve">
+    <value>Confirm</value>
+  </data>
+  <data name="Confirmation" xml:space="preserve">
+    <value>Confirmation</value>
+  </data>
+  <data name="NumCaseFolders" xml:space="preserve">
+    <value>Number of case folders</value>
+  </data>
+  <data name="NumDocs" xml:space="preserve">
+    <value>Number of documents</value>
+  </data>
+  <data name="SelectCertificate" xml:space="preserve">
+    <value>Select digital signature</value>
+  </data>
+  <data name="SelectedFolders" xml:space="preserve">
+    <value>Selected folders</value>
+  </data>
+  <data name="SelectFiscalClosureFolders" xml:space="preserve">
+    <value>Please, select the folders you want to clse. Remember that in order to select a folder to close, this folder canot be closed and all its documents must have the status {0}</value>
+  </data>
+  <data name="SelectFolder" xml:space="preserve">
+    <value>Add folder</value>
+  </data>
+  <data name="SelectFolders" xml:space="preserve">
+    <value>Select folders</value>
+  </data>
+  <data name="WrongPrivateKey" xml:space="preserve">
+    <value>Sorry, the login keys introduced are wrong.</value>
+  </data>
+  <data name="ClosedFolder" xml:space="preserve">
+    <value>Sorry, a document cannot be inserted into a closed folder</value>
+  </data>
+  <data name="VersionClosedFolder" xml:space="preserve">
+    <value>Sorry, a new document's version cannot be created in a closed folder</value>
+  </data>
+  <data name="NoEntityFoundInCaseFolder" xml:space="preserve">
+    <value>Sorry, you have no {0} in the case folder</value>
+  </data>
+  <data name="CreateZip" xml:space="preserve">
+    <value>Create zip</value>
+  </data>
+  <data name="NotExecuteWorkflow" xml:space="preserve">
+    <value>No workflow actions can be executed in a document placed in a closed folder</value>
+  </data>
+  <data name="Notity" xml:space="preserve">
+    <value>Notify</value>
+  </data>
+  <data name="WrongDocumentType" xml:space="preserve">
+    <value>Sorry, the document has the wrong type, the document must be of the type {0}</value>
+  </data>
+  <data name="CopyLink" xml:space="preserve">
+    <value>Copy link</value>
+  </data>
+  <data name="CopyTo" xml:space="preserve">
+    <value>Copy to</value>
+  </data>
+  <data name="MoveTo" xml:space="preserve">
+    <value>Move to</value>
+  </data>
+  <data name="Notify" xml:space="preserve">
+    <value>Notify</value>
+  </data>
+  <data name="ArchivedDocument" xml:space="preserve">
+    <value>The document haa been archived</value>
+  </data>
+  <data name="Completed" xml:space="preserve">
+    <value>Complete</value>
+  </data>
+  <data name="UnarchivedDocument" xml:space="preserve">
+    <value>The document has been restored</value>
+  </data>
+  <data name="AnnexState" xml:space="preserve">
+    <value>Status of the annex</value>
+  </data>
+  <data name="ViewArchived" xml:space="preserve">
+    <value>See archived</value>
+  </data>
+  <data name="PermissionsReport" xml:space="preserve">
+    <value>Permissions report</value>
+  </data>
+  <data name="PermissionsReportHeader" xml:space="preserve">
+    <value>Next, a folder tree will be displayed, showing the access permissions for</value>
+  </data>
+  <data name="SelectEntity" xml:space="preserve">
+    <value>Select an entity</value>
+  </data>
+  <data name="FolderPermission" xml:space="preserve">
+    <value>Folder permissions</value>
+  </data>
+  <data name="Home" xml:space="preserve">
+    <value>Home Document</value>
+  </data>
+  <data name="PermissionReport" xml:space="preserve">
+    <value>Permissions report</value>
+  </data>
+  <data name="Visible" xml:space="preserve">
+    <value>Visible</value>
+  </data>
+  <data name="Closed" xml:space="preserve">
+    <value>Closed</value>
+  </data>
+  <data name="In" xml:space="preserve">
+    <value>Input</value>
+  </data>
+  <data name="Out" xml:space="preserve">
+    <value>Output</value>
+  </data>
+  <data name="Mode" xml:space="preserve">
+    <value>Mode</value>
+  </data>
+  <data name="OtherRecipients" xml:space="preserve">
+    <value>Other mail recipients</value>
+  </data>
+  <data name="HistoryReport" xml:space="preserve">
+    <value>History report</value>
+  </data>
+  <data name="AccessLog" xml:space="preserve">
+    <value>Access registry</value>
+  </data>
+  <data name="NotifyMailBody" xml:space="preserve">
+    <value>Notification of document,&lt;br /&gt;&lt;br /&gt;
+
+{0} sends you information regarding document {1}.&lt;br /&gt;&lt;br /&gt;
+
+If you have access to the DMS {0}, &lt;a href="{2}"&gt;click here to see the document&lt;/a&gt; on-line.&lt;br /&gt;Else, contact the webmaster to get appropriate access keys. </value>
+  </data>
+  <data name="NoSubjectNotify" xml:space="preserve">
+    <value>Sorry, you must indicate a subject for the email</value>
+  </data>
+  <data name="SendMailBody" xml:space="preserve">
+    <value>Send the document {0}</value>
+  </data>
+  <data name="DocumentTypeParent" xml:space="preserve">
+    <value>You must select a father document type </value>
+  </data>
+  <data name="NoRecipientsSelected" xml:space="preserve">
+    <value>You must select at least one mail recipient</value>
+  </data>
+  <data name="TemplateHTMLExtensions" xml:space="preserve">
+    <value>The extension for this template type must be html</value>
+  </data>
+  <data name="GenerateTags" xml:space="preserve">
+    <value>Generate tags</value>
+  </data>
+  <data name="PendingTagged" xml:space="preserve">
+    <value>Pending Tags</value>
+  </data>
+  <data name="PrintPreview" xml:space="preserve">
+    <value>Generate print preview</value>
+  </data>
+  <data name="PrintTags" xml:space="preserve">
+    <value>Print tags</value>
+  </data>
+  <data name="Return" xml:space="preserve">
+    <value>Go back</value>
+  </data>
+  <data name="Tagged" xml:space="preserve">
+    <value>Tagged</value>
+  </data>
+  <data name="TagsPrintedMessage" xml:space="preserve">
+    <value>Tags has been printed succesfully</value>
+  </data>
+  <data name="SelectParentFolder" xml:space="preserve">
+    <value>Select parent folder</value>
+  </data>
+  <data name="LabeledDate" xml:space="preserve">
+    <value>LabeledDate</value>
+  </data>
+</root>

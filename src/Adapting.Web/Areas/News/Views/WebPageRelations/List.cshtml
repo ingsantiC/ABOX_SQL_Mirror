@@ -1,0 +1,129 @@
+﻿@model Adapting.News.Models.WebPageRelationListViewModel
+           
+@using MvcContrib.Pagination
+@using Adapting.Network.Web.Helpers
+@using Adapting.Core.Web.Extensions
+@using Microsoft.Web.Mvc;
+
+
+@{   
+    Layout = "~/Views/Shared/_ThreeColumn.cshtml";
+}
+
+
+@section Head{
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+
+            $("#PopupWebPageMultipleSelection").dialog({
+                bgiframe: true,
+                modal: true,
+                open: LoadWebPageMultipleSelector,
+                autoOpen: false,
+                height: 600,
+                width: 900,
+                buttons: {
+                    OK: function () {
+                        var obj = $("#PopupWebPageMultipleSelection .row");
+                        var id;
+                        var ids = "";
+                        jQuery.each(obj, function (i, val) {
+                            id = val.id.substr(val.id.indexOf('_') + 1, val.id.length - val.id.indexOf('_') - 1);
+                            ids += id + ",";
+                        });
+
+                        $("#bidirectional").val($("#hBidirectional").val());
+                        $("#targetWebPages").val(ids);
+                        $('#form').submit();
+                    },
+                    Cancel: function () {
+                        $(this).dialog('close');
+                    }
+                }
+            });
+        });
+
+
+        function SelectWebPage(action) {
+            $("#form").attr("action", action);
+            $('.ui-dialog-buttonpane button:contains(OK)').html($("#accept").val());
+            $('.ui-dialog-buttonpane button:contains(Cancel)').html($("#cancel").val());
+            $('#PopupWebPageMultipleSelection').dialog("open");
+        }
+
+        function LoadWebPageMultipleSelector() {
+            $("#PopupWebPageMultipleSelection").load(AppConfig.baseUrl + "News/WebPages/ShowPopupWebPages", { selectedWebPage: $("#Id").val() });
+        }    
+    </script>
+
+    @Html.Include().Scripts(new[] { "ListFunctions.js", "PopupLib.js", "workflow-tooltip.js" }).Join().Compress().Render()
+}
+
+
+@section LocationWrapper {   
+        @{Html.RenderPartial("News", "WebPageHeader", Model.Item);}
+}
+
+    
+    
+@Html.Tabs(Model.LeftTabsActions, "tabs")
+@Html.Tabs(Model.RigthTabsActions, "tabs1")
+    
+    
+    <div id="tabBasicData" class="tab-content">
+    
+@using (Html.BeginForm("MultipleDelete", "WebPageRelations", FormMethod.Post, new { id = "form", name = "form" }))
+{  
+    
+    @Html.Hidden("itemId", Model.Item.Code)
+    @Html.Hidden("Id", Model.Item.Id)
+    @Html.Hidden("Code", Model.Item.Code)
+    @Html.Hidden("ids_check", Model.Item.Id)
+    @Html.Hidden("targetWebPages")
+    @Html.Hidden("bidirectional")
+    @Html.AntiForgeryToken()
+    @Html.ValidationMessage("targetWebPage")
+
+     <div id="ListContent">
+          <div class="listadoentabs">     
+                <div class="Caccioneslistado">
+                    
+                        @Html.DrawMultipleActions(Url, Model.ButtonActions, Model.DropDownActions, Model.Items.Count(), "Caccionesmultiples")
+                    
+                    <div class="Caccionesindependientes">
+                      @Html.Button("newRelation",
+                                           Html.Resource("Core, NewF") + " " + Html.Resource("News, relation").ToLower(),
+                                                                     HtmlButtonType.Button, string.Format("SelectWebPage('{0}')", Url.Action("Save", "WebPageRelations")))
+                    </div>
+                </div> 
+                
+                @{Html.RenderPartial("WebPageRelationsGrid", Model);}
+                
+                <div class="Caccioneslistado">
+
+                        @Html.DrawMultipleActions(Url, Model.ButtonActions, Model.DropDownActions, Model.Items.Count(), "Caccionesmultiples")
+
+                    <div class="Caccionesindependientes">
+                      @Html.Button("newRelation",
+                                                    Html.Resource("Core, NewF") + " " + Html.Resource("News, relation").ToLower(),
+                                                                                       HtmlButtonType.Button, string.Format("SelectWebPage('{0}')", Url.Action("Save", "WebPageRelations")))
+                    </div>
+                </div> 
+                @if (Model.Items.Count() > 0)
+                   {               
+                    @Html.ExtendedPager(Model.Items.AsPagination(Model.ListInfo.Page, Model.ListInfo.PageSize), Html.Resource("News, Relations"), false, false)
+                }
+            </div>
+        </div>
+    }
+    </div> <!-- tab-content -->
+    
+    @Html.ActionLink(Html.Resource("Core,Cancel"), "List", "WebPages")
+    
+    <div id="PopupWebPageMultipleSelection" title="@Html.Resource("News, RelatedWebPages")"></div>
+
+
+@section OtherActionsContent{
+   @Html.DrawRelatedActionBox(Model.RelatedActions)
+}

@@ -1,0 +1,38 @@
+﻿@model Adapting.Network.Models.Search.SavedSearchCategoriesFormViewModel
+
+@using Adapting.Core.Web.Extensions;
+@using Adapting.Network.Web.Helpers;
+@using Adapting.Document.Helpers;
+
+@{    
+    Layout = "~/Views/Shared/_ThreeColumn.cshtml";
+}
+
+    @Html.Hidden("taskId", Model.Item.Id)
+    <div class="tabs">
+        <ul><li><a href="#tabBasicData" id="atabBasicData" class="tabgrande selected">@Html.Resource("Core,BasicData")</a></li></ul>
+    </div>    
+    
+    <div id="tabBasicData" class="tab-content">
+     <table class="grid">
+        <tr>
+            <td class="tcolumna1">@Html.Resource("Core, Code"):</td>
+            <td class="tcolumna2">@Model.Item.Code @Html.IdentificationInformationExpander("additionalIdentificationInformation", Model.Item.Id)</td>
+        </tr>
+         <tr>
+             <td class="tcolumna1" style="width:100px;">@Html.Resource("Core, Name"):</td>
+             <td class="tcolumna2">@Model.Item.Name.SingleString</td>
+         </tr> 
+         <tr>
+             <td class="tcolumna1">@Html.Resource("Core, Description"):</td>
+             <td class="tcolumna2">@MvcHtmlString.Create(HttpUtility.HtmlDecode(Model.Item.Description.SingleString))</td>
+         </tr>
+     </table>
+    </div>
+
+    @Html.Partial("ViewActions", Model)
+    
+
+    @section OtherActionsContent{
+      @Html.DrawRelatedActionBox(Model.RelatedActions)  
+    }

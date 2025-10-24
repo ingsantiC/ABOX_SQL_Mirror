@@ -1,0 +1,52 @@
+<xml>
+  <entities>
+    <organization>
+      <Name>Organización con padre inexistente</Name>
+      <Description/>
+      <Code>org1</Code>
+      <DateCreated>02/11/2011 12:35:25</DateCreated>
+      <DateModified>02/11/2011 12:35:25</DateModified>
+      <Users></Users>
+      <OrganizationGroups/>
+      <OrganizationType>RootOrganizationType</OrganizationType>
+      <Enabled>1</Enabled>
+      <Parent>InvalidOrganization</Parent>
+    </organization>
+    <organization>
+      <Name>Organización cuyo padre es un hijo suyo</Name>
+      <Description/>
+      <Code>org2</Code>
+      <DateCreated>02/11/2011 12:35:25</DateCreated>
+      <DateModified>02/11/2011 12:35:25</DateModified>
+      <Users></Users>
+      <OrganizationGroups/>
+      <OrganizationType>RootOrganizationType</OrganizationType>
+      <Enabled>1</Enabled>
+      <Parent>org4</Parent>
+    </organization>
+    <organization>
+      <Name>Adapting</Name>
+      <Description/>
+      <Code>org3</Code>
+      <DateCreated>02/11/2011 12:35:25</DateCreated>
+      <DateModified>02/11/2011 12:35:25</DateModified>
+      <Users></Users>
+      <OrganizationGroups/>
+      <OrganizationType>RootOrganizationType</OrganizationType>
+      <Enabled>1</Enabled>
+      <Parent>org2</Parent>
+    </organization>
+    <organization>
+      <Name>Adapting 2</Name>
+      <Description/>
+      <Code>org4</Code>
+      <DateCreated>02/11/2011 12:35:25</DateCreated>
+      <DateModified>02/11/2011 12:35:25</DateModified>
+      <Users></Users>
+      <OrganizationGroups/>
+      <OrganizationType>RootOrganizationType</OrganizationType>
+      <Enabled>1</Enabled>
+      <Parent>org3</Parent>
+    </organization>
+  </entities>
+</xml>

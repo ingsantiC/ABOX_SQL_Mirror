@@ -1,0 +1,21 @@
+﻿@model Adapting.Document.Models.CompressExtensionsViewModel
+
+<script type="text/javascript" async="async">
+    $(document).ready(function () {
+		var iframe = document.createElement('iframe');
+		iframe.frameBorder=0;
+		iframe.width="100%";
+		iframe.height="670px";
+		iframe.id="frameTmp";
+		var html = $('#TextContent').html();
+		iframe.src = 'data:text/html;charset=utf-8,' + encodeURI(html);
+		document.getElementById("fileviewHistory").appendChild(iframe);     
+    });
+</script>
+
+<div id="TextContent" style="display:none;">
+     <pre>@Model.plainTextData</pre>
+</div>
+
+
+

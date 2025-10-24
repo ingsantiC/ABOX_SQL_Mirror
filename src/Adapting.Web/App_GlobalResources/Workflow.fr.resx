@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+	<xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+		<xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+		<xsd:element name="root" msdata:IsDataSet="true">
+			<xsd:complexType>
+				<xsd:choice maxOccurs="unbounded">
+					<xsd:element name="metadata">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" />
+							</xsd:sequence>
+							<xsd:attribute name="name" use="required" type="xsd:string" />
+							<xsd:attribute name="type" type="xsd:string" />
+							<xsd:attribute name="mimetype" type="xsd:string" />
+							<xsd:attribute ref="xml:space" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="assembly">
+						<xsd:complexType>
+							<xsd:attribute name="alias" type="xsd:string" />
+							<xsd:attribute name="name" type="xsd:string" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="data">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+								<xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+							</xsd:sequence>
+							<xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+							<xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+							<xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+							<xsd:attribute ref="xml:space" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="resheader">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+							</xsd:sequence>
+							<xsd:attribute name="name" type="xsd:string" use="required" />
+						</xsd:complexType>
+					</xsd:element>
+				</xsd:choice>
+			</xsd:complexType>
+		</xsd:element>
+	</xsd:schema>
+	<resheader name="resmimetype">
+		<value>text/microsoft-resx</value>
+	</resheader>
+	<resheader name="version">
+		<value>2.0</value>
+	</resheader>
+	<resheader name="reader">
+		<value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<resheader name="writer">
+		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<data name="Approve" xml:space="preserve">
+    <value>Approuver</value>
+  </data>
+	<data name="Approved" xml:space="preserve">
+    <value>Approuvé</value>
+  </data>
+	<data name="Archive" xml:space="preserve">
+    <value>Archives</value>
+  </data>
+	<data name="Archived" xml:space="preserve">
+    <value>Archivé</value>
+  </data>
+	<data name="Available" xml:space="preserve">
+    <value>Disponible</value>
+  </data>
+	<data name="Delegate" xml:space="preserve">
+    <value>Délégué</value>
+  </data>
+	<data name="DocumentWorkflow" xml:space="preserve">
+    <value>Workflow</value>
+  </data>
+	<data name="Frozen" xml:space="preserve">
+    <value>Frozen</value>
+  </data>
+	<data name="Incomplete" xml:space="preserve">
+    <value>Incomplète</value>
+  </data>
+	<data name="Pending" xml:space="preserve">
+    <value>En attente</value>
+  </data>
+	<data name="Publish" xml:space="preserve">
+    <value>Publier</value>
+  </data>
+	<data name="Published" xml:space="preserve">
+    <value>Publié</value>
+  </data>
+	<data name="Reject" xml:space="preserve">
+    <value>Rejeter</value>
+  </data>
+	<data name="Rejected" xml:space="preserve">
+    <value>Rejeté</value>
+  </data>
+	<data name="Workflowfile" xml:space="preserve">
+    <value>Configuration file</value>
+  </data>
+	<data name="Workflows" xml:space="preserve">
+    <value>Workflows</value>
+  </data>
+	<data name="Close" xml:space="preserve">
+		<value>Fermer</value>
+	</data>
+	<data name="Closed" xml:space="preserve">
+		<value>Fermé</value>
+	</data>
+	<data name="Empty" xml:space="preserve">
+		<value>Vide</value>
+	</data>
+	<data name="InProcess" xml:space="preserve">
+		<value>In Process</value>
+	</data>
+	<data name="Open" xml:space="preserve">
+		<value>Open</value>
+	</data>
+	<data name="Opened" xml:space="preserve">
+		<value>Open</value>
+	</data>
+	<data name="Restart" xml:space="preserve">
+		<value>Redémarrez</value>
+	</data>
+	<data name="Review" xml:space="preserve">
+		<value>Examen</value>
+	</data>
+	<data name="Review1" xml:space="preserve">
+		<value>Examen</value>
+	</data>
+	<data name="Review2" xml:space="preserve">
+		<value>Examen</value>
+	</data>
+	<data name="Revised" xml:space="preserve">
+		<value>Révisée</value>
+	</data>
+	<data name="States" xml:space="preserve">
+		<value>États</value>
+	</data>
+	<data name="ToPending" xml:space="preserve">
+		<value>Pourtant,</value>
+	</data>
+	<data name="Transitions" xml:space="preserve">
+		<value>Transitions</value>
+	</data>
+	<data name="ClosedF" xml:space="preserve">
+		<value>Fermé</value>
+	</data>
+	<data name="Complete" xml:space="preserve">
+		<value>Full</value>
+	</data>
+	<data name="Finished" xml:space="preserve">
+		<value>Terminé</value>
+	</data>
+	<data name="OpenedF" xml:space="preserve">
+		<value>Open</value>
+	</data>
+	<data name="ToComplete" xml:space="preserve">
+		<value>Full déclarer</value>
+	</data>
+	<data name="ToFinish" xml:space="preserve">
+		<value>Terminer</value>
+	</data>
+	<data name="ToInit" xml:space="preserve">
+		<value>Démarrer</value>
+	</data>
+	<data name="Counted" xml:space="preserve">
+		<value>Compté</value>
+	</data>
+	<data name="FiscalClosure" xml:space="preserve">
+		<value>Fermer fiscale</value>
+	</data>
+	<data name="ProcessingOCR" xml:space="preserve">
+		<value>Traitement OCR</value>
+	</data>
+	<data name="ProcessOCR" xml:space="preserve">
+		<value>Processus OCR</value>
+	</data>
+	<data name="SendERP" xml:space="preserve">
+		<value>Envoyer ERP</value>
+	</data>
+	<data name="SentERP" xml:space="preserve">
+		<value>Posté ERP</value>
+	</data>
+	<data name="ToAccount" xml:space="preserve">
+		<value>Post</value>
+	</data>
+	<data name="WorkflowState" xml:space="preserve">
+		<value>État</value>
+	</data>
+	<data name="NotValidState" xml:space="preserve">
+		<value>La situation actuelle n&amp;#39;est pas un état valide. Il peut être parce que la définition du flux de travail a changé. Nous vous recommandons de redémarrer l&amp;#39;état de flux de travail ou de vérifier auprès de l&amp;#39;administrateur.</value>
+	</data>
+	<data name="ResetWorkflow" xml:space="preserve">
+		<value>Redémarrez état de workflow</value>
+	</data>
+	<data name="ResetWorkflowAlert" xml:space="preserve">
+		<value>statut Worlfow sera remis à un état initial, continuer?</value>
+	</data>
+</root>

@@ -1,0 +1,27 @@
+﻿@using Adapting.Network.Web.Helpers;
+@using Adapting.Core.Web.Extensions;
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>Popup</title>@Html.Include().Css(new[] { "common.css" }).Render()
+    @RenderSection("ScriptSetup", false)
+    <script type="text/javascript">
+        AppConfig = new Object();
+        AppConfig.baseUrl = '@{ var u = Url.Content("~"); if (!u.EndsWith("/")) { u=u+"/"; } }@u';
+    </script>
+</head>
+<body>
+    <div id="Ccontenidocontenidopopup">
+        <div id="Ctextocontenido">
+            @Html.MessageBox(TempData)
+            @RenderSection("Content", true)
+        </div>
+    </div>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $(".Cmessage").hide().fadeIn();
+        });
+    </script>
+</body>
+</html>

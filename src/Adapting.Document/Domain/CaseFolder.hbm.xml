@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.2" assembly="Adapting.Document" namespace="Adapting.Document.Domain">
+  <joined-subclass name="CaseFolder" extends="Folder"  table="CaseFolders">
+    <key column="caseFolderId" />
+    
+    <many-to-one name="CaseFolderType" column="caseFolderTypeId" class="CaseFolderType" />
+
+    <bag name="CaseFolderHolders" cascade="all">
+      <key column="caseFolderId" />
+      <one-to-many class="CaseFolderHolder" />
+    </bag>
+    
+  </joined-subclass>
+</hibernate-mapping>

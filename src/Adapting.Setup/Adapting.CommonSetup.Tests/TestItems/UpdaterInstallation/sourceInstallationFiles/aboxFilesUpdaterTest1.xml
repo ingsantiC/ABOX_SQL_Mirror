@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<abox-files-updater xmlns="updater-configuration">
+  <versions>
+    <version from="2.5.2" to="2.6">
+      <file action="delete">Areas\Network\Views\Downloads\View1.aspx</file>
+      <file action="delete">Areas\Network\Views\Downloads\View2.aspx</file>
+      <file action="delete">Areas\Network\Views\Downloads\View3.aspx</file>
+      <file action="delete">Areas\Network\Views\Downloads\View4.aspx</file>
+      <file action="add">Areas\Network\Views\Workflow\View1.aspx</file>
+      <file action="add">Areas\Network\Views\Workflow\View2.aspx</file>
+      <file action="add">App_GlobalResources\Workflow.es-CO.resx</file>
+    </version>
+    <version from="2.6" to="2.6.1">
+      <file action="delete">Areas\Network\Views\Articles\View1.aspx</file>
+      <file action="delete">Areas\Network\Views\Articles\View2.aspx</file>
+      <file action="delete">Areas\Network\Views\Articles\View3.aspx</file>
+      <file action="delete">Areas\Network\Views\Articles\View4.aspx</file>
+      <file action="add">Areas\Network\Views\Documents\View1.aspx</file>
+      <file action="add">Areas\Network\Views\Documents\View2.aspx</file>
+    </version>
+  </versions>
+</abox-files-updater>

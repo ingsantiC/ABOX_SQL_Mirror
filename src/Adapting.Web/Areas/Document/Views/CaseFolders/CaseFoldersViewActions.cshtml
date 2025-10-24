@@ -1,0 +1,57 @@
+﻿@model CaseFolderFormViewModel
+
+@using Adapting.Document.Models
+@using Adapting.Document.Helpers
+@using Adapting.Document.Domain
+
+<script type="text/javascript">
+
+    function RequestActionConfirmationCaseFolderForm(message, action, notItemSelectedMessage) {
+        if (confirm(message)) {
+            if ($('#form').length > 0) {
+                if ($("#form").attr("method") !== "get") {
+                    $("#form").attr("method", "get");
+                }
+                SubmitFormAction(action);
+            }
+            else {
+                location.href = action;
+            }
+        }
+    }
+
+    function ExecuteActionCaseFolderForm(action, notItemSelectedMessage) {
+        
+        if ($('#form').length > 0) {
+            if ($("#form").attr("method") !== "get") {
+                $("#form").attr("method", "get");
+            }
+            if (action.indexOf("OpenCaseFolder") != -1 || action.indexOf("AvoidRecord") != -1 || action.indexOf("Unarchive") != -1) {
+                $('#form').attr("action", action);
+                $('#PopupMotiveAction').dialog("open");
+            } else {
+                SubmitFormAction(action);
+            }
+        }
+        else {
+            location.href = action;
+        }
+    }
+
+    function SubmitFormAction(action) {
+        $('#form').attr("action", action);
+        $('#form').submit();
+    }    
+</script>
+
+<div id="Caccionesficha">
+    
+    @Html.Hidden("selectedTab", Model.SelectedTab)       
+    @Html.DrawViewActions(Url, Model.ButtonActions, Model.Item as Folder, "CaseFolderForm")
+
+    @if (Model.CancelAction != null) 
+    {
+        @Html.ActionLink(Model.CancelAction.ActionName, Model.CancelAction.Action, Model.CancelAction.RouteValues)
+    } 
+
+</div>

@@ -1,0 +1,98 @@
+﻿@using Adapting.Network.Models
+@using Adapting.Core.Web.Extensions
+@using Adapting.Network.Web.Helpers
+@using System.Threading
+@using Adapting.Common.Culture
+@using Adapting.Core.Web.Settings
+@using Adapting.Core.Contents
+@using Microsoft.Web.Mvc
+@using Adapting.Core.Web.Helpers
+@using Adapting.Network
+@model BannerFileFormViewModel
+@{
+    Layout = "~/Views/Shared/_TwoColumn.cshtml";
+}
+@section Head{
+    @Html.Include().Scripts(new[] { "EditFunctions.js", "PopupLib.js", "ListFunctions.js", "Tabfunctions.js", "SwfUploadFunctions.js", "DownloadsFunctions.js" }).Join().Compress().Render()
+    
+   <script src="@Url.Content("~/Content/swfupload/js/handlers.js")" type="text/javascript"></script>
+   <script src="@Url.Content("~/Content/swfupload/js/swfupload.js")" type="text/javascript"></script>
+}
+@using (Html.BeginForm("Save", "BannerFiles", FormMethod.Post, new { id = "form", name = "form", enctype = "multipart/form-data" }))
+{
+    @Html.HiddenFor(x => x.Id)
+    @Html.Hidden("banner", Model.Banner.Id)
+
+    @Html.Tabs(Model.LeftTabsActions, "tabs")
+    
+if (!Model.IsNew())
+{
+    @Html.Tabs(Model.RigthTabsActions, "tabs1")
+}
+   
+    <div id="tabBasicData" class="tab-content">
+        <table class="grid" id="uploadFileTable" style="display: block">
+            <tr>
+                <td class="tcolumna1">@Html.Label(Model.Item, "Title", Html.Resource("Core, Title"))
+                </td>
+                <td class="tcolumna2">
+                    @{ Html.RenderAction("CreateLocalizationPopup", "Dialogs", new { area = "Network", labelName = "title", value = Model.Item.Title ?? new CultureString(Thread.CurrentThread.CurrentCulture.Name, ""), cultures = GlobalSettings.Current.AvailableCultures, hideOtherCultures = false });}
+                    @Html.ValidationMessage("title")
+                </td>
+            </tr>
+            <tr>
+                <td class="tcolumna1" style="width: 100px;">
+                    @Html.Label(Model.Item, "Link", Html.Resource("Core, url"))*
+                </td>
+                <td class="tcolumna2">
+                    @Html.TextBox("Link", Model.Item.Link,new{size=90})<br/>
+                    @Html.ValidationMessage("Link")
+                    (Ejemplo: http://www.adapting.com)
+                </td>
+            </tr>
+            <tr>
+                <td class="tcolumna1" >
+                </td>
+                <td class="tcolumna2">
+                    @Html.CheckBox("newWindow", Model.Item.NewWindow) Abrir en nueva ventana
+                </td>
+            </tr>
+            <tr>
+                <td class="tcolumna1" style="width: 100px;">
+                    @Html.Label(Model.Item, "DownloadFile", Html.Resource("Core, File"))*
+                </td>
+                <td class="tcolumna2">
+                    @(Html.ModalPopupWithUniqueResult<DownloadFile, Guid>("Gallery", Url.Action("ShowGallery", "Downloads", new { area = "Network", banner = true, }), "Seleccione un fichero", Model.Item.DownloadFile, "800", "600"))
+                </td>
+            </tr>
+            @if (Model.Item.DownloadFile != null && Model.Item.DownloadFile.FileType == DownloadsType.Image)
+            {
+                <tr>
+                    <td class="tcolumna1" style="width: 100px;">
+                        @Html.Resource("News, Preview")
+                    </td>
+                    <td class="tcolumna2">
+                        @Html.ShowImage(Model.Item.DownloadFile.Id, NetworkModule.DownloadsRepository, Model.Item.DownloadFile.Name)
+                    </td>
+                </tr>
+               
+            }
+            <tr>
+                <td class="tcolumna1">@Html.Label(Model.Item, "Description", Html.Resource("Core, Description"))
+                </td>
+                <td class="tcolumna2">
+                    @Html.LocalizedContent("Description", Model.Item.Description, GlobalSettings.Current.AvailableCultures)
+                    @Html.ValidationMessage("Description")
+                </td>
+            </tr>
+        </table>
+    </div>
+    
+    <div id="Caccionesficha">
+        @Html.AntiForgeryToken()
+        @Html.Hidden("actionToRedirect", "")
+        @Html.Button("saveCloseButton", Html.Resource("Core, Save"), HtmlButtonType.Submit, string.Format("javaScript:saveCloseMethod(\'{0}\');", Url.Action("List", "BannerFiles", new { area = "Network", banner = Model.Banner != null ? Model.Banner.Id : Guid.Empty })))
+        @Html.SubmitButton("saveButton", Html.Resource("Core, SaveAndContinue"))
+        @Html.ActionLink(Html.Resource("Core,Cancel"), "List", "BannerFiles", Model.Banner != null ? new { banner = Model.Banner.Id } : new { banner = Model.Item.Banner.Id }, new { })
+    </div>    
+}

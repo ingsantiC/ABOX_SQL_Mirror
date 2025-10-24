@@ -1,0 +1,74 @@
+﻿@model StaticContentCategoryFormViewModel
+           
+@using Adapting.Network.Models.Contents
+@using Adapting.Core.Web.Extensions
+@using Adapting.Network.Web.Helpers
+@using System.Threading
+@using Adapting.Common.Culture
+@using Adapting.Core.Web.Settings
+@using Adapting.Core.Contents
+@using Microsoft.Web.Mvc
+@{
+    Layout = "~/Views/Shared/_TwoColumn.cshtml";
+}
+@section Head{
+     @Html.Include().Scripts(new[] { "EditFunctions.js", "PopupLib.js", "ListFunctions.js" }).Join().Compress().Render()
+}
+@using (Html.BeginForm("Save", "FileCategories", FormMethod.Post, new { id = "form", name = "form" }))
+{
+    @Html.HiddenFor(x => x.Id)
+
+    @Html.Tabs(Model.LeftTabsActions, "tabs")
+
+if (!Model.IsNew())
+{
+    @Html.Tabs(Model.RigthTabsActions, "tabs1")
+}
+
+    <div id="tabBasicData" class="tab-content">
+        <table class="grid">
+            <tr>
+                <td class="tcolumna1">@Html.Label(Model.Item, "Code", Html.Resource("Core, code")):
+                </td>
+                <td class="tcolumna2">
+                    @Model.Item.Code
+                    @Html.ValidationMessage("code")
+                    @Html.Hidden("code", Model.Item.Code)
+                </td>
+            </tr>
+            @if (Model.RootFileCategory != Model.Item)
+            {
+                <tr>
+                    <td class="tcolumna1">@Html.Resource("Core, Parent") *
+                    </td>
+                    <td class="tcolumna2">
+                        @(Html.ModalPopupWithUniqueResult<StaticContentCategory, Guid>("parentId", Url.Action("ShowPopupSelection", "FileCategories", new { selectedId = Model.Item.Id }), Html.Resource("Core, SelectEntity", Html.Resource("Core, FileCategory")), Model.Item.Parent != null ? Model.Item.Parent : Model.RootFileCategory, "250", "400"))
+                        @Html.ValidationMessage("parentId")
+                    </td>
+                </tr>
+            }
+            <tr>
+                <td class="tcolumna1">@Html.Label(Model.Item, "Title", Html.Resource("Core, Title"))
+                </td>
+                <td class="tcolumna2">
+                    @{ Html.RenderAction("CreateLocalizationPopup", "Dialogs", new { area = "Network", labelName = "title", value = Model.Item.Title ?? new CultureString(Thread.CurrentThread.CurrentCulture.Name, ""), cultures = GlobalSettings.Current.AvailableCultures, hideOtherCultures = false });}
+                    @Html.ValidationMessage("title")
+                </td>
+            </tr>
+            <tr>
+                <td class="tcolumna1">@Html.Label(Model.Item, "Description", Html.Resource("Core, Description"))
+                </td>
+                <td class="tcolumna2">
+                    @Html.LocalizedContent("description", Model.Item.Description, GlobalSettings.Current.AvailableCultures)
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div id="Caccionesficha">
+        @Html.AntiForgeryToken()
+        @Html.Hidden("actionToRedirect", "")
+        @Html.Button("saveCloseButton", Html.Resource("Core, Save"), HtmlButtonType.Submit, string.Format("javaScript:saveCloseMethod(\'{0}\');", Url.Action("List", Model.Item.Parent != null ? new { parentId = Model.Item.Parent.Id } : null)))
+        @Html.SubmitButton("saveButton", Html.Resource("Core, SaveAndContinue"))
+        @Html.ActionLink(Html.Resource("Core,Cancel"), "List", "FileCategories")
+    </div>    
+}

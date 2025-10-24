@@ -1,0 +1,24 @@
+﻿@model Adapting.News.Models.WebPageAnnexListViewModel
+
+@using Adapting.Core.Contents
+@using Adapting.Network.Web.Helpers
+@using MvcContrib.Pagination
+@using MvcContrib.UI.Grid
+@using MvcContrib;
+@using Adapting.Core.Web.Extensions;
+@using Adapting.News;
+
+
+
+    @{Html.Grid(Model.Items.AsPagination(Model.ListInfo.Page, Model.ListInfo.PageSize))
+        .Columns(column =>
+                     {
+                         column.For(p => Html.CheckThis(p.Id)).Named(Html.CheckAll().ToString()).Encode(false).HeaderAttributes(new Hash(Class => "tcolumnapeq"));
+                         column.For(p => Html.FileImageActionLink(p, "GetFile", "File", new { area = "Network", id = p.Id, repository = NewsModule.WebPageRepository })).HeaderAttributes(new Hash(Class => "tcolumnapeq", scope => "col")).Encode(false).Named("");
+                         column.For(p => Html.EditViewLink(p.Name, "Show", "Edit", "WebPageAnnexes", new { Id = p.Id, itemId = Model.WebPage.Code })).Encode(false).Named(Html.OrderbyLink<Adapting.Core.Contents.File>(Html.Resource("Core, Name"), x => x.Name));
+                         column.For(p => Html.ParseDate(p.DateCreated.ToLocalTime())).Named(Html.OrderbyLink(Html.Resource("Core, DateCreated"), "DateCreated"));
+                         column.For(p => p.Size.ParseFileSize()).Named(Html.OrderbyLink(Html.Resource("Core, Size"), "Size"));
+                         column.For(p => p.MimeType).Named(Html.OrderbyLink(Html.Resource("Core, MimeType"), "MimeType"));
+                     })
+                     .Empty(string.Format("<span class=\"tdempty\" >{0}</span>", Html.Resource("Document, NoEntityFoundInDocument", Html.Resource("Document, Annexes").ToLower())))
+                     .Render();}

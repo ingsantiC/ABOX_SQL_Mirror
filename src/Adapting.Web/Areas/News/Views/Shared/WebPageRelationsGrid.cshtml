@@ -1,0 +1,35 @@
+﻿@model Adapting.News.Models.WebPageRelationListViewModel
+           
+@using System.Threading
+@using Adapting.Core.Contents
+@using Adapting.News.Domain
+@using Adapting.Network.Web.Helpers
+@using MvcContrib.UI.Grid
+@using MvcContrib.Pagination
+@using MvcContrib
+@using Adapting.Core.Web.Extensions
+@using Microsoft.Web.Mvc;
+
+@{Html.Grid(Model.GridItems.AsPagination(Model.ListInfo.Page, Model.ListInfo.PageSize))
+    .Columns(column =>
+    {
+        column.For(p => Html.CheckThis(p.WebPage.Id)).Named(Html.CheckAll()).Encode(false).HeaderAttributes(new Hash(Class => "tcolumnapeq"));
+        column.For(p => Html.EditViewLink(p.WebPage.Title.ToString(Thread.CurrentThread.CurrentCulture.Name), "Show", "Edit", "WebPages", new { Id = p.WebPage.Code })).HeaderAttributes(new Hash(Class => "tcolumnagran", scope => "col")).Encode(false).Named(Html.OrderbyLink<ContentRelation>(Html.Resource("Document, Title"), x => x.Position.ToString()));
+        column.For(
+                    p =>
+                    p.IsBidirecctional
+                        ? Html.Image(Url.Content("~/Content/Images/bidirectionallink.png"),Html.Resource("Document, Bidirectional"))
+                        : Html.Image(Url.Content("~/Content/Images/unidirectionallink.png"),Html.Resource("Document, Unidirectional"))
+                  ).HeaderAttributes(new Hash(Class => "tcolumnapeq", scope => "col")).Encode(false);        
+        
+        // Muestra icono si la página está archivada         
+        column.For(p => Html.Image(Url.Content("~/Content/Images/archive.png"), Html.Resource("Document, archived"))).HeaderAttributes(new Hash(Class => "tcolumnapeq", scope => "col")).CellCondition(x => x.WebPage.IsArchived).Encode(false);
+
+        column.For(p => p.WebPage.Code).Named(Html.OrderbyLink<ContentRelation>(Html.Resource("Core, Code"), x => x.Target.Code));
+        column.For(p => p.WebPage.EntityType.Name.SingleString).Named(Html.OrderbyLink<Adapting.News.Domain.WebPage>(Html.Resource("News, WebPageType"), x => x.EntityType.Name.SingleString));
+
+        column.For(p => Html.ParseDate(p.WebPage.DateCreated.ToLocalTime())).Named(Html.OrderbyLink(Html.Resource("Core, DateCreated"), "DateCreated"));
+    })
+    .Empty(string.Format("<span class=\"tdempty\" >{0}</span>", Html.Resource("News, NoEntityFoundInWebPage", Html.Resource("Document, Relations").ToLower())))
+    .Render();}
+

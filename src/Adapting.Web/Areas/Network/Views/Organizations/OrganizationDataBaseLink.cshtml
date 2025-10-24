@@ -1,0 +1,171 @@
+﻿@model Adapting.Core.Web.Models.OrganizationDataBaseLinkFormViewModel
+
+@using Adapting.Core.Contents;
+@using Adapting.Core.Web.Extensions;
+@using Adapting.Core.Web.Settings;
+@using Adapting.Core.Web.Helpers;
+@using Adapting.Core.Web;
+
+@using Adapting.Common.Culture;
+@using Adapting.Network.Web.Helpers;
+
+@using Microsoft.Web.Mvc;
+
+@using System.Threading;
+@using System.Web.Mvc.Html;
+
+@using Adapting.Core.Membership;
+@using Microsoft.Practices.ServiceLocation;
+
+@*{
+   Layout = "~/Views/Shared/_TwoColumn.cshtml";
+}*@
+
+@*section Head{
+   Html.Include().Scripts(new[] { "adapting.common.js", "adapting.extensions.fields.organizationDataBaseLink.js", }).Join().Compress().Render()
+}*@
+
+@*using (Html.BeginForm("Save", ViewContext.RouteData.GetRequiredString("controller"), FormMethod.Post, new { autocomplete="on", id = "form2", name = "form2", enctype = "multipart/form-data" }))
+{*@
+   
+  <div id="tabBasicData" >
+
+      <table class="grid">   
+
+      <thead>
+    @{ var _authorizationService = ServiceLocator.Current.GetInstance<IAuthorizationService>();}
+      @if (Model.Item != null && Guid.Empty != Model.Item.Id)
+      {
+            <tr>
+                <th style="text-align:center" colspan="3">Editar Organización</th>
+            </tr>      
+      }
+      else
+      {
+            <tr>
+                <th style="text-align:center" colspan="3">Nueva Organización</th>
+            </tr>      
+      }
+
+      </thead>
+
+         <tr>
+
+          <td class="tcolumna1">@Html.Label(Model.Item, "code", Html.Resource("Core, Code"))*:</td>
+
+          <td class="tcolumna2">
+              @OrganizationDataBaseLinkHelper.TextBoxNotEditable(Model.FieldName + "_code", Model.Item.Code, "45", "", Model.Item.Id.ToString() == Guid.Empty.ToString() ? !Model.IsCodeEditable : true)
+
+              @*Html.TextBox(Model.FieldName + "_code", Model.Item.Code, new { size = "45" })*@
+              @Html.ValidationMessage(Model.FieldName + "_validationMessage_code")
+          </td>            
+
+          </tr>
+
+          <tr>
+
+            <td class="tcolumna1">@Html.Label(Model.Item, "name", Html.Resource("Core, Name"))*:</td>
+
+            <td class="tcolumna2">
+
+                @OrganizationDataBaseLinkHelper.TextBox(Model.FieldName + "_name", Model.Item.Name, "45", "")
+
+                @*Html.TextBox(Model.FieldName + "_name", Model.Item.Name, new { size = "45" })*@
+                @Html.ValidationMessage(Model.FieldName + "_validationMessage_name")
+                @Html.Hidden(Model.FieldName + "generatedCode", Model.Item.Code, new { id = Model.FieldName + "generatedCode" })
+            </td>                   
+
+          </tr>
+
+            @{                        
+                if (Model.FieldValues.Count() >= 1)
+                {
+                        <tr>
+                        <!--td class="tcolumna2" colspan="3">------------------------------------------------------------------------------------------------------</td-->
+                        </tr>
+                }
+
+                for (int index = 0; index < Model.FieldValues.Count(); index++)
+                {
+                    var fieldValue = Model.FieldValues[index];
+
+                        <tr>
+
+                            @{
+
+                                if (fieldValue.Field.Compulsory)
+                                {
+                                       <td class="tcolumna1">@fieldValue.Field.Name.ToString()*:</td>                                               
+                                }
+                                else
+                                {
+                                      <td class="tcolumna1">@fieldValue.Field.Name.ToString():</td>                                        
+                                }
+
+                            }                            
+
+                            <td class="tcolumna2">
+                                    @*fieldValue.Field.DrawHtml(fieldValue.Field, fieldValue, Model.Item)*@
+                                
+                                @{
+                                    if (!string.IsNullOrEmpty(fieldValue.Field.Description.SingleString))
+                                    {
+                                        @OrganizationDataBaseLinkHelper.TextBox(Model.FieldName + "_" + fieldValue.Field.Code, fieldValue.Value, "43", fieldValue.Field.DefaultValue)
+                                        //se esta usando substring en la descripcion por que trae la etiquta <p>
+                                        @Html.Image("~/Content/Images/help.png", fieldValue.Field.Description.SingleString.Substring(3, fieldValue.Field.Description.SingleString.Length - 7), new { heigth = 12, width = 12 });
+                                    }
+                                    else
+                                    {
+                                        @OrganizationDataBaseLinkHelper.TextBox(Model.FieldName + "_" + fieldValue.Field.Code, fieldValue.Value, "45", fieldValue.Field.DefaultValue)
+                                    }
+                                }
+                                
+                                    @*fieldValue.Field.DrawHtml(Html, fieldValue.Field, fieldValue, Model.Item.Content)
+
+                                    @*Html.TextBox(Model.FieldName + "_" + fieldValue.Field.Code, fieldValue.Value, new { size = "45"})*@
+                                    @Html.ValidationMessage(Model.FieldName + "_validationMessage_" + fieldValue.Field.Code)
+                                
+                                
+                            </td>
+
+                        </tr>
+                                    }
+            }
+
+      </table>
+
+  </div>
+  
+  <br/>
+
+  <div id="Caccionesficha">
+
+   <table class="grid">
+          
+          <tr>
+
+            <!--td style="width:100px;"></td-->
+
+              <td style="text-align:center">
+                  @Html.AntiForgeryToken()
+                  @{ if ((!Model.Item.Enabled && Model.Item.Id == Guid.Empty) && _authorizationService.CheckAccess(HttpContext.Current.User, new[] { "Organization_New" }))
+                      {
+                          @Html.Button("guardarOrganization", Html.Resource("Core, Save"), HtmlButtonType.Button, string.Format("javaScript:organizationDataBaseLinkField.saveOrganization(\'" + Model.FieldName + "\', \'" + Model.Item.Id + "\' , \'" + Model.organizationType + "\', \'" + Model.organizationParent + "\' );"))
+                      }
+
+                      if ((Model.Item.Enabled && Model.Item.Id != Guid.Empty) && _authorizationService.CheckAccess(HttpContext.Current.User, new[] { "Organization_Edit" }))
+                      {
+                          @Html.Button("guardarOrganization", Html.Resource("Core, Save"), HtmlButtonType.Button, string.Format("javaScript:organizationDataBaseLinkField.saveOrganization(\'" + Model.FieldName + "\', \'" + Model.Item.Id + "\' , \'" + Model.organizationType + "\', \'" + Model.organizationParent + "\' );"))
+                      }
+                  }
+
+                  <a href="@string.Format("javaScript:organizationDataBaseLinkField.onCancelButtonClick(\'{0}\');",@Model.FieldName)">@Html.Resource("Core, Continue")</a>
+              </td>
+
+          </tr>
+
+   </table>       
+
+  </div>
+
+@*}*@

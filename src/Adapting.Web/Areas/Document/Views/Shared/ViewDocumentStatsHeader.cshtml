@@ -1,0 +1,529 @@
+﻿@using Adapting.Core.Web.Models;
+@using Adapting.Network.Web.Helpers;
+@using Adapting.Core.Web.Extensions;
+@using Microsoft.Web.Mvc;
+@using MvcContrib.UI.Html;
+@using Syncfusion.MVC.EJ
+@using System.Configuration;
+@model Adapting.Document.Models.DocumentStatisticsListViewModel
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>@Model.PageInfo.Title :: abox</title>
+    <link rel="shortcut icon" href="@Html.Theming().Image("favicon.ico")" />
+
+    <!-- css -->
+    @Html.Theming().ThemeCSS()
+    <style>
+        .busqueda {
+            margin-top: 7px;
+        }
+
+        .query {
+            padding-top: 4px !important;
+            padding-left: 16px !important;
+            padding-bottom: 4px !important;
+            background: #FFFFFF url(../../Content/Images/search.png) no-repeat scroll left center !important;
+            margin-right: 12px !important;
+        }
+
+        .typeQuery {
+            margin-right: 12px !important;
+            width: 200px !important;
+        }
+
+        .hasDatepicker {
+            width: 100px;
+        }
+
+        select[name*='docType'] {
+            padding-right: 20px;
+        }
+
+        .searchButton {
+            margin-right: 5px !important;
+            margin-left: 20px;
+        }
+
+        .Efecha {
+            margin-top: 5px !important;
+        }
+
+        .Epersonal {
+            top: 24px !important;
+        }
+
+        .metadataInputs {
+            margin-top: 2px;
+            font-size: 12px;
+        }
+
+        .metadataInput {
+            display: inline;
+        }
+
+            .metadataInput * {
+                margin-top: 2px;
+                font-size: 12px;
+            }
+
+        #searchForm {
+            margin-left: 5px;
+            margin-right: 5px;
+        }
+
+        .labelField {
+            font-weight: bold;
+            font-size: 11.4px;
+        }
+
+        #Cencabezadocontenido > span:first-of-type {
+            width: 24px;
+            height: 24px;
+            background-size: 24px;
+            padding-right: 0;
+        }
+
+        #Cencabezadocontenido h1 {
+            padding-right: 0;
+        }
+
+        .input-error {
+            border: 1px solid #ff0000 !important;
+            background-color: #ffeeee !important;
+        }
+
+        .resultMsg {
+            font-size: 12px;
+            color: red;
+        }
+
+        input[type="text"] {
+            font-size: 12px;
+        }
+
+        select {
+            font-size: 12px;
+        }
+
+        .tagsHeader {
+            font-size: 14px;
+        }
+
+        .numberField {
+            width: 100px;
+        }
+
+        .rowVisible {
+            display: block;
+        }
+
+        .rowHidden {
+            display: none;
+        }
+
+        .hide {
+            display: none;
+        }
+
+        .show {
+            display: inline;
+        }
+
+        .moreFields {
+            margin-left: 15px;
+            font-size: 12px !important;
+        }
+
+        .hideFields {
+            margin-left: 15px;
+            display: none;
+        }
+
+        input.ui-autocomplete-input {
+            max-width: 200px;
+        }
+
+        .cfIcon {
+            padding-top: 0px !important;
+        }
+
+        .mainFields {
+            max-width: 105px;
+        }
+    </style>
+    @{
+        var menutype = "dropdownsf";
+        if (!string.IsNullOrEmpty(ConfigurationManager.AppSettings["menuType"]) && ConfigurationManager.AppSettings["menuType"].ToLower() == "basic")
+        {
+            menutype = "basic";
+        }
+    }
+
+    <!-- atom - rss -->
+    <link rel="alternate" type="application/atom+xml" title="RSS" href="@Html.ResolveUrl("~/Articles/Feed")" />
+
+    <link rel="stylesheet" href="@Url.Content("~/Content/Syncfusion/css/default-theme/ej.web.all.min.css")" type="text/css" />
+    <link rel="stylesheet" href="@Url.Content("~/Content/Syncfusion/css/ej.widgets.core.min.css")" type="text/css" />
+
+    <script type="text/javascript" src="@Url.Content("~/Content/Syncfusion/javascript/jquery-3.3.1.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/Syncfusion/javascript/jquery-3.2.1.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/Syncfusion/javascript/jquery-3.1.1.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/Syncfusion/javascript/jquery-2.1.4.min.js")"></script>
+    @Html.Include().Scripts(new[] { "jquery-1.7.0.min.js" }).Render()
+    <script type="text/javascript" src="@Url.Content("~/Content/Syncfusion/javascript/jquery-1.11.3.min.js")"></script>
+
+    <script type="text/javascript" src="@Url.Content("~/Content/Syncfusion/javascript/jquery.easing-1.3.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/Syncfusion/javascript/jsviews.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/Syncfusion/javascript/jsrender.min.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/Syncfusion/javascript/pivotgrid.datasource.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/Syncfusion/javascript/ej.web.all.min.js")"></script>
+
+    @Html.Include().Scripts(new[] { "MenuFunctions.js", "CookieFunctions.js" }).Join().Compress().Render()
+
+
+    <link rel="stylesheet" href="@Url.Content("~/Content/css/DocumentStatistics.css")" type="text/css" />
+    @Html.Include().Scripts(new[] { "DocumentStatistics.js" }).Join().Compress().Render()
+
+    <script type="text/javascript">
+        AppConfig = new Object();
+        AppConfig.baseUrl = '@{var u = Url.Content("~"); if (!u.EndsWith("/")) { u = u + "/"; }}@u';
+        AppConfig.currentTheme = '@Html.Theming().ThemeUrl()';
+
+        $(function () {
+            $("#ajax-indicator").ajaxStart(function () {
+                $(this).show();
+            });
+            $("#ajax-indicator").ajaxStop(function () {
+                $(this).hide();
+            });
+        });
+    </script>
+
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+            $(".Cmessage").hide().fadeIn();
+            $("#ui-datepicker-div").hide();
+            $('#Cvistaanexo').css('width', '35%');
+            $('#Cvistaanexo').css('position', 'fixed');
+
+            $('#Ctextocontenido').css('width', '64%');
+            $('#Ctextocontenido').css('float', 'right');
+            $('#Cmenu1').css('padding-top', '0%');
+            $('#tabBasicData').css('overflow', 'scroll');
+            //Cambio para reducir el encabezado
+            var encabezadoDiv = document.getElementById("encabezado");
+
+            $("#showRows").click(function () {
+                $('.rowHidden').each(function () {
+                    $(this).attr('class', 'rowVisible');
+                });
+                $("#showRows").hide();
+                $("#hideRows").show();
+                $("#showMore").val("true");
+            });
+            $("#hideRows").click(function () {
+                $('.rowVisible').each(function () {
+                    $(this).attr('class', 'rowHidden');
+                });
+                $("#hideRows").hide();
+                $("#showRows").show();
+                $("#showMore").val("false");
+            });
+
+            $("#cleanForm").click(function () {
+                if ($("#searchFromDocType").val() != "true") {
+                    $("#docType").val("");
+                    $("#autocompleteDocType").val("");
+                }
+                $("#docCode").val("");
+                $("#author").val("");
+                $(".hasDatepicker").val("");
+                $(".metadataInput :input").val("");
+                $(".orgFieldLabel").text("Ninguno");
+            });
+
+            $("#showFieldsLink").click(function () {
+                $("#showFields").val("true");
+                $("#searchForm").submit();
+            });
+        });
+
+        $(function () {
+            $("#docType").change(function () {
+                $(".metadataInput :input").val("");
+                $(".metadataInput").hide();
+                $("#showRows").hide();
+                $("#hideRows").hide();
+                if ($(this).val() != '') {
+                    $("#showFieldsLink").show();
+                } else {
+                    $("#showFieldsLink").hide();
+                }
+            });
+
+            $("#autocompleteDocType").focus(function () {
+                $("#docType").val("");
+                $("#autocompleteDocType").val("");
+            })
+
+            $("#searchButton").click(function () {
+                if ($("#cfCode").length) {
+                    if (isEmptyOrSpaces($("#cfCode").val())) {
+                        return false;
+                    }
+                }
+
+                $('.field_value').each(function () {
+                    var criteria = $(this).siblings('.field_criteria').first();
+                    $(this).val(criteria.val());
+                });
+                $("#searchForm").submit();
+            });
+            $('#cfCode').keyup(function () {
+                if (isEmptyOrSpaces($("#cfCode").val())) {
+                    $("#cfCode").addClass("input-error");
+                    $("#resultMsg").text("Debe escribir un código de expediente.");
+                } else {
+                    $("#cfCode").removeClass("input-error");
+                    $("#resultMsg").text("");
+                }
+            });
+            $('#searchForm input[type=text]').keydown(function (event) {
+                // enter has keyCode = 13, change it if you want to use another button
+                if (event.keyCode == 13) {
+                    if ($("#cfCode").length) {
+                        if (isEmptyOrSpaces($("#cfCode").val())) {
+                            return false;
+                        }
+                    }
+                    $('.field_value').each(function () {
+                        var criteria = $(this).siblings('.field_criteria').first();
+                        $(this).val(criteria.val());
+                    });
+                    $("#searchForm").submit();
+                }
+            });
+            function isEmptyOrSpaces(str) {
+                return str === null || str.match(/^ *$/) !== null;
+            }
+        });
+
+
+    </script>
+
+    @RenderSection("MasterHead", required: false)
+</head>
+
+<body>
+    <!-- SIDEBAR -->
+    <div class="wrapper">
+        <div class="sidebar">
+            <h2>Estadisticas</h2>
+            <ul>
+                <li id="dashboard" class="active item_stats">
+                    <a href="@Url.Content("~/Document/DocumentStatistics/show/dashboard")" title="Dashboard">
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="dropdown-btn">
+                    <span>@Html.Resource("Core, Indicators") @Html.Resource("Core, Active")<i class="arrow down"></i></span>
+                    <ul class="dropdown-container">
+                        <li class="item_stats">
+                            <a href="@Url.Content("~/Document/DocumentStatistics/show/documentType")" title="@Html.Resource("Document, DocumentType")">
+                                <span>@Html.Resource("Core, By") @Html.Resource("Document, DocumentType")</span>
+                            </a>
+                        </li>
+                        <li class="item_stats">
+                            <a href="@Url.Content("~/Document/DocumentStatistics/show/caseforlderType")" title="@Html.Resource("Core, CaseFolderType")">
+                                <span>@Html.Resource("Core, By") @Html.Resource("Core, CaseFolderType")</span>
+                            </a>
+                        </li>
+                        <li class="item_stats">
+                            <a href="@Url.Content("~/Document/DocumentStatistics/show/author")" title="@Html.Resource("Core, Author")">
+                                <span>@Html.Resource("Core, By") @Html.Resource("Core, Author")</span>
+                            </a>
+                        </li>
+                        <li class="item_stats">
+                            <a href="@Url.Content("~/Archivo/Containers/ShowContainer/container")" title="@Html.Resource("Core, Container")">
+                                <span>@Html.Resource("Core, By") @Html.Resource("Core, Containers")</span>
+                            </a>
+                        </li>
+                        <li class="item_stats" hidden=hidden>
+                            <a href="@Url.Content("~/Document/DocumentStatistics/show/createdanddeleted")" title="@Html.Resource("Core, Create") & @Html.Resource("Core, Delete")">
+                                <span>@Html.Resource("Core, By") @Html.Resource("Core, Create") & @Html.Resource("Core, Delete")</span>
+                            </a>
+                        </li>
+                        <li class="item_stats" hidden=hidden>
+                            <a href="@Url.Content("~/Document/DocumentStatistics/show/movedinandmovedout")" title="@Html.Resource("Core, Move") IN OUT">
+                                <span>@Html.Resource("Core, By") @Html.Resource("Core, Move") IN OUT</span>
+                            </a>
+                        </li>
+                        <li class="item_stats">
+                            <a href="@Url.Content("~/Document/DocumentStatistics/show/showalldata")" title="@Html.Resource("Core, Show") @Html.Resource("Core, Data")">
+                                <span>@Html.Resource("Core, Show") @Html.Resource("Core, Data")</span>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="dropdown-btn">
+                    <span>@Html.Resource("Core, Indicators") @Html.Resource("Core, Inactive")<i class="arrow down"></i></span>
+                    <ul class="dropdown-container">
+                        <li class="item_stats">
+                            <a href="@Url.Content("~/Document/DocumentStatistics/show/documentTypeInactive")" title="@Html.Resource("Document, DocumentType") (@Html.Resource("Core, Inactive"))">
+                                <span>@Html.Resource("Core, By") @Html.Resource("Document, DocumentType")</span>
+                            </a>
+                        </li>
+
+                        <li class="item_stats">
+                            <a href="@Url.Content("~/Document/DocumentStatistics/show/authorInactive")" title="@Html.Resource("Core, Author") (@Html.Resource("Core, Inactive"))">
+                                <span>@Html.Resource("Core, By") @Html.Resource("Core, Author")</span>
+                            </a>
+                        </li>
+                        <li class="item_stats">
+                            <a href="@Url.Content("~/Document/DocumentStatistics/show/showalldataInactive")" title="@Html.Resource("Core, Show") @Html.Resource("Core, Data") (@Html.Resource("Core, Inactive"))">
+                                <span>@Html.Resource("Core, Show") @Html.Resource("Core, Data")</span>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                @{ if (Model.CanEdit())
+                {
+                <li class="item_stats">
+                    <a href="@Url.Content("~/Document/DocumentStatistics/show/configuration")" title="@Html.Resource("Core, Configuration")">
+                        <span>@Html.Resource("Core, Configuration")</span>
+                    </a>
+                </li>
+                } }
+            </ul>
+        </div>
+        <div id="envoltorio">
+            <!-- Logo -->
+            <div id="encabezado">
+                <div id="Econtenido">
+                    <div id="Elogo">
+                        @Html.SiteViewLogo(Url)
+                    </div>
+                </div>
+                @{
+
+                    if (menutype == "dropdownsf")
+                    {
+                        //Sfusion menu
+                        <script type="text/javascript">
+                            jQuery(function ($) {
+                                $("#ModuleTabs").ejMenu();
+                                /*ej.base.enableRipple(true);
+                                var menuOptions = {
+                                    beforeOpen: function (arg) {
+                                        if (arg.parentItem?.properties?.items.length > 15) {
+                                            ej.base.closest(arg.element, '.e-menu-wrapper').style.cssText = 'overflow-y: scroll; overflow-x: hidden; height:450px';
+                                        }
+                                    },
+
+                                }; //options
+
+                                // Initialize Menu component.
+                                var menuObj = new ej.navigations.Menu(menuOptions, '#ModuleTabs');*/
+                            });
+
+                            $(document).ready(function () {
+
+                                /*Se le coloca la flecha para menus que tengan mas de 2 niveles*/
+                                $(".aschild:not(:has(>span))").append('<span class="e-icon e-arrowhead-right"></span>');
+                                /*Se marca como activo toda la rama del arbol del menú*/
+
+                                var menuactive = getCookie("LastMenuClick");
+                                if (menuactive != null && menuactive.length) {
+                                    if ($("#li" + menuactive).length) {
+                                        $("#li" + menuactive).addClass("liactivo");
+                                    } else {
+                                        if ($("#" + menuactive).length) {
+                                            $("#" + menuactive).addClass("liactivo");
+                                        }
+                                    }
+                                }
+
+                                if (!$("#EselectorSfusion .liactivo").length) {
+                                    if ($("#EselectorSfusion .liactivotemp").length) {
+                                        $("#EselectorSfusion .liactivotemp").addClass("liactivo");
+                                    }
+                                } else {
+                                    $("#EselectorSfusion .liactivo").last().parents("li:not(.liactivo)").addClass("liactivo");
+                                }
+                            });
+                        </script>
+                    }
+                }
+
+                <div id="Emenu">
+                    @{
+                        if (@menutype == "dropdownsf")
+                        {
+                            <div id="EselectorSfusion">
+                                <span id="Epowered">
+                                    <a href="http://www.adapting.com" rel="external">
+                                        @Html.Image(Html.Theming().Image("Epowered.png"), "Powered by Adapting")
+                                    </a>
+                                </span>
+                                @Html.ModuleTabsSyncfusion(Url)
+                            </div>
+                        }
+                        else
+                        {
+                            <div id="Eselector">
+                                <span id="Epowered">
+                                    <a href="http://www.adapting.com" rel="external">
+                                        @Html.Image(Html.Theming().Image("Epowered.png"), "Powered by Adapting")
+                                    </a>
+                                </span>
+                                @Html.ModuleTabs(Url)
+                            </div>
+                        }
+                    }
+
+                    <div id="Efecha" class="Efecha">
+                        @DateTime.Now.ToLongDateString()&nbsp;&middot;&nbsp;@DateTime.Now.ToShortTimeString()
+                    </div>
+                    <div id="Epersonal" class="Epersonal">
+                        @{
+                            if (Request.IsAuthenticated)
+                            {
+
+                                RenderSection("ContentPlaceHolder1", false);
+                                Html.RenderAction("Show", "UserDataComponent", new { area = "" });
+
+                            }
+                            else
+                            {
+                                <div id="Eacceso">
+                                    @RenderSection("ContentPlaceHolder2", false)
+                                    @Html.ActionLink("Entrar", "Index", "Login", new { area = string.Empty }, null)
+                                </div>
+                            }
+
+                        }
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Cuerpo -->
+
+
+        </div>
+    </div>
+
+    @RenderSection("MainContent", false)
+    @Html.EJ().ScriptManager()
+    @(MvcHtmlString.Create(new ScriptContainer(Html.ViewContext.HttpContext).ToString()))
+
+
+
+</body>
+
+</html>

@@ -1,0 +1,31 @@
+﻿@model Adapting.Network.Models.CommentFormViewModel
+
+@using Adapting.Core.Web.Extensions
+@using System.Web.Mvc.Html
+@using Microsoft.Web.Mvc
+@using System.Web.WebPages.Html
+
+
+@{
+    Layout = "";
+}
+
+<script type="text/javascript">
+    $('.FormAnnexSubmit').on('submit', function (e) {
+        $("#btnSubmit").attr('disabled', true);
+    });
+</script>
+
+
+<div style="display: flex; flex-direction: column; justify-content: space-between">
+    @using (Html.BeginForm("CommentPopup", "Comments", new { }, FormMethod.Post, new { Class="FormAnnexSubmit" }))
+    {
+        @Html.Hidden("IdAnnex", Model.Item.IdAnnex)
+        @Html.Hidden("Content", Model.Item.Content.Id)
+        @Html.TextArea("commentText", Model.Item.Text, new { rows = "4", style = "width: 80%" })
+        
+        <div>
+            @Html.SubmitButton("saveButton", Html.Resource("News, SendComment"), new { Id="btnSubmit"})
+        </div>
+    }
+</div>

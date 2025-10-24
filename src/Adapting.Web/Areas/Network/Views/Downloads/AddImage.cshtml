@@ -1,0 +1,49 @@
+﻿@model DownloadFileFormModel
+@using Adapting.Core.Web.Extensions;
+@using Adapting.Network.Web.Helpers;
+@using Adapting.Network.Models.Contents
+@using Adapting.Network
+@using Microsoft.Web.Mvc
+<div id="Ccontenidocontenidopopup">
+    <div id="Ctextocontenido">
+        
+        <script src="@Url.Content("~/Content/swfupload/js/handlers.js")" type="text/javascript"></script>
+        <script src="@Url.Content("~/Content/swfupload/js/swfupload.js")" type="text/javascript"></script>
+        <link rel="stylesheet" href="@Url.Content("~/Content/swfupload/css/default.css")" type="text/css" />
+        
+        @using (Html.BeginForm("SaveAddedDownload", "Downloads", FormMethod.Post, new { id = "formPopup", name = "formPopup", enctype = "multipart/form-data" }))
+        {
+            @Html.HiddenFor(x => x.Id)
+        
+            <table class="grid" id="uploadFileTable" style="display: block">
+                @Html.Hidden("fileType", Model.Item.FileType)
+                @Html.Hidden("parentId", Model.Item.Category)
+                <tr>
+                    <td class="tcolumna1">@Html.Resource("Core, File")
+                    </td>
+                    <td class="tcolumna2">
+                        @if (!Model.IsNew())
+                        {
+
+                            @Html.FileImageActionLink(Model.Item, "GetFile", "File", new { id = Model.Item.Id, repository = NetworkModule.DownloadsRepository, area = "Network" })
+                            @Html.ActionLink(Model.Item.Name, "GetFile", "File", new { id = Model.Item.Id, repository = NetworkModule.DownloadsRepository, area = "Network" }, new { })
+                            <br />
+                        }
+                        @{Html.RenderPartial("SwfUploader", Model.UploadFileForm);}
+                        @Html.ValidationMessage("file")
+                    </td>
+                </tr>
+                <tr>
+                    <td class="tcolumna1">@Html.Label(Model.Item, "Title", Html.Resource("News, Title"))
+                    </td>
+                    <td class="tcolumna2">
+                        @Html.TextBox("simpleTitle", string.Empty, new { size = 106 })
+                        @Html.ValidationMessage("simpleTitle")
+                    </td>
+                </tr>
+            </table>
+            <br />
+            @Html.Button("saveCloseButton", Html.Resource("Core, Save"), HtmlButtonType.Button, "javascript:LoadListDownloads('" + Model.PopupName + "','" + Html.Resource("Core, SelectFile") + "');")
+        }
+    </div>
+</div>

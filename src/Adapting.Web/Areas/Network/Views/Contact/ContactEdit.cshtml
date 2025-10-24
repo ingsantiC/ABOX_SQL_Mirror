@@ -1,0 +1,81 @@
+﻿@model Adapting.Network.Models.ContactFormViewModel
+           
+@using Adapting.Core.Web.Extensions;
+@using Adapting.Network.Web.Helpers;
+@using Adapting.Core.Web.Settings;
+
+<table class="grid" >
+            <tr>
+                <td class="tcolumna1" style="width:100px;">@Html.Label(Model.Item, "Origen", Html.Resource("Core, Origen")):</td>
+                <td class="tcolumna2">
+                     @Html.DropDownList("origen", new SelectList(Model.AllOrigenTypes, "Id", "Name", ((int)Model.Item.Origen)))
+                     @Html.ValidationMessage("origen")
+                </td>
+            </tr>
+            <tr>
+                <td class="tcolumna1" style="width:100px;">@Html.Label(Model.Item, "Email", Html.Resource("Core, Email")):</td>
+                <td class="tcolumna2">
+                     @Html.TextBox("email", Model.Item.Email, new { size = "60", maxlength = "255" })
+                     @Html.ValidationMessage("email")
+                     @Html.Hidden("code", Model.Item.Code)
+                </td>
+            </tr>
+            <tr>
+                <td class="tcolumna1" >@Html.Label(Model.Item, "FirstName", Html.Resource("Core, FirstName")):</td>
+                <td class="tcolumna2">                    
+                     @Html.TextBox("firstName", Model.Item.FirstName,new {size = "60", maxlength = "255"})
+                     @Html.ValidationMessage("firstName")
+                </td>
+            </tr>
+            <tr>
+                <td class="tcolumna1">@Html.Label(Model.Item, "LastName", Html.Resource("Core, LastName")) :</td>
+                <td class="tcolumna2">
+                     @Html.TextBox("lastName", Model.Item.LastName, new { size = "60", maxlength = "255" })
+                     @Html.ValidationMessage("lastName")
+                </td>
+            </tr>
+            <tr>
+                <td class="tcolumna1">@Html.Label(Model.Item, "Company", Html.Resource("Core, Company")) :</td>
+                <td class="tcolumna2">
+                     @Html.TextBox("organization", Model.Item.Organization, new { size = "60", maxlength = "255" })
+                     @Html.ValidationMessage("organization")
+                </td>
+            </tr>
+            <tr>
+                <td class="tcolumna1">@Html.Label(Model.Item, "Location", Html.Resource("Core, Location")) :</td>
+                <td class="tcolumna2">
+                     @Html.TextBox("location", Model.Item.Location, new { size = "60", maxlength = "255" })
+                     @Html.ValidationMessage("location")
+                </td>
+            </tr>
+            <tr>
+                <td class="tcolumna1">@Html.Label(Model.Item, "Province", Html.Resource("Core, Province")) :</td>
+                <td class="tcolumna2">
+                     @Html.TextBox("province", Model.Item.Province, new { size = "60", maxlength = "255" })
+                     @Html.ValidationMessage("province")
+                </td>
+            </tr>
+            <tr>
+                <td class="tcolumna1">@Html.Label(Model.Item, "Country", Html.Resource("Core, Country")) :</td>
+                <td class="tcolumna2">
+                     @Html.TextBox("country", Model.Item.Country, new { size = "60", maxlength = "255" })
+                     @Html.ValidationMessage("country")
+                </td>
+            </tr>
+            <tr>
+                <td class="tcolumna1">@Html.Label(Model.Item, "BirthdayDate", Html.Resource("Core, BirthdayDate")) :</td>
+                <td class="tcolumna2">
+                     @Html.DatePicker("birthdayDate", Model.Item.BirthdayDate)
+                     @Html.ValidationMessage("birthdayDate")
+                </td>
+            </tr>
+             <tr>
+                <td class="tcolumna1">LOPD :</td>
+                <td class="tcolumna2">
+                     @Html.CheckBox("lopd", Model.Item.LOPD)
+                </td>
+            </tr>
+        </table>
+         <div class="clausula">
+            @Html.Resource("Core, LOPD", GlobalSettings.Current.Client, GlobalSettings.Current.Address)
+        </div>

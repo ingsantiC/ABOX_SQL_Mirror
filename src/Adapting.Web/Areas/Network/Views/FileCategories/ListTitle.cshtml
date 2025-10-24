@@ -1,0 +1,24 @@
+﻿@using Adapting.Network.Models.Contents
+@using Adapting.Network.Web.Helpers
+@using Adapting.Core.Web.Extensions
+
+@model StaticContentCategoryFilter
+
+<h2>
+    @if (Model.Parent!=null)
+    {
+        if (Model.CanEdit)
+        {
+            @(MvcHtmlString.Create(Html.EditViewLink(Model.Parent.Title.SingleString, "Show", "Edit", "FileCategories", new {Id = Model.Parent.Id})))
+            
+        }
+        else
+        {
+            @Html.ActionLink(Model.Parent.Title.SingleString,"Show","FileCategories",new{Id=Model.Parent.Id},new{})
+        }
+    }
+    else
+    {
+        @Html.Resource("Core, AllFileCategories")
+    }
+</h2>

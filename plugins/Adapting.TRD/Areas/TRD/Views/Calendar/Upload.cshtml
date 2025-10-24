@@ -1,0 +1,98 @@
+﻿@using Adapting.Core.Web.Extensions
+@using System.Web.Mvc
+@using System.Web.Mvc.Html
+@using Microsoft.Web.Mvc
+@using Adapting.TRD.Models
+
+@model TRDModel
+@{
+    Layout = "~/Views/Shared/_TwoColumn.cshtml";
+}
+
+@section Head{
+    <link rel="stylesheet" href="~/Content/CodeMirror/style.css" type="text/css" />
+    <script type="text/javascript" src="~/Content/CodeMirror/codemirror.js"></script>
+    @Html.Include().Scripts(new[] { "EditFunctions.js", "PopupLib.js", "ListFunctions.js", "Tabfunctions.js" }).Join().Compress().Render()
+    <script type="text/javascript">
+        $(document).ready(function () {
+            var editor = CodeMirror.fromTextArea('xmlContent', {
+                height: "330px",
+                parserfile: "parsexml.js",
+                stylesheet: '@Url.Content("~/Content/CodeMirror/xmlcolors.css")',
+                path: '@Url.Content("~/Content/CodeMirror/")',
+                continuousScanning: 500,
+                lineNumbers: true,
+                content: document.getElementById("xmlContent").value
+            });
+
+            $(".wf_img").each(function (index) {
+                var ref = $(this).attr("src");
+                $(this).wrap("<a href='" + ref + "'></a>");
+            });
+        });
+
+    </script>
+}
+
+@using (Html.BeginForm("Upload", ViewContext.RouteData.GetRequiredString("controller"), FormMethod.Post, new { id = "form", name = "form", enctype = "multipart/form-data" }))
+{
+    <div class="tabs">
+        <ul>
+            <li>
+                <a href="#tabBasicData" id="atabBasicData" class="tabgrande selected">
+                    @Html.Resource("Core,BasicData")
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <div id="tabBasicData" class="tab-content">
+
+        <table class="grid">
+
+            <tr>
+                <td class="tcolumna1">
+                    @Html.Resource("Calendario", "XmlFile")
+                </td>
+                <td class="tcolumna2">
+                    <input type="file" id="xmlfile" name="xmlfile" value="" />
+                    (Máx. 300 kb)
+                    @Html.ValidationMessage("file")
+                </td>
+            </tr>
+
+            <tr>
+                <td class="tcolumna1">
+                    @Html.Resource("Descargar", "XmlFile")
+                </td>
+                <td class="tcolumna2">
+                    @Html.ActionLink("Holidays.xml", "Download")  (<a href="#" onclick="$('#xmldiv').show()">@Html.Resource("Core, OnLineEdit")</a>)
+                </td>
+            </tr>
+
+            @if (!string.IsNullOrEmpty(Model.FileDateModified))
+            {
+                <tr>
+                    <td class="tcolumna1">
+                        @Html.Resource("Core, DateModified")
+                    </td>
+                    <td class="tcolumna2">
+                        @Model.FileDateModified <br />
+                    </td>
+                </tr>
+            }
+
+        </table>
+
+    </div>
+
+    <div id="xmldiv" class="xmleditor" style="display:none">                
+        @Html.TextArea("xmlContent", Model.ContentXMLToEdit, 60, 100, new { style = "display:none" })
+    </div>
+
+    <div id="Caccionesficha" style="padding-top: 20px;">
+        @Html.AntiForgeryToken()
+        @Html.Hidden("actionToRedirect", "")
+        @Html.SubmitButton("saveButton", Html.Resource("Core, Save"))
+    </div>
+}

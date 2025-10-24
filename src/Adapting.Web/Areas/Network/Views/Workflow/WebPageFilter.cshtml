@@ -1,0 +1,33 @@
+﻿@model WebPageMultipleTransitionFilter
+
+@using Adapting.Core.Web.Extensions
+@using Adapting.News.Filters
+@using Adapting.Core.Workflow
+ 
+ <script type="text/javascript">
+     $(document).ready(function () {
+
+         if ($("#hWebPageTypeId").val() != "" && $("#hWebPageTypeId").val() != "undefined" && $("#hWebPageTypeId").val() != null) {
+             $("#transitions").show();
+             fillDropDownTransitions($("#hWebPageTypeId").val(), $("#workflowState").val());
+         }
+
+         $("#hWebPageTypeId").change(function () {
+             fillDropDownTransitions($("#hWebPageTypeId").val(), $("#workflowState").val());
+             $("#transitions").show();
+         });       
+     });
+     
+    </script>
+
+
+<tr id="divSelectType"  @string.Format("style=display:{0}", Model.MultipleTransitionFilterType == MultipleTransitionFilterType.Type ? "table-row" : "none")>
+    <td class="tcolumna1" style="width:100px;">
+        <label for="filterString">
+            @Html.Resource("News, WebPageType")</label>
+    </td>
+    <td class="tcolumna2">
+        @Html.DropDownList("hWebPageTypeId", new SelectList(Model.WebPageTypes, "Id", "Name.SingleString", Model.EntityType), "Seleccione tipo")
+        @Html.ValidationMessage("hWebPageTypeId")
+    </td>
+</tr>

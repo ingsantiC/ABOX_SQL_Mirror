@@ -1,0 +1,81 @@
+﻿@model Adapting.News.Models.WebPageContentsListViewModel
+@using Adapting.Network.Web.Helpers;
+@using Adapting.Core.Web.Extensions;
+@using Microsoft.Web.Mvc;
+@{   
+    Layout = "~/Views/Shared/_ThreeColumn.cshtml";
+}
+@section Head{
+    @Html.AddScript(Url.Content("~/Content/Javascript/ListFunctions.js"), Url.Content("~/Content/Javascript/ContentsAreaFunctions.js"))
+}
+@Html.Tabs(Model.LeftTabsActions, "tabs")
+@Html.Tabs(Model.RigthTabsActions, "tabs1")
+@using (Html.BeginForm("SaveContents", "WebPages", FormMethod.Post, new { id = "form" }))
+{
+    <div id="" class="tab-content">
+        @Html.Hidden("Id", Model.Item.Id)
+        <div class="Contents">
+        </div>
+        <div class="Areas">
+            <!-- Contenidos de la zona NONE -->
+            <div id="Area_None" class="area">
+                <h4 class="ui-widget-header">
+                    @Html.Resource("News, AreaDescriptionNone")
+                </h4>
+                @Html.Hidden("areasContents_None")
+                <div class="draganddropMessage">
+                    @Html.Resource("Mailing, NoneContents")
+                </div>
+                <ul class="contentArea ui-group-helper">
+                    @foreach (var presentation in Model.NoneAreaContents)
+                    {
+                        
+                        <li id="@presentation.ContentRelation.Target.Id" class="ui-widget-content">
+                            @Html.ImageActionLink("~/Content/Images/delete.png",
+                        Html.Resource("Core, Delete"), "DeleteContent", "WebPages", Html.Resource("Core, Delete"), new { id = Model.Id, contentId = presentation.ContentRelation.Id }, new { Class = "deleteContentbtn" })
+                            @presentation.PresentationString
+                        </li>
+                    }
+                </ul>
+            </div>
+            <h2>
+                Zonas</h2>
+            @foreach (var groupedContent in Model.GroupedContents)
+            {
+                var contentAreaName = string.Format("Area_{0}", groupedContent.Key);
+                    
+                <div id="@contentAreaName" class="area">
+                    <h4 class="ui-widget-header">
+                        @Html.Resource(string.Format("News, AreaDescription{0}", groupedContent.Key))
+                    </h4>
+                    @Html.Hidden(string.Format("areasContents_{0}", groupedContent.Key))
+                    <div class="draganddropMessage">
+                        @Html.Resource("Mailing, DragandDropContents")
+                    </div>
+                    <ul class="contentArea ui-group-helper">
+                        @foreach (var presentation in groupedContent.Value)
+                        { 
+                            <li id="@presentation.ContentRelation.Target.Id" class="ui-widget-content">
+                                @Html.ImageActionLink("~/Content/Images/delete.png", Html.Resource("Core, Delete"), "DeleteContent", "Mailings", Html.Resource("Core, Delete"), new { id = Model.Id, contentId = presentation.ContentRelation.Id }, new { Class = "deleteContentbtn" })
+                                @presentation.PresentationString
+                            </li>
+                        }
+                    </ul>
+                </div>
+
+            }
+        </div>
+    </div>
+    <div id="Caccionesficha">
+        @Html.AntiForgeryToken()
+        @Html.Hidden("actionToRedirect", "")
+        @Html.Button("saveCloseButton", Html.Resource("Core, Save"), HtmlButtonType.Submit, string.Format("javaScript:saveCloseMethod(\'{0}\');", Url.Action("List")))
+        @Html.SubmitButton("saveButton", Html.Resource("Core, SaveAndContinue"))
+        @Html.Button("newContentsCollector", Html.Resource("Core, CreateContentsCollector"), HtmlButtonType.Button, "location.href='" + Url.Action("SelectContents", "ContentsCollector", new { Area = "Network", confirmationAction = "ConfirmContentsCollector", sourceAction = "ListRelatedContents", sourceArea = "News", sourceController = "WebPages", sourceContent = Model.Id, TargetUrl = Url.Action("Explore", "Browser", new { Area = "Document" }) }) + "'")
+        @Html.ActionLink(Html.Resource("Core,Cancel"), "List", "WebPages")
+    </div>
+}
+@{Html.RenderPartial("ViewEntitySuperiorActions", Model);}
+@section OtherActionsContent{
+    @*    @Html.DrawActionBox(Url, Model.RelatedActions)*@
+}

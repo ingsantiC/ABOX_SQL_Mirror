@@ -1,0 +1,164 @@
+﻿@model Adapting.Document.Models.TrdVersionsFormViewModel
+
+
+@using Adapting.Core.Web.Extensions;
+@using Adapting.Network.Web.Helpers;
+@using Microsoft.Web.Mvc;
+@using Adapting.Network.Models.Portal;
+@using Adapting.Document.Helpers;
+@using Adapting.Core.Web.Settings;
+
+@{
+    Layout = "~/Views/Shared/_ThreeColumn.cshtml";
+}
+
+@section Head {
+    <script src="@Url.Content("~/Content/Javascript/TrdVersion.js")"></script>
+    @Html.Include().Scripts(new[] { "jquery.signalR-1.1.3.min.js", "jquery.tooltipster.min.js" }).Render()
+    <script type="text/javascript" src='@Href("~/signalr/hubs")'></script>
+    @Html.AddScript(Url.Content("~/Content/Javascript/jquery-ui-treeview.js"),
+    Url.Content("~/Content/JavaScript/jquery.treeview.async.js"),
+    Url.Content("~/Content/Javascript/ListFunctions.js"),
+    Url.Content("~/Content/Javascript/BrowserTrdEntitiesLib.js"),
+    Url.Content("~/Content/Javascript/TrdEntity.js"))
+
+    @Html.Include().Scripts(new[] { "PopupLib.js", "PopupLinkLib.js", "PopupSelectFolderLib.js", "workflow-tooltip.js", "PopupRebuildDocumentLib.js" }).Join().Compress().Render()
+
+    <script src="@Url.Content("~/Content/Javascript/diff_match_patch.js")"></script>
+    <script src="@Url.Content("~/Content/Javascript/Historico.js")"></script>
+
+    <link rel="Stylesheet" href="@Url.Content("~/Content/Css/EventLogHistorico.css")" type="text/css">
+
+    <style>
+        .trdversion__log {
+            margin: 0 1rem;
+            overflow-y: scroll;
+            height: 31rem;
+            border: 1px solid;
+            padding: 1rem 0 1rem 1rem;
+        }
+
+        .result_trdA > div {
+            margin-bottom: 1em;
+        }
+
+            .result_trdA > div > div {
+                margin-left: 2em;
+            }
+
+                .result_trdA > div > div:first-of-type {
+                    margin-top: 0.2em;
+                }
+
+                .result_trdA > div > div > textarea {
+                    padding: 0.5em;
+                }
+    </style>
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+
+            $("#aStats").click(function () {
+                var contenido = "@Model.Item.Id";
+                $.ajax({
+                    type: "POST",
+                    url: AppConfig.baseUrl + "Core/NetworkStats/TrdVersionViewStats",
+                    data: { contentId: contenido },
+                    dataType: "Json",
+                    success: function (result) {
+                        $("#statsGrid").empty();
+                        $("#statsGrid").append(result);
+                    }
+                });
+                $("#statsDiv").toggle();
+            });
+
+
+
+        });
+
+        function ReportCsv() {
+
+            let id = "@Model.Item.Id";
+            var url = AppConfig.baseUrl + `Document/TrdVersions/TrdPermisionCsv?id=${id}`;
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = "";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+
+    </script>
+}
+
+
+@Html.Tabs(Model.LeftTabsActions, "tabs")
+@Html.Tabs(Model.RigthTabsActions, "tabs1")
+<div style="display: flex; flex-direction: column;">
+    <div class="tab-content">
+
+        <p style="text-align:left;">
+            &nbsp;<strong>@Html.Label(Model.Item.Name)</strong> ha sido visitado @Model.VisitsNumber.
+            @if (Model.VisitsNumber > 0)
+            {
+                <a href="#" id="aStats">Ver detalle</a>
+            }
+        </p>
+
+        <!-- Divs Historico de visitas y MessageLog-->
+        <div id="statsDiv" style="display: none">
+            <div id="statsGrid"></div>
+        </div>
+
+        <hr />
+        <br />
+        @if (Model.Events.Count() > 0)
+        {
+            Html.RenderPartial("StaticContentEventLog", new EventLogListViewModel { Username = "", Title = "", Items = Model.Events });
+        }
+        else
+        {
+            <p>
+                &nbsp;@Html.Resource("Document, HistoricEmpty")
+            </p>
+        }
+        <br />
+        <br />
+        &nbsp;&nbsp;@Html.ImageActionLink("~/Content/Images/exportpdf.png", Html.Resource("Document, HistoryReport"), "ExportHistoryToPdf", "TrdVersions", Html.Resource("Document, HistoryReport"), new { Id = Model.Item.Id }, new { rel = "external" })
+        @Html.ActionLink(Html.Resource("Document, HistoryReport"), "ExportHistoryToPdf", "TrdVersions", new { Id = Model.Item.Id }, new { rel = "external" })
+    </div>
+    <div id="Caccionesficha">
+        <button name="EditButton" onclick="javaScript:GoTo('@Url.Content("~/Document/TrdVersions/Edit/"+Model.Item.Id)')" type="button">Editar</button>
+        @Html.ActionLink(@Html.Resource("Core, BackToList"), "List", "TrdVersions", null, null)
+    </div>
+
+</div>
+
+<div id="PopupReport" title="@Html.Resource("Core, Report")"></div>
+@section OtherActionsContent{
+    <div id="Cmenu1">
+        <div class="Cacciones">
+            <span id="Cacciones-acciones">
+                <a id="caccionesname-acciones">Acciones</a>
+            </span>
+            <ul>
+                <li>
+                    <a id="export" onclick="javascript:openPopupReport();return false;" style="text-decoration: none;"> <img id="report" src="/Content/Images/print.png" alt="Report" /> @Html.Resource("Document, InvenTrd")</a>
+                </li>
+                <li>
+                    <a id="ReportCsv" onclick="javascript:ReportCsv();return false;" style="text-decoration: none;"> <img id="ReportCsv" src="/Content/Images/exportcsv.png" alt="Report" /> @Html.Resource("Document, ReportTrd")</a>
+                </li>
+                @if (Model.Item.LoadingInputTrd)
+                {
+                    <li>
+                        <a id="export" onclick="javascript:ReportInputTrdData();return false;" style="text-decoration: none;"> <img id="report" src="/Content/Images/exportXml.png" alt="Report" /> @Html.Resource("Document, ResourceTrd")</a>
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
+
+}
+
+<br />

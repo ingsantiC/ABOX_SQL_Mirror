@@ -1,0 +1,77 @@
+﻿@model Adapting.Network.Models.Membership.OrganizationGroupFormViewModel
+           
+
+@using Adapting.Core.Web.Extensions;
+@using Adapting.Network.Web.Helpers;
+@using Adapting.Document.Helpers;
+
+
+@{    
+    Layout = "~/Views/Shared/_ThreeColumn.cshtml";
+}
+
+@section Head{
+    @Html.Include().Scripts(new[] { "Tabfunctions.js", "workflow-tooltip.js" }).Join().Compress().Render()
+}
+
+
+     <div class="tabs">
+        <ul>
+            <li><a href="#tabBasicData" id="atabBasicData" class="selected">
+                @Html.Resource("Core,BasicData")</a></li></ul>
+    </div>
+    <div id="tabBasicData" class="tab-content">
+        <table class="grid">
+            <tr>
+                <td class="tcolumna1" style="width: 100px;">
+                    @Html.Resource("Core, Name"):
+                </td>
+                <td class="tcolumna2">
+                    @Model.Item.Name
+                </td>
+            </tr>
+            <tr>
+                <td class="tcolumna1">@Html.Resource("Core, Code") :</td>
+                <td class="tcolumna2">@Model.Item.Code @Html.IdentificationInformationExpander("additionalIdentificationInformation", Model.Item.Id)</td>
+            </tr>
+            @if (!string.IsNullOrEmpty(Model.Item.Description))
+               {
+            <tr>
+                <td class="tcolumna1">
+                    @Html.Resource("Core, Description"):
+                </td>
+                <td class="tcolumna2">
+                    @Model.Item.Description
+                </td>
+            </tr>
+            }
+            @if (Model.Item.Organizations.Count > 0)
+                {
+            <tr>
+                <td class="tcolumna1">
+                    @Html.Resource("Core, Organizations"):
+                </td>
+                <td class="tcolumna2">
+                    <ul>
+                        @foreach (var organization in Model.Item.Organizations.OrderBy(x => x.Code))
+                            {
+                        <li>
+                            @Html.ActionLink(organization.Name, "Show", "Organizations", new { Id = organization.Id }, null)</li>
+                        }
+                    </ul>
+                </td>
+            </tr>
+            
+                }
+            
+        </table>
+
+    </div>
+
+
+    @Html.Partial("ViewActions", Model)
+    
+
+    @section OtherActionsContent{
+      @Html.DrawRelatedActionBox(Model.RelatedActions)  
+    }

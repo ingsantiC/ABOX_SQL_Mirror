@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<workflow xmlns="urn:workflow-configuration">
+  <states>
+    <state name="BeforeCreate" />
+      <state name="Pending" initial="true"/>    
+      <state name="Approved">            
+          <role code="__SUP__">          
+              <permission>View</permission>
+              <permission>Edit</permission>           
+      </role>
+          <role code="__ADM__">
+              <permission>View</permission>
+      </role>        
+    </state>
+      <state name="Archived" />
+    <state name="Rejected" />
+  </states>
+  <transitions>
+    <transition name="ToPending">
+      <initialState>BeforeCreate</initialState>
+      <finalState>Pending</finalState>
+      <actions>
+        <action type="CreateTask">
+          <param name="taskName">Aprobar</param>
+          <param name="role">__SUP__</param>
+          <param name="role">__ADM__</param>
+        </action>
+        <action type="ShowMessage">
+          <param name="message">Se ha generado una tarea para el rol administrador!</param>
+        </action>
+      </actions>
+    </transition>
+    <transition name="Approve">
+      <initialState>Pending</initialState>
+      <finalState>Approved</finalState>
+      <roles>
+        <role>__SUP__</role>
+        <role>__ADM__</role>
+      </roles>
+      <actions>
+        <action type="ShowMessage">
+          <param name="message">Este es un mensaje personalizado tras aprobar el documento.</param>
+        </action>
+        <action type="ActiveVersion" />
+      </actions>
+    </transition>
+    <transition name="Reject">
+      <initialState>Pending</initialState>
+      <finalState>Rejected</finalState>
+        <roles>
+            <role>__SUP__</role>
+            <role>__ADM__</role>
+        </roles>
+    </transition>
+    <transition name="Archive">
+      <initialState>Approved</initialState>
+      <finalState>Archived</finalState>
+        <roles>
+            <role>__SUP__</role>
+            <role>__ADM__</role>
+        </roles>  
+      <actions>
+        <action type="MarkDocumentAsArchived" />
+      </actions>      
+    </transition>
+  </transitions>
+</workflow>

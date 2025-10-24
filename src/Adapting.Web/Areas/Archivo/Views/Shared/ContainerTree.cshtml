@@ -1,0 +1,34 @@
+﻿@using Adapting.Core.Web.Settings;
+@using Adapting.Core.Web.Models;
+@using Adapting.Common.Util;
+@using Adapting.Document.Helpers;
+@using Adapting.Archivo.Helpers;
+@using Adapting.Archivo.Domain;
+@using Adapting.Core.Web.Extensions;
+@model Adapting.Archivo.Models.ContainerFormViewModel
+
+
+
+@Html.AddScript(Url.Content("~/Content/Javascript/jquery-ui-treeview.js"),
+Url.Content("~/Content/JavaScript/jquery.treeview.async.js"),
+Url.Content("~/Content/Javascript/ListFunctions.js"),
+Url.Content("~/Content/Javascript/BrowserContainerLib.js"))
+
+<script type="text/javascript">
+    AppConfig = new Object();
+    AppConfig.baseUrl = '@{var u = Url.Content("~"); if (!u.EndsWith("/")) { u = u + "/"; }}@u';
+    AppConfig.currentTheme = '@Html.Theming().ThemeUrl()';
+
+    $(function () {
+        $("#ajax-indicator").ajaxStart(function () {
+            $(this).show();
+        });
+        $("#ajax-indicator").ajaxStop(function () {
+            $(this).hide();
+        });
+    });
+</script>
+
+@Html.RenderContainerTree("popupbrowser#full", "container", "filetree treeview-famfamfam", GlobalSettings.Current.ExplorerMaxLevel, Model.RootContainer, c => ("<a href=\"javaScript:ClosePopup('" + c.Code + "','" + c.Name.RemoveQuotes() + "'); \">" + c.Name + " (" + c.Code + ") " + "</a>"))
+
+@(MvcHtmlString.Create(new ScriptContainer(Html.ViewContext.HttpContext).ToString()))

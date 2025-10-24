@@ -1,0 +1,28 @@
+﻿@model RenderViewModel
+
+@using Adapting.Core.Web.Models
+@using Adapting.Core.Web.Extensions
+@using Adapting.Network.Helpers
+@using Adapting.Core.Web.Settings
+
+
+@{
+    Layout = "~/Views/Shared/_TwoColumn.cshtml";
+}
+
+
+@section Head{
+    @Html.Include().Scripts(new[] { "CommentsFunctions.js", "RenderFunctions.js" }).Join().Compress().Render()
+}
+
+
+@Model.Body
+
+@if (GlobalSettings.Current.HasUserComments)
+{
+    if (Model.RenderedItem != null)
+    {
+        @Html.DrawCommentList(Url, User, Model.RenderedItem)
+    }
+}
+

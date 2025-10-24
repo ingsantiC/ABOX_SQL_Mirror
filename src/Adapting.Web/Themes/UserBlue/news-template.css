@@ -1,0 +1,153 @@
+.dp20,
+.dp25,
+.dp33,
+.dp50,
+.dp100{float:left; display: inline; *margin-left:-0.04em; } /* IE margin hack */
+
+/* dp = div percet */
+
+.dp20{width:20%;}
+.dp25{width:25%;}
+.dp33{width:33.33%;}
+.dp50{width:50%;}
+.dp100{width:100%;}
+.clear{ clear:both;}
+
+/* begin layout */
+
+
+.colum_video {
+	float: left;
+}
+
+.colum_video img {
+	margin-bottom: -8px;
+}
+
+
+.colum_download {
+	float: left;
+	width: auto;
+	margin-right: 15px;
+}
+
+.pie_devideo {
+	padding: 10px;
+	font: italic 11px/16px Georgia, "Times New Roman", Times, serif;
+	background-color: #e9e9e9;
+	width: 384px;
+}
+
+.bloque_video {
+	height: 298px;
+	width: 590px;
+}
+
+.down_boton {
+	margin-bottom: 40px;
+}
+
+
+.meta_categoria {
+	float: left;
+	font-size: 12px;
+	font-weight: bold;
+	color: #0071BC;
+}
+
+.titulo_compartir {
+	font-size: 12px;
+	font-weight: bold;
+	color: #0071BC;
+}
+
+.redes_acompartir img {
+	margin-right: 10px;
+}
+
+.meta_categoria_fecha {
+	height: 16px;
+}
+
+.meta_autor {
+	float: left;
+	width:20%;
+}
+
+.meta_autor_subtitulo {
+}
+
+.meta_nombreautor {
+	float: left;
+	margin-left: 10px;
+	width: 100px;
+}
+
+.contenido_noticia {
+	font-size: 13px;
+	line-height: 23px;
+	color: gray;
+	text-align: justify;
+}
+
+.zoom {
+	position: relative;
+	height: 19px;
+}
+
+.zoom img {
+	position: relative;
+	left: 180px;
+	top: 8px;
+}
+
+.foto_noticia {
+	position: relative;
+	float: right;
+	width: 243px;
+	margin-left: 20px;
+	margin-bottom: 10px;
+}
+
+.pie_defoto {
+	padding: 10px;
+	font: italic 11px/16px Georgia, "Times New Roman", Times, serif;
+	background-color: #e9e9e9;
+}
+
+.foto {
+	height: 155px;
+	clear: both;
+}
+
+.foto_autor {
+	float: left;
+}
+
+.meta_subtitulo {
+	float: right;
+	width:77%;
+	margin-bottom: 10px;
+	font-size: 13px;
+	line-height: 19px;
+}
+
+.meta_fecha {
+	float: right;
+	font-size: 12px;
+	color: gray;
+}
+
+.noticia_titulo {
+	font: bold 32px "Helvetica Neue", Arial, Helvetica, Geneva, sans-serif;
+	margin-bottom: 10px;
+}
+
+._divisor {
+	width: 100%;
+	height: 1px;
+	background-color: silver;
+	margin-top: 10px;
+	margin-bottom: 10px;
+	clear: both;
+}

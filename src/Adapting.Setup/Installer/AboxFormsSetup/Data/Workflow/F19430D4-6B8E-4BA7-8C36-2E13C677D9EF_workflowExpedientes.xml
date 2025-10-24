@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<workflow xmlns="urn:workflow-configuration">
+<states>	
+	    <state name="Pending" initial="true" />			
+	    <state name="Incomplete" />
+		<state name="Complete" />	
+		<state name="Finished" />
+		<state name="Archived" />
+</states>
+<transitions>
+		<transition name="ToInit">
+			<initialState>Pending</initialState>
+			<finalState>Incomplete</finalState>			
+		</transition>
+		<transition name="ToComplete">
+			<initialState>Incomplete</initialState>
+			<finalState>Complete</finalState>				
+		</transition>
+		<transition name="ToFinish">
+			<initialState>Complete</initialState>
+			<finalState>Finished</finalState>				
+		</transition>
+		<transition name="Archive">
+			<initialState>Finished</initialState>
+			<finalState>Archived</finalState>				
+		</transition>		
+</transitions>
+</workflow>

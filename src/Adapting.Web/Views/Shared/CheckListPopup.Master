@@ -1,0 +1,263 @@
+<%@ Master Language="C#" Inherits="System.Web.Mvc.ViewMasterPage" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title>Popup</title>
+    <%= Html.Include().Css(new[] { "common.css"}).Render() %>
+    <script type="text/javascript">
+        AppConfig = new Object();
+        AppConfig.baseUrl = '<% var u = Url.Content("~"); if (!u.EndsWith("/")) { u = u + "/"; } Response.Write(u); %>';
+    </script>
+    <script type="text/javascript">
+
+        function CheckItemList() {
+
+            //Función que se ejecuta cuando se marca/desmarca un check
+            $(".item_check").live("click", function () {
+                var checked = $(this).attr("checked");
+                var chkId = $(this).attr("name");
+
+                if ($("[id='line-" + chkId + "']").text().trim() != '') {
+                    var selectedsdiv = $(this).parents("#Ccontenidocontenidopopup").find(".picker-target-list");
+                    if (checked) {
+                        $(this).parents("tr").toggleClass("gridrow_selected");
+
+                        //selectedsdiv.append('<span class="row" id="target-' + chkId + '" >' + $("#line-" + chkId).text() + ' </span> ');
+                        var out = [];
+                        out[0] = selectedsdiv.html();
+                        out[1] = '<span ';
+                        out[2] = 'id="target-' + chkId;
+                        out[3] = '" class="row" >' + $("[id='line-" + chkId + "']").text() + ' </span> ';
+
+                        selectedsdiv.html(out.join(''));
+
+                        resetDeleteFunction();
+                    } else {
+                        $(this).parents("#Ccontenidocontenidopopup").find("#check_all").attr('checked', false);
+                        $(this).parents("tr").removeClass("gridrow_selected");
+                        selectedsdiv.find("[id='target-" + chkId + "']").remove();
+                    }
+                }
+
+            });
+        }
+
+        function CheckAllItems() {
+            $(".check_all").live("click", function () {
+                var checked = $(this).attr("checked");
+
+                var objs = $(this).parents("#Ccontenidocontenidopopup").find(".item_check");
+                var selectedsdiv = $(this).parents("#Ccontenidocontenidopopup").find(".picker-target-list");
+
+                var out = [];
+                var o = 1;
+                out[0] = selectedsdiv.html();
+
+                jQuery.each(objs, function (i, val) {
+                    $(val).attr('checked', checked);
+
+                    if (checked) {
+                        $(this).parents("tr").toggleClass("gridrow_selected");
+                        if (selectedsdiv.find("#target-" + val.id).length == 0) {
+
+
+                            out[o++] = '<span ';
+                            out[o++] = 'id="target-' + val.id;
+                            out[o++] = '" class="row" >' + $("#line-" + val.id).text() + ' </span> ';
+                        }
+                    }
+                    else {
+                        $("#Ccontenidocontenidopopup :checkbox").parents("tr").removeClass("gridrow_selected");
+                        selectedsdiv.find("#target-" + val.id).remove();
+                        $("#Ccontenidocontenidopopup :checkbox").attr('checked', false);
+                    }
+                });
+
+                if (checked) {
+                    $(this).parents("#Ccontenidocontenidopopup").find(".picker-target-list").html(out.join(''));
+
+                    resetDeleteFunction();
+                }
+
+            });
+        }
+
+        $(document).ready(function () {
+            $(".item_check").die("click", CheckItemList());
+            CheckItemList();
+            $(".check_all").die("click", CheckAllItems());
+            CheckAllItems();
+            resetDeleteFunction();
+            $(".item_check:checked").each(function () {
+                $(this).parents("tr").toggleClass("gridrow_selected");
+            });
+            if(typeof tooltips == "function") tooltips();
+        });
+
+        function Search(selectedIds, prefix, url) {
+
+            var params = jQuery.param($("#" + prefix + "Filtros input, #" + prefix + "Filtros select"));
+
+            var completeUrl;
+
+
+            if (url.indexOf('?') == -1) {
+                 completeUrl = url + "?" + params + "&labelName=" + prefix;
+
+            }
+            else {
+                completeUrl = url + "&" + params + "&labelName=" + prefix;
+            }
+            
+                
+            $("#" + prefix + "Filtros").load(completeUrl + " #" + prefix + "Filtros",{selectedIds:selectedIds}, function () {
+                $(".listContentTemp").show();
+                if (prefix == 'Keywords') {
+
+                    $("#filterString").autocomplete(AppConfig.baseUrl + "Document/Keywords/GetKeywords?entityTypeFilterCode=" + $("#entityTypeFilterCode").val() + "&entityFilter=" + $("#entityTypeFilter").val(), {
+                        width: 300,
+                        matchContains: true
+                    });
+
+                    $("#entityTypeFilter").click(function(){
+                        if ($(this).is(":checked")) {
+                            this.value = true;
+                        }
+                        else if ($(this).is(":not(:checked)")) {
+                            this.value = false;
+                        }
+                    });
+
+                }
+            });
+
+            $("#" + prefix + "PopupListContent").load(completeUrl + " #" + prefix + "PopupListContent",{selectedIds:selectedIds}, function () {
+                $(".listContentTemp").show();
+            });
+        }
+
+        function ResetFilter(selectedIds, prefix, url) {
+
+            $("#" + prefix + "Filtros input, #" + prefix + "Filtros select").not(".Except").each(function () {
+                $(this).val("");
+            });
+
+            var completeUrl;
+
+            var params = jQuery.param($("#" + prefix + "Filtros input, #" + prefix + "Filtros select"));
+             
+            if (url.indexOf('?') == -1) {
+                completeUrl = url + "?" + params + "&labelName=" + prefix;
+
+            }
+            else {
+                completeUrl = url + "&" + params + "&labelName=" + prefix;
+            }
+
+            $("#" + prefix + "Filtros").load(completeUrl + " #" + prefix + "Filtros",{selectedIds:selectedIds}, function () {
+                $(".listContentTemp").show();
+                if (prefix == 'Keywords') {
+                    
+                    $("#filterString").autocomplete(AppConfig.baseUrl + "Document/Keywords/GetKeywords", {
+                        width: 300,
+                        matchContains: true
+                    });
+
+                    $("#entityTypeFilter").click(function () {
+                        if ($(this).is(":checked")) {
+                            this.value = true;
+                        }
+                        else if ($(this).is(":not(:checked)")) {
+                            this.value = false;
+                        }
+                    });
+                }
+            });
+
+            $("#" + prefix + "PopupListContent").load(completeUrl + " #" + prefix + "PopupListContent",{selectedIds:selectedIds}, function () {
+                $(".listContentTemp").show();
+            });
+
+        }
+
+        function resetDeleteFunction() {
+            $(".row").click(function () {
+                deletetarget(this);
+            });
+        }
+
+        //Función para borrar un item seleccionado
+        function deletetarget(p) {
+            var thisId = $(p).attr("Id");
+            var Id = thisId.substring(7, thisId.length);
+            
+            $(p).parents("#Ccontenidocontenidopopup").find("#" + Id).attr("checked", false);
+            $(p).parents("#Ccontenidocontenidopopup").find("#" + Id).parents(".gridrow_selected").removeClass("gridrow_selected");
+            $(p).parents("#Ccontenidocontenidopopup").find("#check_all").attr('checked', false);
+            $(p).remove();
+        }
+
+        //Función para borrar todos los items seleccionados y desmarcar el check del listado en el caso que se esté mostrando.
+        function resetselectedtargets() {
+
+            $(".picker-target-list > .row").each(function () {
+                deletetarget(this);
+            });
+
+        }
+        //Obsoleto
+        function checkAll(itemName, checked) {
+
+            jQuery.each($('input:checkbox'), function (i, val) {
+
+                if (val.id.indexOf(itemName + "_") != -1) {
+
+                    $(val).attr('checked', checked);
+                    $(val).parents('tr').removeClass('gridrow_selected');
+
+                    if ($("#" + itemName + "-picker-target-list").find("#target-" + val.id).length == 0) {
+                        selectItem(itemName, val.id.substring(itemName.length + 1, val.id.length));
+                    }
+
+                    if (!checked) {
+                        unselectItem(itemName, val.id.substring(itemName.length + 1, val.id.length));
+                    }
+                }
+            });
+        }
+        //Obsoleto
+        function selectItem(itemName, id) {
+            var checked = $("#" + itemName + "_" + id).attr("checked");
+            if (checked) {
+                $("#" + itemName + "-picker-target-list").append('<span class="row" id="target-' + itemName + '_' + id + '" onclick="unselectItem(\'' + itemName + '\' , ' + id + ')">' + $("#line-" + itemName + "_" + id).text() + '</span> ');
+            }
+            else {
+                $("#target-" + itemName + "_" + id).remove();
+            }
+        }
+        //Obsoleto
+        function unselectItem(itemName, id) {
+            $("#" + itemName + "_" + id).attr("checked", false);
+            $("#target-" + itemName + "_" + id).remove();
+        }
+    </script>
+    <asp:ContentPlaceHolder ID="ScriptSetup" runat="server" />
+</head>
+<body>
+    <div id="Ccontenidocontenidopopup">
+        <div id="Ctextocontenido">
+            <div id="Busqueda">
+                <asp:ContentPlaceHolder ID="SearchContent" runat="server" />
+            </div>
+            <asp:ContentPlaceHolder ID="ItemList" runat="server" />
+            <h3>
+                <%=Html.Resource("Core, Selected") %>:</h3>
+            <div id="Popupseleccionados">
+                <asp:ContentPlaceHolder ID="SelectedList" runat="server" />
+            </div>
+            <asp:ContentPlaceHolder ID="SelectedComands" runat="server" />
+        </div>
+    </div>
+</body>
+</html>

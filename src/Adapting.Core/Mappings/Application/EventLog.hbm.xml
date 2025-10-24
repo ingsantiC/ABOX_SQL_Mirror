@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.2" assembly="Adapting.Core" namespace="Adapting.Core.Application">
+  <class name="EventLog" table="EventLog">
+    <id name="Id" column="id" unsaved-value="00000000-0000-0000-0000-000000000000">
+      <generator class="guid.comb" />
+    </id>
+    <property name="UserName" column="userName" not-null="true" />
+    <!--<many-to-one name="User" class="Adapting.Core.Membership.User" column="userId" />-->
+    <property name="Action" column="action" type="Adapting.Common.NH.EventActionType, Adapting.Common" not-null="true" />
+    <property name="Date" column="date" not-null="true" />
+    <property name="Target" column="target" not-null="true" />
+    <property name="TargetName" column="targetName" not-null="true" />
+    <property name="TargetId" not-null="true" />
+    <property name="Description" column="description" length="255" />
+    <property name="Parameters" column="parameters" type="Adapting.Common.NH.XmlDataType, Adapting.Common">
+        <column name="parameters" not-null="false" sql-type="Text"/>
+    </property>
+  </class>
+</hibernate-mapping>

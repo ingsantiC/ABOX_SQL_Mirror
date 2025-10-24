@@ -1,0 +1,23 @@
+﻿@using Adapting.Core.Web.Extensions
+@using System.Globalization
+@using System.Threading
+@model Adapting.Network.Models.Forms.FormFieldFormViewModel
+
+
+<div>
+    <table class="grid">
+       <tr>
+                <td class="tcolumna1">@Html.Resource("Core, RangeOf",Html.Resource("Core, Values").ToLower()):</td>
+                <td class="tcolumna2">
+                    @{
+                        int value;
+                        @(Html.TextBox("minValue", int.TryParse(Model.Item.MinValue, NumberStyles.Any, CultureInfo.InvariantCulture, out value) ? value.ToString(Thread.CurrentThread.CurrentCulture) : "", new {style = "width:50px"}))
+                        @Html.ValidationMessage("minValue")
+                    }
+                    -  
+                    @(Html.TextBox("maxValue", int.TryParse(Model.Item.MaxValue, NumberStyles.Any, CultureInfo.InvariantCulture, out value) ? value.ToString(Thread.CurrentThread.CurrentCulture) : "", new { style = "width:50px" }))
+                    @Html.ValidationMessage("maxValue") (Mín. - Máx.)                
+                </td>
+        </tr>
+    </table>
+</div>

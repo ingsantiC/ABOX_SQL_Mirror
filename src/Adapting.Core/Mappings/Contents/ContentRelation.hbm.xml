@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.2" assembly="Adapting.Core" namespace="Adapting.Core.Contents">
+  <class name="ContentRelation" table="ContentRelations">
+    <id name="Id" column="id">
+      <generator class="native" />
+    </id>
+    <!--<composite-id>
+      <key-property column="source" name="Source"/>
+      <key-property column="target" name="Target"/>
+    </composite-id>-->
+
+    <many-to-one class="StaticContent" name="Source" column="source" />
+    <many-to-one class="StaticContent" name="Target" column="target" />
+    
+    <property name="Position" column="position" />
+  </class>
+</hibernate-mapping>

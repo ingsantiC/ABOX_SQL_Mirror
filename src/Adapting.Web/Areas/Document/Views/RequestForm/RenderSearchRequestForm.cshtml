@@ -1,0 +1,30 @@
+﻿@model Adapting.Document.Models.RequestFormViewModel
+           
+
+@using Adapting.Core.Web.Models
+@using Adapting.Core.Web.Extensions
+@using Adapting.Document.Helpers
+@using Adapting.Network.Helpers
+@using Adapting.Core.Web.Settings
+
+
+@{
+    Layout = "~/Views/Shared/_WithoutColumn.cshtml";
+}
+
+<script type="text/javascript">
+    
+
+</script>
+
+@section Head{
+    @Html.Include().Scripts(new[] { "RenderFunctions.js" }).Join().Compress().Render()
+}
+
+@{
+    using (Html.BeginForm("RenderResultSearch", "RequestForm", new { area = "Document", id = Model.Id }, FormMethod.Post, new { id = "formRequest", name = "formRequest" }))
+    {
+        @Model.Body
+    }
+}
+

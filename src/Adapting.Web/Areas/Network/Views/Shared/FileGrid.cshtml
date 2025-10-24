@@ -1,0 +1,29 @@
+﻿@model DownloadFileListModel
+
+@using Adapting.Network.Models.Contents
+@using Adapting.Core.Contents
+@using MvcContrib
+@using MvcContrib.Pagination
+@using MvcContrib.UI.Grid
+@using Adapting.Core.Web.Extensions
+@using Adapting.Core.Web.Helpers
+@using Adapting.Network
+@using Adapting.Network.Web.Helpers
+
+        @{ Html.Grid(Model.PagedItems)
+                .Columns(column =>
+                {
+                    column.For(p => Html.CheckThis(p.Id)).Named(Html.CheckAll().ToString()).Encode(false).HeaderAttributes(new Hash(Class => "tcolumnapeq"));
+                    column.For(p => Html.FileImageActionLink(p, "GetFile", "File", new { area = "Network", id = p.Id, repository = NetworkModule.DownloadsRepository })).HeaderAttributes(new Hash(Class => "tcolumnapeq", scope => "col")).Encode(false).Named("");
+                    column.For(p => Html.EditViewLink(p.Name, "Show", "Edit", "Downloads", new { Id = p.Id })).Encode(false).Named(Html.OrderbyLink(Html.Resource("Core, Title"), "Title"));
+                    column.For(p => p.FileType == DownloadsType.Image ? Html.Image(p.Id, NetworkModule.DownloadsRepository).Titled(p.Alt.SingleString).MaxDimensions(50).Render() : MvcHtmlString.Create(string.Empty)).Named("");
+
+                    column.For(p => p.Size.ParseFileSize()).Named(Html.OrderbyLink(Html.Resource("Core, Size"), "Size"));
+                    column.For(p => p.MimeType).Named(Html.OrderbyLink(Html.Resource("Core, MimeType"), "MimeType"));
+                    column.For(p => p.Category.Title.SingleString).Named(Html.OrderbyLink(Html.Resource("Core, Category"), "Category"));
+
+                    column.For(p => Html.ParseDate(p.DateCreated.ToLocalTime())).Named(Html.OrderbyLink(Html.Resource("Core, DateCreated"), "DateCreated"));
+                    column.For(p => Html.ParseDate(p.DateModified.ToLocalTime())).Named(Html.OrderbyLink(Html.Resource("Core, DateModified"), "DateModified"));
+                })
+                .Empty(string.Format("<span class=\"tdempty\" >{0}</span>", Html.Resource("Core, Downloads")))
+                .Render(); }

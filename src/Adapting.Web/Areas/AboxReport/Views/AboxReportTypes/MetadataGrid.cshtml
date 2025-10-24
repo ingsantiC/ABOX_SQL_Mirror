@@ -1,0 +1,68 @@
+﻿@model Adapting.AboxReport.Models.AboxReportTypeFormViewModel
+           
+@using Adapting.Network.Web.Helpers;
+
+@using MvcContrib.Pagination;
+@using MvcContrib.UI.Grid;
+@using MvcContrib;
+
+@using Microsoft.Web.Mvc;
+
+@using Adapting.Common.Interfaces;
+@using Adapting.Core.Web.Extensions;
+@using Adapting.AboxReport.Domain; 
+@using Adapting.AboxReport.Helpers;
+    
+<div id="ListContentMetadata">
+
+    <div class="Caccioneslistado">
+
+        @Html.DrawMultipleActions(Url, Model.ButtonActions, Model.DropDownActions, Model.ListModel.Items.Count(), "Caccionesmultiples")
+
+        <div class="Caccionesindependientes">
+
+            @Html.Button("assignMetadata", string.Format("{0} {1}", Html.Resource("AboxReport, NewF"), Html.Resource("AboxReport, AssignMetadata")), HtmlButtonType.Button, "metadataUtils.openPopup('PopupMetadataSelector')")
+
+        </div>
+
+    </div>
+
+    @*Html.ExtendedPager(Model.ListModel.Items.AsPagination(Model.ListModel.ListInfo.Page, Model.ListModel.ListInfo.PageSize), Html.Resource("AboxReport, AboxReportType"), true, false)         *@
+
+    @{ Html.Grid(Model.ListModel.Items.AsPagination(Model.ListModel.ListInfo.Page, Model.ListModel.ListInfo.PageSize))
+
+            .Columns(column =>
+            {
+
+                column.For(p => Html.CheckThis(p.Field.Id)).Named(AboxReportHelper.CheckAll()).Encode(false).HeaderAttributes(Class => "tcolumnapeq");
+
+                column.For(p => p.Field.Name.ToString()).Named(Html.OrderbyLink(Html.Resource("AboxReport, Name"), "name"));
+
+                column.For(p => p.Field.Code).Named(Html.OrderbyLink(Html.Resource("AboxReport, Code"), "code"));
+
+                column.For(p => AboxReportHelper.CreateCheck(p.Id.ToString(), p.Hidden.ToString())).Named(Html.Resource("Core, Hidden")).Encode(false).HeaderAttributes(new Hash(style => "width:15%"));
+
+                column.For(p => Html.OrderingButtons(p.Field.Id.ToString(), p, Model.ListModel.Items)).Encode(false).HeaderAttributes(new Hash(style => "width:15%"));                               
+
+            })
+
+            .Empty(string.Format("<span class=\"tdempty\" >{0}</span>", Html.Resource("AboxReport, NoAboxReportTypeMetadata")))
+
+            .Render(); } 
+              
+
+    <div class="Caccioneslistado">
+
+        @Html.DrawMultipleActions(Url, Model.ButtonActions, Model.DropDownActions, Model.ListModel.Items.Count(), "Caccionesmultiples")
+
+        <div class="Caccionesindependientes">
+
+            @Html.Button("assignMetadata", string.Format("{0} {1}", Html.Resource("AboxReport, NewF"), Html.Resource("AboxReport, AssignMetadata")), HtmlButtonType.Button, "metadataUtils.openPopup('PopupMetadataSelector')")
+                   
+        </div>
+
+    </div> 
+
+    @*Html.ExtendedPager(Model.ListModel.Items.AsPagination(Model.ListModel.ListInfo.Page, Model.ListModel.ListInfo.PageSize), Html.Resource("AboxReport, AboxReportType"), false, false)*@
+
+</div>   

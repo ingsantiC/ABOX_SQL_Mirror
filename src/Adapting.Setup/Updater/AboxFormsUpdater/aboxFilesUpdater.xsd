@@ -1,0 +1,35 @@
+﻿<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+           xmlns="updater-configuration"
+           elementFormDefault="qualified"
+           targetNamespace="updater-configuration">
+  <xsd:element name="abox-files-updater" type="VersionsType"/>
+
+	<xsd:complexType name="VersionsType">
+		<xsd:sequence>
+		  <xsd:element name="versions" type="VersionType" minOccurs="1" maxOccurs="1" />		  
+		</xsd:sequence>
+	</xsd:complexType>
+  
+	<xsd:complexType name="VersionType">
+		<xsd:sequence>
+			<xsd:element name="version" type="Files" minOccurs="1" maxOccurs="unbounded" />     
+		</xsd:sequence>
+	</xsd:complexType>
+  
+	<xsd:complexType name="Files">
+		<xsd:sequence>
+			<xsd:element name="file" type="FileAction" minOccurs="0" maxOccurs="unbounded" />     
+		</xsd:sequence>
+		<xsd:attribute name="from" type="xsd:string" use="required" />
+		<xsd:attribute name="to" type="xsd:string" use="required" />		
+	</xsd:complexType>
+  
+    <xsd:complexType name="FileAction">
+    <xsd:simpleContent>
+      <xsd:extension base="xsd:string">
+        <xsd:attribute name="action" use="required" type="xsd:string"/>
+      </xsd:extension>
+    </xsd:simpleContent>
+  </xsd:complexType>
+  
+  </xsd:schema>

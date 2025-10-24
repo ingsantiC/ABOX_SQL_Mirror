@@ -1,0 +1,225 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+
+<head>
+<meta http-equiv="content-type" content="text/html; charset=utf-8" />
+<meta name="description" content="" />
+<meta name="keywords" content="" />
+<meta name="author" content="" />
+  <style type="text/css">
+  /* CSS Reset */
+
+  html, body, div, p{
+    margin: 0;
+    padding: 0;
+    border: 0;
+    }
+    
+    
+    
+  /* CSS Grid */
+
+  /*
+
+  for centered layout
+  body or wrapper div add class of .main
+  .main {  margin:0 auto; width:85%;}
+
+  */
+
+  .dp20,
+  .dp25,
+  .dp33,
+  .dp50,
+  .dp100{float:left; display: inline; *margin-left:-0.04em; } /* IE margin hack */
+
+  /* dp = div percet */
+
+  .dp20{width:20%;}
+  .dp25{width:25%;}
+  .dp33{width:33.33%;}
+  .dp50{width:50%;}
+  .dp100{width:100%;}
+  .clear{ clear:both;}
+
+  /* begin layout */
+
+  body{
+    
+  }
+
+  
+    
+    #wrapper{
+    margin-left: auto;
+    margin-right: auto;
+    width: 95%;
+    padding-right: 40px;
+    padding-left: 40px;
+    
+  }
+  
+  #wrap_noticia {
+    width: 40%;
+    padding-top: 20px;
+    display: inline-block;
+    
+  }
+
+  #header{}
+
+  #footer{}
+  /* Filtros */
+
+  #Filtros, .Filtros {
+    overflow: hidden;
+    display: block;
+    width:100%;
+    margin:0 auto;      
+    padding-top: 7px;
+    margin-bottom: 6px;
+    font: bold 12px "Helvetica Neue", Arial, Helvetica, Geneva, sans-serif;
+    color: #3c3c3c;
+  }
+
+  #Filtros legend, .Filtros legend {  
+    background:transparent none repeat scroll 0 0;
+    *display: none;
+    font-size: 0%;
+    margin-bottom:2px;  
+    margin-top:-6px;
+    *margin-top: 0;    
+    padding:4px 2px 0 0px;  
+    *padding:4px 0px 0 0px;    
+    color: #338DC4;
+    font-weight: bold;
+    width: 0%;
+    margin-left: -5px;
+    *margin-left: -8px;  
+    *margin-right: -2px;  
+  }
+
+  @media screen and (-webkit-min-device-pixel-ratio:0) {
+  #Filtros legend, .Filtros legend {
+    display: none; }
+  }
+
+  #Filtros fieldset, .Filtros fieldset {
+
+    margin:auto;
+    width: 95%;
+    *width: 95%;
+    margin-bottom: 10px;
+    background: #ffffff;  
+    *margin-top: 20px;
+    *padding-right: 3px;  
+    text-align: left;
+    padding-top: 1px;
+    -ms-padding-top: 2px;
+    border-top:none;
+    border-left:none;
+    border-right:none;
+  }
+
+
+  #Filtros fieldset table.dosfields, .Filtros fieldset table.dosfields {
+    width: 58%;
+    *width: 53%;
+    -ms-width: 55%;
+  }
+
+  #Filtros input[type="text"], #Filtros input[type="password"], .Filtros input[type="text"], .Filtros input[type="password"] {
+    *padding: 2px 0px 2px 0px;
+    padding-left: 2px;
+  }
+
+
+  #Filtros input[type="submit"], #Filtros input[type="button"], #Filtros button, #Filtros button[type="submit"], .Filtros input[type="submit"], .Filtros input[type="button"], .Filtros button, .Filtros button[type="submit"] {  
+    margin: 4px;
+    *margin-top: 6px;
+  }
+
+  #Filtros .tcolumnafiltro, .Filtros .tcolumnafiltro {
+    font-size: 100%;
+    color: #7392AE;    
+    text-align: right;  
+    padding: 5px;
+    border: 0;  
+    vertical-align: top;  
+  }
+
+  #Filtros .tcolumnafiltro select, .Filtros .tcolumnafiltro select {
+    margin-left: 3px;
+    
+  }
+  .nombre {
+    float:left;
+    width:45%;
+    padding:6px 6px 12px 6px;
+    
+  }
+  .estado {
+    float:right;
+    width:45%;
+    padding:6px;
+    padding:6px 6px 12px 6px;
+    
+  }
+  .categoria {
+    float:left;
+    width:45%;
+    padding:6px;
+    padding:6px 6px 12px 6px;
+    
+  }
+  .data {
+    float:left;
+    width:100%;
+    padding:6px;
+    padding:6px 6px 12px 6px;
+    
+  }
+  .archives {
+    float:right;
+    width:45%;
+    padding:6px;
+    padding:6px 6px 12px 6px;
+    
+  }
+  .pagination span, .pagination a {
+     
+    border: 1px solid #CCCCCC;
+    border-radius: 2px 2px 2px 2px;
+    color: #666666 !important;
+    display: block;
+    float: left;
+    font-size: 10px;
+    font-weight: bold;
+    height: 20px;
+    line-height: 20px;
+    margin-right: 5px;
+    text-align: center;
+    text-shadow: 1px 1px 1px #FFFFFF;
+    width: 20px;
+    text-decoration:none;
+    }
+  .pagination a:hover, .pagination .current a {
+    background-color: #333;
+    border-color: #690611;
+    color:#fff;
+  }
+  </style>
+</head>
+  <body>
+ 
+    <div id="wrapper">
+                
+      {#Filter#}
+    
+      {#List#}
+      
+      {#Pagination#}
+
+    </div> <!-- End #wrapper -->
+  </body>
+</html>

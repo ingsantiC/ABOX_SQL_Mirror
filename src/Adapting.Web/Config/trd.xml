@@ -1,0 +1,2404 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<trd>
+  <!-- ######################################################################################## !-->
+  <!-- #                     VALORES INICIALES DE METADATOS                                  #  !-->
+  <!-- #                     ##############################                                  #  !-->
+  <!-- #                                                                                     #  !-->
+  <!-- #    3 ENTIDADES QUE INCORPORAN METADATOS:                                            #  !-->
+  <!-- #            - DOCUMENTOS (TIPOS)                                                     #  !-->
+  <!-- #            - EXPEDIENTES (SERIES)                                                   #  !-->
+  <!-- #            - CARPETAS (NIVELES)                                                     #  !-->
+  <!-- #                                                                                     #  !-->
+  <!-- #    ESPECIFICACIÓN DEL VALOR INICIAL DE CADA METADATO:                               #  !-->
+  <!-- #            - DOCUMENTOS: POR TIPO DOCUMENTAL / POR DEFECTO                          #  !-->
+  <!-- #            - EXPEDIENTES: POR SERIE DOCUMENTAL / POR DEFECTO                        #  !-->
+  <!-- #            - CARPETAS: POR CÓDIGO DE CARPETA / POR DEFECTO                          #  !-->
+  <!-- #                                                                                     #  !-->
+  <!-- #    EXCEPCIONES EN LA ASIGNACIÓN DE VALOR A METADATOS:                               #  !-->
+  <!-- #       - ASTERISCO PARA CÓDIGOS QUE EMPIEZAN O TERMINAN, EJ. "DATOS#"                #  !-->
+  <!-- #       - TAG LastDefaultValue PARA ASIGNAR VALOR A CUALQUIER CÓDIGO NO ESPECIFICADO  #  !-->
+  <!-- #       - BLANCO EN EL VALOR PARA OMITIR LA ASIGNACIÓN DE VALOR A ESE CÓDIGO          #  !-->
+  <!-- #       - IMPORTANTE: Orden es significativo: el primer tipo aproximado da el valor   #  !-->
+  <!-- #                                                                                     #  !-->
+  <!-- ######################################################################################## !-->
+  <!-- CARGA NUEVAS TRDS Septiembre-2021: 1) Quitar SSPD. en todos los casos, menos en metadatos Org.; 2) foldercode (3 pasa a 4); 3) Cambiar condicionales por función type code[i,n] !-->
+  <casefolder>
+    <!--TRD-Retención y Disp. Series/Subseries -->
+    <metadata code="DatosRetDisp.CT" type="Boolean">
+      <!--TRD-Retención y Disposición / conservación total? !-->
+      <!-- PTE REVISAR NOVEDADES EN TRD ABRIL 2017 -->
+      <type code="RootCaseFolderType" />
+      <type code="^\d{3}\.03.01">true</type>
+      <type code="^\d{3}\.03.02">true</type>
+      <type code="^\d{3}\.03.03">true</type>
+      <type code="^\d{3}\.03.04">true</type>
+      <type code="^\d{3}\.03.05">true</type>
+      <type code="^\d{3}\.03.07">true</type>
+      <type code="^\d{3}\.03.08">true</type>
+      <type code="^\d{3}\.03.09">true</type>
+      <type code="^\d{3}\.03.10">true</type>
+      <type code="^\d{3}\.03.12">true</type>
+      <type code="^\d{3}\.03.13">true</type>
+      <type code="^\d{3}\.03.14">true</type>
+      <type code="^\d{3}\.03.15">true</type>
+      <type code="^\d{3}\.06.01">true</type>
+      <type code="^\d{3}\.06.02">true</type>
+      <type code="^\d{3}\.09.01">true</type>
+      <type code="^\d{3}\.09.02">true</type>
+      <type code="^\d{3}\.17.01">true</type>
+      <type code="^\d{3}\.18.01">true</type>
+      <type code="^\d{3}\.20.01">true</type>
+      <type code="^\d{3}\.23.01">true</type>
+      <type code="^\d{3}\.23.02">true</type>
+      <type code="^\d{3}\.23.05">true</type>
+      <type code="200.23.06">true</type>
+      <type code="^\d{3}\.23.07">true</type>
+      <type code="^\d{3}\.23.08">true</type>
+      <type code="425.23.10">false</type>
+      <type code="^\d{3}\.23.10">true</type>
+      <type code="^\d{3}\.23.12">true</type>
+      <type code="^\d{3}\.23.13">true</type>
+      <type code="^\d{3}\.24.01">true</type>
+      <type code="^\d{3}\.24.02">true</type>
+      <type code="^\d{3}\.24.03">true</type>
+      <type code="^\d{3}\.24.04">true</type>
+      <type code="^\d{3}\.24.05">true</type>
+      <type code="^\d{3}\.26.01">true</type>
+      <type code="^\d{3}\.26.02">true</type>
+      <type code="^\d{3}\.26.03">true</type>
+      <type code="^\d{3}\.28.02">true</type>
+      <type code="^\d{3}\.30.01">true</type>
+      <type code="^\d{3}\.30.02">true</type>
+      <type code="^\d{3}\.30.03">true</type>
+      <type code="^\d{3}\.30.04">true</type>
+      <type code="^\d{3}\.30.05">true</type>
+      <type code="^\d{3}\.30.06">true</type>
+      <type code="^\d{3}\.30.07">true</type>
+      <type code="^\d{3}\.30.08">true</type>
+      <type code="^\d{3}\.30.09">true</type>
+      <type code="^\d{3}\.30.10">true</type>
+      <type code="^\d{3}\.30.11">true</type>
+      <type code="^\d{3}\.30.12">true</type>
+      <type code="536.30.13">false</type>
+      <type code="^\d{3}\.30.13">true</type>
+      <type code="^\d{3}\.30.14">true</type>
+      <type code="^\d{3}\.30.15">true</type>
+      <type code="^\d{3}\.30.16">true</type>
+      <type code="^\d{3}\.30.17">true</type>
+      <type code="^\d{3}\.30.18">true</type>
+      <type code="^\d{3}\.30.19">true</type>
+      <type code="^\d{3}\.30.22">true</type>
+      <type code="^\d{3}\.30.23">true</type>
+      <type code="^\d{3}\.35.01">true</type>
+      <type code="^\d{3}\.35.05">true</type>
+      <type code="^\d{3}\.35.06">true</type>
+      <type code="^\d{3}\.35.07">true</type>
+      <type code="^\d{3}\.35.09">true</type>
+      <type code="^\d{3}\.35.10">true</type>
+      <type code="^\d{3}\.35.11">true</type>
+      <type code="^\d{3}\.35.12">true</type>
+      <type code="^\d{3}\.35.14">true</type>
+      <type code="^\d{3}\.35.15">true</type>
+      <type code="^\d{3}\.35.16">true</type>
+      <type code="^\d{3}\.35.17">true</type>
+      <type code="^\d{3}\.35.18">true</type>
+      <type code="^\d{3}\.35.19">true</type>
+      <type code="^\d{3}\.35.20">true</type>
+      <type code="^\d{3}\.35.21">true</type>
+      <type code="^\d{3}\.35.22">true</type>
+      <type code="^\d{3}\.35.23">true</type>
+      <type code="^\d{3}\.35.24">true</type>
+      <type code="^\d{3}\.35.25">true</type>
+      <type code="^\d{3}\.36.01">true</type>
+      <type code="^\d{3}\.37.01">true</type>
+      <type code="^\d{3}\.37.02">true</type>
+      <type code="^\d{3}\.37.03">true</type>
+      <type code="^\d{3}\.38.02">true</type>
+      <type code="^\d{3}\.38.04">true</type>
+      <type code="^\d{3}\.38.05">true</type>
+      <type code="^\d{3}\.38.06">true</type>
+      <type code="^\d{3}\.38.07">true</type>
+      <type code="^\d{3}\.39.01">true</type>
+      <type code="^\d{3}\.39.02">true</type>
+      <type code="^\d{3}\.39.03">true</type>
+      <type code="^\d{3}\.39.04">true</type>
+      <type code="^\d{3}\.39.05">true</type>
+      <type code="^\d{3}\.39.06">true</type>
+      <type code="^\d{3}\.39.07">true</type>
+      <type code="^\d{3}\.39.08">true</type>
+      <type code="^\d{3}\.39.09">true</type>
+      <type code="^\d{3}\.40.01">true</type>
+      <type code="^\d{3}\.45.01">true</type>
+      <type code="^\d{3}\.46.01">true</type>
+      <type code="^\d{3}\.46.02">true</type>
+      <type code="^\d{3}\.46.03">true</type>
+      <type code="^\d{3}\.46.04">true</type>
+      <type code="^\d{3}\.48.01">true</type>
+      <lastDefaultValue>false</lastDefaultValue>
+    </metadata>
+    <metadata code="DatosRetDisp.Elim" type="Boolean">
+      <!--TRD-Retención y Disposición / elimiación total? !-->
+      <!-- PTE REVISAR NOVEDADES EN TRD ABRIL 2017 -->
+      <type code="RootCaseFolderType" />
+      <type code="^\d{3}\.03.06">true</type>
+      <type code="^\d{3}\.03.11">true</type>
+      <type code="^\d{3}\.04.01">true</type>
+      <type code="^\d{3}\.04.02">true</type>
+      <type code="^\d{3}\.05.01">true</type>
+      <type code="^\d{3}\.05.02">true</type>
+      <type code="^\d{3}\.07.01">true</type>
+      <type code="^\d{3}\.08.01">true</type>
+      <type code="^\d{3}\.08.02">true</type>
+      <type code="^\d{3}\.08.03">true</type>
+      <type code="^\d{3}\.10.01">true</type>
+      <type code="^\d{3}\.10.02">true</type>
+      <type code="^\d{3}\.10.03">true</type>
+      <type code="^\d{3}\.10.05">true</type>
+      <type code="^\d{3}\.11.01">true</type>
+      <type code="^\d{3}\.11.02">true</type>
+      <type code="^\d{3}\.11.03">true</type>
+      <type code="^\d{3}\.11.04">true</type>
+      <type code="^\d{3}\.11.05">true</type>
+      <type code="^\d{3}\.11.06">true</type>
+      <type code="^\d{3}\.13.01">true</type>
+      <type code="^\d{3}\.15.01">true</type>
+      <type code="529.16.01">false</type>
+      <type code="^\d{3}\.16.01">true</type>
+      <type code="529.16.02">false</type>
+      <type code="^\d{3}\.16.02">true</type>
+      <type code="529.16.03">false</type>
+      <type code="^\d{3}\.16.03">true</type>
+      <type code="529.16.04">false</type>
+      <type code="^\d{3}\.16.04">true</type>
+      <type code="^\d{3}\.19.02">true</type>
+      <type code="528.21.01">false</type>
+      <type code="^\d{3}\.21.01">true</type>
+      <type code="^\d{3}\.21.02">true</type>
+      <type code="140.23.03">true</type>
+      <type code="200.23.06">false</type>
+      <type code="^\d{3}\.23.06">true</type>
+      <type code="^\d{3}\.23.09">true</type>
+      <type code="436.23.10">false</type>
+      <type code="^\d{3}\.23.10">true</type>
+      <type code="^\d{3}\.25.01">true</type>
+      <type code="^\d{3}\.27.01">true</type>
+      <type code="^\d{3}\.28.01">true</type>
+      <type code="^\d{3}\.29.01">true</type>
+      <type code="^\d{3}\.29.02">true</type>
+      <type code="^\d{3}\.29.03">true</type>
+      <type code="530.30.13">false</type>
+      <type code="^\d{3}\.30.13">true</type>
+      <type code="^\d{3}\.32.01">true</type>
+      <type code="^\d{3}\.33.01">true</type>
+      <type code="^\d{3}\.34.01">true</type>
+      <type code="^\d{3}\.35.03">true</type>
+      <type code="^\d{3}\.35.08">true</type>
+      <type code="^\d{3}\.37.04">true</type>
+      <type code="^\d{3}\.40.02">true</type>
+      <type code="^\d{3}\.41.01">true</type>
+      <type code="^\d{3}\.43.01">true</type>
+      <type code="^\d{3}\.44.01">true</type>
+      <type code="^\d{3}\.47.01">true</type>
+      <lastDefaultValue>false</lastDefaultValue>
+    </metadata>
+    <metadata code="DatosRetDisp.MT" type="Boolean">
+      <!--TRD-Retención y Disposición / a digitalizar? !-->
+      <type code="RootCaseFolderType" />
+      <type code="^\d{3}\.06.01">true</type>
+      <lastDefaultValue>false</lastDefaultValue>
+    </metadata>
+    <metadata code="DatosRetDisp.OF.productora" type="OrganizationLink">
+      <type code="RootDocumentType" />
+      <lastDefaultValue>[typecode,0,3]</lastDefaultValue>
+    </metadata>
+    <metadata code="DatosRetDisp.PlazoRetAG" type="Int">
+      <!--TRD-Retención y Disposición / plazo de retención an AG !-->
+      <type code="^\d{3}\.01.01">1</type>
+      <type code="^\d{3}\.01.02">1</type>
+      <type code="^\d{3}\.01.03">1</type>
+      <type code="^\d{3}\.01.04">1</type>
+      <type code="^\d{3}\.01.05">1</type>
+      <type code="^\d{3}\.02.01">1</type>
+      <type code="^\d{3}\.02.02">1</type>
+      <type code="^\d{3}\.02.03">1</type>
+      <type code="^\d{3}\.02.04">1</type>
+      <type code="^\d{3}\.03.01">1</type>
+      <type code="^\d{3}\.03.02">1</type>
+      <type code="^\d{3}\.03.03">1</type>
+      <type code="^\d{3}\.03.04">1</type>
+      <type code="^\d{3}\.03.05">1</type>
+      <type code="^\d{3}\.03.06">1</type>
+      <type code="^\d{3}\.03.07">1</type>
+      <type code="^\d{3}\.03.08">1</type>
+      <type code="^\d{3}\.03.09">1</type>
+      <type code="^\d{3}\.03.10">1</type>
+      <type code="^\d{3}\.03.11">1</type>
+      <type code="^\d{3}\.03.12">1</type>
+      <type code="^\d{3}\.03.13">1</type>
+      <type code="^\d{3}\.03.14">1</type>
+      <type code="^\d{3}\.03.15">1</type>
+      <type code="^\d{3}\.04.01">1</type>
+      <type code="^\d{3}\.04.02">1</type>
+      <type code="^\d{3}\.05.01">1</type>
+      <type code="^\d{3}\.05.02">1</type>
+      <type code="^\d{3}\.05.03">1</type>
+      <type code="^\d{3}\.06.01">1</type>
+      <type code="^\d{3}\.06.02">1</type>
+      <type code="^\d{3}\.07.01">1</type>
+      <type code="^\d{3}\.08.01">1</type>
+      <type code="^\d{3}\.08.02">1</type>
+      <type code="^\d{3}\.08.03">1</type>
+      <type code="^\d{3}\.09.01">1</type>
+      <type code="^\d{3}\.09.02">1</type>
+      <type code="^\d{3}\.10.01">1</type>
+      <type code="^\d{3}\.10.02">1</type>
+      <type code="^\d{3}\.10.03">1</type>
+      <type code="^\d{3}\.10.04">1</type>
+      <type code="^\d{3}\.10.05">1</type>
+      <type code="^\d{3}\.11.01">1</type>
+      <type code="^\d{3}\.11.02">1</type>
+      <type code="^\d{3}\.11.03">1</type>
+      <type code="^\d{3}\.11.04">1</type>
+      <type code="^\d{3}\.11.05">1</type>
+      <type code="^\d{3}\.11.06">1</type>
+      <type code="^\d{3}\.12.01">1</type>
+      <type code="^\d{3}\.12.02">1</type>
+      <type code="^\d{3}\.12.03">1</type>
+      <type code="^\d{3}\.12.04">1</type>
+      <type code="^\d{3}\.12.05">1</type>
+      <type code="^\d{3}\.12.06">1</type>
+      <type code="^\d{3}\.12.07">1</type>
+      <type code="^\d{3}\.12.08">1</type>
+      <type code="^\d{3}\.13.01">1</type>
+      <type code="^\d{3}\.14.01">1</type>
+      <type code="^\d{3}\.14.02">1</type>
+      <type code="^\d{3}\.15.01">1</type>
+      <type code="^\d{3}\.16.01">1</type>
+      <type code="^\d{3}\.16.02">1</type>
+      <type code="^\d{3}\.16.03">1</type>
+      <type code="^\d{3}\.16.04">1</type>
+      <type code="^\d{3}\.17.01">1</type>
+      <type code="^\d{3}\.18.01">1</type>
+      <type code="^\d{3}\.19.01">1</type>
+      <type code="^\d{3}\.19.02">1</type>
+      <type code="^\d{3}\.20.01">1</type>
+      <type code="^\d{3}\.21.01">1</type>
+      <type code="^\d{3}\.21.02">1</type>
+      <type code="^\d{3}\.22.01">1</type>
+      <type code="^\d{3}\.23.01">1</type>
+      <type code="^\d{3}\.23.02">1</type>
+      <type code="^\d{3}\.23.03">1</type>
+      <type code="^\d{3}\.23.04">1</type>
+      <type code="^\d{3}\.23.05">1</type>
+      <type code="^\d{3}\.23.06">2</type>
+      <type code="^\d{3}\.23.07">1</type>
+      <type code="^\d{3}\.23.08">1</type>
+      <type code="^\d{3}\.23.09">1</type>
+      <type code="^\d{3}\.23.10">1</type>
+      <type code="^\d{3}\.23.12">1</type>
+      <type code="^\d{3}\.23.13">1</type>
+      <type code="^\d{3}\.24.01">1</type>
+      <type code="^\d{3}\.24.02">1</type>
+      <type code="^\d{3}\.24.03">1</type>
+      <type code="^\d{3}\.24.04">1</type>
+      <type code="^\d{3}\.24.05">1</type>
+      <type code="^\d{3}\.25.01">1</type>
+      <type code="^\d{3}\.26.01">1</type>
+      <type code="^\d{3}\.26.02">1</type>
+      <type code="^\d{3}\.26.03">1</type>
+      <type code="^\d{3}\.27.01">1</type>
+      <type code="^\d{3}\.28.01">1</type>
+      <type code="^\d{3}\.28.02">1</type>
+      <type code="^\d{3}\.29.01">1</type>
+      <type code="^\d{3}\.29.02">1</type>
+      <type code="^\d{3}\.29.03">1</type>
+      <type code="^\d{3}\.30.01">1</type>
+      <type code="^\d{3}\.30.02">1</type>
+      <type code="^\d{3}\.30.03">1</type>
+      <type code="^\d{3}\.30.04">1</type>
+      <type code="^\d{3}\.30.05">1</type>
+      <type code="^\d{3}\.30.06">1</type>
+      <type code="^\d{3}\.30.07">1</type>
+      <type code="^\d{3}\.30.08">1</type>
+      <type code="^\d{3}\.30.09">1</type>
+      <type code="^\d{3}\.30.10">1</type>
+      <type code="^\d{3}\.30.11">1</type>
+      <type code="^\d{3}\.30.12">1</type>
+      <type code="^\d{3}\.30.13">1</type>
+      <type code="^\d{3}\.30.14">1</type>
+      <type code="^\d{3}\.30.15">1</type>
+      <type code="^\d{3}\.30.16">1</type>
+      <type code="^\d{3}\.30.17">1</type>
+      <type code="^\d{3}\.30.18">1</type>
+      <type code="^\d{3}\.30.19">1</type>
+      <type code="^\d{3}\.30.22">1</type>
+      <type code="^\d{3}\.30.23">1</type>
+      <type code="^\d{3}\.31.01">1</type>
+      <type code="^\d{3}\.32.01">1</type>
+      <type code="^\d{3}\.33.01">1</type>
+      <type code="^\d{3}\.34.01">1</type>
+      <type code="^\d{3}\.35.01">1</type>
+      <type code="^\d{3}\.35.02">1</type>
+      <type code="^\d{3}\.35.03">1</type>
+      <type code="^\d{3}\.35.05">1</type>
+      <type code="^\d{3}\.35.06">1</type>
+      <type code="^\d{3}\.35.07">1</type>
+      <type code="^\d{3}\.35.08">1</type>
+      <type code="^\d{3}\.35.09">1</type>
+      <type code="^\d{3}\.35.10">1</type>
+      <type code="^\d{3}\.35.11">1</type>
+      <type code="^\d{3}\.35.12">1</type>
+      <type code="^\d{3}\.35.14">1</type>
+      <type code="^\d{3}\.35.15">1</type>
+      <type code="^\d{3}\.35.16">1</type>
+      <type code="^\d{3}\.35.17">1</type>
+      <type code="^\d{3}\.35.18">1</type>
+      <type code="^\d{3}\.35.19">1</type>
+      <type code="^\d{3}\.35.20">1</type>
+      <type code="^\d{3}\.35.21">1</type>
+      <type code="^\d{3}\.35.22">1</type>
+      <type code="^\d{3}\.35.23">1</type>
+      <type code="^\d{3}\.35.24">1</type>
+      <type code="^\d{3}\.35.25">1</type>
+      <type code="^\d{3}\.36.01">1</type>
+      <type code="^\d{3}\.37.01">1</type>
+      <type code="^\d{3}\.37.02">1</type>
+      <type code="^\d{3}\.37.03">1</type>
+      <type code="^\d{3}\.37.04">1</type>
+      <type code="^\d{3}\.38.01">1</type>
+      <type code="^\d{3}\.38.02">1</type>
+      <type code="^\d{3}\.38.03">1</type>
+      <type code="^\d{3}\.38.04">1</type>
+      <type code="^\d{3}\.38.05">1</type>
+      <type code="^\d{3}\.38.06">1</type>
+      <type code="^\d{3}\.38.07">1</type>
+      <type code="^\d{3}\.38.08">1</type>
+      <type code="^\d{3}\.38.09">1</type>
+      <type code="^\d{3}\.38.10">1</type>
+      <type code="^\d{3}\.39.01">1</type>
+      <type code="^\d{3}\.39.02">1</type>
+      <type code="^\d{3}\.39.03">1</type>
+      <type code="^\d{3}\.39.04">1</type>
+      <type code="^\d{3}\.39.05">1</type>
+      <type code="^\d{3}\.39.06">1</type>
+      <type code="^\d{3}\.39.07">1</type>
+      <type code="^\d{3}\.39.08">1</type>
+      <type code="^\d{3}\.39.09">1</type>
+      <type code="^\d{3}\.40.01">1</type>
+      <type code="^\d{3}\.40.02">1</type>
+      <type code="^\d{3}\.41.01">1</type>
+      <type code="^\d{3}\.42.01">2</type>
+      <type code="^\d{3}\.42.02">2</type>
+      <type code="850.42.03">1</type>
+      <type code="^\d{3}\.42.03">2</type>
+      <type code="^\d{3}\.43.01">1</type>
+      <type code="^\d{3}\.44.01">1</type>
+      <type code="^\d{3}\.45.01">1</type>
+      <type code="^\d{3}\.46.01">1</type>
+      <type code="^\d{3}\.46.02">1</type>
+      <type code="^\d{3}\.46.03">1</type>
+      <type code="^\d{3}\.46.04">1</type>
+      <type code="^\d{3}\.47.01">1</type>
+      <type code="^\d{3}\.48.01">1</type>
+      <lastDefaultValue>1</lastDefaultValue>
+    </metadata>
+    <metadata code="DatosRetDisp.PlazoRetAC" type="Int">
+      <!--TRD-Retención y Disposición / plazo de retención an AC !-->
+      <type code="RootCaseFolderType" />
+      <type code="^\d{3}\.01.01">9</type>
+      <type code="^\d{3}\.01.02">9</type>
+      <type code="^\d{3}\.01.03">9</type>
+      <type code="^\d{3}\.01.04">9</type>
+      <type code="^\d{3}\.01.05">9</type>
+      <type code="^\d{3}\.02.01">9</type>
+      <type code="^\d{3}\.02.02">9</type>
+      <type code="^\d{3}\.02.03">9</type>
+      <type code="^\d{3}\.02.04">9</type>
+      <type code="^\d{3}\.03.01">9</type>
+      <type code="^\d{3}\.03.02">9</type>
+      <type code="^\d{3}\.03.03">9</type>
+      <type code="^\d{3}\.03.04">9</type>
+      <type code="^\d{3}\.03.05">9</type>
+      <type code="^\d{3}\.03.06">14</type>
+      <type code="^\d{3}\.03.07">9</type>
+      <type code="^\d{3}\.03.08">9</type>
+      <type code="^\d{3}\.03.09">19</type>
+      <type code="^\d{3}\.03.10">9</type>
+      <type code="^\d{3}\.03.11">9</type>
+      <type code="^\d{3}\.03.12">9</type>
+      <type code="^\d{3}\.03.13">4</type>
+      <type code="^\d{3}\.03.14">9</type>
+      <type code="^\d{3}\.03.15">9</type>
+      <type code="^\d{3}\.04.01">19</type>
+      <type code="^\d{3}\.04.02">19</type>
+      <type code="^\d{3}\.05.01">4</type>
+      <type code="^\d{3}\.05.02">9</type>
+      <type code="^\d{3}\.05.03">9</type>
+      <type code="^\d{3}\.06.01">9</type>
+      <type code="^\d{3}\.06.02">9</type>
+      <type code="^\d{3}\.07.01">14</type>
+      <type code="^\d{3}\.08.01">14</type>
+      <type code="^\d{3}\.08.02">14</type>
+      <type code="^\d{3}\.08.03">14</type>
+      <type code="^\d{3}\.09.01">9</type>
+      <type code="^\d{3}\.09.02">9</type>
+      <type code="^\d{3}\.10.01">9</type>
+      <type code="^\d{3}\.10.02">9</type>
+      <type code="^\d{3}\.10.03">9</type>
+      <type code="^\d{3}\.10.04">9</type>
+      <type code="^\d{3}\.10.05">9</type>
+      <type code="^\d{3}\.11.01">19</type>
+      <type code="^\d{3}\.11.02">19</type>
+      <type code="^\d{3}\.11.03">19</type>
+      <type code="^\d{3}\.11.04">19</type>
+      <type code="^\d{3}\.11.05">19</type>
+      <type code="^\d{3}\.11.06">19</type>
+      <type code="^\d{3}\.12.01">19</type>
+      <type code="^\d{3}\.12.02">19</type>
+      <type code="^\d{3}\.12.03">19</type>
+      <type code="^\d{3}\.12.04">19</type>
+      <type code="^\d{3}\.12.05">25</type>
+      <type code="^\d{3}\.12.06">19</type>
+      <type code="^\d{3}\.12.07">19</type>
+      <type code="^\d{3}\.12.08">19</type>
+      <type code="^\d{3}\.13.01">9</type>
+      <type code="^\d{3}\.14.01">19</type>
+      <type code="^\d{3}\.14.02">19</type>
+      <type code="^\d{3}\.15.01">14</type>
+      <type code="520.16.01">6</type>
+      <type code="^\d{3}\.16.01">9</type>
+      <type code="520.16.02">6</type>
+      <type code="^\d{3}\.16.02">9</type>
+      <type code="520.16.03">6</type>
+      <type code="^\d{3}\.16.03">9</type>
+      <type code="520.16.04">6</type>
+      <type code="^\d{3}\.16.04">9</type>
+      <type code="^\d{3}\.17.01">9</type>
+      <type code="^\d{3}\.18.01">14</type>
+      <type code="^\d{3}\.19.01">9</type>
+      <type code="^\d{3}\.19.02">9</type>
+      <type code="^\d{3}\.20.01">9</type>
+      <type code="^\d{3}\.21.01">9</type>
+      <type code="^\d{3}\.21.02">19</type>
+      <type code="^\d{3}\.22.01">79</type>
+      <type code="^\d{3}\.23.01">9</type>
+      <type code="140.23.02">11</type>
+      <type code="536.23.02">10</type>
+      <type code="^\d{3}\.23.02">9</type>
+      <type code="^\d{3}\.23.03">9</type>
+      <type code="^\d{3}\.23.04">9</type>
+      <type code="^\d{3}\.23.05">9</type>
+      <type code="402.23.06">8</type>
+      <type code="520.23.06">5</type>
+      <type code="^\d{3}\.23.06">3</type>
+      <type code="^\d{3}\.23.07">9</type>
+      <type code="^\d{3}\.23.08">9</type>
+      <type code="^\d{3}\.23.09">9</type>
+      <type code="^\d{3}\.23.10">9</type>
+      <type code="^\d{3}\.23.12">9</type>
+      <type code="^\d{3}\.23.13">9</type>
+      <type code="^\d{3}\.24.01">9</type>
+      <type code="^\d{3}\.24.02">9</type>
+      <type code="^\d{3}\.24.03">9</type>
+      <type code="^\d{3}\.24.04">9</type>
+      <type code="^\d{3}\.24.05">9</type>
+      <type code="^\d{3}\.25.01">9</type>
+      <type code="^\d{3}\.26.01">9</type>
+      <type code="^\d{3}\.26.02">9</type>
+      <type code="^\d{3}\.26.03">9</type>
+      <type code="^\d{3}\.27.01">4</type>
+      <type code="^\d{3}\.28.01">14</type>
+      <type code="^\d{3}\.28.02">9</type>
+      <type code="^\d{3}\.29.01">14</type>
+      <type code="^\d{3}\.29.02">14</type>
+      <type code="^\d{3}\.29.03">14</type>
+      <type code="^\d{3}\.30.01">9</type>
+      <type code="^\d{3}\.30.02">9</type>
+      <type code="^\d{3}\.30.03">9</type>
+      <type code="^\d{3}\.30.04">9</type>
+      <type code="^\d{3}\.30.05">9</type>
+      <type code="^\d{3}\.30.06">9</type>
+      <type code="^\d{3}\.30.07">9</type>
+      <type code="^\d{3}\.30.08">9</type>
+      <type code="^\d{3}\.30.09">9</type>
+      <type code="^\d{3}\.30.10">9</type>
+      <type code="^\d{3}\.30.11">9</type>
+      <type code="^\d{3}\.30.12">9</type>
+      <type code="^\d{3}\.30.13">14</type>
+      <type code="^\d{3}\.30.14">9</type>
+      <type code="^\d{3}\.30.15">9</type>
+      <type code="^\d{3}\.30.16">9</type>
+      <type code="^\d{3}\.30.17">9</type>
+      <type code="^\d{3}\.30.18">9</type>
+      <type code="^\d{3}\.30.19">9</type>
+      <type code="^\d{3}\.30.22">9</type>
+      <type code="^\d{3}\.30.23">9</type>
+      <type code="^\d{3}\.31.01">79</type>
+      <type code="^\d{3}\.32.01">9</type>
+      <type code="^\d{3}\.33.01">19</type>
+      <type code="^\d{3}\.34.01">9</type>
+      <type code="^\d{3}\.35.01">9</type>
+      <type code="^\d{3}\.35.02">19</type>
+      <type code="^\d{3}\.35.03">4</type>
+      <type code="^\d{3}\.35.05">9</type>
+      <type code="^\d{3}\.35.06">9</type>
+      <type code="^\d{3}\.35.07">9</type>
+      <type code="^\d{3}\.35.08">4</type>
+      <type code="^\d{3}\.35.09">9</type>
+      <type code="^\d{3}\.35.10">19</type>
+      <type code="^\d{3}\.35.11">9</type>
+      <type code="^\d{3}\.35.12">9</type>
+      <type code="^\d{3}\.35.14">9</type>
+      <type code="^\d{3}\.35.15">9</type>
+      <type code="^\d{3}\.35.16">9</type>
+      <type code="^\d{3}\.35.17">9</type>
+      <type code="^\d{3}\.35.18">9</type>
+      <type code="^\d{3}\.35.19">9</type>
+      <type code="^\d{3}\.35.20">9</type>
+      <type code="^\d{3}\.35.21">9</type>
+      <type code="^\d{3}\.35.22">19</type>
+      <type code="^\d{3}\.35.23">9</type>
+      <type code="^\d{3}\.35.24">9</type>
+      <type code="^\d{3}\.35.25">9</type>
+      <type code="^\d{3}\.36.01">9</type>
+      <type code="^\d{3}\.37.01">9</type>
+      <type code="^\d{3}\.37.02">9</type>
+      <type code="^\d{3}\.37.03">9</type>
+      <type code="^\d{3}\.37.04">9</type>
+      <type code="^\d{3}\.38.01">9</type>
+      <type code="^\d{3}\.38.02">9</type>
+      <type code="^\d{3}\.38.03">9</type>
+      <type code="^\d{3}\.38.04">9</type>
+      <type code="^\d{3}\.38.05">9</type>
+      <type code="^\d{3}\.38.06">9</type>
+      <type code="^\d{3}\.38.07">9</type>
+      <type code="^\d{3}\.38.08">9</type>
+      <type code="^\d{3}\.38.09">9</type>
+      <type code="^\d{3}\.38.10">9</type>
+      <type code="^\d{3}\.39.01">19</type>
+      <type code="^\d{3}\.39.02">19</type>
+      <type code="^\d{3}\.39.03">19</type>
+      <type code="^\d{3}\.39.04">19</type>
+      <type code="^\d{3}\.39.05">9</type>
+      <type code="^\d{3}\.39.06">19</type>
+      <type code="^\d{3}\.39.07">19</type>
+      <type code="^\d{3}\.39.08">19</type>
+      <type code="^\d{3}\.39.09">19</type>
+      <type code="^\d{3}\.40.01">9</type>
+      <type code="^\d{3}\.40.02">9</type>
+      <type code="^\d{3}\.41.01">9</type>
+      <type code="^\d{3}\.42.01">10</type>
+      <type code="^\d{3}\.42.02">10</type>
+      <type code="850.42.03">9</type>
+      <type code="^\d{3}\.42.03">8</type>
+      <type code="^\d{3}\.43.01">9</type>
+      <type code="^\d{3}\.44.01">9</type>
+      <type code="^\d{3}\.45.01">9</type>
+      <type code="^\d{3}\.46.01">9</type>
+      <type code="^\d{3}\.46.02">9</type>
+      <type code="^\d{3}\.46.03">9</type>
+      <type code="^\d{3}\.46.04">9</type>
+      <type code="^\d{3}\.47.01">9</type>
+      <type code="^\d{3}\.48.01">9</type>
+      <lastDefaultValue>3</lastDefaultValue>
+    </metadata>
+    <metadata code="DatosRetDisp.Selec" type="Boolean">
+      <!--TRD-Retención y Disposición / serie a seleccionar? !-->
+      <!-- PTE REVISAR NOVEDADES EN TRD ABRIL 2017 -->
+      <type code="RootCaseFolderType" />
+      <type code="^\d{3}\.01.01">true</type>
+      <type code="^\d{3}\.01.02">true</type>
+      <type code="^\d{3}\.01.03">true</type>
+      <type code="^\d{3}\.01.04">true</type>
+      <type code="^\d{3}\.01.05">true</type>
+      <type code="^\d{3}\.02.01">true</type>
+      <type code="^\d{3}\.02.02">true</type>
+      <type code="^\d{3}\.02.03">true</type>
+      <type code="^\d{3}\.02.04">true</type>
+      <type code="^\d{3}\.05.03">true</type>
+      <type code="^\d{3}\.10.04">true</type>
+      <type code="^\d{3}\.12.01">true</type>
+      <type code="^\d{3}\.12.02">true</type>
+      <type code="^\d{3}\.12.03">true</type>
+      <type code="^\d{3}\.12.04">true</type>
+      <type code="^\d{3}\.12.05">true</type>
+      <type code="^\d{3}\.12.06">true</type>
+      <type code="^\d{3}\.12.07">true</type>
+      <type code="^\d{3}\.12.08">true</type>
+      <type code="^\d{3}\.14.01">true</type>
+      <type code="^\d{3}\.14.02">true</type>
+      <type code="529.16.01">true</type>
+      <type code="529.16.02">true</type>
+      <type code="529.16.03">true</type>
+      <type code="529.16.04">true</type>
+      <type code="^\d{3}\.19.01">true</type>
+      <type code="528.21.01">true</type>
+      <type code="^\d{3}\.22.01">true</type>
+      <type code="140.23.03">false</type>
+      <type code="^\d{3}\.23.03">true</type>
+      <type code="^\d{3}\.23.04">true</type>
+      <type code="^\d{3}\.31.01">true</type>
+      <type code="^\d{3}\.35.02">true</type>
+      <type code="^\d{3}\.38.01">true</type>
+      <type code="^\d{3}\.38.03">true</type>
+      <type code="^\d{3}\.38.08">true</type>
+      <type code="^\d{3}\.38.09">true</type>
+      <type code="^\d{3}\.38.10">true</type>
+      <type code="^\d{3}\.42.01">true</type>
+      <type code="^\d{3}\.42.02">true</type>
+      <type code="^\d{3}\.42.03">true</type>
+      <type code="132.03.04">true</type>
+      <lastDefaultValue>false</lastDefaultValue>
+    </metadata>
+    <metadata code="DatosRetDisp.porcent" type="Decimal">
+      <!--TRD-Retención y Disposición / porcentage de selección para eliminar !-->
+      <!-- PTE REVISAR NOVEDADES EN TRD ABRIL 2017 -->
+      <type code="RootCaseFolderType" />
+      <lastDefaultValue>10</lastDefaultValue>
+    </metadata>
+    <metadata code="DatosRetDisp.AccesiblePrestamo" type="List">
+      <!--TRD-Retención y Disposición / indica si estará accesible para préstamos !-->
+      <type code="RootCaseFolderType" />
+      <lastDefaultValue>173</lastDefaultValue>
+      <!--Público p.def. !-->
+    </metadata>
+    <metadata code="Esq.Exp.Tramite.Preaprobadores" type="RoleLink">
+      <!--TRÁMITE EXPEDIENTE / usuarios-roles preaprobadores !-->
+      <type code="RootCaseFolderType" />
+      <lastDefaultValue>r_Rol.Int.Archivador</lastDefaultValue>
+    </metadata>
+    <metadata code="Esq.Exp.Tramite.Preaprobar" type="Boolean">
+      <!--TRÁMITE EXPEDIENTE / indica si debe preaprobarse !-->
+      <type code="RootCaseFolderType" />
+      <lastDefaultValue>true</lastDefaultValue>
+    </metadata>
+    <metadata code="Esq.Exp.Tramite.RespProced" type="RoleLink">
+      <!--TRÁMITE EXPEDIENTE / responsables del procedimiento del expediente REVISAR 27-06-2015 -->
+      <!-- El workflow está poniendo al usuario actual como resposable -->
+      <type code="RootCaseFolderType" />
+      <lastDefaultValue />
+    </metadata>
+    <metadata code="Exp.Vencimiento.Revisores" type="RoleLink">
+      <!--PLAZO DE EXPEDIENTE / responsables de la renovación del contrato ELIMINAR 27-06-2015 -->
+      <type code="RootCaseFolderType" />
+      <lastDefaultValue>r_Rol.Int.Archivador</lastDefaultValue>
+    </metadata>
+    <metadata code="Exp.Vencimiento.Vencimiento" type="Boolean">
+      <!--TRÁMITE EXPEDIENTE / serie documental con vencimiento !-->
+      <type code="RootCaseFolderType" />
+      <lastDefaultValue>false</lastDefaultValue>
+    </metadata>
+    <metadata code="DatosRetDisp.CarpDestino" type="FolderLink">
+      <!--TRÁMITE EXPEDIENTE / carpeta destino del expediente !-->
+      <type code="RootCaseFolderType" />
+      <lastDefaultValue>[typecode]</lastDefaultValue>
+    </metadata>
+    <metadata code="Esq.Exp.Tramite.TipoTram" type="List">
+      <!--TRÁMITE EXPEDIENTE / especifica el tipo del trámite !-->
+      <type code="^\d{3}\.16.0[1-4]">EXP.TRAMITES.MAS</type>
+      <type code="^\d{3}\.42.01">EXP.TRAMITES.RAP</type>
+      <type code="^\d{3}\.01.0[1-5]">EXP.TRAMITES.ACC</type>
+      <lastDefaultValue>EXP.TRAMITES.INT</lastDefaultValue>
+    </metadata>
+    <metadata code="metadataTrdDaysOfResponse1" type="Int">
+      <!--TRÁMITES CON PLAZOS - plazo 1 !-->
+      <type code="^\d{3}\.01.0[1-5]">10</type>
+      <!-- Serie de ACCIDENTES -->
+      <type code="80[89]00.30.4[23]">1</type>
+      <!-- Serie de DESINCENTIVOS -->
+      <lastDefaultValue>5</lastDefaultValue>
+    </metadata>
+  </casefolder>
+  <document>
+	<metadata code="metadataTrdDaysOfResponse1" type="Int">
+      <!--TRÁMITES CON PLAZOS - plazo 1 !-->
+      <type code="^\d{3}\.01.0[1-5]">10</type>
+      <!-- Serie de ACCIDENTES -->
+      <type code="80[89]00.30.4[23]">1</type>
+      <!-- Serie de DESINCENTIVOS -->
+      <lastDefaultValue>5</lastDefaultValue>
+    </metadata>
+    <!--Valores iniciales Tipos Documentales !-->
+    <metadata code="Sop.Defecto.El" type="Boolean">
+      <!--TRD-Retención y Disposición / indica si el soporte = Electrónico  !-->
+      <type code="RootDocumentType" />
+      <type code=".*\.El\..*">true</type>
+      <type code=".*\.O\..*">false</type>
+      <type code=".*\.P\..*">false</type>
+      <type code=".*\.IS">false</type>
+      <lastDefaultValue>true</lastDefaultValue>
+    </metadata>
+    <metadata code="Sop.Defecto.O" type="Boolean">
+      <!--TRD-Retención y Disposición / indica si el soporte = Otros !-->
+      <type code=".*\.El\..*">false</type>
+      <type code=".*\.O\..*">true</type>
+      <type code=".*\.P\..*">false</type>
+      <type code="RootDocumentType" />
+      <lastDefaultValue>false</lastDefaultValue>
+    </metadata>
+    <metadata code="Sop.Defecto.P" type="Boolean">
+      <!--TRD-Retención y Disposición / indica si el soporte es de PAPEL (importante para entregas físicas) !-->
+      <type code="RootDocumentType" />
+      <type code=".*\.El\..*">false</type>
+      <type code=".*\.O\..*">false</type>
+      <type code=".*\.P\..*">true</type>
+      <type code=".*\.IS">true</type>
+      <lastDefaultValue>false</lastDefaultValue>
+    </metadata>
+    <metadata code="Doc.Radicacion.OrgVentanilla" type="RoleLink">
+      <!--Esquema RADICACIÓN / especifica el rol + organización que radica el documento !-->
+      <folder code="100.InBox.Auto">r_Rol.Int.Radicador,o_SSPD.V100</folder>
+      <folder code="529.InBox.Email">r_Rol.Int.Radicador,o_SSPD.V529</folder>
+      <folder code="529.InBox.In">r_Rol.Int.Radicador,o_SSPD.V529</folder>
+      <folder code="529.InBox.Out">r_Rol.Int.Radicador,o_SSPD.V529</folder>
+      <folder code="800.InBox.Auto">r_Rol.Int.Radicador,o_SSPD.V800</folder>
+      <folder code="810.InBox.Email">r_Rol.Int.Radicador,o_SSPD.V810</folder>
+      <folder code="810.InBox.In">r_Rol.Int.Radicador,o_SSPD.V810</folder>
+      <folder code="810.InBox.Out">r_Rol.Int.Radicador,o_SSPD.V810</folder>
+      <folder code="820.InBox.Email">r_Rol.Int.Radicador,o_SSPD.V820</folder>
+      <folder code="820.InBox.In">r_Rol.Int.Radicador,o_SSPD.V820</folder>
+      <folder code="820.InBox.Out">r_Rol.Int.Radicador,o_SSPD.V820</folder>
+      <folder code="830.InBox.Email">r_Rol.Int.Radicador,o_SSPD.V830</folder>
+      <folder code="830.InBox.In">r_Rol.Int.Radicador,o_SSPD.V830</folder>
+      <folder code="830.InBox.Out">r_Rol.Int.Radicador,o_SSPD.V830</folder>
+      <folder code="840.InBox.Email">r_Rol.Int.Radicador,o_SSPD.V840</folder>
+      <folder code="840.InBox.In">r_Rol.Int.Radicador,o_SSPD.V840</folder>
+      <folder code="840.InBox.Out">r_Rol.Int.Radicador,o_SSPD.V840</folder>
+      <folder code="850.InBox.Email">r_Rol.Int.Radicador,o_SSPD.V850</folder>
+      <folder code="850.InBox.In">r_Rol.Int.Radicador,o_SSPD.V850</folder>
+      <folder code="850.InBox.Out">r_Rol.Int.Radicador,o_SSPD.V850</folder>
+      <folder code="860.InBox.Email">r_Rol.Int.Radicador,o_SSPD.V860</folder>
+      <folder code="860.InBox.In">r_Rol.Int.Radicador,o_SSPD.V860</folder>
+      <folder code="860.InBox.Out">r_Rol.Int.Radicador,o_SSPD.V860</folder>
+      <folder code="870.InBox.Email">r_Rol.Int.Radicador,o_SSPD.V870</folder>
+      <folder code="870.InBox.In">r_Rol.Int.Radicador,o_SSPD.V870</folder>
+      <folder code="870.InBox.Out">r_Rol.Int.Radicador,o_SSPD.V870</folder>
+      <type code="^80[0-1]\..*">r_Rol.Int.Radicador,o_SSPD.V810</type>
+      <type code="^81[0-5]\..*">r_Rol.Int.Radicador,o_SSPD.V810</type>
+      <type code="^820\..*">r_Rol.Int.Radicador,o_SSPD.V820</type>
+      <type code="^830\..*">r_Rol.Int.Radicador,o_SSPD.V830</type>
+      <type code="^840\..*">r_Rol.Int.Radicador,o_SSPD.V840</type>
+      <type code="^850\..*">r_Rol.Int.Radicador,o_SSPD.V850</type>
+      <type code="^860\..*">r_Rol.Int.Radicador,o_SSPD.V860</type>
+      <type code="^870\..*">r_Rol.Int.Radicador,o_SSPD.V870</type>
+      <type code="^999.DENANO.E">r_Rol.Int.Radicador,o_SSPD.V100</type>
+      <type code="^999.DENNOA.E">r_Rol.Int.Radicador,o_SSPD.V100</type>
+      <type code="^999\..*\.E">r_Rol.Int.Radicador,o_SSPD.V800</type>
+      <type code=".*\.[ES]$">r_Rol.Int.Radicador,o_SSPD.V529</type>
+      <lastDefaultValue>r_Rol.Int.RadicadorDepend,o_[foldercode,0,3]</lastDefaultValue>
+    </metadata>
+    <metadata code="Doc.DatosRetDisp.OrgDigit" type="RoleLink">
+      <!--Esquema RADICACIÓN / especifica el rol + organización que radica el documento !-->
+      <folder code="^100.InBox.Auto">r_Rol.Int.Digitaliz,o_SSPD.V100</folder>
+      <folder code="^529.InBox.Email">r_Rol.Int.Digitaliz,o_SSPD.V529</folder>
+      <folder code="^529.InBox.In">r_Rol.Int.Digitaliz,o_SSPD.V529</folder>
+      <folder code="^529.InBox.Out">r_Rol.Int.Digitaliz,o_SSPD.V529</folder>
+      <folder code="^800.InBox.Auto">r_Rol.Int.Digitaliz,o_SSPD.V800</folder>
+      <folder code="^810.InBox.Email">r_Rol.Int.Digitaliz,o_SSPD.V810</folder>
+      <folder code="^810.InBox.In">r_Rol.Int.Digitaliz,o_SSPD.V810</folder>
+      <folder code="^810.InBox.Out">r_Rol.Int.Digitaliz,o_SSPD.V810</folder>
+      <folder code="^820.InBox.Email">r_Rol.Int.Digitaliz,o_SSPD.V820</folder>
+      <folder code="^820.InBox.In">r_Rol.Int.Digitaliz,o_SSPD.V820</folder>
+      <folder code="^820.InBox.Out">r_Rol.Int.Digitaliz,o_SSPD.V820</folder>
+      <folder code="^830.InBox.Email">r_Rol.Int.Digitaliz,o_SSPD.V830</folder>
+      <folder code="^830.InBox.In">r_Rol.Int.Digitaliz,o_SSPD.V830</folder>
+      <folder code="^830.InBox.Out">r_Rol.Int.Digitaliz,o_SSPD.V830</folder>
+      <folder code="^840.InBox.Email">r_Rol.Int.Digitaliz,o_SSPD.V840</folder>
+      <folder code="^840.InBox.In">r_Rol.Int.Digitaliz,o_SSPD.V840</folder>
+      <folder code="^840.InBox.Out">r_Rol.Int.Digitaliz,o_SSPD.V840</folder>
+      <folder code="^850.InBox.Email">r_Rol.Int.Digitaliz,o_SSPD.V850</folder>
+      <folder code="^850.InBox.In">r_Rol.Int.Digitaliz,o_SSPD.V850</folder>
+      <folder code="^850.InBox.Out">r_Rol.Int.Digitaliz,o_SSPD.V850</folder>
+      <folder code="^860.InBox.Email">r_Rol.Int.Digitaliz,o_SSPD.V860</folder>
+      <folder code="^860.InBox.in">r_Rol.Int.Digitaliz,o_SSPD.V860</folder>
+      <folder code="^860.InBox.Out">r_Rol.Int.Digitaliz,o_SSPD.V860</folder>
+      <folder code="^870.InBox.Email">r_Rol.Int.Digitaliz,o_SSPD.V870</folder>
+      <folder code="^870.InBox.In">r_Rol.Int.Digitaliz,o_SSPD.V870</folder>
+      <folder code="^870.InBox.Out">r_Rol.Int.Digitaliz,o_SSPD.V870</folder>
+      <type code="^80[0-1]\..*">r_Rol.Int.Digitaliz,o_SSPD.V810</type>
+      <type code="^81[0-5]\..*">r_Rol.Int.Digitaliz,o_SSPD.V810</type>
+      <type code="^820\..*">r_Rol.Int.Digitaliz,o_SSPD.V820</type>
+      <type code="^830\..*">r_Rol.Int.Digitaliz,o_SSPD.V830</type>
+      <type code="^840\..*">r_Rol.Int.Digitaliz,o_SSPD.V840</type>
+      <type code="^850\..*">r_Rol.Int.Digitaliz,o_SSPD.V850</type>
+      <type code="^860\..*">r_Rol.Int.Digitaliz,o_SSPD.V860</type>
+      <type code="^870\..*">r_Rol.Int.Digitaliz,o_SSPD.V870</type>
+      <type code="^999.DENANO.E">r_Rol.Int.Digitaliz,o_SSPD.V100</type>
+      <type code="^999.DENNOA.E">r_Rol.Int.Digitaliz,o_SSPD.V100</type>
+      <type code="^999\..*\.E">r_Rol.Int.Digitaliz,o_SSPD.V800</type>
+      <type code=".*\.[ES]$">r_Rol.Int.Digitaliz,o_SSPD.V529</type>
+      <lastDefaultValue>r_Rol.Int.RadicadorDepend,o_[foldercode,0,3]</lastDefaultValue>
+    </metadata>
+    <metadata code="Doc.DatosEntrega.DependDest" type="RoleLink">
+      <!--ENTREGA INTERNA / indica los roles/organizaciones que podrán ser elegidos como destinatarios responsables !-->
+      <type code="RootDocumentType" />
+      <type code="^.*\.C" />
+      <!-- las bandejas de entrada/salida no reciben valor -->
+      <type code="^.*\.C?I" />
+      <!-- los tipos CI no reciben valor -->
+      <type code="(^.*\.S)">o_[typecode,0,3]</type>
+      <type code="^999\..*\.E" />
+      <!-- los tipos de entrada no reciben valor -->
+      <lastDefaultValue>o_[typecode,0,3]</lastDefaultValue>
+    </metadata>
+    <metadata code="Doc.DatosTramite.Destinatarios" type="RoleLink">
+      <!--ENTREGA INTERNA / indica los roles/organizaciones/usuarios que recibirán la notificación para entregar documento !-->
+      <type code="RootDocumentType" />
+      <type code="^999\..*\.E" />
+      <type code="^999.To.*">r_Rol.Int.Archivador</type>
+      <!--ENTRADAS PQRS/ Distribuidor proceso pqrs!-->
+      <lastDefaultValue>r_Rol.Int.Distribuidor,o_[typecode,0,3]</lastDefaultValue>
+    </metadata>
+    <metadata code="Doc.DatosRetDisp.RespOblig" type="Boolean">
+      <!--ENTREGA INTERNA / especifica si se requiere una respuesta obligada al documento  !-->
+      <type code="RootDocumentType" />
+      <type code="^\d{3}\.16.0[1-4]\..*">true</type>
+      <type code=".*\.E$">false</type>
+      <type code=".*\.I$">false</type>
+      <!-- salida a recurso para recursos -->
+      <!-- Lo dejamos sin valor por defecto, para que actúe el padre del tipo actual !-->
+    </metadata>
+    <metadata code="Doc.DatosEntrega.EntregaFisica" type="Boolean">
+      <!--ENTREGA INTERNA / especifica si se requiere entrega física de la correspondencia!-->
+      <type code=".*\.El\..*">false</type>
+      <type code=".*\.O\..*">true</type>
+      <type code=".*\.P\..*">true</type>
+      <type code=".*\.S\..*">true</type>
+      <type code="RootDocumentType" />
+      <lastDefaultValue>false</lastDefaultValue>
+    </metadata>
+    <!-- TIPO DE ENTREGA / no tiene sentido porque todas las salidas son digitales en SSPD
+    <metadata code="Doc.DatosRegEntrega.EntregaFisicaExt" type="List">   
+      <type code=".*\.El\..*">487</type>
+      <type code=".*\.O\..*">661</type>
+      <type code=".*\.P\..*">661</type>
+      <type code="RootDocumentType" />
+      <lastDefaultValue>487</lastDefaultValue>
+    </metadata> -->
+    <metadata code="Doc.DatosRetDisp.Ofiprod" type="OrganizationLink">
+      <!-- TRD-Retención y Disposición / Organización productora, OrgLink  !-->
+      <type code="RootDocumentType" />
+      <folder code="^100.InBox\..*">100</folder>
+      <folder code="^800.InBox\..*">800</folder>
+      <lastDefaultValue>[typecode,0,3]</lastDefaultValue>
+    </metadata>
+    <metadata code="Doc.DatosTramite.EsRta" type="Boolean">
+      <!-- TRÁMITES INTERNOS/ especifica si el documento es respuesta a otro  !-->
+      <type code="RootDocumentType" />
+      <type code="^440.38.10.*">false</type>
+      <type code=".*\.S$">true</type>
+      <lastDefaultValue>false</lastDefaultValue>
+    </metadata>
+    <metadata code="Doc.DatosRetDisp.Revisar" type="Boolean">
+      <!--TRÁMITES INTERNOS/ especifica si debe revisarse el documento  !-->
+      <type code=".*\.E#" />
+      <type code=".*\.S#" />
+      <type code="RootDocumentType" />
+      <lastDefaultValue>false</lastDefaultValue>
+    </metadata>
+    <metadata code="Doc.DatosTramite.PlazoMaxRev" type="Int">
+      <!--TRÁMITES INTERNOS/ plazo días hábiles para revisión  !-->
+      <type code="^\d{3}\.16.02\.*">1</type>
+      <lastDefaultValue>5</lastDefaultValue>
+    </metadata>
+    <metadata code="Doc.DatosRetDisp.Aprobar" type="Boolean">
+      <!--TRÁMITES INTERNOS/ especifica si debe aprobarse el documento !-->
+      <type code="RootDocumentType" />
+      <type code=".*\.E~" />
+      <type code=".*\.S~" />
+      <type code="529.03.10.02.I">true</type>
+      <lastDefaultValue>false</lastDefaultValue>
+    </metadata>
+    <metadata code="Doc.DatosTramite.PlazoMaxAprob" type="Int">
+      <!--TRÁMITES INTERNOS/ plazo días hábiles para aprobación  !-->
+      <type code="^\d{3}\.16.02\.*">1</type>
+      <lastDefaultValue>5</lastDefaultValue>
+    </metadata>
+    <metadata code="Doc.DatosRetDisp.Firmar" type="Boolean">
+      <!--TRÁMITES INTERNOS/ especifica si debe firmarse el documento  !-->
+      <type code="RootDocumentType" />
+      <type code=".*\.I">false</type>
+      <type code=".*\.S$">true</type>
+      <type code=".*\.E~" />
+      <type code=".*\.S~" />
+      <lastDefaultValue>false</lastDefaultValue>
+    </metadata>
+    <metadata code="Doc.DatosTramite.PlazoMaxFirma" type="Int">
+      <!--TRÁMITES INTERNOS/ plazo días hábiles para firma  !-->
+      <type code="^\d{3}\.16.02\.*">1</type>
+      <lastDefaultValue>1</lastDefaultValue>
+    </metadata>
+    <metadata code="Doc.DatosTramite.Revisores" type="RoleLink">
+      <!--TRÁMITES INTERNOS/ indica los roles/organizaciones/usuarios que podrán revisar/ completar el documento -->
+    </metadata>
+    <metadata code="Doc.DatosTramite.Aprobadores" type="RoleLink">
+      <!--TRÁMITES INTERNOS/ especifica los roles que podrán aprobar por tipo  !-->
+      <type code="RootDocumentType" />
+      <type code=".*\.E~" />
+      <type code=".*\.S~" />
+      <type code="529.03.10.02.I">r_Rol.Int.Supervisor,o_529</type>
+      <lastDefaultValue />
+    </metadata>
+    <metadata code="Doc.DatosTramite.Firmantes" type="RoleLink">
+      <!--TRÁMITES INTERNOS/ indica los roles/organizaciones/usuarios que podrán autorizar/ firmar el documento -->
+      <type code="RootDocumentType" />
+      <lastDefaultValue />
+    </metadata>
+    <metadata code="Doc.DatosRetDisp.RegInput" type="Boolean">
+      <!--TRD-Retención y Disposición / especifica el origen externo del tipo  !-->
+      <type code=".*\.CAMBIO.E~">false</type>
+      <type code=".*\.CAMBIO.S~">true</type>
+      <type code=".*\.S">false</type>
+      <type code=".*\.E">true</type>
+      <type code=".*\.S.*">false</type>
+      <type code=".*\.E.*">true</type>
+      <type code="RootDocumentType" />
+      <lastDefaultValue>false</lastDefaultValue>
+    </metadata>
+    <metadata code="Doc.DatosRetDisp.RegOutput" type="Boolean">
+      <!--TRD-Retención y Disposición / especifica el destino externo del tipo /  !-->
+      <type code=".*\.CAMBIO.E~">true</type>
+      <type code=".*\.CAMBIO.S~">false</type>
+      <type code=".*\.S">true</type>
+      <type code=".*\.E">false</type>
+      <type code=".*\.S.*">true</type>
+      <type code=".*\.E.*">false</type>
+      <type code="RootDocumentType" />
+      <lastDefaultValue>false</lastDefaultValue>
+    </metadata>
+    <metadata code="Doc.DatosTramite.CarpetaDestino" type="FolderLink">
+      <!--TRD-Retención y Disposición / indica la carpeta destino del documento, cuando no debe radicarse en expediente, afecta al Mover y clasificar. INICIA CON 000 !-->
+      <type code="RootDocumentType" />
+      <folder code="^100.InBox\..*">100~</folder>
+      <folder code="^800.InBox\..*">800~</folder>
+      <lastDefaultValue>[typecode,0,3]~</lastDefaultValue>
+    </metadata>
+    <metadata code="Doc.DatosRetDisp.TipoRespuesta" type="String">
+      <!--TRD-Retención y Disposición / código del tipo documental de respuesta, para tipos con respuesta obligatoria !-->
+      <type code="RootDocumentType" />
+      <type code="820.16.01.01.E">[typecode,0,9].04.S</type>
+      <type code="820.16.02.01.E">[typecode,0,9].05.S</type>
+      <type code="820.16.03.01.E">[typecode,0,9].05.S</type>
+      <type code="820.16.04.01.E">[typecode,0,9].05.S</type>
+      <type code="^\d{3}\.16.01.01.E">[typecode,0,9].02.S</type>
+      <type code="^\d{3}\.16.02.01.E">[typecode,0,9].02.S</type>
+      <type code="^\d{3}\.16.03.01.E">[typecode,0,9].02.S</type>
+      <type code="^\d{3}\.16.04.01.E">[typecode,0,9].02.S</type>
+      <type code=".*\.E$">[typecode,0,9]</type>
+      <!-- salida a recurso para recursos -->
+      <lastDefaultValue />
+      <!-- Lo dejamos sin valor por defecto, para que actúe el padre del tipo actual !-->
+    </metadata>
+    <metadata code="Doc.DatosRetDisp.CarpetaAnul" type="FolderLink">
+      <!--TRD-Retención y Disposición / código carpeta de Anulación, para tipos de oficina con salida !-->
+      <type code="RootDocumentType" />
+      <folder code="529.InBox.*">529.InBox.Err</folder>
+      <folder code="810.InBox.*">810.InBox.Err</folder>
+      <folder code="820.InBox.*">820.InBox.Err</folder>
+      <folder code="830.InBox.*">830.InBox.Err</folder>
+      <folder code="840.InBox.*">840.InBox.Err</folder>
+      <folder code="850.InBox.*">850.InBox.Err</folder>
+      <folder code="860.InBox.*">860.InBox.Err</folder>
+      <folder code="870.InBox.*">870.InBox.Err</folder>
+      <type code="^80[0-1]\..*\.[ESI]~?">810.InBox.Err</type>
+      <type code="^81[0-5]\..*\.[ESI]~?">810.InBox.Err</type>
+      <type code="^820.*\.[ESI]~?">820.InBox.Err</type>
+      <type code="^830.*\.[ESI]~?">830.InBox.Err</type>
+      <type code="^840.*\.[ESI]~?">840.InBox.Err</type>
+      <type code="^850.*\.[ESI]~?">850.InBox.Err</type>
+      <type code="^860.*\.[ESI]~?">860.InBox.Err</type>
+      <type code="^870.*\.[ESI]~?">870.InBox.Err</type>
+      <lastDefaultValue>529.InBox.Err</lastDefaultValue>
+    </metadata>
+    <metadata code="Doc.DatosRegSalida.CarpetaVent" type="FolderLink">
+      <!--TRD-Retención y Disposición / código carpeta de Salida, para tipos de oficina con salida !-->
+      <type code="RootDocumentType" />
+      <!--<type code=".*~$" />!-->
+      <folder code="529.InBox.In">529.InBox.In</folder>
+      <folder code="529.InBox.Out">529.InBox.Out</folder>
+      <folder code="810.InBox.In">810.InBox.In</folder>
+      <folder code="810.InBox.Out">810.InBox.Out</folder>
+      <folder code="820.InBox.In">820.InBox.In</folder>
+      <folder code="820.InBox.Out">820.InBox.Out</folder>
+      <folder code="830.InBox.In">830.InBox.In</folder>
+      <folder code="830.InBox.Out">830.InBox.Out</folder>
+      <folder code="840.InBox.In">840.InBox.In</folder>
+      <folder code="840.InBox.Out">840.InBox.Out</folder>
+      <folder code="850.InBox.In">850.InBox.In</folder>
+      <folder code="850.InBox.Out">850.InBox.Out</folder>
+      <folder code="860.InBox.In">860.InBox.In</folder>
+      <folder code="860.InBox.Out">860.InBox.Out</folder>
+      <folder code="870.InBox.In">870.InBox.In</folder>
+      <folder code="870.InBox.Out">870.InBox.Out</folder>
+      <type code="^80[0-1]\..*\.S~?">810.InBox.Out</type>
+      <type code="^80[0-1]\..*\.E~?">810.InBox.In</type>
+      <type code="^81[0-5]\..*\.S~?">810.InBox.Out</type>
+      <type code="^81[0-5]\..*\.E~?">810.InBox.In</type>
+      <type code="^820.*\.S~?">820.InBox.Out</type>
+      <type code="^820.*\.E~?">820.InBox.In</type>
+      <type code="^830.*\.S~?">830.InBox.Out</type>
+      <type code="^830.*\.E~?">830.InBox.In</type>
+      <type code="^840.*\.S~?">840.InBox.Out</type>
+      <type code="^840.*\.E~?">840.InBox.In</type>
+      <type code="^850.*\.S~?">850.InBox.Out</type>
+      <type code="^850.*\.E~?">850.InBox.In</type>
+      <type code="^860.*\.S~?">860.InBox.Out</type>
+      <type code="^860.*\.E~?">860.InBox.In</type>
+      <type code="^870.*\.S~?">870.InBox.Out</type>
+      <type code="^870.*\.E~?">870.InBox.In</type>
+      <type code="^999.DENANO.E">100.InBox.Auto</type>
+      <type code="^999.DENNOA.E">100.InBox.Auto</type>
+      <type code="^999\..*\.E">800.InBox.Auto</type>
+      <type code=".*\..*\.S~?">529.InBox.Out</type>
+      <type code=".*\..*\.E~?">529.InBox.In</type>
+    </metadata>
+    <metadata code="Doc.DatosRetDisp.SerieDoc" type="String">
+      <!--TRD-Retención y Disposición / Código serie documental asociada para automatismo de expdte !-->
+      <type code="RootDocumentType" />
+      <type code="^([0-9.]{15}).*">[typecode,0,12]</type>
+      <type code="^([0-9.]{12}).*">[typecode,0,9]</type>
+      <type code="^([0-9.]{11}).*">[typecode,0,8]</type>
+      <lastDefaultValue />
+    </metadata>
+    <metadata code="Doc.Plazos.DiasHab" type="List">
+      <!-- PLAZO: Días hábiles para respuesta !-->
+      <!-- definir los tiempos a ser posible con reglas lógicas que agrupen series/subseries -->
+      <type code="100.16.01.01.*">VENT.PLAZOS.15</type>
+      <type code="100.16.01.03.*">VENT.PLAZOS.30</type>
+      <type code="100.16.02.01.*">VENT.PLAZOS.15</type>
+      <type code="100.16.02.03.*">VENT.PLAZOS.30</type>
+      <type code="100.16.03.01.*">VENT.PLAZOS.15</type>
+      <type code="100.16.03.03.*">VENT.PLAZOS.30</type>
+      <type code="100.16.03.06.*">VENT.PLAZOS.10</type>
+      <type code="100.16.03.07.*">VENT.PLAZOS.05</type>
+      <type code="100.16.03.08.*">VENT.PLAZOS.30</type>
+      <type code="100.16.04.01.*">VENT.PLAZOS.15</type>
+      <type code="100.16.04.03.*">VENT.PLAZOS.30</type>
+      <type code="100.45.01.01.*">VENT.PLAZOS.30</type>
+      <type code="100.45.01.08.*">VENT.PLAZOS.30</type>
+      <type code="110.03.13.02.*">VENT.PLAZOS.03</type>
+      <type code="110.16.01.01.*">VENT.PLAZOS.15</type>
+      <type code="110.16.01.03.*">VENT.PLAZOS.30</type>
+      <type code="110.16.02.01.*">VENT.PLAZOS.15</type>
+      <type code="110.16.02.03.*">VENT.PLAZOS.30</type>
+      <type code="110.16.03.01.*">VENT.PLAZOS.15</type>
+      <type code="110.16.03.03.*">VENT.PLAZOS.30</type>
+      <type code="110.16.03.06.*">VENT.PLAZOS.10</type>
+      <type code="110.16.03.07.*">VENT.PLAZOS.05</type>
+      <type code="110.16.03.08.*">VENT.PLAZOS.30</type>
+      <type code="110.16.04.01.*">VENT.PLAZOS.15</type>
+      <type code="110.16.04.03.*">VENT.PLAZOS.30</type>
+      <type code="110.35.05.06.*">VENT.PLAZOS.30</type>
+      <type code="110.35.05.07.*">VENT.PLAZOS.30</type>
+      <type code="110.35.05.08.*">VENT.PLAZOS.30</type>
+      <type code="120.03.08.02.*">VENT.PLAZOS.30</type>
+      <type code="120.03.08.03.*">VENT.PLAZOS.03</type>
+      <type code="120.16.01.01.*">VENT.PLAZOS.15</type>
+      <type code="120.16.01.03.*">VENT.PLAZOS.30</type>
+      <type code="120.16.02.01.*">VENT.PLAZOS.15</type>
+      <type code="120.16.02.03.*">VENT.PLAZOS.30</type>
+      <type code="120.16.03.01.*">VENT.PLAZOS.15</type>
+      <type code="120.16.03.03.*">VENT.PLAZOS.30</type>
+      <type code="120.16.03.06.*">VENT.PLAZOS.10</type>
+      <type code="120.16.03.07.*">VENT.PLAZOS.05</type>
+      <type code="120.16.03.08.*">VENT.PLAZOS.30</type>
+      <type code="120.16.04.01.*">VENT.PLAZOS.15</type>
+      <type code="120.16.04.03.*">VENT.PLAZOS.30</type>
+      <type code="120.23.01.04.*">VENT.PLAZOS.30</type>
+      <type code="120.32.01.03.*">VENT.PLAZOS.05</type>
+      <type code="120.32.01.04.*">VENT.PLAZOS.30</type>
+      <type code="120.35.01.01.*">VENT.PLAZOS.30</type>
+      <type code="120.35.06.01.*">VENT.PLAZOS.30</type>
+      <type code="120.35.06.02.*">VENT.PLAZOS.30</type>
+      <type code="120.35.09.01.*">VENT.PLAZOS.30</type>
+      <type code="120.35.15.01.*">VENT.PLAZOS.30</type>
+      <type code="120.35.16.01.*">VENT.PLAZOS.30</type>
+      <type code="120.35.19.01.*">VENT.PLAZOS.30</type>
+      <type code="120.35.21.01.*">VENT.PLAZOS.30</type>
+      <type code="130.03.04.02.*">VENT.PLAZOS.30</type>
+      <type code="130.03.04.03.*">VENT.PLAZOS.03</type>
+      <type code="130.10.04.02.*">VENT.PLAZOS.30</type>
+      <type code="130.10.04.03.*">VENT.PLAZOS.03</type>
+      <type code="130.16.01.01.*">VENT.PLAZOS.15</type>
+      <type code="130.16.01.03.*">VENT.PLAZOS.30</type>
+      <type code="130.16.02.01.*">VENT.PLAZOS.15</type>
+      <type code="130.16.02.03.*">VENT.PLAZOS.30</type>
+      <type code="130.16.03.01.*">VENT.PLAZOS.15</type>
+      <type code="130.16.03.03.*">VENT.PLAZOS.30</type>
+      <type code="130.16.04.01.*">VENT.PLAZOS.15</type>
+      <type code="130.16.04.03.*">VENT.PLAZOS.30</type>
+      <type code="130.23.06.03.*">VENT.PLAZOS.03</type>
+      <type code="132.01.01.04.*">VENT.PLAZOS.30</type>
+      <type code="132.01.01.07.*">VENT.PLAZOS.30</type>
+      <type code="132.01.02.04.*">VENT.PLAZOS.30</type>
+      <type code="132.01.04.04.*">VENT.PLAZOS.30</type>
+      <type code="132.01.04.05.*">VENT.PLAZOS.30</type>
+      <type code="132.01.04.06.*">VENT.PLAZOS.30</type>
+      <type code="132.01.04.07.*">VENT.PLAZOS.30</type>
+      <type code="132.01.05.03.*">VENT.PLAZOS.30</type>
+      <type code="132.01.05.06.*">VENT.PLAZOS.30</type>
+      <type code="132.01.05.07.*">VENT.PLAZOS.30</type>
+      <type code="132.02.01.02.*">VENT.PLAZOS.30</type>
+      <type code="132.02.01.06.*">VENT.PLAZOS.30</type>
+      <type code="132.02.02.04.*">VENT.PLAZOS.30</type>
+      <type code="132.02.02.05.*">VENT.PLAZOS.10</type>
+      <type code="132.02.02.09.*">VENT.PLAZOS.10</type>
+      <type code="132.02.03.04.*">VENT.PLAZOS.60</type>
+      <type code="132.02.03.05.*">VENT.PLAZOS.44</type>
+      <type code="132.02.03.06.*">VENT.PLAZOS.44</type>
+      <type code="132.02.03.09.*">VENT.PLAZOS.30</type>
+      <type code="132.02.03.16.*">VENT.PLAZOS.10</type>
+      <type code="132.02.04.03.*">VENT.PLAZOS.15</type>
+      <type code="132.02.04.04.*">VENT.PLAZOS.30</type>
+      <type code="132.02.04.11.*">VENT.PLAZOS.10</type>
+      <type code="132.03.04.02.*">VENT.PLAZOS.30</type>
+      <type code="132.03.04.03.*">VENT.PLAZOS.03</type>
+      <type code="132.10.04.02.*">VENT.PLAZOS.30</type>
+      <type code="132.10.04.03.*">VENT.PLAZOS.03</type>
+      <type code="132.16.01.01.*">VENT.PLAZOS.15</type>
+      <type code="132.16.01.03.*">VENT.PLAZOS.30</type>
+      <type code="132.16.02.01.*">VENT.PLAZOS.15</type>
+      <type code="132.16.02.03.*">VENT.PLAZOS.30</type>
+      <type code="132.16.03.01.*">VENT.PLAZOS.15</type>
+      <type code="132.16.03.03.*">VENT.PLAZOS.30</type>
+      <type code="132.16.04.01.*">VENT.PLAZOS.15</type>
+      <type code="132.16.04.03.*">VENT.PLAZOS.30</type>
+      <type code="132.38.10.04.*">VENT.PLAZOS.30</type>
+      <type code="132.38.10.11.*">VENT.PLAZOS.10</type>
+      <type code="133.16.02.01.*">VENT.PLAZOS.15</type>
+      <type code="133.16.02.03.*">VENT.PLAZOS.30</type>
+      <type code="133.16.03.01.*">VENT.PLAZOS.15</type>
+      <type code="133.16.03.03.*">VENT.PLAZOS.30</type>
+      <type code="140.03.07.03.*">VENT.PLAZOS.03</type>
+      <type code="140.16.01.01.*">VENT.PLAZOS.15</type>
+      <type code="140.16.01.03.*">VENT.PLAZOS.30</type>
+      <type code="140.16.02.01.*">VENT.PLAZOS.15</type>
+      <type code="140.16.02.03.*">VENT.PLAZOS.30</type>
+      <type code="140.16.03.01.*">VENT.PLAZOS.15</type>
+      <type code="140.16.03.03.*">VENT.PLAZOS.30</type>
+      <type code="140.16.04.01.*">VENT.PLAZOS.15</type>
+      <type code="140.16.04.03.*">VENT.PLAZOS.30</type>
+      <type code="140.35.20.01.*">VENT.PLAZOS.30</type>
+      <type code="140.35.20.06.*">VENT.PLAZOS.03</type>
+      <type code="140.35.23.03.*">VENT.PLAZOS.03</type>
+      <type code="150.16.01.01.*">VENT.PLAZOS.15</type>
+      <type code="150.16.01.03.*">VENT.PLAZOS.30</type>
+      <type code="150.16.02.01.*">VENT.PLAZOS.15</type>
+      <type code="150.16.02.03.*">VENT.PLAZOS.30</type>
+      <type code="150.16.03.01.*">VENT.PLAZOS.15</type>
+      <type code="150.16.03.03.*">VENT.PLAZOS.30</type>
+      <type code="150.16.04.01.*">VENT.PLAZOS.15</type>
+      <type code="150.16.04.03.*">VENT.PLAZOS.30</type>
+      <type code="160.16.01.01.*">VENT.PLAZOS.15</type>
+      <type code="160.16.01.03.*">VENT.PLAZOS.30</type>
+      <type code="160.16.02.01.*">VENT.PLAZOS.15</type>
+      <type code="160.16.02.03.*">VENT.PLAZOS.30</type>
+      <type code="160.16.03.01.*">VENT.PLAZOS.15</type>
+      <type code="160.16.03.03.*">VENT.PLAZOS.30</type>
+      <type code="160.16.03.06.*">VENT.PLAZOS.10</type>
+      <type code="160.16.03.07.*">VENT.PLAZOS.05</type>
+      <type code="160.16.03.08.*">VENT.PLAZOS.30</type>
+      <type code="160.16.04.01.*">VENT.PLAZOS.15</type>
+      <type code="160.16.04.03.*">VENT.PLAZOS.30</type>
+      <type code="160.35.14.01.*">VENT.PLAZOS.30</type>
+      <type code="170.16.01.01.*">VENT.PLAZOS.15</type>
+      <type code="170.16.01.03.*">VENT.PLAZOS.30</type>
+      <type code="170.16.02.01.*">VENT.PLAZOS.15</type>
+      <type code="170.16.02.03.*">VENT.PLAZOS.30</type>
+      <type code="170.16.03.01.*">VENT.PLAZOS.15</type>
+      <type code="170.16.03.03.*">VENT.PLAZOS.30</type>
+      <type code="170.16.04.01.*">VENT.PLAZOS.15</type>
+      <type code="170.16.04.03.*">VENT.PLAZOS.30</type>
+      <type code="170.38.09.02.*">VENT.PLAZOS.30</type>
+      <type code="170.38.09.07.*">VENT.PLAZOS.30</type>
+      <type code="170.38.09.08.*">VENT.PLAZOS.03</type>
+      <type code="170.38.09.09.*">VENT.PLAZOS.30</type>
+      <type code="170.38.09.16.*">VENT.PLAZOS.30</type>
+      <type code="170.38.09.19.*">VENT.PLAZOS.30</type>
+      <type code="170.38.09.20.*">VENT.PLAZOS.30</type>
+      <type code="170.38.09.21.*">VENT.PLAZOS.30</type>
+      <type code="170.38.09.22.*">VENT.PLAZOS.30</type>
+      <type code="170.38.09.23.*">VENT.PLAZOS.30</type>
+      <type code="170.38.09.24.*">VENT.PLAZOS.30</type>
+      <type code="170.38.09.25.*">VENT.PLAZOS.30</type>
+      <type code="170.38.09.26.*">VENT.PLAZOS.30</type>
+      <type code="170.38.09.27.*">VENT.PLAZOS.30</type>
+      <type code="170.38.09.28.*">VENT.PLAZOS.30</type>
+      <type code="170.38.09.29.*">VENT.PLAZOS.30</type>
+      <type code="170.38.09.34.*">VENT.PLAZOS.30</type>
+      <type code="170.38.09.36.*">VENT.PLAZOS.30</type>
+      <type code="170.38.09.37.*">VENT.PLAZOS.30</type>
+      <type code="170.38.09.40.*">VENT.PLAZOS.30</type>
+      <type code="170.38.09.41.*">VENT.PLAZOS.30</type>
+      <type code="170.38.09.42.*">VENT.PLAZOS.30</type>
+      <type code="170.38.09.43.*">VENT.PLAZOS.60</type>
+      <type code="170.38.09.46.*">VENT.PLAZOS.44</type>
+      <type code="170.38.09.47.*">VENT.PLAZOS.44</type>
+      <type code="170.38.09.61.*">VENT.PLAZOS.30</type>
+      <type code="170.38.09.62.*">VENT.PLAZOS.30</type>
+      <type code="170.38.09.65.*">VENT.PLAZOS.30</type>
+      <type code="200.16.01.01.*">VENT.PLAZOS.15</type>
+      <type code="200.16.01.03.*">VENT.PLAZOS.30</type>
+      <type code="200.16.02.01.*">VENT.PLAZOS.15</type>
+      <type code="200.16.02.03.*">VENT.PLAZOS.30</type>
+      <type code="200.16.03.01.*">VENT.PLAZOS.15</type>
+      <type code="200.16.03.03.*">VENT.PLAZOS.30</type>
+      <type code="200.16.03.06.*">VENT.PLAZOS.10</type>
+      <type code="200.16.03.07.*">VENT.PLAZOS.05</type>
+      <type code="200.16.03.08.*">VENT.PLAZOS.30</type>
+      <type code="200.16.04.01.*">VENT.PLAZOS.15</type>
+      <type code="200.16.04.03.*">VENT.PLAZOS.30</type>
+      <type code="200.38.08.17.*">VENT.PLAZOS.44</type>
+      <type code="200.38.08.19.*">VENT.PLAZOS.10</type>
+      <type code="201.16.01.01.*">VENT.PLAZOS.15</type>
+      <type code="201.16.01.03.*">VENT.PLAZOS.30</type>
+      <type code="201.16.02.01.*">VENT.PLAZOS.15</type>
+      <type code="201.16.02.03.*">VENT.PLAZOS.30</type>
+      <type code="201.16.03.01.*">VENT.PLAZOS.15</type>
+      <type code="201.16.03.03.*">VENT.PLAZOS.30</type>
+      <type code="201.16.04.01.*">VENT.PLAZOS.15</type>
+      <type code="201.16.04.03.*">VENT.PLAZOS.30</type>
+      <type code="201.38.08.01.*">VENT.PLAZOS.120</type>
+      <type code="201.38.08.08.*">VENT.PLAZOS.05</type>
+      <type code="201.38.08.11.*">VENT.PLAZOS.30</type>
+      <type code="203.16.01.01.*">VENT.PLAZOS.15</type>
+      <type code="203.16.01.03.*">VENT.PLAZOS.30</type>
+      <type code="203.16.02.01.*">VENT.PLAZOS.15</type>
+      <type code="203.16.02.03.*">VENT.PLAZOS.30</type>
+      <type code="203.16.03.01.*">VENT.PLAZOS.15</type>
+      <type code="203.16.03.03.*">VENT.PLAZOS.30</type>
+      <type code="203.16.03.06.*">VENT.PLAZOS.10</type>
+      <type code="203.16.03.07.*">VENT.PLAZOS.05</type>
+      <type code="203.16.03.08.*">VENT.PLAZOS.30</type>
+      <type code="203.16.04.01.*">VENT.PLAZOS.15</type>
+      <type code="203.16.04.03.*">VENT.PLAZOS.30</type>
+      <type code="203.38.08.18.*">VENT.PLAZOS.03</type>
+      <type code="204.03.05.02.*">VENT.PLAZOS.03</type>
+      <type code="204.03.11.03.*">VENT.PLAZOS.03</type>
+      <type code="204.16.01.01.*">VENT.PLAZOS.15</type>
+      <type code="204.16.01.03.*">VENT.PLAZOS.30</type>
+      <type code="204.16.02.01.*">VENT.PLAZOS.15</type>
+      <type code="204.16.02.03.*">VENT.PLAZOS.30</type>
+      <type code="204.16.03.01.*">VENT.PLAZOS.15</type>
+      <type code="204.16.03.03.*">VENT.PLAZOS.30</type>
+      <type code="204.16.04.01.*">VENT.PLAZOS.15</type>
+      <type code="204.16.04.03.*">VENT.PLAZOS.30</type>
+      <type code="220.16.01.01.*">VENT.PLAZOS.15</type>
+      <type code="220.16.01.03.*">VENT.PLAZOS.30</type>
+      <type code="220.16.02.01.*">VENT.PLAZOS.15</type>
+      <type code="220.16.02.03.*">VENT.PLAZOS.30</type>
+      <type code="220.16.03.01.*">VENT.PLAZOS.15</type>
+      <type code="220.16.03.03.*">VENT.PLAZOS.30</type>
+      <type code="220.16.04.01.*">VENT.PLAZOS.15</type>
+      <type code="220.16.04.03.*">VENT.PLAZOS.30</type>
+      <type code="220.23.13.16.*">VENT.PLAZOS.30</type>
+      <type code="220.32.01.02.*">VENT.PLAZOS.05</type>
+      <type code="220.32.01.03.*">VENT.PLAZOS.30</type>
+      <type code="220.38.08.02.*">VENT.PLAZOS.03</type>
+      <type code="220.38.08.10.*">VENT.PLAZOS.44</type>
+      <type code="220.38.08.12.*">VENT.PLAZOS.120</type>
+      <type code="220.38.08.21.*">VENT.PLAZOS.30</type>
+      <type code="221.16.01.01.*">VENT.PLAZOS.15</type>
+      <type code="221.16.01.03.*">VENT.PLAZOS.30</type>
+      <type code="221.16.02.01.*">VENT.PLAZOS.15</type>
+      <type code="221.16.02.03.*">VENT.PLAZOS.30</type>
+      <type code="221.16.03.01.*">VENT.PLAZOS.15</type>
+      <type code="221.16.03.03.*">VENT.PLAZOS.30</type>
+      <type code="221.16.03.06.*">VENT.PLAZOS.10</type>
+      <type code="221.16.03.07.*">VENT.PLAZOS.05</type>
+      <type code="221.16.03.08.*">VENT.PLAZOS.30</type>
+      <type code="221.16.04.01.*">VENT.PLAZOS.15</type>
+      <type code="221.16.04.03.*">VENT.PLAZOS.30</type>
+      <type code="221.23.13.03.*">VENT.PLAZOS.30</type>
+      <type code="221.23.13.06.*">VENT.PLAZOS.03</type>
+      <type code="221.38.08.01.*">VENT.PLAZOS.120</type>
+      <type code="221.38.08.03.*">VENT.PLAZOS.30</type>
+      <type code="221.38.08.22.*">VENT.PLAZOS.05</type>
+      <type code="230.16.01.01.*">VENT.PLAZOS.15</type>
+      <type code="230.16.01.03.*">VENT.PLAZOS.30</type>
+      <type code="230.16.02.01.*">VENT.PLAZOS.15</type>
+      <type code="230.16.02.03.*">VENT.PLAZOS.30</type>
+      <type code="230.16.03.01.*">VENT.PLAZOS.15</type>
+      <type code="230.16.03.03.*">VENT.PLAZOS.30</type>
+      <type code="230.16.03.06.*">VENT.PLAZOS.10</type>
+      <type code="230.16.03.07.*">VENT.PLAZOS.05</type>
+      <type code="230.16.03.08.*">VENT.PLAZOS.30</type>
+      <type code="230.16.04.01.*">VENT.PLAZOS.15</type>
+      <type code="230.16.04.03.*">VENT.PLAZOS.30</type>
+      <type code="230.32.01.02.*">VENT.PLAZOS.05</type>
+      <type code="230.32.01.03.*">VENT.PLAZOS.30</type>
+      <type code="230.38.08.11.*">VENT.PLAZOS.03</type>
+      <type code="230.38.08.13.*">VENT.PLAZOS.120</type>
+      <type code="230.38.08.20.*">VENT.PLAZOS.30</type>
+      <type code="230.38.08.21.*">VENT.PLAZOS.30</type>
+      <type code="231.16.01.01.*">VENT.PLAZOS.15</type>
+      <type code="231.16.01.03.*">VENT.PLAZOS.30</type>
+      <type code="231.16.02.01.*">VENT.PLAZOS.15</type>
+      <type code="231.16.02.03.*">VENT.PLAZOS.30</type>
+      <type code="231.16.03.01.*">VENT.PLAZOS.15</type>
+      <type code="231.16.03.03.*">VENT.PLAZOS.30</type>
+      <type code="231.16.03.06.*">VENT.PLAZOS.10</type>
+      <type code="231.16.03.07.*">VENT.PLAZOS.05</type>
+      <type code="231.16.03.08.*">VENT.PLAZOS.30</type>
+      <type code="231.16.04.01.*">VENT.PLAZOS.15</type>
+      <type code="231.16.04.03.*">VENT.PLAZOS.30</type>
+      <type code="231.32.01.02.*">VENT.PLAZOS.05</type>
+      <type code="231.32.01.03.*">VENT.PLAZOS.30</type>
+      <type code="231.38.08.11.*">VENT.PLAZOS.03</type>
+      <type code="231.38.08.13.*">VENT.PLAZOS.120</type>
+      <type code="231.38.08.20.*">VENT.PLAZOS.30</type>
+      <type code="231.38.08.21.*">VENT.PLAZOS.30</type>
+      <type code="232.16.01.01.*">VENT.PLAZOS.15</type>
+      <type code="232.16.01.03.*">VENT.PLAZOS.30</type>
+      <type code="232.16.02.01.*">VENT.PLAZOS.15</type>
+      <type code="232.16.02.03.*">VENT.PLAZOS.30</type>
+      <type code="232.16.03.01.*">VENT.PLAZOS.15</type>
+      <type code="232.16.03.03.*">VENT.PLAZOS.30</type>
+      <type code="232.16.03.06.*">VENT.PLAZOS.10</type>
+      <type code="232.16.03.07.*">VENT.PLAZOS.05</type>
+      <type code="232.16.03.08.*">VENT.PLAZOS.30</type>
+      <type code="232.16.04.01.*">VENT.PLAZOS.15</type>
+      <type code="232.16.04.03.*">VENT.PLAZOS.30</type>
+      <type code="232.32.01.02.*">VENT.PLAZOS.05</type>
+      <type code="232.32.01.03.*">VENT.PLAZOS.30</type>
+      <type code="232.38.08.11.*">VENT.PLAZOS.03</type>
+      <type code="232.38.08.13.*">VENT.PLAZOS.120</type>
+      <type code="232.38.08.20.*">VENT.PLAZOS.30</type>
+      <type code="232.38.08.21.*">VENT.PLAZOS.30</type>
+      <type code="240.16.01.01.*">VENT.PLAZOS.15</type>
+      <type code="240.16.01.03.*">VENT.PLAZOS.30</type>
+      <type code="240.16.02.01.*">VENT.PLAZOS.15</type>
+      <type code="240.16.02.03.*">VENT.PLAZOS.30</type>
+      <type code="240.16.03.01.*">VENT.PLAZOS.15</type>
+      <type code="240.16.03.03.*">VENT.PLAZOS.30</type>
+      <type code="240.16.03.06.*">VENT.PLAZOS.10</type>
+      <type code="240.16.03.07.*">VENT.PLAZOS.05</type>
+      <type code="240.16.03.08.*">VENT.PLAZOS.30</type>
+      <type code="240.16.04.01.*">VENT.PLAZOS.15</type>
+      <type code="240.16.04.03.*">VENT.PLAZOS.30</type>
+      <type code="240.38.03.23.*">VENT.PLAZOS.44</type>
+      <type code="400.16.01.01.*">VENT.PLAZOS.15</type>
+      <type code="400.16.01.03.*">VENT.PLAZOS.30</type>
+      <type code="400.16.02.01.*">VENT.PLAZOS.15</type>
+      <type code="400.16.02.03.*">VENT.PLAZOS.30</type>
+      <type code="400.16.03.01.*">VENT.PLAZOS.15</type>
+      <type code="400.16.03.03.*">VENT.PLAZOS.30</type>
+      <type code="400.16.03.06.*">VENT.PLAZOS.10</type>
+      <type code="400.16.03.07.*">VENT.PLAZOS.05</type>
+      <type code="400.16.03.08.*">VENT.PLAZOS.30</type>
+      <type code="400.16.04.01.*">VENT.PLAZOS.15</type>
+      <type code="400.16.04.03.*">VENT.PLAZOS.30</type>
+      <type code="400.38.08.10.*">VENT.PLAZOS.30</type>
+      <type code="400.38.08.11.*">VENT.PLAZOS.30</type>
+      <type code="400.38.08.14.*">VENT.PLAZOS.15</type>
+      <type code="400.38.08.16.*">VENT.PLAZOS.05</type>
+      <type code="400.38.08.30.*">VENT.PLAZOS.30</type>
+      <type code="400.38.08.35.*">VENT.PLAZOS.90</type>
+      <type code="402.16.01.01.*">VENT.PLAZOS.15</type>
+      <type code="402.16.01.03.*">VENT.PLAZOS.30</type>
+      <type code="402.16.02.01.*">VENT.PLAZOS.15</type>
+      <type code="402.16.02.03.*">VENT.PLAZOS.30</type>
+      <type code="402.16.03.01.*">VENT.PLAZOS.15</type>
+      <type code="402.16.03.03.*">VENT.PLAZOS.30</type>
+      <type code="402.16.03.06.*">VENT.PLAZOS.10</type>
+      <type code="402.16.03.07.*">VENT.PLAZOS.05</type>
+      <type code="402.16.03.08.*">VENT.PLAZOS.30</type>
+      <type code="402.16.04.01.*">VENT.PLAZOS.15</type>
+      <type code="402.16.04.03.*">VENT.PLAZOS.30</type>
+      <type code="402.32.01.02.*">VENT.PLAZOS.05</type>
+      <type code="402.32.01.03.*">VENT.PLAZOS.30</type>
+      <type code="403.16.01.01.*">VENT.PLAZOS.15</type>
+      <type code="403.16.01.03.*">VENT.PLAZOS.30</type>
+      <type code="403.16.02.01.*">VENT.PLAZOS.15</type>
+      <type code="403.16.02.03.*">VENT.PLAZOS.30</type>
+      <type code="403.16.03.01.*">VENT.PLAZOS.15</type>
+      <type code="403.16.03.03.*">VENT.PLAZOS.30</type>
+      <type code="403.16.03.06.*">VENT.PLAZOS.10</type>
+      <type code="403.16.03.07.*">VENT.PLAZOS.05</type>
+      <type code="403.16.03.08.*">VENT.PLAZOS.30</type>
+      <type code="403.16.04.01.*">VENT.PLAZOS.15</type>
+      <type code="403.16.04.03.*">VENT.PLAZOS.30</type>
+      <type code="403.38.08.16.*">VENT.PLAZOS.03</type>
+      <type code="420.16.01.01.*">VENT.PLAZOS.15</type>
+      <type code="420.16.01.03.*">VENT.PLAZOS.30</type>
+      <type code="420.16.02.01.*">VENT.PLAZOS.15</type>
+      <type code="420.16.02.03.*">VENT.PLAZOS.30</type>
+      <type code="420.16.03.01.*">VENT.PLAZOS.15</type>
+      <type code="420.16.03.03.*">VENT.PLAZOS.30</type>
+      <type code="420.16.03.06.*">VENT.PLAZOS.10</type>
+      <type code="420.16.03.07.*">VENT.PLAZOS.05</type>
+      <type code="420.16.03.08.*">VENT.PLAZOS.30</type>
+      <type code="420.16.04.01.*">VENT.PLAZOS.15</type>
+      <type code="420.16.04.03.*">VENT.PLAZOS.30</type>
+      <type code="420.23.06.03.*">VENT.PLAZOS.03</type>
+      <type code="420.35.24.03.*">VENT.PLAZOS.30</type>
+      <type code="420.38.05.05.*">VENT.PLAZOS.44</type>
+      <type code="420.38.05.06.*">VENT.PLAZOS.44</type>
+      <type code="420.38.05.19.*">VENT.PLAZOS.15</type>
+      <type code="420.38.08.10.*">VENT.PLAZOS.30</type>
+      <type code="420.38.08.27.*">VENT.PLAZOS.30</type>
+      <type code="420.38.08.34.*">VENT.PLAZOS.30</type>
+      <type code="420.38.08.35.*">VENT.PLAZOS.30</type>
+      <type code="424.16.01.01.*">VENT.PLAZOS.15</type>
+      <type code="424.16.01.03.*">VENT.PLAZOS.30</type>
+      <type code="424.16.02.01.*">VENT.PLAZOS.15</type>
+      <type code="424.16.02.03.*">VENT.PLAZOS.30</type>
+      <type code="424.16.03.01.*">VENT.PLAZOS.15</type>
+      <type code="424.16.03.03.*">VENT.PLAZOS.30</type>
+      <type code="424.16.03.06.*">VENT.PLAZOS.10</type>
+      <type code="424.16.03.07.*">VENT.PLAZOS.05</type>
+      <type code="424.16.03.08.*">VENT.PLAZOS.30</type>
+      <type code="424.16.04.01.*">VENT.PLAZOS.15</type>
+      <type code="424.16.04.03.*">VENT.PLAZOS.30</type>
+      <type code="424.35.24.02.*">VENT.PLAZOS.30</type>
+      <type code="424.38.05.05.*">VENT.PLAZOS.44</type>
+      <type code="424.38.05.16.*">VENT.PLAZOS.15</type>
+      <type code="424.38.08.01.*">VENT.PLAZOS.30</type>
+      <type code="424.38.08.02.*">VENT.PLAZOS.150</type>
+      <type code="424.38.08.04.*">VENT.PLAZOS.05</type>
+      <type code="424.38.08.09.*">VENT.PLAZOS.30</type>
+      <type code="424.38.08.10.*">VENT.PLAZOS.30</type>
+      <type code="424.38.08.15.*">VENT.PLAZOS.15</type>
+      <type code="424.38.08.21.*">VENT.PLAZOS.15</type>
+      <type code="424.38.08.41.*">VENT.PLAZOS.30</type>
+      <type code="424.38.08.42.*">VENT.PLAZOS.30</type>
+      <type code="425.16.01.01.*">VENT.PLAZOS.15</type>
+      <type code="425.16.01.03.*">VENT.PLAZOS.30</type>
+      <type code="425.16.02.01.*">VENT.PLAZOS.15</type>
+      <type code="425.16.02.03.*">VENT.PLAZOS.30</type>
+      <type code="425.16.03.01.*">VENT.PLAZOS.15</type>
+      <type code="425.16.03.03.*">VENT.PLAZOS.30</type>
+      <type code="425.16.03.06.*">VENT.PLAZOS.10</type>
+      <type code="425.16.03.07.*">VENT.PLAZOS.05</type>
+      <type code="425.16.03.08.*">VENT.PLAZOS.30</type>
+      <type code="425.16.04.01.*">VENT.PLAZOS.15</type>
+      <type code="425.16.04.03.*">VENT.PLAZOS.30</type>
+      <type code="425.23.10.01.*">VENT.PLAZOS.30</type>
+      <type code="425.23.10.02.*">VENT.PLAZOS.60</type>
+      <type code="425.23.10.04.*">VENT.PLAZOS.30</type>
+      <type code="425.38.05.03.*">VENT.PLAZOS.44</type>
+      <type code="425.38.05.21.*">VENT.PLAZOS.15</type>
+      <type code="425.38.08.08.*">VENT.PLAZOS.30</type>
+      <type code="425.38.08.20.*">VENT.PLAZOS.15</type>
+      <type code="425.38.08.21.*">VENT.PLAZOS.15</type>
+      <type code="425.38.08.24.*">VENT.PLAZOS.30</type>
+      <type code="425.38.08.32.*">VENT.PLAZOS.30</type>
+      <type code="425.38.08.33.*">VENT.PLAZOS.30</type>
+      <type code="426.16.01.01.*">VENT.PLAZOS.15</type>
+      <type code="426.16.01.03.*">VENT.PLAZOS.30</type>
+      <type code="426.16.02.01.*">VENT.PLAZOS.15</type>
+      <type code="426.16.02.03.*">VENT.PLAZOS.30</type>
+      <type code="426.16.03.01.*">VENT.PLAZOS.15</type>
+      <type code="426.16.03.03.*">VENT.PLAZOS.30</type>
+      <type code="426.16.03.06.*">VENT.PLAZOS.10</type>
+      <type code="426.16.03.07.*">VENT.PLAZOS.05</type>
+      <type code="426.16.03.08.*">VENT.PLAZOS.30</type>
+      <type code="426.16.04.01.*">VENT.PLAZOS.15</type>
+      <type code="426.16.04.03.*">VENT.PLAZOS.30</type>
+      <type code="426.38.08.03.*">VENT.PLAZOS.60</type>
+      <type code="426.38.08.06.*">VENT.PLAZOS.30</type>
+      <type code="426.38.08.07.*">VENT.PLAZOS.30</type>
+      <type code="426.38.08.08.*">VENT.PLAZOS.05</type>
+      <type code="430.16.01.01.*">VENT.PLAZOS.15</type>
+      <type code="430.16.01.03.*">VENT.PLAZOS.30</type>
+      <type code="430.16.02.01.*">VENT.PLAZOS.15</type>
+      <type code="430.16.02.03.*">VENT.PLAZOS.30</type>
+      <type code="430.16.03.01.*">VENT.PLAZOS.15</type>
+      <type code="430.16.03.03.*">VENT.PLAZOS.30</type>
+      <type code="430.16.03.06.*">VENT.PLAZOS.10</type>
+      <type code="430.16.03.07.*">VENT.PLAZOS.05</type>
+      <type code="430.16.03.08.*">VENT.PLAZOS.30</type>
+      <type code="430.16.04.01.*">VENT.PLAZOS.15</type>
+      <type code="430.16.04.03.*">VENT.PLAZOS.30</type>
+      <type code="430.38.08.09.*">VENT.PLAZOS.30</type>
+      <type code="430.38.08.10.*">VENT.PLAZOS.150</type>
+      <type code="430.38.08.11.*">VENT.PLAZOS.30</type>
+      <type code="430.38.08.37.*">VENT.PLAZOS.30</type>
+      <type code="430.38.08.38.*">VENT.PLAZOS.30</type>
+      <type code="430.38.08.43.*">VENT.PLAZOS.120</type>
+      <type code="435.16.01.01.*">VENT.PLAZOS.15</type>
+      <type code="435.16.01.03.*">VENT.PLAZOS.30</type>
+      <type code="435.16.02.01.*">VENT.PLAZOS.15</type>
+      <type code="435.16.02.03.*">VENT.PLAZOS.30</type>
+      <type code="435.16.04.01.*">VENT.PLAZOS.15</type>
+      <type code="435.16.04.03.*">VENT.PLAZOS.30</type>
+      <type code="435.38.08.01.*">VENT.PLAZOS.120</type>
+      <type code="435.38.08.04.*">VENT.PLAZOS.150</type>
+      <type code="435.38.08.14.*">VENT.PLAZOS.05</type>
+      <type code="435.38.08.31.*">VENT.PLAZOS.15</type>
+      <type code="435.38.08.32.*">VENT.PLAZOS.15</type>
+      <type code="435.38.08.43.*">VENT.PLAZOS.30</type>
+      <type code="435.38.08.45.*">VENT.PLAZOS.30</type>
+      <type code="436.16.01.01.*">VENT.PLAZOS.15</type>
+      <type code="436.16.01.03.*">VENT.PLAZOS.30</type>
+      <type code="436.16.02.01.*">VENT.PLAZOS.15</type>
+      <type code="436.16.02.03.*">VENT.PLAZOS.30</type>
+      <type code="436.16.03.01.*">VENT.PLAZOS.15</type>
+      <type code="436.16.03.03.*">VENT.PLAZOS.30</type>
+      <type code="436.16.03.06.*">VENT.PLAZOS.15</type>
+      <type code="436.16.03.08.*">VENT.PLAZOS.05</type>
+      <type code="436.16.04.01.*">VENT.PLAZOS.15</type>
+      <type code="436.16.04.03.*">VENT.PLAZOS.30</type>
+      <type code="436.23.10.02.*">VENT.PLAZOS.60</type>
+      <type code="436.38.08.09.*">VENT.PLAZOS.150</type>
+      <type code="436.38.08.40.*">VENT.PLAZOS.30</type>
+      <type code="436.38.08.41.*">VENT.PLAZOS.30</type>
+      <type code="437.16.01.01.*">VENT.PLAZOS.15</type>
+      <type code="437.16.01.03.*">VENT.PLAZOS.30</type>
+      <type code="437.16.02.01.*">VENT.PLAZOS.15</type>
+      <type code="437.16.02.03.*">VENT.PLAZOS.30</type>
+      <type code="437.16.03.01.*">VENT.PLAZOS.15</type>
+      <type code="437.16.03.03.*">VENT.PLAZOS.30</type>
+      <type code="437.16.03.06.*">VENT.PLAZOS.15</type>
+      <type code="437.16.03.08.*">VENT.PLAZOS.05</type>
+      <type code="437.16.04.01.*">VENT.PLAZOS.15</type>
+      <type code="437.16.04.03.*">VENT.PLAZOS.30</type>
+      <type code="437.38.08.01.*">VENT.PLAZOS.30</type>
+      <type code="437.38.08.02.*">VENT.PLAZOS.60</type>
+      <type code="437.38.08.06.*">VENT.PLAZOS.30</type>
+      <type code="437.38.08.07.*">VENT.PLAZOS.30</type>
+      <type code="437.38.08.08.*">VENT.PLAZOS.05</type>
+      <type code="440.16.01.01.*">VENT.PLAZOS.15</type>
+      <type code="440.16.01.03.*">VENT.PLAZOS.30</type>
+      <type code="440.16.02.01.*">VENT.PLAZOS.15</type>
+      <type code="440.16.02.03.*">VENT.PLAZOS.30</type>
+      <type code="440.16.03.01.*">VENT.PLAZOS.15</type>
+      <type code="440.16.03.03.*">VENT.PLAZOS.30</type>
+      <type code="440.16.03.06.*">VENT.PLAZOS.15</type>
+      <type code="440.16.03.08.*">VENT.PLAZOS.05</type>
+      <type code="440.16.04.01.*">VENT.PLAZOS.15</type>
+      <type code="440.16.04.03.*">VENT.PLAZOS.30</type>
+      <type code="440.38.03.23.*">VENT.PLAZOS.44</type>
+      <type code="500.16.01.01.*">VENT.PLAZOS.15</type>
+      <type code="500.16.01.03.*">VENT.PLAZOS.30</type>
+      <type code="500.16.02.01.*">VENT.PLAZOS.15</type>
+      <type code="500.16.02.03.*">VENT.PLAZOS.30</type>
+      <type code="500.16.03.01.*">VENT.PLAZOS.15</type>
+      <type code="500.16.03.03.*">VENT.PLAZOS.30</type>
+      <type code="500.16.03.06.*">VENT.PLAZOS.15</type>
+      <type code="500.16.03.08.*">VENT.PLAZOS.05</type>
+      <type code="500.16.04.01.*">VENT.PLAZOS.15</type>
+      <type code="500.16.04.03.*">VENT.PLAZOS.30</type>
+      <type code="500.23.06.03.*">VENT.PLAZOS.03</type>
+      <type code="500.45.01.01.*">VENT.PLAZOS.30</type>
+      <type code="500.45.01.08.*">VENT.PLAZOS.30</type>
+      <type code="520.16.01.01.*">VENT.PLAZOS.15</type>
+      <type code="520.16.01.03.*">VENT.PLAZOS.30</type>
+      <type code="520.16.02.01.*">VENT.PLAZOS.15</type>
+      <type code="520.16.02.03.*">VENT.PLAZOS.30</type>
+      <type code="520.16.03.01.*">VENT.PLAZOS.15</type>
+      <type code="520.16.03.03.*">VENT.PLAZOS.30</type>
+      <type code="520.16.03.06.*">VENT.PLAZOS.15</type>
+      <type code="520.16.03.08.*">VENT.PLAZOS.05</type>
+      <type code="520.16.04.01.*">VENT.PLAZOS.15</type>
+      <type code="520.16.04.03.*">VENT.PLAZOS.30</type>
+      <type code="520.23.06.03.*">VENT.PLAZOS.03</type>
+      <type code="520.35.25.04.*">VENT.PLAZOS.30</type>
+      <type code="522.16.01.01.*">VENT.PLAZOS.15</type>
+      <type code="522.16.01.03.*">VENT.PLAZOS.30</type>
+      <type code="522.16.02.01.*">VENT.PLAZOS.15</type>
+      <type code="522.16.02.03.*">VENT.PLAZOS.30</type>
+      <type code="522.16.03.01.*">VENT.PLAZOS.15</type>
+      <type code="522.16.03.03.*">VENT.PLAZOS.30</type>
+      <type code="522.16.03.06.*">VENT.PLAZOS.15</type>
+      <type code="522.16.03.08.*">VENT.PLAZOS.05</type>
+      <type code="522.16.04.01.*">VENT.PLAZOS.15</type>
+      <type code="522.16.04.03.*">VENT.PLAZOS.30</type>
+      <type code="522.21.01.06.*">VENT.PLAZOS.04</type>
+      <type code="522.21.01.07.*">VENT.PLAZOS.04</type>
+      <type code="522.21.01.09.*">VENT.PLAZOS.30</type>
+      <type code="522.21.02.01.*">VENT.PLAZOS.30</type>
+      <type code="522.21.02.02.*">VENT.PLAZOS.30</type>
+      <type code="522.44.01.07.*">VENT.PLAZOS.04</type>
+      <type code="522.44.01.08.*">VENT.PLAZOS.04</type>
+      <type code="527.03.15.02.*">VENT.PLAZOS.30</type>
+      <type code="527.04.02.06.*">VENT.PLAZOS.30</type>
+      <type code="527.04.02.09.*">VENT.PLAZOS.30</type>
+      <type code="527.12.01.01.*">VENT.PLAZOS.30</type>
+      <type code="527.12.01.04.*">VENT.PLAZOS.50</type>
+      <type code="527.12.01.20.*">VENT.PLAZOS.30</type>
+      <type code="527.12.02.01.*">VENT.PLAZOS.30</type>
+      <type code="527.12.02.04.*">VENT.PLAZOS.50</type>
+      <type code="527.12.02.09.*">VENT.PLAZOS.10</type>
+      <type code="527.12.02.25.*">VENT.PLAZOS.30</type>
+      <type code="527.12.03.01.*">VENT.PLAZOS.30</type>
+      <type code="527.12.03.04.*">VENT.PLAZOS.50</type>
+      <type code="527.12.03.18.*">VENT.PLAZOS.30</type>
+      <type code="527.12.04.04.*">VENT.PLAZOS.50</type>
+      <type code="527.12.04.20.*">VENT.PLAZOS.30</type>
+      <type code="527.12.05.01.*">VENT.PLAZOS.30</type>
+      <type code="527.12.05.04.*">VENT.PLAZOS.50</type>
+      <type code="527.12.05.09.*">VENT.PLAZOS.10</type>
+      <type code="527.12.05.25.*">VENT.PLAZOS.30</type>
+      <type code="527.12.06.01.*">VENT.PLAZOS.30</type>
+      <type code="527.12.06.20.*">VENT.PLAZOS.30</type>
+      <type code="527.12.06.30.*">VENT.PLAZOS.44</type>
+      <type code="527.12.07.01.*">VENT.PLAZOS.30</type>
+      <type code="527.12.07.06.*">VENT.PLAZOS.50</type>
+      <type code="527.12.07.11.*">VENT.PLAZOS.10</type>
+      <type code="527.12.07.21.*">VENT.PLAZOS.30</type>
+      <type code="527.12.07.31.*">VENT.PLAZOS.30</type>
+      <type code="527.12.07.32.*">VENT.PLAZOS.03</type>
+      <type code="527.12.08.01.*">VENT.PLAZOS.30</type>
+      <type code="527.12.08.04.*">VENT.PLAZOS.50</type>
+      <type code="527.12.08.09.*">VENT.PLAZOS.10</type>
+      <type code="527.12.08.24.*">VENT.PLAZOS.30</type>
+      <type code="527.14.01.10.*">VENT.PLAZOS.30</type>
+      <type code="527.14.02.10.*">VENT.PLAZOS.30</type>
+      <type code="527.16.01.01.*">VENT.PLAZOS.15</type>
+      <type code="527.16.01.03.*">VENT.PLAZOS.30</type>
+      <type code="527.16.02.01.*">VENT.PLAZOS.15</type>
+      <type code="527.16.02.03.*">VENT.PLAZOS.30</type>
+      <type code="527.16.03.01.*">VENT.PLAZOS.15</type>
+      <type code="527.16.03.03.*">VENT.PLAZOS.30</type>
+      <type code="527.16.03.06.*">VENT.PLAZOS.15</type>
+      <type code="527.16.03.08.*">VENT.PLAZOS.05</type>
+      <type code="527.16.04.01.*">VENT.PLAZOS.15</type>
+      <type code="527.16.04.03.*">VENT.PLAZOS.30</type>
+      <type code="527.35.02.02.*">VENT.PLAZOS.30</type>
+      <type code="527.35.02.03.*">VENT.PLAZOS.30</type>
+      <type code="528.08.03.01.*">VENT.PLAZOS.30</type>
+      <type code="528.08.03.02.*">VENT.PLAZOS.30</type>
+      <type code="528.16.01.01.*">VENT.PLAZOS.15</type>
+      <type code="528.16.01.03.*">VENT.PLAZOS.30</type>
+      <type code="528.16.02.01.*">VENT.PLAZOS.15</type>
+      <type code="528.16.02.03.*">VENT.PLAZOS.30</type>
+      <type code="528.16.03.01.*">VENT.PLAZOS.15</type>
+      <type code="528.16.03.03.*">VENT.PLAZOS.30</type>
+      <type code="528.16.03.06.*">VENT.PLAZOS.15</type>
+      <type code="528.16.03.08.*">VENT.PLAZOS.05</type>
+      <type code="528.16.04.01.*">VENT.PLAZOS.15</type>
+      <type code="528.16.04.03.*">VENT.PLAZOS.30</type>
+      <type code="528.21.01.05.*">VENT.PLAZOS.04</type>
+      <type code="528.21.01.07.*">VENT.PLAZOS.30</type>
+      <type code="529.03.10.03.*">VENT.PLAZOS.03</type>
+      <type code="529.03.14.01.*">VENT.PLAZOS.30</type>
+      <type code="529.03.14.03.*">VENT.PLAZOS.03</type>
+      <type code="529.16.01.01.*">VENT.PLAZOS.15</type>
+      <type code="529.16.01.03.*">VENT.PLAZOS.30</type>
+      <type code="529.16.02.01.*">VENT.PLAZOS.15</type>
+      <type code="529.16.02.03.*">VENT.PLAZOS.30</type>
+      <type code="529.16.03.01.*">VENT.PLAZOS.15</type>
+      <type code="529.16.03.03.*">VENT.PLAZOS.30</type>
+      <type code="529.16.04.01.*">VENT.PLAZOS.15</type>
+      <type code="529.16.04.03.*">VENT.PLAZOS.30</type>
+      <type code="529.24.04.03.*">VENT.PLAZOS.30</type>
+      <type code="529.24.05.03.*">VENT.PLAZOS.30</type>
+      <type code="529.35.05.03.*">VENT.PLAZOS.30</type>
+      <type code="529.35.07.02.*">VENT.PLAZOS.30</type>
+      <type code="529.35.11.05.*">VENT.PLAZOS.30</type>
+      <type code="529.35.12.06.*">VENT.PLAZOS.30</type>
+      <type code="529.35.12.07.*">VENT.PLAZOS.30</type>
+      <type code="529.35.17.01.*">VENT.PLAZOS.30</type>
+      <type code="530.16.01.01.*">VENT.PLAZOS.15</type>
+      <type code="530.16.01.03.*">VENT.PLAZOS.30</type>
+      <type code="530.16.02.01.*">VENT.PLAZOS.15</type>
+      <type code="530.16.02.03.*">VENT.PLAZOS.30</type>
+      <type code="530.16.03.01.*">VENT.PLAZOS.15</type>
+      <type code="530.16.03.03.*">VENT.PLAZOS.30</type>
+      <type code="530.16.04.01.*">VENT.PLAZOS.15</type>
+      <type code="530.16.04.03.*">VENT.PLAZOS.30</type>
+      <type code="532.10.01.04.*">VENT.PLAZOS.04</type>
+      <type code="532.16.01.01.*">VENT.PLAZOS.15</type>
+      <type code="532.16.01.03.*">VENT.PLAZOS.30</type>
+      <type code="532.16.02.01.*">VENT.PLAZOS.15</type>
+      <type code="532.16.02.03.*">VENT.PLAZOS.30</type>
+      <type code="532.16.03.01.*">VENT.PLAZOS.15</type>
+      <type code="532.16.03.03.*">VENT.PLAZOS.30</type>
+      <type code="532.16.04.01.*">VENT.PLAZOS.15</type>
+      <type code="532.16.04.03.*">VENT.PLAZOS.30</type>
+      <type code="533.16.01.01.*">VENT.PLAZOS.15</type>
+      <type code="533.16.01.03.*">VENT.PLAZOS.30</type>
+      <type code="533.16.02.01.*">VENT.PLAZOS.15</type>
+      <type code="533.16.02.03.*">VENT.PLAZOS.30</type>
+      <type code="533.16.03.01.*">VENT.PLAZOS.15</type>
+      <type code="533.16.03.03.*">VENT.PLAZOS.30</type>
+      <type code="533.16.04.01.*">VENT.PLAZOS.15</type>
+      <type code="533.16.04.03.*">VENT.PLAZOS.30</type>
+      <type code="533.23.04.01.*">VENT.PLAZOS.30</type>
+      <type code="534.10.02.01.*">VENT.PLAZOS.30</type>
+      <type code="534.10.02.02.*">VENT.PLAZOS.30</type>
+      <type code="534.10.02.03.*">VENT.PLAZOS.30</type>
+      <type code="534.13.01.01.*">VENT.PLAZOS.05</type>
+      <type code="534.13.01.02.*">VENT.PLAZOS.05</type>
+      <type code="534.13.01.03.*">VENT.PLAZOS.04</type>
+      <type code="534.13.01.04.*">VENT.PLAZOS.30</type>
+      <type code="534.13.01.11.*">VENT.PLAZOS.44</type>
+      <type code="534.13.01.17.*">VENT.PLAZOS.15</type>
+      <type code="534.16.01.01.*">VENT.PLAZOS.15</type>
+      <type code="534.16.01.03.*">VENT.PLAZOS.30</type>
+      <type code="534.16.02.01.*">VENT.PLAZOS.15</type>
+      <type code="534.16.02.03.*">VENT.PLAZOS.30</type>
+      <type code="534.16.03.01.*">VENT.PLAZOS.15</type>
+      <type code="534.16.03.03.*">VENT.PLAZOS.30</type>
+      <type code="534.16.04.01.*">VENT.PLAZOS.15</type>
+      <type code="534.16.04.03.*">VENT.PLAZOS.30</type>
+      <type code="536.03.06.02.*">VENT.PLAZOS.30</type>
+      <type code="536.03.06.03.*">VENT.PLAZOS.03</type>
+      <type code="536.10.01.01.*">VENT.PLAZOS.30</type>
+      <type code="536.10.01.02.*">VENT.PLAZOS.04</type>
+      <type code="536.10.03.01.*">VENT.PLAZOS.30</type>
+      <type code="536.10.05.01.*">VENT.PLAZOS.30</type>
+      <type code="536.15.01.01.*">VENT.PLAZOS.30</type>
+      <type code="536.15.01.04.*">VENT.PLAZOS.30</type>
+      <type code="536.16.01.01.*">VENT.PLAZOS.15</type>
+      <type code="536.16.01.03.*">VENT.PLAZOS.30</type>
+      <type code="536.16.02.01.*">VENT.PLAZOS.15</type>
+      <type code="536.16.02.03.*">VENT.PLAZOS.30</type>
+      <type code="536.16.03.01.*">VENT.PLAZOS.15</type>
+      <type code="536.16.03.03.*">VENT.PLAZOS.30</type>
+      <type code="536.16.04.01.*">VENT.PLAZOS.15</type>
+      <type code="536.16.04.03.*">VENT.PLAZOS.30</type>
+      <type code="536.18.01.02.*">VENT.PLAZOS.30</type>
+      <type code="536.29.02.01.*">VENT.PLAZOS.30</type>
+      <type code="537.16.01.01.*">VENT.PLAZOS.15</type>
+      <type code="537.16.01.03.*">VENT.PLAZOS.30</type>
+      <type code="537.16.02.01.*">VENT.PLAZOS.15</type>
+      <type code="537.16.02.03.*">VENT.PLAZOS.30</type>
+      <type code="537.16.03.01.*">VENT.PLAZOS.15</type>
+      <type code="537.16.03.03.*">VENT.PLAZOS.30</type>
+      <type code="537.16.04.01.*">VENT.PLAZOS.15</type>
+      <type code="537.16.04.03.*">VENT.PLAZOS.30</type>
+      <type code="537.38.01.07.*">VENT.PLAZOS.30</type>
+      <type code="537.38.01.32.*">VENT.PLAZOS.44</type>
+      <type code="540.03.01.02.*">VENT.PLAZOS.30</type>
+      <type code="540.03.01.03.*">VENT.PLAZOS.03</type>
+      <type code="540.03.01.07.*">VENT.PLAZOS.30</type>
+      <type code="540.03.01.08.*">VENT.PLAZOS.30</type>
+      <type code="540.03.01.09.*">VENT.PLAZOS.30</type>
+      <type code="540.03.01.11.*">VENT.PLAZOS.50</type>
+      <type code="540.16.01.01.*">VENT.PLAZOS.15</type>
+      <type code="540.16.01.03.*">VENT.PLAZOS.30</type>
+      <type code="540.16.02.01.*">VENT.PLAZOS.15</type>
+      <type code="540.16.02.03.*">VENT.PLAZOS.30</type>
+      <type code="540.16.03.01.*">VENT.PLAZOS.15</type>
+      <type code="540.16.03.03.*">VENT.PLAZOS.30</type>
+      <type code="540.16.03.06.*">VENT.PLAZOS.15</type>
+      <type code="540.16.03.08.*">VENT.PLAZOS.05</type>
+      <type code="540.16.04.01.*">VENT.PLAZOS.15</type>
+      <type code="540.16.04.03.*">VENT.PLAZOS.30</type>
+      <type code="540.35.15.01.*">VENT.PLAZOS.30</type>
+      <type code="540.35.15.03.*">VENT.PLAZOS.03</type>
+      <type code="541.16.01.01.*">VENT.PLAZOS.15</type>
+      <type code="541.16.01.03.*">VENT.PLAZOS.30</type>
+      <type code="541.16.02.01.*">VENT.PLAZOS.15</type>
+      <type code="541.16.02.03.*">VENT.PLAZOS.30</type>
+      <type code="541.16.03.01.*">VENT.PLAZOS.15</type>
+      <type code="541.16.03.03.*">VENT.PLAZOS.30</type>
+      <type code="541.16.03.06.*">VENT.PLAZOS.10</type>
+      <type code="541.16.03.07.*">VENT.PLAZOS.05</type>
+      <type code="541.16.03.08.*">VENT.PLAZOS.30</type>
+      <type code="541.16.04.01.*">VENT.PLAZOS.15</type>
+      <type code="541.16.04.03.*">VENT.PLAZOS.30</type>
+      <type code="541.22.01.19.*">VENT.PLAZOS.30</type>
+      <type code="541.22.01.25.*">VENT.PLAZOS.05</type>
+      <type code="541.22.01.30.*">VENT.PLAZOS.30</type>
+      <type code="541.22.01.36.*">VENT.PLAZOS.50</type>
+      <type code="541.22.01.40.*">VENT.PLAZOS.50</type>
+      <type code="541.22.01.43.*">VENT.PLAZOS.10</type>
+      <type code="541.22.01.64.*">VENT.PLAZOS.50</type>
+      <type code="541.22.01.68.*">VENT.PLAZOS.30</type>
+      <type code="541.22.01.69.*">VENT.PLAZOS.50</type>
+      <type code="541.22.01.71.*">VENT.PLAZOS.30</type>
+      <type code="541.22.01.72.*">VENT.PLAZOS.30</type>
+      <type code="541.22.01.74.*">VENT.PLAZOS.30</type>
+      <type code="541.22.01.89.*">VENT.PLAZOS.05</type>
+      <type code="541.22.01.91.*">VENT.PLAZOS.15</type>
+      <type code="541.22.01.92.*">VENT.PLAZOS.10</type>
+      <type code="541.22.01.93.*">VENT.PLAZOS.30</type>
+      <type code="541.22.01.95.*">VENT.PLAZOS.30</type>
+      <type code="541.22.01.99.*">VENT.PLAZOS.03</type>
+      <type code="541.33.01.04.*">VENT.PLAZOS.30</type>
+      <type code="541.35.03.01.*">VENT.PLAZOS.30</type>
+      <type code="541.35.08.01.*">VENT.PLAZOS.30</type>
+      <type code="542.03.03.02.*">VENT.PLAZOS.50</type>
+      <type code="542.03.03.06.*">VENT.PLAZOS.03</type>
+      <type code="542.03.09.02.*">VENT.PLAZOS.50</type>
+      <type code="542.03.09.07.*">VENT.PLAZOS.03</type>
+      <type code="542.16.01.01.*">VENT.PLAZOS.15</type>
+      <type code="542.16.01.03.*">VENT.PLAZOS.30</type>
+      <type code="542.16.02.01.*">VENT.PLAZOS.15</type>
+      <type code="542.16.02.03.*">VENT.PLAZOS.30</type>
+      <type code="542.16.03.01.*">VENT.PLAZOS.15</type>
+      <type code="542.16.03.03.*">VENT.PLAZOS.30</type>
+      <type code="542.16.03.06.*">VENT.PLAZOS.10</type>
+      <type code="542.16.03.07.*">VENT.PLAZOS.05</type>
+      <type code="542.16.03.08.*">VENT.PLAZOS.30</type>
+      <type code="542.16.04.01.*">VENT.PLAZOS.15</type>
+      <type code="542.16.04.03.*">VENT.PLAZOS.30</type>
+      <type code="542.35.10.01.*">VENT.PLAZOS.30</type>
+      <type code="542.35.10.06.*">VENT.PLAZOS.03</type>
+      <type code="542.35.22.01.*">VENT.PLAZOS.30</type>
+      <type code="542.35.22.07.*">VENT.PLAZOS.30</type>
+      <type code="542.35.22.09.*">VENT.PLAZOS.03</type>
+      <type code="542.35.22.14.*">VENT.PLAZOS.30</type>
+      <type code="542.39.02.12.*">VENT.PLAZOS.03</type>
+      <type code="543.16.01.01.*">VENT.PLAZOS.15</type>
+      <type code="543.16.01.03.*">VENT.PLAZOS.30</type>
+      <type code="543.16.02.01.*">VENT.PLAZOS.15</type>
+      <type code="543.16.02.03.*">VENT.PLAZOS.30</type>
+      <type code="543.16.03.01.*">VENT.PLAZOS.15</type>
+      <type code="543.16.03.03.*">VENT.PLAZOS.30</type>
+      <type code="543.16.03.06.*">VENT.PLAZOS.10</type>
+      <type code="543.16.03.07.*">VENT.PLAZOS.05</type>
+      <type code="543.16.03.08.*">VENT.PLAZOS.30</type>
+      <type code="543.16.04.01.*">VENT.PLAZOS.15</type>
+      <type code="543.16.04.03.*">VENT.PLAZOS.30</type>
+      <type code="543.31.01.06.*">VENT.PLAZOS.10</type>
+      <type code="543.31.01.08.*">VENT.PLAZOS.30</type>
+      <type code="543.31.01.10.*">VENT.PLAZOS.05</type>
+      <type code="543.31.01.11.*">VENT.PLAZOS.05</type>
+      <type code="543.31.01.17.*">VENT.PLAZOS.30</type>
+      <type code="544.03.02.05.*">VENT.PLAZOS.03</type>
+      <type code="544.16.01.01.*">VENT.PLAZOS.15</type>
+      <type code="544.16.01.03.*">VENT.PLAZOS.30</type>
+      <type code="544.16.02.01.*">VENT.PLAZOS.15</type>
+      <type code="544.16.02.03.*">VENT.PLAZOS.30</type>
+      <type code="544.16.03.01.*">VENT.PLAZOS.15</type>
+      <type code="544.16.03.03.*">VENT.PLAZOS.30</type>
+      <type code="544.16.03.06.*">VENT.PLAZOS.10</type>
+      <type code="544.16.03.07.*">VENT.PLAZOS.05</type>
+      <type code="544.16.03.08.*">VENT.PLAZOS.30</type>
+      <type code="544.16.04.03.*">VENT.PLAZOS.30</type>
+      <type code="544.35.18.03.*">VENT.PLAZOS.30</type>
+      <type code="544.35.18.05.*">VENT.PLAZOS.03</type>
+      <type code="600.16.01.01.*">VENT.PLAZOS.15</type>
+      <type code="600.16.01.03.*">VENT.PLAZOS.30</type>
+      <type code="600.16.02.01.*">VENT.PLAZOS.15</type>
+      <type code="600.16.02.03.*">VENT.PLAZOS.30</type>
+      <type code="600.16.03.01.*">VENT.PLAZOS.15</type>
+      <type code="600.16.03.03.*">VENT.PLAZOS.30</type>
+      <type code="600.16.03.06.*">VENT.PLAZOS.10</type>
+      <type code="600.16.03.07.*">VENT.PLAZOS.05</type>
+      <type code="600.16.03.08.*">VENT.PLAZOS.30</type>
+      <type code="600.16.04.03.*">VENT.PLAZOS.30</type>
+      <type code="600.23.09.01.*">VENT.PLAZOS.30</type>
+      <type code="600.23.09.02.*">VENT.PLAZOS.15</type>
+      <type code="600.23.09.03.*">VENT.PLAZOS.30</type>
+      <type code="600.23.09.04.*">VENT.PLAZOS.10</type>
+      <type code="600.38.02.01.*">VENT.PLAZOS.120</type>
+      <type code="600.38.02.02.*">VENT.PLAZOS.60</type>
+      <type code="600.38.02.06.*">VENT.PLAZOS.30</type>
+      <type code="600.38.02.08.*">VENT.PLAZOS.30</type>
+      <type code="600.38.02.21.*">VENT.PLAZOS.05</type>
+      <type code="600.38.02.32.*">VENT.PLAZOS.30</type>
+      <type code="600.38.02.33.*">VENT.PLAZOS.30</type>
+      <type code="600.38.04.02.*">VENT.PLAZOS.120</type>
+      <type code="600.38.04.06.*">VENT.PLAZOS.30</type>
+      <type code="600.38.04.09.*">VENT.PLAZOS.30</type>
+      <type code="600.38.04.21.*">VENT.PLAZOS.05</type>
+      <type code="600.38.04.31.*">VENT.PLAZOS.30</type>
+      <type code="600.38.04.32.*">VENT.PLAZOS.30</type>
+      <type code="600.38.06.01.*">VENT.PLAZOS.120</type>
+      <type code="600.38.06.05.*">VENT.PLAZOS.30</type>
+      <type code="600.38.06.06.*">VENT.PLAZOS.30</type>
+      <type code="600.38.06.16.*">VENT.PLAZOS.05</type>
+      <type code="600.38.06.18.*">VENT.PLAZOS.10</type>
+      <type code="600.38.06.22.*">VENT.PLAZOS.30</type>
+      <type code="600.38.06.23.*">VENT.PLAZOS.30</type>
+      <type code="800.16.01.03.*">VENT.PLAZOS.30</type>
+      <type code="800.16.01.04.*">VENT.PLAZOS.05</type>
+      <type code="800.16.02.01.*">VENT.PLAZOS.15</type>
+      <type code="800.16.02.03.*">VENT.PLAZOS.30</type>
+      <type code="800.16.02.05.*">VENT.PLAZOS.05</type>
+      <type code="800.16.03.01.*">VENT.PLAZOS.15</type>
+      <type code="800.16.03.03.*">VENT.PLAZOS.30</type>
+      <type code="800.16.03.05.*">VENT.PLAZOS.05</type>
+      <type code="800.16.04.01.*">VENT.PLAZOS.15</type>
+      <type code="800.16.04.03.*">VENT.PLAZOS.30</type>
+      <type code="800.19.01.03.*">VENT.PLAZOS.50</type>
+      <type code="800.19.01.05.*">VENT.PLAZOS.30</type>
+      <type code="800.19.01.06.*">VENT.PLAZOS.30</type>
+      <type code="800.38.07.01.*">VENT.PLAZOS.44</type>
+      <type code="800.38.07.02.*">VENT.PLAZOS.44</type>
+      <type code="800.38.07.16.*">VENT.PLAZOS.30</type>
+      <type code="800.41.01.04.*">VENT.PLAZOS.30</type>
+      <type code="800.42.02.03.*">VENT.PLAZOS.60</type>
+      <type code="800.42.02.06.*">VENT.PLAZOS.30</type>
+      <type code="800.42.02.08.*">VENT.PLAZOS.10</type>
+      <type code="800.42.02.09.*">VENT.PLAZOS.10</type>
+      <type code="800.42.02.10.*">VENT.PLAZOS.15</type>
+      <type code="800.42.02.11.*">VENT.PLAZOS.15</type>
+      <type code="800.45.01.01.*">VENT.PLAZOS.30</type>
+      <type code="800.45.01.08.*">VENT.PLAZOS.30</type>
+      <type code="801.16.01.01.*">VENT.PLAZOS.15</type>
+      <type code="801.16.01.03.*">VENT.PLAZOS.30</type>
+      <type code="801.16.01.04.*">VENT.PLAZOS.05</type>
+      <type code="801.16.02.01.*">VENT.PLAZOS.15</type>
+      <type code="801.16.02.03.*">VENT.PLAZOS.30</type>
+      <type code="801.16.02.05.*">VENT.PLAZOS.05</type>
+      <type code="801.16.03.01.*">VENT.PLAZOS.15</type>
+      <type code="801.16.03.03.*">VENT.PLAZOS.30</type>
+      <type code="801.16.03.05.*">VENT.PLAZOS.05</type>
+      <type code="801.16.04.01.*">VENT.PLAZOS.15</type>
+      <type code="801.16.04.03.*">VENT.PLAZOS.30</type>
+      <type code="810.12.06.01.*">VENT.PLAZOS.30</type>
+      <type code="810.12.06.15.*">VENT.PLAZOS.30</type>
+      <type code="810.12.06.16.*">VENT.PLAZOS.04</type>
+      <type code="810.12.06.24.*">VENT.PLAZOS.30</type>
+      <type code="810.12.06.33.*">VENT.PLAZOS.44</type>
+      <type code="810.16.01.01.*">VENT.PLAZOS.15</type>
+      <type code="810.16.01.03.*">VENT.PLAZOS.30</type>
+      <type code="810.16.02.01.*">VENT.PLAZOS.15</type>
+      <type code="810.16.02.03.*">VENT.PLAZOS.30</type>
+      <type code="810.16.03.01.*">VENT.PLAZOS.15</type>
+      <type code="810.16.03.03.*">VENT.PLAZOS.30</type>
+      <type code="810.16.03.06.*">VENT.PLAZOS.10</type>
+      <type code="810.16.03.07.*">VENT.PLAZOS.05</type>
+      <type code="810.16.03.08.*">VENT.PLAZOS.30</type>
+      <type code="810.16.04.01.*">VENT.PLAZOS.15</type>
+      <type code="810.16.04.03.*">VENT.PLAZOS.30</type>
+      <type code="812.16.01.01.*">VENT.PLAZOS.15</type>
+      <type code="812.16.01.03.*">VENT.PLAZOS.30</type>
+      <type code="812.16.01.04.*">VENT.PLAZOS.05</type>
+      <type code="812.16.02.01.*">VENT.PLAZOS.15</type>
+      <type code="812.16.02.03.*">VENT.PLAZOS.30</type>
+      <type code="812.16.02.05.*">VENT.PLAZOS.05</type>
+      <type code="812.16.03.01.*">VENT.PLAZOS.15</type>
+      <type code="812.16.03.03.*">VENT.PLAZOS.30</type>
+      <type code="812.16.03.05.*">VENT.PLAZOS.05</type>
+      <type code="812.16.04.01.*">VENT.PLAZOS.15</type>
+      <type code="812.16.04.03.*">VENT.PLAZOS.30</type>
+      <type code="812.19.01.03.*">VENT.PLAZOS.50</type>
+      <type code="812.19.01.05.*">VENT.PLAZOS.30</type>
+      <type code="812.19.01.06.*">VENT.PLAZOS.30</type>
+      <type code="812.34.01.01.*">VENT.PLAZOS.60</type>
+      <type code="812.34.01.02.*">VENT.PLAZOS.120</type>
+      <type code="812.34.01.03.*">VENT.PLAZOS.13</type>
+      <type code="812.34.01.05.*">VENT.PLAZOS.05</type>
+      <type code="812.34.01.08.*">VENT.PLAZOS.10</type>
+      <type code="814.16.01.01.*">VENT.PLAZOS.15</type>
+      <type code="814.16.01.03.*">VENT.PLAZOS.30</type>
+      <type code="814.16.01.04.*">VENT.PLAZOS.05</type>
+      <type code="814.16.02.01.*">VENT.PLAZOS.15</type>
+      <type code="814.16.02.03.*">VENT.PLAZOS.30</type>
+      <type code="814.16.02.05.*">VENT.PLAZOS.05</type>
+      <type code="814.16.03.01.*">VENT.PLAZOS.15</type>
+      <type code="814.16.03.03.*">VENT.PLAZOS.30</type>
+      <type code="814.16.03.05.*">VENT.PLAZOS.05</type>
+      <type code="814.16.04.01.*">VENT.PLAZOS.15</type>
+      <type code="814.16.04.03.*">VENT.PLAZOS.30</type>
+      <type code="814.42.01.04.*">VENT.PLAZOS.43</type>
+      <type code="814.42.01.11.*">VENT.PLAZOS.30</type>
+      <type code="814.42.01.14.*">VENT.PLAZOS.10</type>
+      <type code="814.42.01.22.*">VENT.PLAZOS.60</type>
+      <type code="814.42.01.23.*">VENT.PLAZOS.44</type>
+      <type code="814.42.01.25.*">VENT.PLAZOS.05</type>
+      <type code="814.42.01.33.*">VENT.PLAZOS.10</type>
+      <type code="814.42.01.34.*">VENT.PLAZOS.43</type>
+      <type code="814.42.01.36.*">VENT.PLAZOS.300</type>
+      <type code="814.42.01.37.*">VENT.PLAZOS.30</type>
+      <type code="814.42.01.46.*">VENT.PLAZOS.30</type>
+      <type code="814.42.01.50.*">VENT.PLAZOS.30</type>
+      <type code="815.16.01.01.*">VENT.PLAZOS.15</type>
+      <type code="815.16.01.03.*">VENT.PLAZOS.30</type>
+      <type code="815.16.01.04.*">VENT.PLAZOS.05</type>
+      <type code="815.16.02.01.*">VENT.PLAZOS.15</type>
+      <type code="815.16.02.03.*">VENT.PLAZOS.30</type>
+      <type code="815.16.02.05.*">VENT.PLAZOS.05</type>
+      <type code="815.16.03.01.*">VENT.PLAZOS.15</type>
+      <type code="815.16.03.03.*">VENT.PLAZOS.30</type>
+      <type code="815.16.03.05.*">VENT.PLAZOS.05</type>
+      <type code="815.16.04.01.*">VENT.PLAZOS.15</type>
+      <type code="815.16.04.03.*">VENT.PLAZOS.30</type>
+      <type code="815.42.03.01.*">VENT.PLAZOS.44</type>
+      <type code="815.42.03.03.*">VENT.PLAZOS.44</type>
+      <type code="815.42.03.07.*">VENT.PLAZOS.30</type>
+      <type code="815.42.03.08.*">VENT.PLAZOS.30</type>
+      <type code="815.42.03.09.*">VENT.PLAZOS.30</type>
+      <type code="815.42.03.13.*">VENT.PLAZOS.30</type>
+      <type code="815.42.03.15.*">VENT.PLAZOS.30</type>
+      <type code="815.42.03.18.*">VENT.PLAZOS.05</type>
+      <type code="815.42.03.26.*">VENT.PLAZOS.10</type>
+      <type code="815.42.03.36.*">VENT.PLAZOS.30</type>
+      <type code="815.42.03.41.*">VENT.PLAZOS.30</type>
+      <type code="815.42.03.43.*">VENT.PLAZOS.30</type>
+      <type code="820.04.02.08.*">VENT.PLAZOS.30</type>
+      <type code="820.12.05.03.*">VENT.PLAZOS.50</type>
+      <type code="820.12.05.08.*">VENT.PLAZOS.10</type>
+      <type code="820.12.05.21.*">VENT.PLAZOS.30</type>
+      <type code="820.12.06.01.*">VENT.PLAZOS.30</type>
+      <type code="820.12.06.18.*">VENT.PLAZOS.30</type>
+      <type code="820.12.06.28.*">VENT.PLAZOS.44</type>
+      <type code="820.12.08.01.*">VENT.PLAZOS.30</type>
+      <type code="820.12.08.04.*">VENT.PLAZOS.50</type>
+      <type code="820.12.08.09.*">VENT.PLAZOS.10</type>
+      <type code="820.12.08.24.*">VENT.PLAZOS.30</type>
+      <type code="820.15.01.01.*">VENT.PLAZOS.30</type>
+      <type code="820.15.01.04.*">VENT.PLAZOS.30</type>
+      <type code="820.16.01.01.*">VENT.PLAZOS.15</type>
+      <type code="820.16.01.03.*">VENT.PLAZOS.30</type>
+      <type code="820.16.01.04.*">VENT.PLAZOS.05</type>
+      <type code="820.16.02.01.*">VENT.PLAZOS.15</type>
+      <type code="820.16.02.03.*">VENT.PLAZOS.30</type>
+      <type code="820.16.02.05.*">VENT.PLAZOS.05</type>
+      <type code="820.16.03.01.*">VENT.PLAZOS.15</type>
+      <type code="820.16.03.03.*">VENT.PLAZOS.30</type>
+      <type code="820.16.03.05.*">VENT.PLAZOS.05</type>
+      <type code="820.16.04.01.*">VENT.PLAZOS.15</type>
+      <type code="820.16.04.03.*">VENT.PLAZOS.30</type>
+      <type code="820.19.01.03.*">VENT.PLAZOS.50</type>
+      <type code="820.19.01.05.*">VENT.PLAZOS.30</type>
+      <type code="820.19.01.06.*">VENT.PLAZOS.30</type>
+      <type code="820.34.01.01.*">VENT.PLAZOS.60</type>
+      <type code="820.34.01.02.*">VENT.PLAZOS.120</type>
+      <type code="820.34.01.03.*">VENT.PLAZOS.13</type>
+      <type code="820.34.01.05.*">VENT.PLAZOS.05</type>
+      <type code="820.34.01.08.*">VENT.PLAZOS.10</type>
+      <type code="820.41.01.02.*">VENT.PLAZOS.15</type>
+      <type code="820.41.01.04.*">VENT.PLAZOS.30</type>
+      <type code="820.42.01.03.*">VENT.PLAZOS.43</type>
+      <type code="820.42.01.09.*">VENT.PLAZOS.30</type>
+      <type code="820.42.01.11.*">VENT.PLAZOS.10</type>
+      <type code="820.42.01.20.*">VENT.PLAZOS.60</type>
+      <type code="820.42.01.21.*">VENT.PLAZOS.44</type>
+      <type code="820.42.01.23.*">VENT.PLAZOS.05</type>
+      <type code="820.42.01.31.*">VENT.PLAZOS.10</type>
+      <type code="820.42.01.32.*">VENT.PLAZOS.43</type>
+      <type code="820.42.01.34.*">VENT.PLAZOS.300</type>
+      <type code="820.42.01.35.*">VENT.PLAZOS.30</type>
+      <type code="820.42.01.44.*">VENT.PLAZOS.30</type>
+      <type code="820.42.01.48.*">VENT.PLAZOS.30</type>
+      <type code="820.42.03.01.*">VENT.PLAZOS.44</type>
+      <type code="820.42.03.02.*">VENT.PLAZOS.44</type>
+      <type code="820.42.03.05.*">VENT.PLAZOS.44</type>
+      <type code="820.42.03.06.*">VENT.PLAZOS.30</type>
+      <type code="820.42.03.07.*">VENT.PLAZOS.30</type>
+      <type code="820.42.03.08.*">VENT.PLAZOS.30</type>
+      <type code="820.42.03.12.*">VENT.PLAZOS.30</type>
+      <type code="820.42.03.14.*">VENT.PLAZOS.30</type>
+      <type code="820.42.03.17.*">VENT.PLAZOS.05</type>
+      <type code="820.42.03.35.*">VENT.PLAZOS.30</type>
+      <type code="820.44.01.07.*">VENT.PLAZOS.04</type>
+      <type code="830.04.02.05.*">VENT.PLAZOS.30</type>
+      <type code="830.12.06.01.*">VENT.PLAZOS.30</type>
+      <type code="830.12.06.18.*">VENT.PLAZOS.30</type>
+      <type code="830.12.06.28.*">VENT.PLAZOS.44</type>
+      <type code="830.12.08.01.*">VENT.PLAZOS.30</type>
+      <type code="830.12.08.14.*">VENT.PLAZOS.30</type>
+      <type code="830.15.01.01.*">VENT.PLAZOS.30</type>
+      <type code="830.15.01.04.*">VENT.PLAZOS.30</type>
+      <type code="830.16.01.01.*">VENT.PLAZOS.15</type>
+      <type code="830.16.01.03.*">VENT.PLAZOS.30</type>
+      <type code="830.16.01.04.*">VENT.PLAZOS.05</type>
+      <type code="830.16.02.01.*">VENT.PLAZOS.15</type>
+      <type code="830.16.02.03.*">VENT.PLAZOS.30</type>
+      <type code="830.16.02.05.*">VENT.PLAZOS.05</type>
+      <type code="830.16.03.01.*">VENT.PLAZOS.15</type>
+      <type code="830.16.03.03.*">VENT.PLAZOS.30</type>
+      <type code="830.16.03.05.*">VENT.PLAZOS.05</type>
+      <type code="830.16.04.01.*">VENT.PLAZOS.15</type>
+      <type code="830.16.04.03.*">VENT.PLAZOS.30</type>
+      <type code="830.19.01.03.*">VENT.PLAZOS.50</type>
+      <type code="830.19.01.05.*">VENT.PLAZOS.30</type>
+      <type code="830.19.01.06.*">VENT.PLAZOS.30</type>
+      <type code="830.34.01.03.*">VENT.PLAZOS.120</type>
+      <type code="830.34.01.04.*">VENT.PLAZOS.13</type>
+      <type code="830.34.01.06.*">VENT.PLAZOS.05</type>
+      <type code="830.34.01.09.*">VENT.PLAZOS.10</type>
+      <type code="830.42.01.03.*">VENT.PLAZOS.43</type>
+      <type code="830.42.01.10.*">VENT.PLAZOS.30</type>
+      <type code="830.42.01.20.*">VENT.PLAZOS.60</type>
+      <type code="830.42.01.21.*">VENT.PLAZOS.44</type>
+      <type code="830.42.01.23.*">VENT.PLAZOS.05</type>
+      <type code="830.42.01.29.*">VENT.PLAZOS.10</type>
+      <type code="830.42.01.30.*">VENT.PLAZOS.43</type>
+      <type code="830.42.01.32.*">VENT.PLAZOS.300</type>
+      <type code="830.42.01.33.*">VENT.PLAZOS.30</type>
+      <type code="830.42.01.43.*">VENT.PLAZOS.30</type>
+      <type code="830.42.03.01.*">VENT.PLAZOS.44</type>
+      <type code="830.42.03.02.*">VENT.PLAZOS.44</type>
+      <type code="830.42.03.05.*">VENT.PLAZOS.30</type>
+      <type code="830.42.03.06.*">VENT.PLAZOS.30</type>
+      <type code="830.42.03.07.*">VENT.PLAZOS.30</type>
+      <type code="830.42.03.11.*">VENT.PLAZOS.30</type>
+      <type code="830.42.03.15.*">VENT.PLAZOS.30</type>
+      <type code="830.42.03.26.*">VENT.PLAZOS.10</type>
+      <type code="830.42.03.34.*">VENT.PLAZOS.30</type>
+      <type code="830.42.03.36.*">VENT.PLAZOS.30</type>
+      <type code="830.44.01.07.*">VENT.PLAZOS.04</type>
+      <type code="840.12.06.01.*">VENT.PLAZOS.30</type>
+      <type code="840.12.06.19.*">VENT.PLAZOS.30</type>
+      <type code="840.12.06.29.*">VENT.PLAZOS.44</type>
+      <type code="840.12.08.01.*">VENT.PLAZOS.30</type>
+      <type code="840.12.08.04.*">VENT.PLAZOS.50</type>
+      <type code="840.12.08.22.*">VENT.PLAZOS.30</type>
+      <type code="840.15.01.01.*">VENT.PLAZOS.30</type>
+      <type code="840.15.01.04.*">VENT.PLAZOS.30</type>
+      <type code="840.16.01.01.*">VENT.PLAZOS.15</type>
+      <type code="840.16.01.03.*">VENT.PLAZOS.30</type>
+      <type code="840.16.01.04.*">VENT.PLAZOS.05</type>
+      <type code="840.16.02.01.*">VENT.PLAZOS.15</type>
+      <type code="840.16.02.03.*">VENT.PLAZOS.30</type>
+      <type code="840.16.02.05.*">VENT.PLAZOS.05</type>
+      <type code="840.16.03.01.*">VENT.PLAZOS.15</type>
+      <type code="840.16.03.03.*">VENT.PLAZOS.30</type>
+      <type code="840.16.03.05.*">VENT.PLAZOS.05</type>
+      <type code="840.16.04.01.*">VENT.PLAZOS.15</type>
+      <type code="840.16.04.03.*">VENT.PLAZOS.30</type>
+      <type code="840.19.01.03.*">VENT.PLAZOS.50</type>
+      <type code="840.19.01.05.*">VENT.PLAZOS.30</type>
+      <type code="840.19.01.06.*">VENT.PLAZOS.30</type>
+      <type code="840.34.01.01.*">VENT.PLAZOS.60</type>
+      <type code="840.34.01.02.*">VENT.PLAZOS.120</type>
+      <type code="840.34.01.03.*">VENT.PLAZOS.13</type>
+      <type code="840.34.01.05.*">VENT.PLAZOS.05</type>
+      <type code="840.34.01.08.*">VENT.PLAZOS.10</type>
+      <type code="840.41.01.02.*">VENT.PLAZOS.15</type>
+      <type code="840.41.01.04.*">VENT.PLAZOS.30</type>
+      <type code="840.42.01.03.*">VENT.PLAZOS.43</type>
+      <type code="840.42.01.10.*">VENT.PLAZOS.30</type>
+      <type code="840.42.01.13.*">VENT.PLAZOS.10</type>
+      <type code="840.42.01.22.*">VENT.PLAZOS.60</type>
+      <type code="840.42.01.23.*">VENT.PLAZOS.44</type>
+      <type code="840.42.01.25.*">VENT.PLAZOS.05</type>
+      <type code="840.42.01.33.*">VENT.PLAZOS.10</type>
+      <type code="840.42.01.34.*">VENT.PLAZOS.43</type>
+      <type code="840.42.01.36.*">VENT.PLAZOS.300</type>
+      <type code="840.42.01.37.*">VENT.PLAZOS.30</type>
+      <type code="840.42.01.46.*">VENT.PLAZOS.30</type>
+      <type code="840.42.03.01.*">VENT.PLAZOS.44</type>
+      <type code="840.42.03.02.*">VENT.PLAZOS.44</type>
+      <type code="840.42.03.06.*">VENT.PLAZOS.30</type>
+      <type code="840.42.03.07.*">VENT.PLAZOS.30</type>
+      <type code="840.42.03.08.*">VENT.PLAZOS.30</type>
+      <type code="840.42.03.12.*">VENT.PLAZOS.30</type>
+      <type code="840.42.03.14.*">VENT.PLAZOS.30</type>
+      <type code="840.42.03.16.*">VENT.PLAZOS.30</type>
+      <type code="840.42.03.23.*">VENT.PLAZOS.10</type>
+      <type code="840.42.03.36.*">VENT.PLAZOS.30</type>
+      <type code="840.42.03.38.*">VENT.PLAZOS.30</type>
+      <type code="840.45.01.01.*">VENT.PLAZOS.30</type>
+      <type code="850.04.02.05.*">VENT.PLAZOS.30</type>
+      <type code="850.12.05.01.*">VENT.PLAZOS.30</type>
+      <type code="850.12.05.04.*">VENT.PLAZOS.50</type>
+      <type code="850.12.05.09.*">VENT.PLAZOS.10</type>
+      <type code="850.12.05.23.*">VENT.PLAZOS.30</type>
+      <type code="850.12.06.01.*">VENT.PLAZOS.30</type>
+      <type code="850.12.06.19.*">VENT.PLAZOS.30</type>
+      <type code="850.12.08.01.*">VENT.PLAZOS.30</type>
+      <type code="850.12.08.04.*">VENT.PLAZOS.50</type>
+      <type code="850.12.08.09.*">VENT.PLAZOS.10</type>
+      <type code="850.12.08.23.*">VENT.PLAZOS.30</type>
+      <type code="850.15.01.01.*">VENT.PLAZOS.30</type>
+      <type code="850.15.01.04.*">VENT.PLAZOS.30</type>
+      <type code="850.16.01.01.*">VENT.PLAZOS.15</type>
+      <type code="850.16.01.03.*">VENT.PLAZOS.30</type>
+      <type code="850.16.01.04.*">VENT.PLAZOS.05</type>
+      <type code="850.16.02.01.*">VENT.PLAZOS.15</type>
+      <type code="850.16.02.03.*">VENT.PLAZOS.30</type>
+      <type code="850.16.02.05.*">VENT.PLAZOS.05</type>
+      <type code="850.16.03.01.*">VENT.PLAZOS.15</type>
+      <type code="850.16.03.03.*">VENT.PLAZOS.30</type>
+      <type code="850.16.03.05.*">VENT.PLAZOS.05</type>
+      <type code="850.16.04.01.*">VENT.PLAZOS.15</type>
+      <type code="850.16.04.03.*">VENT.PLAZOS.30</type>
+      <type code="850.19.01.03.*">VENT.PLAZOS.50</type>
+      <type code="850.19.01.05.*">VENT.PLAZOS.30</type>
+      <type code="850.19.01.06.*">VENT.PLAZOS.30</type>
+      <type code="850.34.01.01.*">VENT.PLAZOS.60</type>
+      <type code="850.34.01.02.*">VENT.PLAZOS.120</type>
+      <type code="850.34.01.03.*">VENT.PLAZOS.13</type>
+      <type code="850.34.01.05.*">VENT.PLAZOS.05</type>
+      <type code="850.34.01.08.*">VENT.PLAZOS.10</type>
+      <type code="850.41.01.02.*">VENT.PLAZOS.15</type>
+      <type code="850.41.01.04.*">VENT.PLAZOS.30</type>
+      <type code="850.42.01.03.*">VENT.PLAZOS.43</type>
+      <type code="850.42.01.06.*">VENT.PLAZOS.30</type>
+      <type code="850.42.01.08.*">VENT.PLAZOS.10</type>
+      <type code="850.42.01.12.*">VENT.PLAZOS.60</type>
+      <type code="850.42.01.13.*">VENT.PLAZOS.44</type>
+      <type code="850.42.01.16.*">VENT.PLAZOS.10</type>
+      <type code="850.42.01.17.*">VENT.PLAZOS.43</type>
+      <type code="850.42.01.19.*">VENT.PLAZOS.300</type>
+      <type code="850.42.01.20.*">VENT.PLAZOS.30</type>
+      <type code="850.42.03.01.*">VENT.PLAZOS.44</type>
+      <type code="850.42.03.02.*">VENT.PLAZOS.44</type>
+      <type code="850.42.03.03.*">VENT.PLAZOS.30</type>
+      <type code="850.42.03.04.*">VENT.PLAZOS.30</type>
+      <type code="850.42.03.05.*">VENT.PLAZOS.30</type>
+      <type code="850.42.03.09.*">VENT.PLAZOS.30</type>
+      <type code="850.42.03.11.*">VENT.PLAZOS.30</type>
+      <type code="850.42.03.13.*">VENT.PLAZOS.30</type>
+      <type code="850.44.01.07.*">VENT.PLAZOS.04</type>
+      <type code="860.04.02.08.*">VENT.PLAZOS.30</type>
+      <type code="860.12.05.03.*">VENT.PLAZOS.50</type>
+      <type code="860.12.05.08.*">VENT.PLAZOS.10</type>
+      <type code="860.12.05.20.*">VENT.PLAZOS.30</type>
+      <type code="860.12.06.01.*">VENT.PLAZOS.30</type>
+      <type code="860.12.06.17.*">VENT.PLAZOS.30</type>
+      <type code="860.12.06.27.*">VENT.PLAZOS.44</type>
+      <type code="860.12.08.01.*">VENT.PLAZOS.30</type>
+      <type code="860.12.08.04.*">VENT.PLAZOS.50</type>
+      <type code="860.12.08.09.*">VENT.PLAZOS.10</type>
+      <type code="860.12.08.24.*">VENT.PLAZOS.30</type>
+      <type code="860.15.01.01.*">VENT.PLAZOS.30</type>
+      <type code="860.15.01.04.*">VENT.PLAZOS.30</type>
+      <type code="860.16.01.01.*">VENT.PLAZOS.15</type>
+      <type code="860.16.01.03.*">VENT.PLAZOS.30</type>
+      <type code="860.16.01.04.*">VENT.PLAZOS.05</type>
+      <type code="860.16.02.01.*">VENT.PLAZOS.15</type>
+      <type code="860.16.02.03.*">VENT.PLAZOS.30</type>
+      <type code="860.16.02.06.*">VENT.PLAZOS.05</type>
+      <type code="860.16.03.01.*">VENT.PLAZOS.15</type>
+      <type code="860.16.03.03.*">VENT.PLAZOS.30</type>
+      <type code="860.16.03.05.*">VENT.PLAZOS.05</type>
+      <type code="860.16.04.01.*">VENT.PLAZOS.15</type>
+      <type code="860.16.04.03.*">VENT.PLAZOS.30</type>
+      <type code="860.19.01.03.*">VENT.PLAZOS.50</type>
+      <type code="860.19.01.05.*">VENT.PLAZOS.30</type>
+      <type code="860.19.01.06.*">VENT.PLAZOS.30</type>
+      <type code="860.34.01.01.*">VENT.PLAZOS.60</type>
+      <type code="860.34.01.02.*">VENT.PLAZOS.120</type>
+      <type code="860.34.01.03.*">VENT.PLAZOS.13</type>
+      <type code="860.34.01.05.*">VENT.PLAZOS.05</type>
+      <type code="860.34.01.08.*">VENT.PLAZOS.10</type>
+      <type code="860.41.01.02.*">VENT.PLAZOS.15</type>
+      <type code="860.41.01.04.*">VENT.PLAZOS.30</type>
+      <type code="860.42.01.03.*">VENT.PLAZOS.43</type>
+      <type code="860.42.01.09.*">VENT.PLAZOS.30</type>
+      <type code="860.42.01.20.*">VENT.PLAZOS.60</type>
+      <type code="860.42.01.21.*">VENT.PLAZOS.44</type>
+      <type code="860.42.01.23.*">VENT.PLAZOS.05</type>
+      <type code="860.42.01.31.*">VENT.PLAZOS.10</type>
+      <type code="860.42.01.32.*">VENT.PLAZOS.43</type>
+      <type code="860.42.01.34.*">VENT.PLAZOS.300</type>
+      <type code="860.42.01.35.*">VENT.PLAZOS.30</type>
+      <type code="860.42.01.44.*">VENT.PLAZOS.30</type>
+      <type code="860.42.01.48.*">VENT.PLAZOS.30</type>
+      <type code="860.42.03.01.*">VENT.PLAZOS.44</type>
+      <type code="860.42.03.02.*">VENT.PLAZOS.44</type>
+      <type code="860.42.03.05.*">VENT.PLAZOS.44</type>
+      <type code="860.42.03.06.*">VENT.PLAZOS.30</type>
+      <type code="860.42.03.07.*">VENT.PLAZOS.30</type>
+      <type code="860.42.03.08.*">VENT.PLAZOS.30</type>
+      <type code="860.42.03.12.*">VENT.PLAZOS.30</type>
+      <type code="860.42.03.14.*">VENT.PLAZOS.30</type>
+      <type code="860.42.03.16.*">VENT.PLAZOS.30</type>
+      <type code="860.42.03.17.*">VENT.PLAZOS.05</type>
+      <type code="860.42.03.23.*">VENT.PLAZOS.10</type>
+      <type code="860.42.03.34.*">VENT.PLAZOS.30</type>
+      <type code="860.42.03.36.*">VENT.PLAZOS.30</type>
+      <type code="860.44.01.07.*">VENT.PLAZOS.04</type>
+      <type code="870.04.02.08.*">VENT.PLAZOS.30</type>
+      <type code="870.12.05.03.*">VENT.PLAZOS.50</type>
+      <type code="870.12.05.08.*">VENT.PLAZOS.10</type>
+      <type code="870.12.05.21.*">VENT.PLAZOS.30</type>
+      <type code="870.12.06.01.*">VENT.PLAZOS.30</type>
+      <type code="870.12.06.18.*">VENT.PLAZOS.30</type>
+      <type code="870.12.06.28.*">VENT.PLAZOS.44</type>
+      <type code="870.12.08.01.*">VENT.PLAZOS.30</type>
+      <type code="870.12.08.04.*">VENT.PLAZOS.50</type>
+      <type code="870.12.08.09.*">VENT.PLAZOS.10</type>
+      <type code="870.12.08.24.*">VENT.PLAZOS.30</type>
+      <type code="870.15.01.01.*">VENT.PLAZOS.30</type>
+      <type code="870.15.01.04.*">VENT.PLAZOS.30</type>
+      <type code="870.16.01.01.*">VENT.PLAZOS.15</type>
+      <type code="870.16.01.03.*">VENT.PLAZOS.30</type>
+      <type code="870.16.01.04.*">VENT.PLAZOS.05</type>
+      <type code="870.16.02.01.*">VENT.PLAZOS.15</type>
+      <type code="870.16.02.03.*">VENT.PLAZOS.30</type>
+      <type code="870.16.02.05.*">VENT.PLAZOS.05</type>
+      <type code="870.16.03.01.*">VENT.PLAZOS.15</type>
+      <type code="870.16.03.03.*">VENT.PLAZOS.30</type>
+      <type code="870.16.03.05.*">VENT.PLAZOS.05</type>
+      <type code="870.16.04.01.*">VENT.PLAZOS.15</type>
+      <type code="870.16.04.03.*">VENT.PLAZOS.30</type>
+      <type code="870.19.01.03.*">VENT.PLAZOS.50</type>
+      <type code="870.19.01.05.*">VENT.PLAZOS.30</type>
+      <type code="870.19.01.06.*">VENT.PLAZOS.30</type>
+      <type code="870.34.01.01.*">VENT.PLAZOS.60</type>
+      <type code="870.34.01.02.*">VENT.PLAZOS.120</type>
+      <type code="870.34.01.03.*">VENT.PLAZOS.13</type>
+      <type code="870.34.01.05.*">VENT.PLAZOS.05</type>
+      <type code="870.34.01.08.*">VENT.PLAZOS.10</type>
+      <type code="870.41.01.02.*">VENT.PLAZOS.15</type>
+      <type code="870.41.01.04.*">VENT.PLAZOS.30</type>
+      <type code="870.42.01.03.*">VENT.PLAZOS.43</type>
+      <type code="870.42.01.09.*">VENT.PLAZOS.30</type>
+      <type code="870.42.01.20.*">VENT.PLAZOS.60</type>
+      <type code="870.42.01.21.*">VENT.PLAZOS.44</type>
+      <type code="870.42.01.23.*">VENT.PLAZOS.05</type>
+      <type code="870.42.01.31.*">VENT.PLAZOS.10</type>
+      <type code="870.42.01.32.*">VENT.PLAZOS.43</type>
+      <type code="870.42.01.34.*">VENT.PLAZOS.300</type>
+      <type code="870.42.01.35.*">VENT.PLAZOS.30</type>
+      <type code="870.42.01.44.*">VENT.PLAZOS.30</type>
+      <type code="870.42.01.48.*">VENT.PLAZOS.30</type>
+      <type code="870.42.03.01.*">VENT.PLAZOS.44</type>
+      <type code="870.42.03.02.*">VENT.PLAZOS.44</type>
+      <type code="870.42.03.05.*">VENT.PLAZOS.44</type>
+      <type code="870.42.03.06.*">VENT.PLAZOS.30</type>
+      <type code="870.42.03.07.*">VENT.PLAZOS.30</type>
+      <type code="870.42.03.08.*">VENT.PLAZOS.30</type>
+      <type code="870.42.03.12.*">VENT.PLAZOS.30</type>
+      <type code="870.42.03.14.*">VENT.PLAZOS.30</type>
+      <type code="870.42.03.16.*">VENT.PLAZOS.30</type>
+      <type code="870.42.03.17.*">VENT.PLAZOS.05</type>
+      <type code="870.42.03.23.*">VENT.PLAZOS.10</type>
+      <type code="870.42.03.34.*">VENT.PLAZOS.30</type>
+      <type code="870.42.03.36.*">VENT.PLAZOS.30</type>
+      <type code="870.44.01.07.*">VENT.PLAZOS.04</type>
+      <type code=".*\..*\.E~" />
+      <lastDefaultValue>VENT.PLAZOS.01</lastDefaultValue>
+    </metadata>
+  </document>
+  <folder>
+    <!-- Valores iniciales Bandejas y Repositorios -->
+    <metadata code="respOrg" type="OrganizationLink">
+      <lastDefaultValue>[foldercode,0,3]</lastDefaultValue>
+    </metadata>
+    <metadata code="relatedDocumentType" type="String">
+      <folder code="^([0-9.]{9}).*">[foldercode]</folder>
+      <folder code="^([0-9.]{6}).*">ABOX.STOP</folder>
+      <folder code="^([0-9.]{3})\.InBox.*">SSPD.C</folder>
+      <type code="CorrAuto">RootDocumentType</type>
+      <type code="Corr">RootDocumentType</type>
+      <folder code=".*">[foldercode,0,3]</folder>
+      <lastDefaultValue>SSPD</lastDefaultValue>
+    </metadata>
+    <metadata code="relatedSubfolderType" type="String">
+      <type code="Corr.*">ABOX.STOP</type>
+      <type code="Vol.*">ABOX.STOP</type>
+      <type code="Serie">Subserie</type>
+      <type code="Subserie">Volumen</type>
+      <type code="Seccion">Subseccion</type>
+      <type code="Subseccion">Serie</type>
+      <lastDefaultValue>Volumen</lastDefaultValue>
+    </metadata>
+    <metadata code="relatedCaseFolderType" type="String">
+      <folder code="^([0-9.]{9}).*">[foldercode]</folder>
+      <folder code="^([0-9.]{6}).*">ABOX.STOP</folder>
+      <folder code="^([0-9.]{3})\.InBox.*">ABOX.STOP</folder>
+      <type code="Corr.*">ABOX.STOP</type>
+      <folder code="^([0-9.]{3}).*">[foldercode,0,3]</folder>
+      <lastDefaultValue>ABOX.STOP</lastDefaultValue>
+    </metadata>
+    <metadata code="relatedDocumentMode" type="List">
+      <!-- Se usa para bandejas de Correspondencia y Emails, incluye ventanillas -->
+      <folder code="^([0-9]{3})[@~]\..*">362</folder>
+      <folder code="^([0-9.]{3})\.InBox.[EI].*">362</folder>
+      <lastDefaultValue>361</lastDefaultValue>
+    </metadata>
+    <metadata code="defaultFolderPopupSelected" type="FolderLink">
+      <folder code="^([0-9.]{9}).*">[foldercode]</folder>
+      <folder code="^([0-9.]{6}).*">[foldercode]</folder>
+      <folder code="^([0-9.]{3}).*">[foldercode,0,3]</folder>
+      <folder code=".*">[foldercode,0,3]</folder>
+      <lastDefaultValue>SSPD</lastDefaultValue>
+    </metadata>
+    <metadata code="filterOrg" type="String">
+      <folder code="^([0-9.]{9}).*">[foldercode,0,3]</folder>
+      <folder code="^([0-9.]{6}).*">[foldercode,0,3]</folder>
+      <folder code="^([0-9.]{3}).*">[foldercode,0,3]</folder>
+      <lastDefaultValue>[foldercode,0,3]</lastDefaultValue>
+    </metadata>
+  </folder>
+  <service>
+    <metadata code="returndate" type="AdvancedDate">
+      <!--TRÁMITE PRESTAMOS / Tiempo de devolución -->
+      <type code="PRD*">d_0,m_4,y_0</type>
+      <type code="PRE*">d_0,m_5,y_0</type>
+    </metadata>
+  </service>
+</trd>

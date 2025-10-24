@@ -1,0 +1,83 @@
+﻿@model DocumentFormViewModel
+
+@using Adapting.Document.Models
+@using Adapting.Document.Helpers
+@using Adapting.Core.Web.Models
+@using Adapting.Document
+@using Adapting.Document.Domain
+
+<script type="text/javascript">
+
+    function RequestActionConfirmationDocumentForm(message, action, notItemSelectedMessage) {
+
+        if (confirm(message)) {
+            if (@DocumentSettings.Current.ConfirmDeleteDocument.ToString().ToLower() && action.includes("Documents/Delete") || action.includes("Documents/MultipleDelete")) {
+                var iddoc=$("#id").val()
+                $("#PopupValidateToDelete").dialog("open");
+                $("#PopupValidateToDelete").dialog({
+                    bgiframe: true,
+                    modal: true,
+                    open: LoadPopupValidateToDelete(iddoc),
+                    autoOpen: true,
+                    height: 300,
+                    width: 913,
+                    buttons: {
+                        Cancel: function () { $(this).dialog('close'); },
+
+                    }
+                });
+            } else {                
+                if ($('#form').length > 0) {
+                    SubmitFormAction(action);
+                }
+                else {
+                    location.href = action;
+                }
+                
+            }
+        }
+
+    }
+
+    function LoadPopupValidateToDelete(iddoc) {
+        if (typeof iddoc === "undefined") {
+            iddoc = $("#itemId").val()
+        }
+        if (typeof iddoc === "undefined") {
+            iddoc = $("#ids_check").val()
+        }
+        
+        $("#PopupValidateToDelete").load(AppConfig.baseUrl + "Document/Documents/ShowPopupValidateToDelete", { Id: iddoc }, function () { });
+    }
+    function ExecuteActionDocumentForm(action, notItemSelectedMessage) {
+        if ($('#form').length > 0) {
+            if (action.indexOf("RecordToDocument") != -1 || action.indexOf("/Lock") != -1) {
+                $('#form').attr("action", action);
+                $('#PopupMotiveAction').dialog("open");
+            } else {
+                SubmitFormAction(action);
+            }
+        }
+        else {
+            location.href = action;
+        }
+    }
+
+    function SubmitFormAction(action) {
+        $('#form').attr("action", action);
+        $('#form').submit();
+    }  
+      
+</script>
+
+<div id="Caccionesficha">
+    <div id="PopupValidateToDelete"></div>
+    @Html.Hidden("selectedTab", Model.SelectedTab)       
+    @MvcHtmlString.Create(Html.DrawDocumentViewActions(Url, Model.ButtonActions, Model.Item.Parent as Folder, "DocumentForm"))
+
+    @if (Model.CancelAction != null) 
+    {
+        @Html.ActionLink(Model.CancelAction.ActionName, Model.CancelAction.Action, Model.CancelAction.RouteValues)
+    }
+
+</div>

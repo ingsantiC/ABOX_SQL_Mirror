@@ -1,0 +1,25 @@
+﻿@model Adapting.News.Models.WebPageTypeFilter
+
+@using Adapting.Core.Web.Extensions;
+@using Microsoft.Web.Mvc;
+
+
+    @Html.Hidden("pageSize", Model.PageSize)
+    <table id="filterTable" class="grid dosfields">
+        <tbody>
+        <tr>
+            <td class="tcolumna1"><label for="filterString">@Html.Resource("Core, Name")</label></td>
+            <td class="tcolumna2">@Html.TextBox("filterString")</td>
+            
+            <td></td>
+            <td class="tcolumna2"></td>
+        </tr>             
+       </tbody>
+    </table>     
+    
+     @Html.SubmitButton("Apply", Html.Resource("Core, ApplyFilter"))
+    
+    @if (Model.IsActive)
+    {
+        @Html.Button("Remove", Html.Resource("Core, ResetFilter"), HtmlButtonType.Button, "resetFilter();location.href='WebPageTypes/ResetFilter'")
+    } 

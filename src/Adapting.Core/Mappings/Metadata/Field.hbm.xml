@@ -1,0 +1,74 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.2" assembly="Adapting.Core" namespace="Adapting.Core.Metadata">
+  <class name="Field" table="Fields" abstract="true" lazy="false">
+    <id name="Id" column="fieldId">
+      <generator class="native" />
+    </id>
+    <discriminator column="type" insert="false" />
+    
+    <property name="Code" column="code"/>
+
+    <property name="Name" type="Adapting.Common.Culture.CultureStringUserType, Adapting.Common">
+      <column name="name" sql-type="Text"/>
+    </property>
+
+    <property name="Type" column="type" access="readonly" />
+
+    <property name="DefaultValue" column="defaultValue" />
+    <property name="MinValue" column="minValue" />
+    <property name="MaxValue" column="maxValue" />
+    
+    <property name="Compulsory" column="compulsory" />
+    <property name="Searchable" column="searchable" />
+    <property name="Compressible" column="compressible" />
+
+    <property name="ShowChildLists" column="showChildLists"></property>
+    
+    <property name="Position" column="position" />
+ 
+    <many-to-one class="Schema" name="Schema" column="schemaId" />
+
+    <bag name="ViewRoles" table="FieldViewRoles" inverse="false">
+      <key column="fieldId" />
+      <many-to-many column="roleId" class="Adapting.Core.Membership.Role, Adapting.Core" />
+    </bag>
+
+    <bag name="EditRoles" table="FieldEditRoles" inverse="false">
+      <key column="fieldId" />
+      <many-to-many column="roleId" class="Adapting.Core.Membership.Role, Adapting.Core" />
+    </bag>
+
+    <bag name="FieldValues" table="FieldValues" inverse="true">
+      <key column="fieldId" />
+      <one-to-many class="FieldValue" />
+    </bag>
+
+    <subclass discriminator-value="Boolean" extends="Field" name="Adapting.Core.Web.Metadata.BooleanField, Adapting.Core" />
+    <subclass discriminator-value="Date" extends="Field" name="Adapting.Core.Web.Metadata.DateField, Adapting.Core" />
+    <subclass discriminator-value="Decimal" extends="Field" name="Adapting.Core.Web.Metadata.DecimalField, Adapting.Core" />
+    <subclass discriminator-value="Email" extends="Field" name="Adapting.Core.Web.Metadata.EmailField, Adapting.Core" />
+    <subclass discriminator-value="File" extends="Field" name="Adapting.Core.Web.Metadata.FileField, Adapting.Core" />
+    <subclass discriminator-value="Flash" extends="Field" name="Adapting.Core.Web.Metadata.FlashField, Adapting.Core" />
+    <subclass discriminator-value="Image" extends="Field" name="Adapting.Core.Web.Metadata.ImageField, Adapting.Core" />
+    <subclass discriminator-value="Int" extends="Field" name="Adapting.Core.Web.Metadata.IntField, Adapting.Core" />
+    <subclass discriminator-value="List" extends="Field" name="Adapting.Core.Web.Metadata.ListField, Adapting.Core">
+      <bag name="ListElements" order-by="position">
+        <key column="fieldId" />
+        <one-to-many class="ListElement" />
+      </bag>
+    </subclass>
+    <subclass discriminator-value="MasterList" extends="Field" name="Adapting.Core.Web.Metadata.MasterListField, Adapting.Core">
+      <many-to-one class="MasterList" name="MasterList" column="masterListId" />
+    </subclass>
+    <subclass discriminator-value="Memo" extends="Field" name="Adapting.Core.Web.Metadata.MemoField, Adapting.Core">
+      <!--<property name="MinLength" column="minValue" type="int" not-null="false" />
+      <property name="MaxLength" column="maxValue" type="int" not-null="false" />-->
+    </subclass>
+    <subclass discriminator-value="String" extends="Field" name="Adapting.Core.Web.Metadata.StringField, Adapting.Core">
+      <!--<property name="MinLength" column="minValue" type="int" not-null="false"/>
+      <property name="MaxLength" column="maxValue" type="int" not-null="false" />-->
+    </subclass>
+    <subclass discriminator-value="Url" extends="Field" name="Adapting.Core.Web.Metadata.UrlField, Adapting.Core" />
+    <subclass discriminator-value="Video" extends="Field" name="Adapting.Core.Web.Metadata.VideoField, Adapting.Core" />
+  </class>
+</hibernate-mapping>

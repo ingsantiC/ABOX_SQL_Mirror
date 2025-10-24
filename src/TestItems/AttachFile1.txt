@@ -1,0 +1,1 @@
+Fichero de para el test de enviar mail con adjuntos
